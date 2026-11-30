@@ -1,5 +1,13 @@
 # Roadmap hacia Quartz Headless 1.0
 
+> **Current status · 2026-11-30 (0.26).** 0.25 is **integrated**: PR #63 merged as `main` `7668388`, post-merge workflow `46395525596` green
+> and Cloudflare Pages deployed; npm and the GitHub Release were skipped (nothing published; latest published `0.16.0`, manifests the unpublished
+> `0.16.1`). In progress: **0.26 — RC stability evidence** ([roadmap](docs/roadmap/0.26-rc-stability-evidence.md)): the five-round, three-engine, zero-retry runner
+> (`pnpm e2e:stability`), the dispatch-only `release-stability.yml` workflow, the `rc-stability` preflight gate for `-rc.N` / `1.0.0`, and the fix
+> for the Firefox catalogue flake. The RC gate itself is **not** satisfied (no candidate exists). Open gates unchanged: manual screen-reader matrix
+> (rows 1–13 PENDING), genuine Firefox/Safari Autofill, API freeze decision, `npm-release` environment, first guarded publication, two external
+> integrations. The Spanish paragraph below is the previous status and is kept as history.
+>
 > **Estado actual · 2026-11-30.** Integrados en `main`: 0.15 (PR #46), 0.16 (PR #49), 0.17 (PR #50), 0.18 (PR #51), 0.19 (PR #52), 0.20 (PR #53), 0.21 (PR #54),
 > 0.22 (PR #57), 0.23 (PR #58), preparación de 0.16.1 (PR #61) y 0.24 (PR #62, `dc40b04`, workflow post-merge `45977898831` verde). Desde 0.17 cada
 > "0.x" es un **hito de ingeniería, no una versión npm**: la última versión publicada es `0.16.0`; las manifests contienen `0.16.1` preparada y **no
@@ -292,6 +300,8 @@ de uso antes de RC; el tiempo transcurrido por sí solo no constituye aceptació
 actualizar migración y repetir beta de los flujos afectados. Cero tests flaky conocidos en la
 suite de release: cinco ejecuciones completas consecutivas sin retries sobre el candidato,
 además de revisar el historial de CI. Guardar trazas y resultados; los retries no borran fallos.
+(0.26: this is executed by `.github/workflows/release-stability.yml` / `pnpm e2e:stability` and enforced by the release preflight check
+`rc-stability` — see [0.26](docs/roadmap/0.26-rc-stability-evidence.md).)
 
 **1.0:** publicar cuando todos los requisitos siguientes se cumplan, sin añadir funcionalidades
 en la promoción final:

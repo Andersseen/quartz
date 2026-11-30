@@ -1,6 +1,30 @@
 # STATE — Current Project Status
 
+# 0.26 RC stability evidence & release confidence — engineering milestone, NOT an npm release (2026-11-30)
+
+Branch `feat/quartz-0.26-rc-stability-evidence` from synchronized `main` `7668388d40c0507311c2d5031ab6e25973248686` (PR #63 merge).
+**Versions unchanged:** latest published `0.16.0`; manifests the prepared, unpublished `0.16.1`. API: freeze candidate, not frozen; 0.26 changes
+no public API. Record: [spec](specs/0.26-rc-stability-evidence.md), [roadmap](../roadmap/0.26-rc-stability-evidence.md),
+[acceptance](../releases/0.26-acceptance.md).
+
+- **Firefox catalogue flake explained and fixed:** a late Inter web-font swap (Google Fonts, `display=swap`) moved the cards ~60 px after
+  hydration; a click whose pointer-down/up straddled the paint was lost. Reproduced deterministically in all three engines. `gotoReady` now waits
+  for `document.fonts.status === 'loaded'` (`waitForFonts`); regression in `e2e/readiness.spec.ts` fails on the old contract in all engines.
+- **Five-round stability runner:** `pnpm e2e:stability` (`scripts/e2e/stability.mjs`, logic in `stability-lib.mjs`) — 5 rounds × Chromium,
+  Firefox, WebKit, CI profile, 0 retries, one commit, one validated build, fail-fast, schema-1 JSON report.
+- **Hosted workflow:** `.github/workflows/release-stability.yml` (dispatch only, `contents: read`, input `source_sha`), artifacts
+  `release-stability-evidence` + `release-stability-diagnostics`. Not on the PR critical path.
+- **Preflight:** new `rc-stability` check (`scripts/release/stability-evidence.mjs`) — required for `-rc.N` and final `1.0.0`, verified through the
+  GitHub API and the downloaded report; 0.x and betas report "not required".
+- **Still open (maintainer/human):** first hosted five-round run (can only be dispatched once the workflow is on `main`), manual screen-reader rows
+  1–13 and Autofill row 14 PENDING, API freeze, `npm-release` environment + branch protection, first guarded publication, two external integrations.
+
 # 0.25 Assistive technology & accessibility contracts — engineering milestone, NOT an npm release (2026-11-30)
+
+**Integrated (reconciled in 0.26):** PR #63 merged by the maintainer on 2026-11-30 as `main` `7668388d40c0507311c2d5031ab6e25973248686`; post-merge
+`CI / CD` run [`46395525596`](https://github.com/Andersseen/quartz/actions/runs/46395525596) **success** (Quality, Unit Tests, Build and pack, Consumer
+Smoke, E2E Chromium/Firefox/WebKit, E2E aggregate) and **Deploy to Cloudflare Pages: success**. npm publication, the release-acceptance preflight and the
+GitHub Release were **skipped** (push event, by design): nothing was published. 0.25 is integrated, not formally accepted (manual gates pending).
 
 Branch `feat/quartz-0.25-accessibility-contracts` from synchronized `main` `dc40b0406d1f24b9133ea108a86c9ea600391322` (PR #62 merge; post-merge workflow
 `45977898831` green). **Versions unchanged:** latest published `0.16.0`; manifests the prepared, unpublished `0.16.1`. API: freeze candidate, not frozen;
@@ -15,8 +39,8 @@ Branch `feat/quartz-0.25-accessibility-contracts` from synchronized `main` `dc40
 - Audit of manual rows 1–13 recorded in the roadmap; InputOTP/FileUpload semantics tests added; CLI registry completeness fixed (combobox, listbox,
   select). Manual-review scenarios now carry browser, AT and evidence requirements.
 - **Still open (maintainer/human):** manual screen-reader rows 1–13 and Autofill row 14 PENDING (Firefox/Safari genuine autofill unverified), API freeze
-  decision, `npm-release` environment + branch protection (RELEASE_RUNBOOK §0.1), first guarded publication. If 0.25 merges before 0.16.1 is
-  published, the 0.16.1 candidate would carry the 0.25 additions — see `docs/releases/0.16.1-acceptance.md`.
+  decision, `npm-release` environment + branch protection (RELEASE_RUNBOOK §0.1), first guarded publication. 0.25 merged before 0.16.1 was
+  published, so a 0.16.1 built from current `main` carries the 0.25 additions — maintainer decision recorded as open in `docs/releases/0.16.1-acceptance.md`.
 
 # 0.24 Consumer toolchain boundary & release acceptance enforcement — engineering milestone, NOT an npm release (2026-11-27)
 
