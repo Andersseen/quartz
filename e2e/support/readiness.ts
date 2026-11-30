@@ -12,7 +12,13 @@ import { expect, type Page } from '@playwright/test';
  *  2. hydration has claimed the server-rendered markup: Angular removes each component host's
  *     `ngh` attribute when the client takes the host over, so none must be left (the raw
  *     prerendered HTML always carries them, which `readiness.spec.ts` proves);
- *  3. the route rendered its expected content (heading), and for routes with lazy demos each
+ *  3. the layout is final: every web font the page requested has settled (loaded or failed).
+ *     The site loads Inter with `font-display: swap`, and the swap reflows the page (the catalogue
+ *     cards move by ~60 px) at a moment chosen by the font server, usually after hydration. A click
+ *     whose pointer-down and pointer-up straddle that reflow is delivered to a common ancestor and
+ *     does nothing — the 0.25 Firefox "catalogue card click left the URL unchanged" failure
+ *     (diagnosis: docs/roadmap/0.26-rc-stability-evidence.md);
+ *  4. the route rendered its expected content (heading), and for routes with lazy demos each
  *     `@defer` slot shows either the demo or its explicit error fallback.
  *
  * Nothing here sleeps or widens a timeout; every wait is a web-first condition that retries until
@@ -40,6 +46,18 @@ export async function waitForHydration(page: Page): Promise<void> {
     .toEqual({ bootstrapped: true, pending: 0 });
 }
 
+/**
+ * Resolves once no web font is loading (`document.fonts.status === 'loaded'`; a failed font also
+ * counts as settled). After this, a font swap can no longer move what the test is about to click.
+ */
+export async function waitForFonts(page: Page): Promise<void> {
+  await expect
+    .poll(() => page.evaluate(() => document.fonts.status), {
+      message: 'web fonts did not settle (document.fonts.status is still "loading")',
+    })
+    .toBe('loaded');
+}
+
 /** Every `@defer` demo slot on the page is settled: rendered, or showing its error fallback. */
 export async function waitForDemos(page: Page): Promise<void> {
   await expect(page.locator('.qz-demo-placeholder[aria-busy="true"]')).toHaveCount(0);
@@ -59,6 +77,7 @@ export async function gotoReady(
     .poll(() => new URL(page.url()).pathname)
     .toMatch(typeof expected === 'string' ? new RegExp(`^${escapeRegExp(expected)}$`) : expected);
   await waitForHydration(page);
+  await waitForFonts(page);
   if (options.heading !== undefined) {
     await expect(
       page.getByRole('heading', { level: 1, name: options.heading }).first(),

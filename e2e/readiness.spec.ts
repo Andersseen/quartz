@@ -1,5 +1,11 @@
 import { expect, test } from './support/test';
-import { expectRoute, gotoReady, waitForDemos, waitForHydration } from './support/readiness';
+import {
+  expectRoute,
+  gotoReady,
+  waitForDemos,
+  waitForFonts,
+  waitForHydration,
+} from './support/readiness';
 
 /**
  * Regression coverage for the 0.21 readiness contract (see support/readiness.ts). These tests
@@ -87,6 +93,42 @@ test.describe('readiness holds under rapid navigation', () => {
       await waitForHydration(page);
     }
     expect(diagnostics.problems()).toEqual([]);
+  });
+});
+
+test.describe('readiness waits for the final layout (0.26)', () => {
+  test('a page is not ready while a web font is loading, and a catalogue click after readiness lands', async ({
+    page,
+  }) => {
+    // Hermetic stand-in for Google Fonts: one Inter face whose file the test releases on demand.
+    // Before 0.26, gotoReady returned here while the font was still loading; when the real font
+    // arrived later its swap moved the card under the pointer and the click was lost.
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route('https://fonts.googleapis.com/**', (route) =>
+      route.fulfill({
+        contentType: 'text/css',
+        body: "@font-face{font-family:'Inter';font-weight:100 900;src:url(https://fonts.gstatic.com/e2e/inter.woff2) format('woff2');}",
+      }),
+    );
+    await page.route('https://fonts.gstatic.com/**', async (route) => {
+      await held;
+      await route.fulfill({ status: 404, body: '' });
+    });
+
+    // While the font is held, the page is hydrated and shows its heading, yet it must never be
+    // reported ready: gotoReady has to fail on the font condition (the pre-0.26 contract resolved).
+    await expect(
+      gotoReady(page, '/components?layer=core', { path: '/components' }),
+      'gotoReady resolved while a web font was still loading',
+    ).rejects.toThrow(/web fonts did not settle/);
+    await waitForHydration(page);
+    expect(await page.evaluate(() => document.fonts.status)).toBe('loading');
+
+    release();
+    await waitForFonts(page);
+    await page.locator('[data-entry="/docs/core/focus"] h3 a').click();
+    await expect(page).toHaveURL('/components/focus');
   });
 });
 
