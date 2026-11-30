@@ -285,4 +285,23 @@ describe('ComboboxStatusDirective', () => {
     expect(log.texts).toEqual(['5 cities']);
     log.stop();
   });
+
+  it('re-activates the first rendered option after a re-filter that keeps an earlier option', async () => {
+    const { fixture } = await setup();
+    input().focus();
+    type('pr'); // Prague only
+    await waitFor(() => expect(region()).toHaveTextContent('1 cities'));
+    const prague = screen.getByRole('option', { name: 'Prague' });
+
+    type('p'); // Paris is inserted before the kept Prague element
+    await fixture.whenStable();
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+    const options = screen.getAllByRole('option');
+    expect(options[1]).toBe(prague);
+    expect(input().getAttribute('aria-activedescendant')).toBe(options[0].id);
+
+    fireEvent.keyDown(input(), { key: 'ArrowDown' });
+    fixture.detectChanges();
+    expect(input().getAttribute('aria-activedescendant')).toBe(prague.id);
+  });
 });

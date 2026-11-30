@@ -15,12 +15,15 @@ test.describe('forms (hydrated)', () => {
     await expect(page.getByTestId('status')).toHaveAttribute('role', 'status');
     await expect(page.getByTestId('status')).toHaveText('');
 
-    await page.getByRole('button', { name: 'Submit' }).click();
+    // Keyboard submit (manual scenario 6): focus stays on the button; nothing moves it.
+    const submit = page.getByRole('button', { name: 'Submit' });
+    await submit.focus();
+    await page.keyboard.press('Enter');
     await expect(page.getByTestId('status')).toHaveText('Please fix 2 errors');
     // Inline errors are associated, not assertive: no per-field alert competing with the summary.
     await expect(page.locator('#email-field-error')).not.toHaveAttribute('role', 'alert');
     await expect(page.locator('form [role="alert"]')).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Submit' })).toBeFocused();
+    await expect(submit).toBeFocused();
     await expect(email).toHaveAttribute('aria-invalid', 'true');
     await expect(email).toHaveAttribute('aria-describedby', 'email-field-hint email-field-error');
     // Native textarea gets the same wiring: labelled, described by its error, marked invalid.

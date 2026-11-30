@@ -2,9 +2,11 @@ import { DOCUMENT } from '@angular/common';
 import {
   Directive,
   ElementRef,
+  Injector,
   OnDestroy,
   TemplateRef,
   ViewContainerRef,
+  afterNextRender,
   booleanAttribute,
   computed,
   contentChild,
@@ -55,6 +57,7 @@ export class ComboboxDirective<T> implements OnDestroy {
   private readonly viewContainerRef = inject(ViewContainerRef);
   private readonly overlayService = inject(OverlayService);
   private readonly document = inject(DOCUMENT);
+  private readonly injector = inject(Injector);
   private readonly collection = new CollectionStore<ComboboxOptionDirective<T> & CollectionItem>(
     { focusStrategy: 'aria-activedescendant', orientation: 'vertical' },
     this.document,
@@ -279,13 +282,17 @@ export class ComboboxDirective<T> implements OnDestroy {
     this.clearSelectedValueIfInputDiverged(value);
     if (this.resolvedOpenOnTyping()) this.openPopup('input', { activate: 'first' });
     // Re-activate the first option once the filtered list has rendered, unless the user already
-    // moved the active option (arrow key / pointer) while this frame was pending: a lagging frame
-    // must not undo navigation that happened after the keystroke.
+    // moved the active option (arrow key / pointer) meanwhile: a lagging callback must not undo
+    // navigation that happened after the keystroke. `afterNextRender` (not an animation frame)
+    // guarantees the re-filtered options are in the DOM, so "first" is the first one shown.
     const epoch = ++this.#activationEpoch;
-    this.queueFrame(() => {
-      if (epoch === this.#activationEpoch) this.collection.first();
-      this.overlayRef?.updatePosition();
-    });
+    afterNextRender(
+      () => {
+        if (epoch === this.#activationEpoch) this.collection.first();
+        this.overlayRef?.updatePosition();
+      },
+      { injector: this.injector },
+    );
   }
 
   handleFocus(): void {
