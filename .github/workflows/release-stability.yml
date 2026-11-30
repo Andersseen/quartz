@@ -1,0 +1,104 @@
+# RC stability evidence (0.26): five consecutive full E2E rounds — Chromium, Firefox and WebKit in
+# every round, CI profile (2 workers, 0 retries), one source commit, one validated build. This is
+# the V1-REL-04 requirement of docs/roadmap/1.0-validation.md. It is deliberately NOT part of the
+# pull-request / push critical path: a maintainer dispatches it for a release candidate.
+#
+#   gh workflow run release-stability.yml --ref main -f source_sha=<full 40-char commit SHA>
+#
+# The release preflight (scripts/release/stability-evidence.mjs) reads THIS workflow's run through
+# the GitHub API and accepts it only if: the run is this file, dispatched from main, completed with
+# `success`, and its `release-stability-evidence` artifact holds a valid five-round report for the
+# exact tested commit. The workflow holds no secret, publishes nothing and deploys nothing.
+name: Release stability (5 × E2E)
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Full 40-character commit SHA of the release candidate to validate
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+# One series per source commit at a time; never cancel a running series (its result is evidence).
+concurrency:
+  group: release-stability-${{ inputs.source_sha }}
+  cancel-in-progress: false
+
+jobs:
+  stability:
+    name: Five-round E2E stability (3 engines, 0 retries)
+    runs-on: ubuntu-24.04
+    # 15 browser executions (~4–8 min each on a hosted runner) plus one build; a hung series must
+    # fail (and keep its artifacts) instead of holding a runner for the 6 h maximum.
+    timeout-minutes: 300
+    steps:
+      - name: Validate the requested source SHA
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          if ! printf '%s' "$SOURCE_SHA" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "::error::source_sha must be a full 40-character lowercase commit SHA (got '$SOURCE_SHA')"
+            exit 1
+          fi
+
+      - name: Checkout the requested source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+          persist-credentials: false
+
+      - name: Verify the checked-out commit
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          HEAD_SHA="$(git rev-parse HEAD)"
+          echo "requested $SOURCE_SHA, checked out $HEAD_SHA"
+          test "$HEAD_SHA" = "$SOURCE_SHA"
+
+      - name: Setup Pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers (version pinned by the lockfile)
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
+
+      # Builds the documentation site, validates it with docs:check, then runs the five rounds
+      # against that exact output, restarting the preview server for every browser execution.
+      # Fail-fast: the first failing execution ends the series and fails this step.
+      - name: Run the five-round stability series
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: pnpm e2e:stability --expect-commit "$SOURCE_SHA" --out e2e-stability
+
+      # The machine-readable evidence the release preflight downloads. Uploaded for failing series
+      # too: a BLOCKED report is evidence as well, and the run conclusion stays `failure`.
+      - name: Upload stability evidence (report)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-stability-evidence
+          path: |
+            e2e-stability/stability-report.json
+            e2e-stability/summary.md
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload stability diagnostics (Playwright reports, traces, server logs)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-stability-diagnostics
+          path: e2e-stability/
+          if-no-files-found: ignore
+          retention-days: 30
