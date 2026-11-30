@@ -32,6 +32,8 @@ Engineering milestone 0.25 — assistive technology & accessibility contracts (n
 ### Fixed
 
 - FormField: labels, descriptions and errors belong to their nearest field, so nested fields no longer collect each other's parts.
+- Combobox: after typing, the first rendered option becomes active even when the re-filtered list keeps an earlier option element (the
+  re-activation now runs after render instead of in an animation frame that could precede it).
 - CLI: `quartz add combobox | listbox | select` now copies every file their `index.ts` re-exports (group directives, `combobox-request.ts`).
 
 ## [0.16.1] — pending guarded publication
