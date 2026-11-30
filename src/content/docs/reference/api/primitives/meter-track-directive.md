@@ -3,7 +3,7 @@
 title: MeterTrackDirective
 description: "Directive reference for MeterTrackDirective with the selector [qzMeterTrack]."
 group: "API: Primitives"
-order: 1154
+order: 1155
 generated: doq-api
 category: directive
 ---

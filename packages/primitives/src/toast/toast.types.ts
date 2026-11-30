@@ -39,6 +39,8 @@ export interface ToastOptions {
   duration?: number;
   position?: ToastPosition;
   closable?: boolean;
+  /** Accessible name of the built-in close button. Localize it; default "Close notification". */
+  closeLabel?: string;
   pauseOnHover?: boolean;
   showProgress?: boolean;
   maxVisible?: number;
@@ -53,6 +55,7 @@ export interface Toast {
   duration: number;
   position: ToastPosition;
   closable: boolean;
+  closeLabel?: string;
   pauseOnHover: boolean;
   showProgress: boolean;
   maxVisible: number;
@@ -67,6 +70,7 @@ export const DEFAULT_TOAST_OPTIONS: Required<
   duration: 5000,
   position: 'bottom-right',
   closable: true,
+  closeLabel: 'Close notification',
   pauseOnHover: true,
   showProgress: true,
   maxVisible: 5,

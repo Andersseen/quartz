@@ -50,6 +50,7 @@ export class ToastService implements OnDestroy {
       duration: mergedOptions.duration,
       position: mergedOptions.position,
       closable: mergedOptions.closable,
+      closeLabel: mergedOptions.closeLabel,
       pauseOnHover: mergedOptions.pauseOnHover,
       showProgress: mergedOptions.showProgress,
       maxVisible,

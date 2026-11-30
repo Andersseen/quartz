@@ -3,7 +3,7 @@
 title: TabsConfig
 description: Interface reference for TabsConfig.
 group: "API: Primitives"
-order: 1249
+order: 1250
 generated: doq-api
 category: interface
 ---

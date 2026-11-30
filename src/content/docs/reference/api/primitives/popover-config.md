@@ -3,7 +3,7 @@
 title: PopoverConfig
 description: Interface reference for PopoverConfig.
 group: "API: Primitives"
-order: 1239
+order: 1240
 generated: doq-api
 category: interface
 ---

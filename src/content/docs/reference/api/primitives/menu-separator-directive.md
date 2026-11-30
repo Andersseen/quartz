@@ -3,7 +3,7 @@
 title: MenuSeparatorDirective
 description: "Directive reference for MenuSeparatorDirective with the selector [qzMenuSeparator]."
 group: "API: Primitives"
-order: 1150
+order: 1151
 generated: doq-api
 category: directive
 ---

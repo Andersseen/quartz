@@ -3,7 +3,7 @@
 title: PopoverDirective
 description: "Directive reference for PopoverDirective with the selector [qzPopover]."
 group: "API: Primitives"
-order: 1170
+order: 1171
 generated: doq-api
 category: directive
 ---

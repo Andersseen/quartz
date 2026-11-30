@@ -3,7 +3,7 @@
 title: TabDirective
 description: "Directive reference for TabDirective with the selector [qzTab]."
 group: "API: Primitives"
-order: 1204
+order: 1205
 generated: doq-api
 category: directive
 ---

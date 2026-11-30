@@ -3,7 +3,7 @@
 title: DEFAULT_TOAST_OPTIONS
 description: Constant reference for DEFAULT_TOAST_OPTIONS.
 group: "API: Primitives"
-order: 1324
+order: 1325
 generated: doq-api
 category: constant
 ---
@@ -11,7 +11,7 @@ category: constant
 ## Overview
 
 - **Kind:** Constant
-- **Source:** [packages/primitives/src/toast/toast.types.ts:63](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/toast/toast.types.ts#L63)
+- **Source:** [packages/primitives/src/toast/toast.types.ts:66](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/toast/toast.types.ts#L66)
 
 ## Type
 

@@ -3,7 +3,7 @@
 title: NavigationMenuTriggerDirective
 description: "Directive reference for NavigationMenuTriggerDirective with the selector button[qzNavigationMenuTrigger]."
 group: "API: Primitives"
-order: 1163
+order: 1164
 generated: doq-api
 category: directive
 ---

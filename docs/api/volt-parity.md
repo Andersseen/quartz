@@ -68,14 +68,14 @@ Reading the numbers: **32 of 46** rows are verified-equivalent (the 26 closed by
 
 ### Rows by owning milestone (non-N, non-V)
 
-| Milestone                                                                                                                                       | Rows                                                                             |
-| ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| 0.10 — Advanced selection (Combobox, Select multiple/groups, Listbox sections) — **closed in 0.10.0**                                           | `select` (V), `combobox` (V), `listbox` (V)                                      |
-| 0.11 — Range and toggle controls (RangeSlider, Slider, Toggle, ToggleGroup + Forms) — **closed in 0.11.0**                                      | `toggle` (V), `slider` (V), `range-slider` (V), `toggle-group` (V)               |
-| 0.12 — Date and date-range interaction — **closed in 0.12.0**                                                                                   | `date-picker` (V), `date-range-picker` (V)                                       |
-| 0.13 — Navigation and roving focus (NavigationMenu, Toolbar, Pagination, Accordion/Sidebar gaps) — **closed in 0.17.0**                         | `accordion` (V), `sidebar` (V)                                                   |
-| 0.14 — Text, file input and form-field wiring (InputOTP, Autofill, FileUpload, FormField, Search recipe) — **closed in 0.17.0 except Autofill** | `form-field` (V), `input-otp` (V), `file-upload` (V), `autofill` (C)             |
-| 0.16 — Drawer, resizable and floating API completeness (Drawer, Resizable, Tooltip/Popover arrows, Menu groups) — **closed in 0.16.0**          | `tooltip` (V), `drawer` (V), `popover` (V), `dropdown-menu` (V), `resizable` (V) |
+| Milestone                                                                                                                                       | Rows                                                                                                                           |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| 0.10 — Advanced selection (Combobox, Select multiple/groups, Listbox sections) — **closed in 0.10.0**                                           | `select` (V), `combobox` (V), `listbox` (V)                                                                                    |
+| 0.11 — Range and toggle controls (RangeSlider, Slider, Toggle, ToggleGroup + Forms) — **closed in 0.11.0**                                      | `toggle` (V), `slider` (V), `range-slider` (V), `toggle-group` (V)                                                             |
+| 0.12 — Date and date-range interaction — **closed in 0.12.0**                                                                                   | `date-picker` (V), `date-range-picker` (V)                                                                                     |
+| 0.13 — Navigation and roving focus (NavigationMenu, Toolbar, Pagination, Accordion/Sidebar gaps) — **closed in 0.17.0**                         | `accordion` (V), `sidebar` (V)                                                                                                 |
+| 0.14 — Text, file input and form-field wiring (InputOTP, Autofill, FileUpload, FormField, Search recipe) — **closed in 0.17.0 except Autofill** | `form-field` (V), `input-otp` (V), `file-upload` (V), `autofill` (C at 0.17; V, scoped to genuine Chrome evidence, since 0.19) |
+| 0.16 — Drawer, resizable and floating API completeness (Drawer, Resizable, Tooltip/Popover arrows, Menu groups) — **closed in 0.16.0**          | `tooltip` (V), `drawer` (V), `popover` (V), `dropdown-menu` (V), `resizable` (V)                                               |
 
 Rows also carrying a _later_ gate (e.g. hydration proof in 0.17) keep their evidence code; 0.17 is a
 cross-cutting gate applied to **every** row, see §5.
@@ -150,6 +150,7 @@ cross-cutting gate applied to **every** row, see §5.
 - **Accessibility:** None directly (styling signal).
 - **Forms:** Autofill fires no `input` event in some browsers; the value must reach the control.
 - **Angular / SSR:** Browser-only observer; must be a no-op on the server and not run at import.
+- **0.25 re-check:** classification unchanged (V, scoped). Chrome genuine autofill verified; Firefox and Safari/WebKit genuine autofill unverified; human gate (row 14) pending. `docs/api/v1-scope.md` now states the same.
 - **Remaining work:** none to hold the row at V for the documented scope. Quartz still does not claim universal autofill support: detection relies on `:-webkit-autofill` (Chromium, WebKit) / `:autofill` (Firefox) triggering a CSS animation and is best-effort, and some engines/credential managers set values without any observable event. Human confirmation on a real device and in Firefox/Safari remains on the manual matrix (row 14).
 - **Owning milestone:** 0.14
 - **Acceptance tests needed:** Unit: animation-start toggles state; E2E (Chromium) with autofilled field style hook; SSR no-op.

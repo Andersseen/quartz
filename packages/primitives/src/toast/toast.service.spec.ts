@@ -18,6 +18,12 @@ describe('ToastService', () => {
     vi.useRealTimers();
   });
 
+  it('defaults the close label and keeps a localized one', () => {
+    service.info('One');
+    service.info('Dos', undefined, { closeLabel: 'Cerrar' });
+    expect(service.toasts().map((t) => t.closeLabel)).toEqual(['Close notification', 'Cerrar']);
+  });
+
   it('should initialize empty', () => {
     expect(service.toasts().length).toBe(0);
   });

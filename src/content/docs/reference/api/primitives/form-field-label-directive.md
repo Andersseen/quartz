@@ -3,7 +3,7 @@
 title: FormFieldLabelDirective
 description: "Use a native label for native controls; use this on a span for button-like controls."
 group: "API: Primitives"
-order: 1137
+order: 1138
 generated: doq-api
 category: directive
 ---
@@ -13,7 +13,7 @@ category: directive
 Use a native label for native controls; use this on a span for button-like controls.
 
 - **Kind:** Directive
-- **Source:** [packages/primitives/src/form-field/form-field.directive.ts:103](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/form-field/form-field.directive.ts#L103)
+- **Source:** [packages/primitives/src/form-field/form-field.directive.ts:120](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/form-field/form-field.directive.ts#L120)
 
 ## Selector
 

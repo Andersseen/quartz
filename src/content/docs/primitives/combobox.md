@@ -24,6 +24,7 @@ import {
   ComboboxGroupDirective,
   ComboboxGroupLabelDirective,
   ComboboxSeparatorDirective,
+  ComboboxStatusDirective,
   createLatestRequest,
 } from '@quartz-headless/primitives';
 import { ComboboxControlDirective } from '@quartz-headless/primitives/forms';
@@ -80,7 +81,34 @@ async search(query: string) {
 
 ## Status and states
 
-`status()` is `'loading' | 'empty' | 'results'`; the listbox carries `aria-busy`, `data-qz-loading` and `data-qz-empty`. Render your own "No results" and "Loading" rows from `status()`.
+`status()` is `'loading' | 'empty' | 'results'`; the listbox carries `aria-busy`, `data-qz-loading` and `data-qz-empty`. Render your own "No results" and "Loading" rows from `status()`. `optionCount()` is the number of options currently rendered in the open popup (it also counts template-driven options and any slicing you apply).
+
+## Announcing results
+
+Screen-reader users do not see the list shrink as they type. Add one `qzComboboxStatus` element inside `[qzCombobox]` and write the words yourself; Quartz decides **when** it changes, you decide **what** it says (so it stays localizable):
+
+```html
+<div qzCombobox #c="qzCombobox" [options]="results()" [filter]="null" [loading]="loading()">
+  <input qzComboboxInput aria-label="City" />
+  <p qzComboboxStatus #s="qzComboboxStatus" class="sr-only">
+    @switch (s.status()) { @case ('loading') { Searching cities… } @case ('empty') { No cities found
+    } @case ('results') { {{ s.count() }} {{ s.count() === 1 ? 'city' : 'cities' }} available } }
+  </p>
+  <ng-template qzComboboxContent>…</ng-template>
+</div>
+```
+
+What `qzComboboxStatus` guarantees (and the unit, browser and installed-package tests check):
+
+- The host is `role="status"`, `aria-live="polite"`, `aria-atomic="true"`. Keep it **outside** the `qzComboboxContent` template: it must exist before it changes, and the popup is created on open.
+- `status()` / `count()` publish a **settled** snapshot `delay` ms (default `300`) after the last change, so rapid typing and asynchronous replacements produce one update, and a fetch that finishes inside that window is never announced as "loading".
+- Identical snapshots are not republished: the same count for a new query, or an equal replacement list, announces nothing.
+- Nothing is published during IME composition; the result is published once it ends.
+- `status()` is `null` while the popup is closed (render nothing), so committing a value or pressing Escape never announces a count.
+- It never moves focus and never changes `aria-activedescendant`; the listbox gets no `aria-live`, so active options are not re-read.
+- In `multiple` mode a toggle that clears the query restores the full list, and that new count is announced once.
+
+Use your i18n tool for the text (`$localize`, ICU plurals or a pipe); `sr-only` is your own visually-hidden class. These tests prove the DOM changes, not what a given screen reader speaks — that is the manual matrix (row 5).
 
 ## ARIA and keyboard
 
@@ -92,7 +120,7 @@ The input has `role="combobox"`, `aria-expanded`, `aria-autocomplete`, and `aria
 
 ## Limitations
 
-No virtualization, no automatic fetching and no chips UI (render selected `values` yourself). Typeahead in the input is the query itself. Backspace on an empty multiple input does not remove the last value.
+No virtualization, no automatic fetching, no built-in announcement text (see [Announcing results](#announcing-results)) and no chips UI (render selected `values` yourself). Typeahead in the input is the query itself. Backspace on an empty multiple input does not remove the last value.
 
 ## Live examples
 

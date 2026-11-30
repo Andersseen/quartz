@@ -3,7 +3,7 @@
 title: StepPanelDirective
 description: "Directive reference for StepPanelDirective with the selector [qzStepPanel]."
 group: "API: Primitives"
-order: 1198
+order: 1199
 generated: doq-api
 category: directive
 ---

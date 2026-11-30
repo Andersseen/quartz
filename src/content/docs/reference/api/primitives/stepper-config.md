@@ -3,7 +3,7 @@
 title: StepperConfig
 description: Interface reference for StepperConfig.
 group: "API: Primitives"
-order: 1248
+order: 1249
 generated: doq-api
 category: interface
 ---

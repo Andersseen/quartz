@@ -45,7 +45,17 @@ export function checkAgainstMatrix(scenarios, markdown) {
   const ids = scenarios.map((s) => s.id);
   if (new Set(ids).size !== ids.length) problems.push('duplicate scenario ids');
   for (const s of scenarios) {
-    for (const key of ['title', 'page', 'control', 'keys', 'expectedFocus', 'expectedAnnouncement'])
+    for (const key of [
+      'title',
+      'page',
+      'control',
+      'keys',
+      'expectedFocus',
+      'expectedAnnouncement',
+      'browsers',
+      'assistiveTechnology',
+      'evidence',
+    ])
       if (!s[key]) problems.push(`scenario ${s.id}: missing ${key}`);
     if (!Array.isArray(s.steps) || s.steps.length === 0)
       problems.push(`scenario ${s.id}: no steps`);
@@ -97,6 +107,9 @@ export function buildReviewHtml({ scenarios, baseUrl, run = {} }) {
   <h3>Steps</h3><ol>${s.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
   <h3>Expected focus</h3><p>${esc(s.expectedFocus)}</p>
   <h3>Expected announcement</h3><p>${esc(s.expectedAnnouncement)}</p>
+  <h3>Browser requirements</h3><p>${esc(s.browsers)}</p>
+  <h3>Assistive technology</h3><p>${esc(s.assistiveTechnology)}</p>
+  <h3>Evidence to collect</h3><p>${esc(s.evidence)}</p>
   ${s.reviewTarget ? `<p class="target"><strong>Review target (not a confirmed defect):</strong> ${esc(s.reviewTarget)}</p>` : ''}
   <fieldset>
     <legend>Result for scenario ${s.id}</legend>

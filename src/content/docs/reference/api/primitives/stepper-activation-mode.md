@@ -3,7 +3,7 @@
 title: StepperActivationMode
 description: Type alias reference for StepperActivationMode.
 group: "API: Primitives"
-order: 1294
+order: 1295
 generated: doq-api
 category: type
 ---

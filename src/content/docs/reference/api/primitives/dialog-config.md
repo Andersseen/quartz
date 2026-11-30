@@ -3,7 +3,7 @@
 title: DialogConfig
 description: Interface reference for DialogConfig.
 group: "API: Primitives"
-order: 1229
+order: 1230
 generated: doq-api
 category: interface
 ---

@@ -3,7 +3,7 @@
 title: MenuLabelDirective
 description: Visible heading of a MenuGroupDirective or qzMenuRadioGroup.
 group: "API: Primitives"
-order: 1147
+order: 1148
 generated: doq-api
 category: directive
 ---

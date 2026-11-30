@@ -3,7 +3,7 @@
 title: ToastService
 description: Service reference for ToastService.
 group: "API: Primitives"
-order: 1218
+order: 1219
 generated: doq-api
 category: service
 ---

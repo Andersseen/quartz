@@ -3,7 +3,7 @@
 title: StepperPreviousDirective
 description: "Directive reference for StepperPreviousDirective with the selector [qzStepperPrevious]."
 group: "API: Primitives"
-order: 1202
+order: 1203
 generated: doq-api
 category: directive
 ---

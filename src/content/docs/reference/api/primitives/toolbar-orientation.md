@@ -3,7 +3,7 @@
 title: ToolbarOrientation
 description: Type alias reference for ToolbarOrientation.
 group: "API: Primitives"
-order: 1302
+order: 1303
 generated: doq-api
 category: type
 ---

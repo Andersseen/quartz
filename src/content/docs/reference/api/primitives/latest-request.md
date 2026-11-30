@@ -3,7 +3,7 @@
 title: LatestRequest
 description: Interface reference for LatestRequest.
 group: "API: Primitives"
-order: 1232
+order: 1233
 generated: doq-api
 category: interface
 ---

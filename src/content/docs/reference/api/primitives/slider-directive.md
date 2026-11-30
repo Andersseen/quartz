@@ -3,7 +3,7 @@
 title: SliderDirective
 description: Single-thumb slider root.
 group: "API: Primitives"
-order: 1193
+order: 1194
 generated: doq-api
 category: directive
 ---

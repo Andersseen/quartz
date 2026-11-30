@@ -3,7 +3,7 @@
 title: PopoverContext
 description: "Template context of the popover content (let-arrow=\"arrow\" let-placement=\"placement\" let-open=\"open\")."
 group: "API: Primitives"
-order: 1240
+order: 1241
 generated: doq-api
 category: interface
 ---

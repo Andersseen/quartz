@@ -3,7 +3,7 @@
 title: CalendarDay
 description: Interface reference for CalendarDay.
 group: "API: Primitives"
-order: 1225
+order: 1226
 generated: doq-api
 category: interface
 ---

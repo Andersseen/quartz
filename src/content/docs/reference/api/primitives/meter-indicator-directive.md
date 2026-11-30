@@ -3,7 +3,7 @@
 title: MeterIndicatorDirective
 description: "Directive reference for MeterIndicatorDirective with the selector [qzMeterIndicator]."
 group: "API: Primitives"
-order: 1153
+order: 1154
 generated: doq-api
 category: directive
 ---

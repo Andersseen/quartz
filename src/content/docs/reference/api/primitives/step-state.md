@@ -3,7 +3,7 @@
 title: StepState
 description: Type alias reference for StepState.
 group: "API: Primitives"
-order: 1293
+order: 1294
 generated: doq-api
 category: type
 ---

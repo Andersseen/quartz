@@ -3,7 +3,7 @@
 title: RejectedFile
 description: Interface reference for RejectedFile.
 group: "API: Primitives"
-order: 1244
+order: 1245
 generated: doq-api
 category: interface
 ---

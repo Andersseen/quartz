@@ -81,8 +81,13 @@ test.describe('feedback and value indicators', () => {
     await playground.getByLabel('Include action').check();
     await playground.getByLabel('Maximum visible').fill('2');
     await playground.getByRole('button', { name: 'Show toast' }).click();
-    const toast = page.locator('qz-toast [role="alert"]');
-    await expect(toast).toContainText('Custom template notification');
+    const toast = page.locator('qz-toast');
+    // Errors are assertive; the live region holds the content, the toast's actions sit beside it.
+    await expect(toast.locator('[role="alert"]')).toContainText('Custom template notification');
+    await expect(toast.locator('[role="alert"]')).toHaveAttribute('aria-atomic', 'true');
+    await expect(toast.locator('[role="alert"]').getByRole('button', { name: 'Undo' })).toHaveCount(
+      0,
+    );
     await expect(toast.getByRole('button', { name: 'Undo' })).toBeVisible();
     await toast.getByRole('button', { name: 'Undo' }).click();
     await expect(playground).toContainText('Actions used: 1');

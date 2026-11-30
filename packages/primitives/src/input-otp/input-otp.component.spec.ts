@@ -82,4 +82,34 @@ describe('InputOtpComponent', () => {
     expect(fixture.componentInstance.value()).toBe('1342');
     expect(fixture.componentInstance.commits).toEqual(['12', '1342']);
   });
+
+  it('exposes one named text field; slots are presentational and never focusable', async () => {
+    const { fixture } = await render(OtpHost);
+    const fields = screen.getAllByRole('textbox');
+    expect(fields).toHaveLength(1);
+    const input = screen.getByRole('textbox', { name: 'One-time code' }) as HTMLInputElement;
+    expect(input).toHaveAttribute('inputmode', 'numeric');
+    const slots = fixture.nativeElement.querySelector('.qz-otp-slots') as HTMLElement;
+    expect(slots).toHaveAttribute('aria-hidden', 'true');
+    expect(slots.querySelectorAll('[tabindex], input, button')).toHaveLength(0);
+
+    fireEvent.input(input, { target: { value: '123456' } });
+    await fixture.whenStable();
+    // Completion is a state hook for consumer feedback; focus stays in the field.
+    expect(fixture.nativeElement.querySelector('qz-input-otp')).toHaveAttribute('data-complete');
+    expect(slots).toHaveAttribute('aria-hidden', 'true');
+    fixture.componentInstance.disabled.set(true);
+    await fixture.whenStable();
+    expect(input).toBeDisabled();
+  });
+
+  it('is named by an external label when labelledBy is set', async () => {
+    await render(
+      `<span id="otp-label">Verification code</span><qz-input-otp labelledBy="otp-label" ariaLabel="" />`,
+      { imports: [InputOtpComponent] },
+    );
+    const input = screen.getByRole('textbox', { name: 'Verification code' });
+    expect(input).toHaveAttribute('aria-labelledby', 'otp-label');
+    expect(input).not.toHaveAttribute('aria-label');
+  });
 });

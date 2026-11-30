@@ -1,5 +1,15 @@
-import { NgComponentOutlet, NgTemplateOutlet } from '@angular/common';
-import { Component, input, output, ChangeDetectionStrategy, computed } from '@angular/core';
+import { DOCUMENT, NgComponentOutlet, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
+import {
+  Component,
+  DestroyRef,
+  PLATFORM_ID,
+  input,
+  output,
+  ChangeDetectionStrategy,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { Toast, ToastAction, ToastContentContext } from './toast.types';
 
 @Component({
@@ -12,8 +22,7 @@ import { Toast, ToastAction, ToastContentContext } from './toast.types';
       class="qz-toast"
       [class]="'qz-toast--' + toast().type"
       [attr.data-qz-type]="toast().type"
-      [attr.role]="toast().type === 'error' ? 'alert' : 'status'"
-      aria-atomic="true"
+      [attr.data-qz-announced]="announced() ? '' : null"
       (mouseenter)="onMouseEnter()"
       (mouseleave)="onMouseLeave()"
       (focusin)="onFocusIn()"
@@ -25,21 +34,34 @@ import { Toast, ToastAction, ToastContentContext } from './toast.types';
         </div>
       }
       <div class="qz-toast__content">
-        @if (toast().content; as content) {
-          @if (isTemplate(content)) {
-            <ng-container
-              [ngTemplateOutlet]="$any(content)"
-              [ngTemplateOutletContext]="templateContext()"
-            />
-          } @else {
-            <ng-container *ngComponentOutlet="$any(content); inputs: componentInputs()" />
+        <!--
+          The live region holds only what the toast says — not its actions or close button — and it
+          is attached empty, then filled (see announced): a status region inserted together with
+          its text is not reliably announced. error = alert (assertive), otherwise status (polite).
+        -->
+        <div
+          class="qz-toast__body"
+          [attr.role]="toast().type === 'error' ? 'alert' : 'status'"
+          aria-atomic="true"
+        >
+          @if (announced()) {
+            @if (toast().content; as content) {
+              @if (isTemplate(content)) {
+                <ng-container
+                  [ngTemplateOutlet]="$any(content)"
+                  [ngTemplateOutletContext]="templateContext()"
+                />
+              } @else {
+                <ng-container *ngComponentOutlet="$any(content); inputs: componentInputs()" />
+              }
+            } @else {
+              @if (toast().title) {
+                <div class="qz-toast__title">{{ toast().title }}</div>
+              }
+              <div class="qz-toast__message">{{ toast().message }}</div>
+            }
           }
-        } @else {
-          @if (toast().title) {
-            <div class="qz-toast__title">{{ toast().title }}</div>
-          }
-          <div class="qz-toast__message">{{ toast().message }}</div>
-        }
+        </div>
         @for (action of toast().actions; track action.label) {
           <button type="button" class="qz-toast__action" (click)="activate(action)">
             {{ action.label }}
@@ -51,7 +73,7 @@ import { Toast, ToastAction, ToastContentContext } from './toast.types';
           type="button"
           class="qz-toast__close"
           (click)="dismiss.emit()"
-          aria-label="Close notification"
+          [attr.aria-label]="toast().closeLabel ?? 'Close notification'"
         >
           <span aria-hidden="true">&times;</span>
         </button>
@@ -68,6 +90,8 @@ export class ToastComponent {
   readonly resumed = output<void>();
   readonly progress = input<number>(100);
   readonly dismissContext = input.required<() => void>();
+  /** False for the first frames after insertion, so the live region exists before its text. */
+  protected readonly announced = signal(false);
   private hovered = false;
   private focused = false;
   private pauseActive = false;
@@ -79,6 +103,24 @@ export class ToastComponent {
   readonly componentInputs = computed(() => ({
     context: { toast: this.toast(), dismiss: this.dismissContext() } satisfies ToastContentContext,
   }));
+  constructor() {
+    const view = inject(DOCUMENT).defaultView;
+    if (!isPlatformBrowser(inject(PLATFORM_ID)) || !view?.requestAnimationFrame) {
+      this.announced.set(true);
+      return;
+    }
+    const reveal = () => this.announced.set(true);
+    let inner = 0;
+    // Two frames: the empty region is laid out (and exposed) before the text arrives. The timeout
+    // covers hidden tabs, where animation frames are paused.
+    const outer = view.requestAnimationFrame(() => (inner = view.requestAnimationFrame(reveal)));
+    const fallback = view.setTimeout(reveal, 100);
+    inject(DestroyRef).onDestroy(() => {
+      view.cancelAnimationFrame(outer);
+      view.cancelAnimationFrame(inner);
+      view.clearTimeout(fallback);
+    });
+  }
   isTemplate(content: unknown): boolean {
     return typeof content === 'object' && content !== null && 'createEmbeddedView' in content;
   }

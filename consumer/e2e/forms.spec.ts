@@ -9,9 +9,18 @@ test.describe('forms (hydrated)', () => {
     const email = page.getByLabel('Email');
     await expect(email).toHaveAttribute('aria-describedby', 'email-field-hint');
 
+    // Untouched required fields are not flagged invalid before the user attempts them (ARIA).
+    await expect(email).not.toHaveAttribute('aria-invalid', 'true');
+    // The polite summary region exists (empty) before submit, so its change is announced.
+    await expect(page.getByTestId('status')).toHaveAttribute('role', 'status');
+    await expect(page.getByTestId('status')).toHaveText('');
+
     await page.getByRole('button', { name: 'Submit' }).click();
-    await expect(page.getByTestId('status')).toHaveText('Please fix the errors');
-    await expect(page.locator('#email-field-error')).toHaveAttribute('role', 'alert');
+    await expect(page.getByTestId('status')).toHaveText('Please fix 2 errors');
+    // Inline errors are associated, not assertive: no per-field alert competing with the summary.
+    await expect(page.locator('#email-field-error')).not.toHaveAttribute('role', 'alert');
+    await expect(page.locator('form [role="alert"]')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Submit' })).toBeFocused();
     await expect(email).toHaveAttribute('aria-invalid', 'true');
     await expect(email).toHaveAttribute('aria-describedby', 'email-field-hint email-field-error');
     // Native textarea gets the same wiring: labelled, described by its error, marked invalid.
@@ -29,7 +38,9 @@ test.describe('forms (hydrated)', () => {
 
     await page.getByRole('button', { name: 'Reset' }).click();
     await expect(email).toHaveValue('');
-    await expect(page.getByTestId('status')).toHaveCount(0);
+    await expect(page.getByTestId('status')).toHaveText('');
+    await expect(email).not.toHaveAttribute('aria-invalid', 'true');
+    await expect(email).toHaveAttribute('aria-describedby', 'email-field-hint');
     await expectHealthy(page, health);
   });
 
@@ -81,6 +92,48 @@ test.describe('forms (hydrated)', () => {
     await expect(page.getByRole('option')).toHaveCount(1);
     await page.getByRole('option', { name: 'Prague' }).click();
     await expect(city).toHaveValue('Prague');
+  });
+
+  test('combobox result count: one settled, polite status update; focus and active option stay', async ({
+    page,
+  }) => {
+    await boot(page, '/forms');
+    const city = page.getByRole('combobox', { name: 'City' });
+    const status = page.getByTestId('city-status');
+    // The region is server-rendered, empty, outside the listbox and polite + atomic.
+    await expect(status).toHaveAttribute('role', 'status');
+    await expect(status).toHaveAttribute('aria-atomic', 'true');
+    await expect(status).toHaveText('');
+
+    // Record every distinct text the region shows (what a live region would expose).
+    await status.evaluate((region) => {
+      const texts: string[] = [];
+      (window as unknown as { __cityStatus: string[] }).__cityStatus = texts;
+      new MutationObserver(() => {
+        const text = region.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+        if (text !== (texts.at(-1) ?? '')) texts.push(text);
+      }).observe(region, { childList: true, subtree: true, characterData: true });
+    });
+
+    await city.click();
+    await page.keyboard.type('Pr', { delay: 20 }); // rapid typing: Paris, Prague -> Prague
+    await expect(status).toHaveText('1 city available');
+    await page.keyboard.press('Backspace'); // "P": Paris, Prague
+    await expect(status).toHaveText('2 cities available');
+    await page.keyboard.press('ArrowDown');
+    const active = await city.getAttribute('aria-activedescendant');
+    expect(active).toBe(await page.getByRole('option').nth(1).getAttribute('id'));
+    await page.keyboard.type('zz');
+    await expect(status).toHaveText('No cities found');
+    await expect(city).toBeFocused();
+    expect(
+      await page.evaluate(() => (window as unknown as { __cityStatus: string[] }).__cityStatus),
+    ).toEqual(['1 city available', '2 cities available', 'No cities found']);
+    await expect(page.getByRole('listbox')).not.toHaveAttribute('aria-live');
+
+    await page.keyboard.press('Escape');
+    await expect(status).toHaveText('');
+    await expect(city).toBeFocused();
   });
 
   test('input OTP: typing, backspace, pattern filtering, paste and completion', async ({

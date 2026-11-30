@@ -3,7 +3,7 @@
 title: DrawerPhysicalSide
 description: Physical edge a DrawerSide resolved to.
 group: "API: Primitives"
-order: 1275
+order: 1276
 generated: doq-api
 category: type
 ---

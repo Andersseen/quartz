@@ -3,7 +3,7 @@
 title: PaginationNextDirective
 description: "Directive reference for PaginationNextDirective with the selector button[qzPaginationNext]."
 group: "API: Primitives"
-order: 1167
+order: 1168
 generated: doq-api
 category: directive
 ---

@@ -3,7 +3,7 @@
 title: SelectGroupLabelDirective
 description: Visible label of a qzSelectGroup.
 group: "API: Primitives"
-order: 1184
+order: 1185
 generated: doq-api
 category: directive
 ---

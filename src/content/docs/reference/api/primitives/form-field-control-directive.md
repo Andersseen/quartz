@@ -3,7 +3,7 @@
 title: FormFieldControlDirective
 description: Apply to a native input/textarea/select or a compatible Quartz control host.
 group: "API: Primitives"
-order: 1133
+order: 1134
 generated: doq-api
 category: directive
 ---
@@ -13,7 +13,7 @@ category: directive
 Apply to a native input/textarea/select or a compatible Quartz control host.
 
 - **Kind:** Directive
-- **Source:** [packages/primitives/src/form-field/form-field.directive.ts:92](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/form-field/form-field.directive.ts#L92)
+- **Source:** [packages/primitives/src/form-field/form-field.directive.ts:109](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/form-field/form-field.directive.ts#L109)
 
 ## Selector
 

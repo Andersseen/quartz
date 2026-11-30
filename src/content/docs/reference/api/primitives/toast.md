@@ -3,7 +3,7 @@
 title: Toast
 description: Interface reference for Toast.
 group: "API: Primitives"
-order: 1250
+order: 1251
 generated: doq-api
 category: interface
 ---
@@ -11,7 +11,7 @@ category: interface
 ## Overview
 
 - **Kind:** Interface
-- **Source:** [packages/primitives/src/toast/toast.types.ts:46](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/toast/toast.types.ts#L46)
+- **Source:** [packages/primitives/src/toast/toast.types.ts:48](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/toast/toast.types.ts#L48)
 
 ## Declaration
 
@@ -32,6 +32,7 @@ interface Toast
 | `duration` | `number` |  |
 | `position` | [`ToastPosition`](/docs/reference/api/primitives/toast-position) |  |
 | `closable` | `boolean` |  |
+| `closeLabel?` | `string` |  |
 | `pauseOnHover` | `boolean` |  |
 | `showProgress` | `boolean` |  |
 | `maxVisible` | `number` |  |

@@ -3,7 +3,7 @@
 title: DrawerConfig
 description: Interface reference for DrawerConfig.
 group: "API: Primitives"
-order: 1230
+order: 1231
 generated: doq-api
 category: interface
 ---

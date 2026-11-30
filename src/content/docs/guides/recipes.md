@@ -55,7 +55,7 @@ hydration. Do not wrap Quartz hosts in `ngSkipHydration`.
   <label qzFormFieldLabel for="email-field-control">Email</label>
   <p qzFormFieldDescription id="email-field-hint">Work address.</p>
   @if (showError('email')) {
-  <p qzFormFieldError id="email-field-error" role="alert" class="err">Enter a valid email.</p>
+  <p qzFormFieldError id="email-field-error" class="err">Enter a valid email.</p>
   }
   <input qzFormFieldControl qzAutofill type="email" formControlName="email" />
 </div>
@@ -68,7 +68,9 @@ import { QUARTZ_FORMS } from '@quartz-headless/primitives/forms';
 ```
 
 `QUARTZ_FORMS` spread into a component's `imports` enables `formControlName`/`ngModel` on Quartz controls. FormField wires `for`,
-`aria-describedby`, `aria-invalid` and `aria-required` between the parts.
+`aria-describedby`, `aria-invalid` and `aria-required` between the parts. The error is not `role="alert"`: the page announces one polite
+submit summary from a persistent `role="status"` element, and each error is read when its field is focused (see
+[FormField — Validation announcements](/docs/primitives/form-field#validation-announcements)).
 
 ## Dialog containing a Select
 

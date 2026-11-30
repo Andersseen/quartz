@@ -175,6 +175,12 @@ export class ComboboxDirective<T> implements OnDestroy {
     if (this.options()) return this.filteredOptions().length === 0;
     return this.collection.items().length === 0;
   });
+  /**
+   * Number of `qzComboboxOption`s currently rendered in the open popup (0 while closed). Unlike
+   * `filteredOptions().length` it also counts template-driven options and reflects any slicing
+   * the consumer applies, so it matches what the user can navigate.
+   */
+  readonly optionCount = computed(() => this.collection.items().length);
   readonly isComposing = this.composing.asReadonly();
   /** `loading` while the consumer fetches, `empty` with no options to show, otherwise `results`. */
   readonly status = computed<'loading' | 'empty' | 'results'>(() =>

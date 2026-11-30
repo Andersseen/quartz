@@ -3,7 +3,7 @@
 title: SliderConfig
 description: Interface reference for SliderConfig.
 group: "API: Primitives"
-order: 1247
+order: 1248
 generated: doq-api
 category: interface
 ---

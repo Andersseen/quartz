@@ -5,6 +5,7 @@ export * from './combobox-content.directive';
 export * from './combobox-listbox.directive';
 export * from './combobox-option.directive';
 export * from './combobox-trigger.directive';
+export * from './combobox-status.directive';
 export {
   ComboboxGroupDirective,
   ComboboxGroupLabelDirective,

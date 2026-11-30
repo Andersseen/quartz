@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { render, screen } from '@testing-library/angular';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   FileDropzoneDirective,
   FileUploadDirective,
@@ -110,5 +110,37 @@ describe('FileUploadDirective', () => {
     directive.acceptDroppedFiles([first, second]);
     expect(fixture.componentInstance.selected).toEqual([first]);
     expect(fixture.componentInstance.rejections).toEqual([{ file: second, reason: 'multiple' }]);
+  });
+
+  it('keeps the native input in the accessibility tree and opens it from a keyboard button', async () => {
+    const { fixture } = await render(
+      `<div qzFileDropzone #zone="qzFileDropzone">
+         <input qzFileUpload type="file" aria-label="Attachments" [disabled]="disabled" />
+         <button type="button" (click)="zone.openPicker()">Browse</button>
+       </div>`,
+      {
+        imports: [FileDropzoneDirective, FileUploadDirective],
+        componentProperties: { disabled: false },
+      },
+    );
+    const input = screen.getByLabelText('Attachments') as HTMLInputElement;
+    // The directive adds nothing that would hide or unfocus the native control.
+    expect(input).not.toHaveAttribute('aria-hidden');
+    expect(input).not.toHaveAttribute('tabindex');
+    expect(input.closest('[qzFileDropzone]')).not.toHaveAttribute('role');
+    const click = vi.spyOn(input, 'click').mockImplementation(() => {});
+
+    const browse = screen.getByRole('button', { name: 'Browse' });
+    browse.focus();
+    browse.click(); // what Enter/Space on a native button dispatches
+    expect(click).toHaveBeenCalledOnce();
+
+    fixture.componentInstance.disabled = true;
+    fixture.changeDetectorRef.markForCheck();
+    await fixture.whenStable();
+    expect(input).toBeDisabled();
+    browse.click();
+    expect(click).toHaveBeenCalledOnce();
+    expect(document.activeElement).toBe(browse);
   });
 });

@@ -3,7 +3,7 @@
 title: InputOtpSlot
 description: Interface reference for InputOtpSlot.
 group: "API: Primitives"
-order: 1231
+order: 1232
 generated: doq-api
 category: interface
 ---

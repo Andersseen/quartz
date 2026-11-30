@@ -3,7 +3,7 @@
 title: FormFieldDirective
 description: Accessible relationships for one field.
 group: "API: Primitives"
-order: 1135
+order: 1136
 generated: doq-api
 category: directive
 ---
@@ -14,7 +14,7 @@ Accessible relationships for one field. Supply a stable, unique id per field for
 
 - **Kind:** Directive
 - **Export as:** `qzFormField`
-- **Source:** [packages/primitives/src/form-field/form-field.directive.ts:33](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/form-field/form-field.directive.ts#L33)
+- **Source:** [packages/primitives/src/form-field/form-field.directive.ts:38](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/form-field/form-field.directive.ts#L38)
 
 ## Selector
 
@@ -42,8 +42,9 @@ Accessible relationships for one field. Supply a stable, unique id per field for
 | `readonly isDirty` | `Signal<boolean>` |  |
 | `readonly isDisabled` | `Signal<boolean>` |  |
 | `readonly isPending` | `Signal<boolean>` |  |
+| `readonly showInvalid` | `Signal<boolean>` | What the control exposes as `aria-invalid`. With Angular Forms state it is `invalid` only once the user has touched or edited the control (ARIA: do not flag a required field the user has not attempted yet); with the manual `invalid` input it is exactly that input. Use it to show error text with the same timing. |
 | `readonly labelIds` | `Signal<any[]>` |  |
-| `readonly descriptionIds` | `Signal<any[]>` |  |
+| `readonly descriptionIds` | `Signal<any[]>` | Descriptions, then errors — errors only while the field is invalid (no stale references). |
 | `readonly labelledBy` | `Signal<string \| null>` |  |
 | `readonly describedBy` | `Signal<string \| null>` |  |
 

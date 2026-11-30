@@ -3,7 +3,7 @@
 title: ProgressDirective
 description: Accessible progress root.
 group: "API: Primitives"
-order: 1172
+order: 1173
 generated: doq-api
 category: directive
 ---

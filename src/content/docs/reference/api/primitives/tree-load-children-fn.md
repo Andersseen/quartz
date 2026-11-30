@@ -3,7 +3,7 @@
 title: TreeLoadChildrenFn
 description: Resolves the children of node.
 group: "API: Primitives"
-order: 1304
+order: 1305
 generated: doq-api
 category: type
 ---

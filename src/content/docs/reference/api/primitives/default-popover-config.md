@@ -3,7 +3,7 @@
 title: DEFAULT_POPOVER_CONFIG
 description: Constant reference for DEFAULT_POPOVER_CONFIG.
 group: "API: Primitives"
-order: 1316
+order: 1317
 generated: doq-api
 category: constant
 ---

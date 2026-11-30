@@ -5,6 +5,7 @@ import {
   ComboboxInputDirective,
   ComboboxListboxDirective,
   ComboboxOptionDirective,
+  ComboboxStatusDirective,
   ComboboxTriggerDirective,
 } from '@quartz-headless/primitives';
 
@@ -36,6 +37,7 @@ const ALL_REPOSITORIES: Repository[] = [
     ComboboxContentDirective,
     ComboboxListboxDirective,
     ComboboxOptionDirective,
+    ComboboxStatusDirective,
     ComboboxTriggerDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -3,7 +3,7 @@
 title: resolveDrawerSide
 description: Resolves a (possibly logical) side to the physical edge for direction.
 group: "API: Primitives"
-order: 1222
+order: 1223
 generated: doq-api
 category: function
 ---

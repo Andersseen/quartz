@@ -3,7 +3,7 @@
 title: RangeSliderConfig
 description: Interface reference for RangeSliderConfig.
 group: "API: Primitives"
-order: 1242
+order: 1243
 generated: doq-api
 category: interface
 ---

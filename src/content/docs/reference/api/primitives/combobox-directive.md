@@ -86,6 +86,7 @@ Two-way bindings: each model is an input and emits the matching change output.
 | `readonly panelId` | `Signal<string \| null>` |  |
 | `readonly filteredOptions` | `Signal<readonly T[]>` |  |
 | `readonly empty` | `Signal<boolean>` |  |
+| `readonly optionCount` | `Signal<number>` | Number of `qzComboboxOption`s currently rendered in the open popup (0 while closed). Unlike `filteredOptions().length` it also counts template-driven options and reflects any slicing the consumer applies, so it matches what the user can navigate. |
 | `readonly isComposing` | `Signal<boolean>` |  |
 | `readonly status` | `Signal<"loading" \| "empty" \| "results">` | `loading` while the consumer fetches, `empty` with no options to show, otherwise `results`. |
 

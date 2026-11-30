@@ -3,7 +3,7 @@
 title: PaginationConfig
 description: Interface reference for PaginationConfig.
 group: "API: Primitives"
-order: 1238
+order: 1239
 generated: doq-api
 category: interface
 ---

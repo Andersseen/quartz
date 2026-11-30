@@ -57,6 +57,25 @@ Actions are native buttons with accessible labels; `dismiss: true` closes after 
 
 ## State and accessibility
 
-Options include severity (`type`), duration (`0` persists), one of six physical positions, dismissibility, hover pause, progress display, action buttons, template/component content, and `maxVisible` per placement (default 5). Newest notifications are retained when the limit is exceeded. `aria-live` comes from each toast's `role`: errors use `alert`, other severities use `status`; announcements are atomic. Do not place another live region inside custom content.
+Options include severity (`type`), duration (`0` persists), one of six physical positions, dismissibility, hover pause, progress display, action buttons, template/component content, and `maxVisible` per placement (default 5). Newest notifications are retained when the limit is exceeded. `closeLabel` sets the accessible name of the built-in close button (default `"Close notification"`; localize it).
 
-CSS hooks include `data-qz-type`, `.qz-toast__action`, position classes, and `--qz-toast-z-index`, `--qz-toast-gap`, `--qz-toast-inset`, and `--qz-toast-max-width`. Quartz supplies only structural placement. Toast has no special keyboard handling; action controls use native keyboard activation. The service does not start timers without a browser window, and timers/embedded content are tied to the rendered container lifecycle. Avoid server-global state in SSR. CLI source-copy usage is `pnpm quartz add toast`; consult the API reference for options and types.
+## Live-region contract
+
+What Quartz guarantees (unit, browser and installed-package tests check the DOM, not speech):
+
+- Each toast has exactly **one** live region, `.qz-toast__body`: `role="alert"` (assertive) for `error`, `role="status"` (polite) for `success`, `warning` and `info`, with `aria-atomic="true"`. Politeness depends on severity, never on position; the six position containers are `aria-live="off"` and live regions are never nested.
+- The region is attached **empty** and filled about one frame later (`data-qz-announced` on `.qz-toast` marks the moment). A `role="status"` element inserted together with its text is not reliably announced; this order makes the text a change inside an existing region.
+- The region contains only the title and message, or your template/component content. Built-in action buttons and the close button sit **outside** it, so "Undo" and "Close notification" are not read as part of the message.
+- The progress bar is `aria-hidden`, and timer, pause and resume updates never change the region's text, so nothing is re-announced while a toast counts down.
+- Showing or dismissing a toast never moves focus. Dismissal (including `dismissAll()` on a route change) removes the region with the toast.
+
+What you provide:
+
+- Keep messages short; the whole region is read. Prefer `error` only for failures that need immediate attention.
+- Put interactive controls in `actions` rather than inside custom content when possible; anything inside your template is part of the announcement. Do not add another live region inside custom content.
+- Give actions a long enough `duration` (or `0`) and an alternative path: a toast can disappear before a screen-reader user reaches it.
+- To change what a toast says, dismiss it and show a new one; toasts are not updated in place.
+
+Whether a specific screen reader speaks each toast once is recorded only by the manual matrix (row 10).
+
+CSS hooks include `data-qz-type`, `data-qz-announced`, `.qz-toast__body`, `.qz-toast__action`, position classes, and `--qz-toast-z-index`, `--qz-toast-gap`, `--qz-toast-inset`, and `--qz-toast-max-width`. Quartz supplies only structural placement. Toast has no special keyboard handling; action controls use native keyboard activation. The service does not start timers without a browser window, and timers/embedded content are tied to the rendered container lifecycle. Avoid server-global state in SSR. CLI source-copy usage is `pnpm quartz add toast`; consult the API reference for options and types.

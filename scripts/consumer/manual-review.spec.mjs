@@ -27,6 +27,19 @@ describe('manual review scenarios', () => {
     ]);
   });
 
+  it('require browser, assistive-technology and evidence instructions for every scenario', () => {
+    const bare = scenarios.map((s) => (s.id === 5 ? { ...s, browsers: '', evidence: '' } : s));
+    expect(checkAgainstMatrix(bare, matrix)).toEqual([
+      'scenario 5: missing browsers',
+      'scenario 5: missing evidence',
+    ]);
+  });
+
+  it('keeps every screen-reader row (1-13) PENDING: automation never records an outcome', () => {
+    for (const row of parseMatrix(matrix).filter((r) => r.id <= 13))
+      expect(row.outcome).toBe('PENDING');
+  });
+
   it('the committed matrix records no outcome other than PENDING unless evidence exists', () => {
     for (const row of parseMatrix(matrix))
       expect(['PENDING', 'PASS', 'FAIL']).toContain(row.outcome);
@@ -58,6 +71,8 @@ describe('review index', () => {
     expect(html).toContain('class="skip"');
     expect((html.match(/<h1>/g) ?? []).length).toBe(1);
     expect(html).toContain('Screen reader and exact version');
+    for (const heading of ['Browser requirements', 'Assistive technology', 'Evidence to collect'])
+      expect(html.match(new RegExp(`<h3>${heading}</h3>`, 'g'))).toHaveLength(14);
   });
 
   it('escapes scenario text and embedded data', () => {

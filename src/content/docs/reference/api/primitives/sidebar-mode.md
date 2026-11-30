@@ -3,7 +3,7 @@
 title: SidebarMode
 description: Type alias reference for SidebarMode.
 group: "API: Primitives"
-order: 1289
+order: 1290
 generated: doq-api
 category: type
 ---

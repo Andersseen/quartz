@@ -3,7 +3,7 @@
 title: RangeSliderDirective
 description: Two-thumb slider root.
 group: "API: Primitives"
-order: 1177
+order: 1178
 generated: doq-api
 category: directive
 ---

@@ -3,7 +3,7 @@
 title: ListboxConfig
 description: Interface reference for ListboxConfig.
 group: "API: Primitives"
-order: 1233
+order: 1234
 generated: doq-api
 category: interface
 ---

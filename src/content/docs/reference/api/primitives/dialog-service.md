@@ -3,7 +3,7 @@
 title: DialogService
 description: Service reference for DialogService.
 group: "API: Primitives"
-order: 1214
+order: 1215
 generated: doq-api
 category: service
 ---

@@ -3,7 +3,7 @@
 title: DialogRef
 description: Class reference for DialogRef.
 group: "API: Primitives"
-order: 1223
+order: 1224
 generated: doq-api
 category: class
 ---

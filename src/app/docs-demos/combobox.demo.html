@@ -33,6 +33,23 @@
               Open
             </button>
           </div>
+          <!-- Result-count announcement: Quartz decides when it settles, you write the words. -->
+          <p
+            qzComboboxStatus
+            #fruitStatus="qzComboboxStatus"
+            class="sr-only"
+            data-testid="fruit-status"
+          >
+            @switch (fruitStatus.status()) {
+              @case ('empty') {
+                No fruit matches
+              }
+              @case ('results') {
+                {{ fruitStatus.count() }} {{ fruitStatus.count() === 1 ? 'fruit' : 'fruits' }}
+                available
+              }
+            }
+          </p>
 
           <ng-template #fruitContent qzComboboxContent>
             <ul
@@ -133,6 +150,25 @@
             class="w-full rounded-lg border border-white/10 bg-[#181820] px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-amber-500"
             placeholder="Search repositories"
           />
+          <p
+            qzComboboxStatus
+            #repoStatus="qzComboboxStatus"
+            class="sr-only"
+            data-testid="repo-status"
+          >
+            @switch (repoStatus.status()) {
+              @case ('loading') {
+                Searching repositories
+              }
+              @case ('empty') {
+                No repositories found
+              }
+              @case ('results') {
+                {{ repoStatus.count() }}
+                {{ repoStatus.count() === 1 ? 'repository' : 'repositories' }} found
+              }
+            }
+          </p>
 
           <ng-template #repoContent qzComboboxContent>
             <div
