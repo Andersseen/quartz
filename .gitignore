@@ -46,6 +46,7 @@ __screenshots__/
 /playwright-report
 /test-results
 /e2e-logs
+/e2e-stability
 
 # System files
 .DS_Store

@@ -183,7 +183,24 @@ test.describe('drawer', () => {
 
   test('has no axe violations while open', async ({ page }) => {
     await activate(page, '#open-right');
-    await expect(page.locator('[data-qz-drawer]')).toHaveAttribute('data-state', 'open');
+    const drawer = page.locator('[data-qz-drawer]');
+    await expect(drawer).toHaveAttribute('data-state', 'open');
+    // `data-state="open"` starts the fixture's 120 ms opacity fade-in; axe must see the final
+    // colours, not text blended through a half-transparent panel (0.26: a colour-contrast
+    // "violation" of 4.46:1 was measured mid-transition).
+    await expect(drawer).toHaveCSS('opacity', '1');
+    const results = await new AxeBuilder({ page }).include('[data-qz-drawer]').analyze();
+    expect(results.violations).toEqual([]);
+  });
+
+  test('axe runs on the settled panel even with a slow (600 ms) fade-in', async ({ page }) => {
+    // Deterministic form of the race above: with the slow panel, `data-state="open"` precedes
+    // full opacity by ~600 ms, so auditing at that moment would always see blended colours.
+    await activate(page, '#open-slow');
+    const drawer = page.locator('[data-qz-drawer]');
+    await expect(drawer).toHaveAttribute('data-state', 'open');
+    expect(Number(await drawer.evaluate((el) => getComputedStyle(el).opacity))).toBeLessThan(1);
+    await expect(drawer).toHaveCSS('opacity', '1');
     const results = await new AxeBuilder({ page }).include('[data-qz-drawer]').analyze();
     expect(results.violations).toEqual([]);
   });

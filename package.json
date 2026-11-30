@@ -40,6 +40,7 @@
     "e2e:focused": "node scripts/e2e/run.mjs focused",
     "e2e:ci": "node scripts/e2e/run.mjs ci",
     "e2e:stress": "node scripts/e2e/run.mjs stress",
+    "e2e:stability": "node scripts/e2e/stability.mjs",
     "e2e:ui": "playwright test --ui",
     "lint": "eslint \"{packages/core,packages/primitives,src}/**/*.{ts,html}\"",
     "format": "prettier --write \"**/*.{ts,html,scss,json,md}\"",

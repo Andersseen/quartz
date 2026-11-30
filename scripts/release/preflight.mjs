@@ -20,7 +20,8 @@
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { MANIFEST_FILE, verifyManifestFiles } from './artifacts.mjs';
 import {
@@ -32,6 +33,11 @@ import {
   normalizeEnvironment,
 } from './acceptance.mjs';
 import { planPublication } from './publish.mjs';
+import {
+  collectStabilityEvidence,
+  parseStabilityPointer,
+  stabilityRequirement,
+} from './stability-evidence.mjs';
 import { redact } from './registry.mjs';
 
 const ROOT = resolve(new URL('../..', import.meta.url).pathname);
@@ -51,7 +57,28 @@ const gitHelpers = {
     git(['diff', '--name-only', `${from}..${to}`, '--', ...paths])
       .split('\n')
       .filter(Boolean),
+  readFileAt: (commit, path) => git(['show', `${commit}:${path}`]),
 };
+
+/** Download a workflow artifact (zip) and return its parsed `stability-report.json`. */
+function downloadStabilityReport(artifactId) {
+  const dir = mkdtempSync(join(tmpdir(), 'quartz-stability-'));
+  try {
+    const zip = join(dir, 'evidence.zip');
+    const r = spawnSync('gh', ['api', `repos/{owner}/{repo}/actions/artifacts/${artifactId}/zip`], {
+      cwd: ROOT,
+      maxBuffer: 64 * 2 ** 20,
+    });
+    if (r.status !== 0)
+      throw new Error(redact(String(r.stderr).trim().split('\n').pop() || `gh exited ${r.status}`));
+    writeFileSync(zip, r.stdout);
+    const json = spawnSync('unzip', ['-p', zip, 'stability-report.json'], { encoding: 'utf8' });
+    if (json.status !== 0) throw new Error('stability-report.json is not in the artifact');
+    return JSON.parse(json.stdout);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
 
 /** `gh api` GET. Returns parsed JSON, `null` for a definite 404, throws for anything else. */
 function ghGet(path) {
@@ -134,6 +161,24 @@ function main() {
         } catch (error) {
           input.approvalsError = error.message;
         }
+    }
+    // 0.26: RC stability evidence — only fetched when this version requires it.
+    if (stabilityRequirement(version).required) {
+      try {
+        const recordBlock = /```json release-acceptance\n([\s\S]*?)\n```/.exec(
+          input.recordText ?? '',
+        );
+        const pointer = recordBlock
+          ? parseStabilityPointer(JSON.parse(recordBlock[1]).stability)
+          : undefined;
+        if (pointer)
+          input.stability = collectStabilityEvidence(pointer, {
+            ghGet,
+            downloadReport: downloadStabilityReport,
+          });
+      } catch {
+        // An unreadable record is reported by the acceptance-record check; nothing to fetch.
+      }
     }
     if (input.manifest) {
       const state = inspectRegistry(input.manifest, (m) => planPublication(m));

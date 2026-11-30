@@ -17,6 +17,7 @@
  *    every consumer job verified; any mismatch blocks.
  */
 import { corePeerRangeFor } from './semver.mjs';
+import { parseStabilityPointer, stabilityCheck } from './stability-evidence.mjs';
 
 export const PASS = 'PASS';
 export const BLOCKED = 'BLOCKED';
@@ -77,6 +78,9 @@ export function parseAcceptanceRecord(markdown) {
     if (!record.gates[id]) throw new Error(`release-acceptance is missing gate "${id}"`);
   for (const id of Object.keys(record.gates))
     if (!MANUAL_GATES[id]) throw new Error(`release-acceptance has unknown gate "${id}"`);
+  // 0.26: optional pointer to the RC stability workflow run (verified against GitHub, see
+  // stability-evidence.mjs). Its shape is validated here; whether it is required depends on the version.
+  parseStabilityPointer(record.stability);
   return record;
 }
 
@@ -455,6 +459,8 @@ export function evaluateRelease(input) {
         ? gateCheck(gateId, ctx)
         : check(`gate:${gateId}`, MANUAL_GATES[gateId].label, BLOCKED, 'acceptance record invalid'),
     ),
+    // 0.26: five-round RC stability evidence (-rc.N and final 1.0.0 only; PASS "not required" otherwise).
+    stabilityCheck(ctx),
     environmentCheck(ctx),
     // Before the environment review there is no approval to read yet; the publish job re-runs
     // the preflight in publish mode, where a missing approval blocks.

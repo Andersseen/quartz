@@ -93,6 +93,38 @@ maintainer's own click in the run's "Review deployments" dialog.
 Only the maintainer edits the decision. An agent records evidence and may prepare the block with `pending`; it never writes `executed` without real results
 in the matrix, and never writes a waiver.
 
+### 0.3 RC stability evidence (`-rc.N` and final `1.0.0` only) [MANUAL dispatch → AUTO verification]
+
+V1-REL-04 requires five consecutive full E2E runs of the candidate, three engines, no retries (contract:
+[`docs/roadmap/0.26-rc-stability-evidence.md`](../roadmap/0.26-rc-stability-evidence.md)). It is produced only by the dedicated workflow and verified by
+the preflight check `rc-stability`. Ordinary `0.x` releases and `-beta.N` are not gated by it (the check reports "not required").
+
+1. Once the candidate commit is on `main` (release PR merged, version `X.Y.Z-rc.N` in both manifests), dispatch the series:
+
+   ```bash
+   gh workflow run release-stability.yml --ref main -f source_sha=<full 40-char candidate sha>
+   gh run watch <run-id>            # ~1–2 h; fail-fast on the first failing execution
+   gh run download <run-id> -n release-stability-evidence   # stability-report.json + summary.md
+   ```
+
+2. If it fails, investigate with `release-stability-diagnostics` (per-execution Playwright report, traces, `diagnostics.json`, server log), fix the cause,
+   and start a **new** series. Never re-run a single browser or round to "complete" a sequence; a failed run is not evidence.
+3. Point the acceptance record at the run (the record only points; the preflight verifies everything through the GitHub API):
+
+   ```json
+   "stability": { "runId": "<run id>", "testedCommit": "<the source_sha above>" }
+   ```
+
+   Committing this pointer changes only `docs/`, which is allowed after the tested commit. Any change outside `docs/**` and `CHANGELOG.md` after the
+   tested commit blocks the candidate (run a new series on the new commit).
+
+4. Final `1.0.0`: reuse the `1.0.0-rc.N` evidence only if the release commit differs from the RC commit by release metadata alone — `docs/**`,
+   `CHANGELOG.md`, and in the two package manifests only `version` and the Primitives → Core peer. Any other difference needs a new RC.
+
+The check is BLOCKED for: no pointer, a run that is not `release-stability.yml` dispatched from `main`, not `completed`/`success`, a missing or expired
+`release-stability-evidence` artifact (90-day retention: dispatch close to the release), a malformed report, a report for another run or commit, fewer
+than five rounds, a missing engine, retries, failures, flaky results or unexpected skips, or package/runtime changes after the evidence.
+
 ## 1. Prepare the version [MANUAL → PR]
 
 Branch `chore/release-X.Y.Z` from up-to-date `main`.
