@@ -1,6 +1,12 @@
 # Manual de ejecución del roadmap 1.0
 
-> Estado actualizado 2026-10-28: PR #45 integró 0.14, pero el workflow `40654239949` falló E2E y dejó npm/Pages omitidos; las manifests siguen en 0.13.0. La rama `feat/quartz-0.15-feedback-indicators` completa la implementación 0.15 en el PR #46 (borrador, sin version bump); el mantenimiento está en PR #47 (borrador). Ver `docs/releases/0.15-acceptance.md` para provenance, diagnóstico de rutas y puertas abiertas. No integrar/publicar hasta reconciliar 0.13 y 0.14.
+> **Estado actual · 2026-11-30.** Integrados en `main`: 0.15 (PR #46), 0.16 (PR #49), 0.17 (PR #50), 0.18 (PR #51), 0.19 (PR #52), 0.20 (PR #53), 0.21 (PR #54),
+> 0.22 (PR #57), 0.23 (PR #58), preparación de 0.16.1 (PR #61) y 0.24 (PR #62, `dc40b04`, workflow post-merge `45977898831` verde). Desde 0.17 cada
+> "0.x" es un **hito de ingeniería, no una versión npm**: la última versión publicada es `0.16.0`; las manifests contienen `0.16.1` preparada y **no
+> publicada**. La API es candidata a congelación, **no congelada**; no existe beta 1.0. En curso: **0.25 — contratos de accesibilidad y tecnología de
+> asistencia** ([roadmap](0.25-accessibility-contracts.md)). Puertas abiertas: matriz manual de lector de pantalla (filas 1–13 PENDING),
+> Autofill genuino en Firefox/Safari (solo Chrome verificado), decisión de congelación de la API, primera publicación guardada.
+> Estado histórico (2026-10-28), conservado: PR #45 integró 0.14, pero el workflow `40654239949` falló E2E y dejó npm/Pages omitidos; las manifests siguen en 0.13.0. La rama `feat/quartz-0.15-feedback-indicators` completa la implementación 0.15 en el PR #46 (borrador, sin version bump); el mantenimiento está en PR #47 (borrador). Ver `docs/releases/0.15-acceptance.md` para provenance, diagnóstico de rutas y puertas abiertas. No integrar/publicar hasta reconciliar 0.13 y 0.14.
 > Estado histórico al redactar: 0.11 integrado pero pendiente de release; 0.12 implementado y validado localmente. Requisito de producto: paridad de comportamiento con todos los componentes de Volt UI
 > ([inventario](../api/volt-parity.md)); por eso hay siete minors de paridad (0.10–0.16) antes de consumo (0.17) y congelación (0.18). Este directorio contiene documentación, no autorización para publicar.
 > Estrategia y alcance: [ROADMAP](../../ROADMAP.md). Evidencias: [diagnóstico](../releases/V1_AUDIT.md).

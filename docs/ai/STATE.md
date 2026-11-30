@@ -1,5 +1,23 @@
 # STATE — Current Project Status
 
+# 0.25 Assistive technology & accessibility contracts — engineering milestone, NOT an npm release (2026-11-30)
+
+Branch `feat/quartz-0.25-accessibility-contracts` from synchronized `main` `dc40b0406d1f24b9133ea108a86c9ea600391322` (PR #62 merge; post-merge workflow
+`45977898831` green). **Versions unchanged:** latest published `0.16.0`; manifests the prepared, unpublished `0.16.1`. API: freeze candidate, not frozen;
+0.25 adds 0 BREAKING / 6 ADDITIVE (Primitives only). Record: [spec](specs/0.25-accessibility-contracts.md),
+[roadmap](../roadmap/0.25-accessibility-contracts.md), [acceptance](../releases/0.25-accessibility-acceptance.md).
+
+- **Combobox:** `qzComboboxStatus` (`ComboboxStatusDirective`) — polite, atomic region with a settled `status()`/`count()` snapshot (300 ms default,
+  silent during IME composition and while closed, no duplicates); `ComboboxDirective.optionCount`. Text is consumer-owned (localizable).
+- **FormField:** `aria-invalid` under Angular Forms = invalid && (touched || dirty) (`showInvalid()`); errors referenced only while invalid; parts owned by
+  the nearest field. No automatic `role="alert"`; the guide gives the per-scenario choice.
+- **Toast:** live region is `.qz-toast__body` (message only), attached empty then filled; actions/close outside; `closeLabel`.
+- Audit of manual rows 1–13 recorded in the roadmap; InputOTP/FileUpload semantics tests added; CLI registry completeness fixed (combobox, listbox,
+  select). Manual-review scenarios now carry browser, AT and evidence requirements.
+- **Still open (maintainer/human):** manual screen-reader rows 1–13 and Autofill row 14 PENDING (Firefox/Safari genuine autofill unverified), API freeze
+  decision, `npm-release` environment + branch protection (RELEASE_RUNBOOK §0.1), first guarded publication. If 0.25 merges before 0.16.1 is
+  published, the 0.16.1 candidate would carry the 0.25 additions — see `docs/releases/0.16.1-acceptance.md`.
+
 # 0.24 Consumer toolchain boundary & release acceptance enforcement — engineering milestone, NOT an npm release (2026-11-27)
 
 Branch `feat/quartz-0.24-release-readiness` from synchronized `main` `30764e5fc567c005d637ad787a72143735966797` (PR #61 merge). **Versions:** latest
