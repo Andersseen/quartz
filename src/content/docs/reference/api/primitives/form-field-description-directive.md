@@ -3,7 +3,7 @@
 title: FormFieldDescriptionDirective
 description: "Directive reference for FormFieldDescriptionDirective with the selector [qzFormFieldDescription]."
 group: "API: Primitives"
-order: 1134
+order: 1135
 generated: doq-api
 category: directive
 ---
@@ -11,7 +11,7 @@ category: directive
 ## Overview
 
 - **Kind:** Directive
-- **Source:** [packages/primitives/src/form-field/form-field.directive.ts:114](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/form-field/form-field.directive.ts#L114)
+- **Source:** [packages/primitives/src/form-field/form-field.directive.ts:137](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/form-field/form-field.directive.ts#L137)
 
 ## Selector
 

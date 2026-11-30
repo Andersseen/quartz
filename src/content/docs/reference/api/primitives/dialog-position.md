@@ -3,7 +3,7 @@
 title: DialogPosition
 description: Type alias reference for DialogPosition.
 group: "API: Primitives"
-order: 1273
+order: 1274
 generated: doq-api
 category: type
 ---

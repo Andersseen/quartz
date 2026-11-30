@@ -3,7 +3,7 @@
 title: createLatestRequest
 description: Stale-response guard for consumer-owned searches.
 group: "API: Primitives"
-order: 1221
+order: 1222
 generated: doq-api
 category: function
 ---

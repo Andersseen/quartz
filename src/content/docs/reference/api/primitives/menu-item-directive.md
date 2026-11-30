@@ -3,7 +3,7 @@
 title: MenuItemDirective
 description: "Directive reference for MenuItemDirective with the selector [qzMenuItem]."
 group: "API: Primitives"
-order: 1146
+order: 1147
 generated: doq-api
 category: directive
 ---

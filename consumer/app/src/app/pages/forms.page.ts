@@ -9,6 +9,7 @@ import {
   ComboboxInputDirective,
   ComboboxListboxDirective,
   ComboboxOptionDirective,
+  ComboboxStatusDirective,
   FileDropzoneDirective,
   FileUploadDirective,
   FormFieldControlDirective,
@@ -39,6 +40,7 @@ import { QUARTZ_FORMS } from '@quartz-headless/primitives/forms';
     ComboboxInputDirective,
     ComboboxListboxDirective,
     ComboboxOptionDirective,
+    ComboboxStatusDirective,
     FileDropzoneDirective,
     FileUploadDirective,
     FormFieldControlDirective,
@@ -65,9 +67,7 @@ import { QUARTZ_FORMS } from '@quartz-headless/primitives/forms';
           <label qzFormFieldLabel for="email-field-control">Email</label>
           <p qzFormFieldDescription id="email-field-hint">Work address.</p>
           @if (showError('email')) {
-            <p qzFormFieldError id="email-field-error" role="alert" class="err">
-              Enter a valid email.
-            </p>
+            <p qzFormFieldError id="email-field-error" class="err">Enter a valid email.</p>
           }
           <input
             qzFormFieldControl
@@ -80,9 +80,7 @@ import { QUARTZ_FORMS } from '@quartz-headless/primitives/forms';
         <div qzFormField id="message-field" required>
           <label qzFormFieldLabel for="message-field-control">Message</label>
           @if (showError('message')) {
-            <p qzFormFieldError id="message-field-error" role="alert" class="err">
-              Message needs 5 characters.
-            </p>
+            <p qzFormFieldError id="message-field-error" class="err">Message needs 5 characters.</p>
           }
           <textarea qzFormFieldControl formControlName="message"></textarea>
         </div>
@@ -112,6 +110,22 @@ import { QUARTZ_FORMS } from '@quartz-headless/primitives/forms';
         </div>
         <div qzCombobox formControlName="city" [options]="cities" #city="qzCombobox">
           <input aria-label="City" qzComboboxInput />
+          <p
+            qzComboboxStatus
+            #cityStatus="qzComboboxStatus"
+            class="sr-only"
+            data-testid="city-status"
+          >
+            @switch (cityStatus.status()) {
+              @case ('empty') {
+                No cities found
+              }
+              @case ('results') {
+                {{ cityStatus.count() }}
+                {{ cityStatus.count() === 1 ? 'city' : 'cities' }} available
+              }
+            }
+          </p>
           <ng-template qzComboboxContent>
             <ul qzComboboxListbox class="panel">
               @for (c of city.filteredOptions(); track c) {
@@ -151,11 +165,12 @@ import { QUARTZ_FORMS } from '@quartz-headless/primitives/forms';
 
       <button type="submit">Submit</button>
       <button type="button" (click)="reset()">Reset</button>
-      @if (submitted()) {
-        <p role="status" data-testid="status">
-          {{ form.valid ? 'Submitted' : 'Please fix the errors' }}
-        </p>
-      }
+      <!--
+        One persistent, polite summary instead of a role="alert" per field: it exists before it
+        changes (so it is announced) and submitting with two errors says so once. Each error is
+        still associated with its control (aria-describedby + aria-invalid) and read on focus.
+      -->
+      <p role="status" data-testid="status">{{ summary() }}</p>
     </form>
     <output data-testid="autofilled">{{ autofilled() }}</output>
   `,
@@ -163,6 +178,7 @@ import { QUARTZ_FORMS } from '@quartz-headless/primitives/forms';
 export class FormsPage {
   readonly cities = ['Madrid', 'Paris', 'Prague'];
   readonly submitted = signal(false);
+  readonly summary = signal('');
   readonly autofilled = signal(false);
   readonly otpDone = signal('');
   readonly files = signal(0);
@@ -196,10 +212,17 @@ export class FormsPage {
   submit(): void {
     this.submitted.set(true);
     this.form.markAllAsTouched();
+    const errors = (['email', 'message'] as const).filter(
+      (name) => this.form.controls[name].invalid,
+    ).length;
+    this.summary.set(
+      errors === 0 ? 'Submitted' : `Please fix ${errors} ${errors === 1 ? 'error' : 'errors'}`,
+    );
   }
 
   reset(): void {
     this.submitted.set(false);
+    this.summary.set('');
     this.otpDone.set('');
     this.form.reset({ notify: true, fruit: 'apple', terms: false });
   }

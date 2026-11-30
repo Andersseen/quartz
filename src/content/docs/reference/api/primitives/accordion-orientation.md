@@ -3,7 +3,7 @@
 title: AccordionOrientation
 description: Type alias reference for AccordionOrientation.
 group: "API: Primitives"
-order: 1263
+order: 1264
 generated: doq-api
 category: type
 ---

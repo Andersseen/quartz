@@ -3,7 +3,7 @@
 title: NavigationMenuOrientation
 description: Type alias reference for NavigationMenuOrientation.
 group: "API: Primitives"
-order: 1281
+order: 1282
 generated: doq-api
 category: type
 ---

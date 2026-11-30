@@ -193,9 +193,17 @@ test.describe('form-field', () => {
     await expect(input(page)).toHaveAttribute('aria-describedby', 'ff-name-hint');
     await expect(input(page)).not.toHaveAttribute('aria-invalid', 'true');
 
+    const live = page.getByTestId('ff-name-live');
+    await expect(live).toHaveAttribute('role', 'status');
+    await expect(live).toHaveText('');
     await input(page).fill('taken');
     await expect(page.getByTestId('ff-name')).toHaveAttribute('data-pending', '');
+    // Pending is silent: nothing is written to the live region and the field is not flagged yet.
+    await expect(live).toHaveText('');
+    await expect(input(page)).not.toHaveAttribute('aria-invalid', 'true');
     await expect(page.locator('#ff-name-error')).toBeVisible();
+    await expect(live).toHaveText('That name is taken.');
+    await expect(input(page)).toBeFocused();
     await expect(page.getByTestId('ff-name')).not.toHaveAttribute('data-pending', '');
     await expect(input(page)).toHaveAttribute('aria-invalid', 'true');
     await expect(input(page)).toHaveAttribute('aria-describedby', 'ff-name-hint ff-name-error');

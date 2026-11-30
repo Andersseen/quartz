@@ -3,7 +3,7 @@
 title: FormFieldErrorDirective
 description: "Directive reference for FormFieldErrorDirective with the selector [qzFormFieldError]."
 group: "API: Primitives"
-order: 1136
+order: 1137
 generated: doq-api
 category: directive
 ---
@@ -11,7 +11,7 @@ category: directive
 ## Overview
 
 - **Kind:** Directive
-- **Source:** [packages/primitives/src/form-field/form-field.directive.ts:127](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/form-field/form-field.directive.ts#L127)
+- **Source:** [packages/primitives/src/form-field/form-field.directive.ts:154](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/form-field/form-field.directive.ts#L154)
 
 ## Selector
 

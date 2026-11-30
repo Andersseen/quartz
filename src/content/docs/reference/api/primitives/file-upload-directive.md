@@ -3,7 +3,7 @@
 title: FileUploadDirective
 description: Adds filtering and drag/drop selection events to a native file input.
 group: "API: Primitives"
-order: 1132
+order: 1133
 generated: doq-api
 category: directive
 ---

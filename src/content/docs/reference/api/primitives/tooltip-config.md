@@ -3,7 +3,7 @@
 title: TooltipConfig
 description: Interface reference for TooltipConfig.
 group: "API: Primitives"
-order: 1258
+order: 1259
 generated: doq-api
 category: interface
 ---

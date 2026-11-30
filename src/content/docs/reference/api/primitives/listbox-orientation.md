@@ -3,7 +3,7 @@
 title: ListboxOrientation
 description: Type alias reference for ListboxOrientation.
 group: "API: Primitives"
-order: 1277
+order: 1278
 generated: doq-api
 category: type
 ---

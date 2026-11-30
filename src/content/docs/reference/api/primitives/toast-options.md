@@ -3,7 +3,7 @@
 title: ToastOptions
 description: Interface reference for ToastOptions.
 group: "API: Primitives"
-order: 1254
+order: 1255
 generated: doq-api
 category: interface
 ---
@@ -31,6 +31,7 @@ interface ToastOptions
 | `duration?` | `number` |  |
 | `position?` | [`ToastPosition`](/docs/reference/api/primitives/toast-position) |  |
 | `closable?` | `boolean` |  |
+| `closeLabel?` | `string` | Accessible name of the built-in close button. Localize it; default "Close notification". |
 | `pauseOnHover?` | `boolean` |  |
 | `showProgress?` | `boolean` |  |
 | `maxVisible?` | `number` |  |

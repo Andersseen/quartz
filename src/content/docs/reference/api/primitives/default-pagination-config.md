@@ -3,7 +3,7 @@
 title: DEFAULT_PAGINATION_CONFIG
 description: Constant reference for DEFAULT_PAGINATION_CONFIG.
 group: "API: Primitives"
-order: 1315
+order: 1316
 generated: doq-api
 category: constant
 ---

@@ -3,7 +3,7 @@
 title: SidebarState
 description: Type alias reference for SidebarState.
 group: "API: Primitives"
-order: 1291
+order: 1292
 generated: doq-api
 category: type
 ---

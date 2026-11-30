@@ -17,6 +17,7 @@ import {
   ComboboxInputDirective,
   ComboboxListboxDirective,
   ComboboxOptionDirective,
+  ComboboxStatusDirective,
   DialogService,
   ListboxDirective,
   ListboxGroupDirective,
@@ -70,6 +71,7 @@ interface Tag {
     ComboboxContentDirective,
     ComboboxListboxDirective,
     ComboboxOptionDirective,
+    ComboboxStatusDirective,
     ...QUARTZ_FORMS,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -165,6 +167,19 @@ interface Tag {
           (queryChanged)="search($event)"
         >
           <input id="remote" aria-label="Remote" qzComboboxInput />
+          <p qzComboboxStatus #remoteStatus="qzComboboxStatus" id="remote-status" class="sr-only">
+            @switch (remoteStatus.status()) {
+              @case ('loading') {
+                Searching
+              }
+              @case ('empty') {
+                No matches
+              }
+              @case ('results') {
+                {{ remoteStatus.count() }} results
+              }
+            }
+          </p>
           <ng-template qzComboboxContent>
             <ul
               qzComboboxListbox
@@ -183,6 +198,13 @@ interface Tag {
 
         <div qzCombobox multiple formControlName="langs" #langsCb="qzCombobox" [options]="langs">
           <input id="langs" aria-label="Languages" qzComboboxInput />
+          <p qzComboboxStatus #langsStatus="qzComboboxStatus" id="langs-status" class="sr-only">
+            @if (langsStatus.status() === 'results') {
+              {{ langsStatus.count() }} languages
+            } @else if (langsStatus.status() === 'empty') {
+              No languages
+            }
+          </p>
           <ng-template qzComboboxContent>
             <ul
               qzComboboxListbox

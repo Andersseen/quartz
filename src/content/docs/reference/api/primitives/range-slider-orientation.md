@@ -3,7 +3,7 @@
 title: RangeSliderOrientation
 description: Type alias reference for RangeSliderOrientation.
 group: "API: Primitives"
-order: 1283
+order: 1284
 generated: doq-api
 category: type
 ---

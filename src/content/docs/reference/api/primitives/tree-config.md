@@ -3,7 +3,7 @@
 title: TreeConfig
 description: Interface reference for TreeConfig.
 group: "API: Primitives"
-order: 1260
+order: 1261
 generated: doq-api
 category: interface
 ---

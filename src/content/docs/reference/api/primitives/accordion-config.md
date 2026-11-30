@@ -3,7 +3,7 @@
 title: AccordionConfig
 description: Interface reference for AccordionConfig.
 group: "API: Primitives"
-order: 1224
+order: 1225
 generated: doq-api
 category: interface
 ---

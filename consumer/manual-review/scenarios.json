@@ -14,7 +14,10 @@
         "Press Escape"
       ],
       "expectedFocus": "Moves into the dialog and stays inside it; on close returns to \"Open dialog\"",
-      "expectedAnnouncement": "A dialog named \"Pick a fruit\" with its description; the background is not reachable"
+      "expectedAnnouncement": "A dialog named \"Pick a fruit\" with its description; the background is not reachable",
+      "browsers": "Run at least one pairing: Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred.",
+      "evidence": "Speech Viewer (NVDA) or Caption Panel (VoiceOver) screenshot, or a screen recording with audio, covering every step; name it row-1-<browser>-<sr>.png|mp4."
     },
     {
       "id": 2,
@@ -24,7 +27,10 @@
       "keys": "Enter or Space on the button; Escape",
       "steps": ["Activate \"Open drawer\"", "Read the drawer", "Press Escape"],
       "expectedFocus": "Moves into the drawer; Escape closes it and focus returns to the opener",
-      "expectedAnnouncement": "A dialog named \"Drawer\""
+      "expectedAnnouncement": "A dialog named \"Drawer\"",
+      "browsers": "Run at least one pairing: Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred.",
+      "evidence": "Speech Viewer (NVDA) or Caption Panel (VoiceOver) screenshot, or a screen recording with audio, covering every step; name it row-2-<browser>-<sr>.png|mp4."
     },
     {
       "id": 3,
@@ -34,7 +40,10 @@
       "keys": "Enter to open; Up/Down arrows; Enter to choose",
       "steps": ["Focus \"Fruit: apple\"", "Press Enter", "Move with the arrow keys", "Press Enter"],
       "expectedFocus": "Trigger keeps focus; the active option follows the arrows; after choosing, focus is on the trigger",
-      "expectedAnnouncement": "Button with a listbox popup and expanded state; each option with selected state and position; the chosen value"
+      "expectedAnnouncement": "Button with a listbox popup and expanded state; each option with selected state and position; the chosen value",
+      "browsers": "Run at least one pairing: Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred.",
+      "evidence": "Speech Viewer (NVDA) or Caption Panel (VoiceOver) screenshot, or a screen recording with audio, covering every step; name it row-3-<browser>-<sr>.png|mp4."
     },
     {
       "id": 4,
@@ -44,7 +53,10 @@
       "keys": "Enter to open; Up/Down arrows; Enter to choose",
       "steps": ["Focus \"Menu\"", "Press Enter", "Move with the arrow keys", "Press Enter"],
       "expectedFocus": "Moves to the first item; selection closes the menu and focus returns to the trigger",
-      "expectedAnnouncement": "A menu with item names and positions"
+      "expectedAnnouncement": "A menu with item names and positions",
+      "browsers": "Run at least one pairing: Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred.",
+      "evidence": "Speech Viewer (NVDA) or Caption Panel (VoiceOver) screenshot, or a screen recording with audio, covering every step; name it row-4-<browser>-<sr>.png|mp4."
     },
     {
       "id": 5,
@@ -52,10 +64,20 @@
       "page": "/forms",
       "control": "City",
       "keys": "Type; Down arrow; Enter",
-      "steps": ["Focus \"City\"", "Type \"Pra\"", "Press Down arrow", "Press Enter"],
+      "steps": [
+        "Focus \"City\"",
+        "Type \"Pra\" at normal speed",
+        "Wait about one second without typing",
+        "Press Down arrow",
+        "Type \"zz\"",
+        "Press Escape"
+      ],
       "expectedFocus": "DOM focus stays in the input; the active option is exposed through aria-activedescendant",
-      "expectedAnnouncement": "A combobox; options announced as they become active; the filtered count is perceivable; the value",
-      "reviewTarget": "Result-count announcement is a suspected gap, not a confirmed defect. Record exactly what is (or is not) announced after typing."
+      "expectedAnnouncement": "A combobox; options announced as they become active (aria-activedescendant); after typing pauses, one polite status \"1 city available\" (not one per keystroke); \"No cities found\" after \"zz\"; nothing is announced while the popup is closed",
+      "reviewTarget": "0.25 added a qzComboboxStatus region (polite, atomic, settled ~300 ms after the last change). Automated tests prove the DOM text changes once per settled state; record what the screen reader actually speaks and how many times.",
+      "browsers": "Run at least one pairing: Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred.",
+      "evidence": "Speech Viewer (NVDA) or Caption Panel (VoiceOver) screenshot, or a screen recording with audio, covering every step; name it row-5-<browser>-<sr>.png|mp4. Note whether the count is spoken once, twice or not at all, and whether it interrupts the active option."
     },
     {
       "id": 6,
@@ -64,9 +86,12 @@
       "control": "Email, Message",
       "keys": "Enter on the submit button; Tab between fields",
       "steps": ["Submit the empty form", "Move through Email and Message"],
-      "expectedFocus": "Natural Tab order; no focus trap",
-      "expectedAnnouncement": "Each field with label, hint, \"invalid\" and its error (the error is role=alert and announced once on appearing); required state",
-      "reviewTarget": "Validation feedback: confirm each error is announced once, not repeated."
+      "expectedFocus": "Focus stays on the submit button after submitting; natural Tab order; no focus trap",
+      "expectedAnnouncement": "On submit, the persistent status region announces \"Please fix 2 errors\" once (polite). Moving through Email and Message: each field with label, hint, \"invalid\", its error text (via aria-describedby) and required state. Errors are not role=alert, so they are not announced on appearing",
+      "reviewTarget": "0.25 replaced the per-field role=alert errors with one polite submit summary. Confirm the summary is spoken once and that every error is read when its field is focused; record any field whose error is not read.",
+      "browsers": "Run at least one pairing: Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred.",
+      "evidence": "Speech Viewer (NVDA) or Caption Panel (VoiceOver) screenshot, or a screen recording with audio, covering every step; name it row-6-<browser>-<sr>.png|mp4."
     },
     {
       "id": 7,
@@ -81,7 +106,10 @@
         "Move to the Checkbox and Switch"
       ],
       "expectedFocus": "Focus is not moved by validation",
-      "expectedAnnouncement": "Pending validation is not announced noisily; the \"taken\" error is announced; Checkbox and Switch with label, hint and state"
+      "expectedAnnouncement": "Nothing is announced while validation is pending; \"That name is taken.\" is announced once, politely, from the persistent region next to the field; the field then reads as invalid with that error. Checkbox and Switch with label, hint and state; the Checkbox error (after leaving it unchecked) is read on focus, not announced on appearing",
+      "browsers": "Run at least one pairing: Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred.",
+      "evidence": "Speech Viewer (NVDA) or Caption Panel (VoiceOver) screenshot, or a screen recording with audio, covering every step; name it row-7-<browser>-<sr>.png|mp4."
     },
     {
       "id": 8,
@@ -96,7 +124,10 @@
         "Open and close the off-canvas sidebar"
       ],
       "expectedFocus": "Off-canvas sidebar is entered with focus inside; Escape returns focus to \"Toggle sidebar\"",
-      "expectedAnnouncement": "Rail items by name; collapsed versus closed is distinguishable"
+      "expectedAnnouncement": "Rail items by name; collapsed versus closed is distinguishable",
+      "browsers": "Run at least one pairing: Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version. Repeat at a phone width (or on iOS Safari) for the off-canvas part.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred.",
+      "evidence": "Speech Viewer (NVDA) or Caption Panel (VoiceOver) screenshot, or a screen recording with audio, covering every step; name it row-8-<browser>-<sr>.png|mp4."
     },
     {
       "id": 9,
@@ -106,7 +137,10 @@
       "keys": "Enter; Tab into the revealed link; Escape",
       "steps": ["Focus \"Products\"", "Press Enter", "Read the content", "Press Escape"],
       "expectedFocus": "Revealed link is reachable; Escape collapses and returns focus to \"Products\"",
-      "expectedAnnouncement": "A button with expanded state"
+      "expectedAnnouncement": "A button with expanded state",
+      "browsers": "Run at least one pairing: Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred.",
+      "evidence": "Speech Viewer (NVDA) or Caption Panel (VoiceOver) screenshot, or a screen recording with audio, covering every step; name it row-9-<browser>-<sr>.png|mp4."
     },
     {
       "id": 10,
@@ -121,8 +155,11 @@
         "Dismiss the toast"
       ],
       "expectedFocus": "Focus is not moved by the toast; \"Undo\" is reachable; dismissal does not strand focus",
-      "expectedAnnouncement": "\"File archived\" announced without moving focus",
-      "reviewTarget": "Toast live-region behaviour is unverified. Record whether it is announced, and how many times."
+      "expectedAnnouncement": "\"File archived\" announced once without moving focus (polite status); the \"Undo\" and \"Close notification\" button labels are not part of the announcement",
+      "reviewTarget": "0.25 moved the live region to the toast body, attaches it empty and fills it one frame later. Record whether \"File archived\" is announced, how many times, and whether the button labels are read with it.",
+      "browsers": "Run at least one pairing: Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred.",
+      "evidence": "Speech Viewer (NVDA) or Caption Panel (VoiceOver) screenshot, or a screen recording with audio, covering every step; name it row-10-<browser>-<sr>.png|mp4."
     },
     {
       "id": 11,
@@ -132,7 +169,10 @@
       "keys": "Left / Right arrows; Home; End",
       "steps": ["Focus \"Resize panels\"", "Press Left and Right", "Press Home and End"],
       "expectedFocus": "Handle keeps focus",
-      "expectedAnnouncement": "A separator with orientation, name and value; value changes are announced"
+      "expectedAnnouncement": "A separator with orientation, name and value; value changes are announced",
+      "browsers": "Run at least one pairing: Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred.",
+      "evidence": "Speech Viewer (NVDA) or Caption Panel (VoiceOver) screenshot, or a screen recording with audio, covering every step; name it row-11-<browser>-<sr>.png|mp4."
     },
     {
       "id": 12,
@@ -148,7 +188,10 @@
       ],
       "expectedFocus": "Focus stays in the single text field",
       "expectedAnnouncement": "One text field \"Verification code\"; slot digits not read as separate controls; completion perceivable",
-      "reviewTarget": "Also covers physical IME and OS clipboard paste in Firefox/WebKit."
+      "reviewTarget": "Also covers physical IME and OS clipboard paste in Firefox/WebKit.",
+      "browsers": "Run at least one pairing: Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version. Also iOS Safari for the one-time-code suggestion, and Firefox/WebKit for physical IME and OS clipboard paste.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred.",
+      "evidence": "Speech Viewer (NVDA) or Caption Panel (VoiceOver) screenshot, or a screen recording with audio, covering every step; name it row-12-<browser>-<sr>.png|mp4."
     },
     {
       "id": 13,
@@ -158,7 +201,10 @@
       "keys": "Tab to \"Browse\"; Enter; choose a file in the OS dialog",
       "steps": ["Tab to \"Browse\"", "Press Enter", "Choose a file"],
       "expectedFocus": "Returns to the page after the OS dialog without being stranded",
-      "expectedAnnouncement": "Button and input named; the chosen file name perceivable; the dropzone is not the only way in"
+      "expectedAnnouncement": "Button and input named; the chosen file name perceivable; the dropzone is not the only way in",
+      "browsers": "Run at least one pairing: Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred. Uses the operating system's file dialog.",
+      "evidence": "Speech Viewer (NVDA) or Caption Panel (VoiceOver) screenshot, or a screen recording with audio, covering every step; name it row-13-<browser>-<sr>.png|mp4."
     },
     {
       "id": 14,
@@ -172,7 +218,10 @@
         "Read the page's \"Observed state\" section"
       ],
       "expectedFocus": "Autofill does not move focus by itself",
-      "expectedAnnouncement": "No duplicate announcements; data-autofilled appears, the Forms value updates; record which engines emit an observable event"
+      "expectedAnnouncement": "No duplicate announcements; data-autofilled appears, the Forms value updates; record which engines emit an observable event",
+      "browsers": "Firefox and Safari (genuine Chrome autofill is already verified by automation). A throwaway profile with synthetic saved data.",
+      "assistiveTechnology": "Optional: a screen reader confirms no duplicate announcements. The row is about genuine browser autofill evidence.",
+      "evidence": "Screenshot or recording of the autofill UI plus the page's \"Observed state\" section; record the browser version and whether an observable event fired (see docs/releases/0.19-autofill-verification.md)."
     }
   ]
 }

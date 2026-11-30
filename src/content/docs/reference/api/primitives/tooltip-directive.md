@@ -3,7 +3,7 @@
 title: TooltipDirective
 description: Headless tooltip directive.
 group: "API: Primitives"
-order: 1213
+order: 1214
 generated: doq-api
 category: directive
 ---

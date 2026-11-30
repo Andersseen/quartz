@@ -3,7 +3,7 @@
 title: DrawerSide
 description: Edge a drawer is anchored to.
 group: "API: Primitives"
-order: 1276
+order: 1277
 generated: doq-api
 category: type
 ---

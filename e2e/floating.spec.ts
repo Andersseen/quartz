@@ -320,12 +320,15 @@ test.describe('Toast', () => {
     await activate(page, '#open-x');
     await activate(page, '#x-toast');
 
-    const toast = page.getByRole('status').filter({ hasText: 'Saved' });
-    await expect(toast).toBeVisible();
+    const region = page.getByRole('status').filter({ hasText: 'Saved' });
+    await expect(region).toBeVisible();
+    const toast = page.locator('qz-toast').filter({ has: region });
     expect(await inInert(page, '.qz-toast')).toBe(false);
     expect(await activeId(page)).toBe('x-toast');
     await expect(page.locator('#x-content')).toBeVisible();
 
+    // The close button sits beside the live region, not inside it (its label is not announced).
+    await expect(region.getByRole('button')).toHaveCount(0);
     await toast.getByRole('button', { name: 'Close notification' }).click();
     await expect(toast).toHaveCount(0);
     await expect(page.locator('#x-content')).toBeVisible();

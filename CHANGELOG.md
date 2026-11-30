@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Engineering milestone 0.25 — assistive technology & accessibility contracts (not released; no version change). Record:
+`docs/releases/0.25-accessibility-acceptance.md`. If merged before 0.16.1 is published, see the scope note in `docs/releases/0.16.1-acceptance.md`.
+
+### Added
+
+- `ComboboxStatusDirective` (`[qzComboboxStatus]`): a polite, atomic status region whose settled `status()` / `count()` drive a consumer-written,
+  localizable result-count announcement. Settles `delay` ms (default 300) after the last change, publishes nothing during IME composition or while the
+  popup is closed, never republishes an identical state, never touches focus, the listbox or `aria-activedescendant`.
+- `ComboboxDirective.optionCount`: number of rendered options (also for template-driven options).
+- `FormFieldDirective.showInvalid`: the state exposed as `aria-invalid`.
+- `ToastOptions.closeLabel` / `Toast.closeLabel` / `DEFAULT_TOAST_OPTIONS.closeLabel` (`'Close notification'`): localizable close-button name.
+
+### Changed
+
+- FormField with Angular Forms: `aria-invalid="true"` now requires the control to be invalid **and** touched or dirty, so an untouched required field is
+  no longer announced as invalid (ARIA authoring requirement). `markAllAsTouched()` on submit exposes all errors; `data-invalid` still reflects raw
+  validity. **Migration:** if you relied on `aria-invalid` on pristine controls, mark them touched; manual `[invalid]` usage is unchanged.
+- Toast: the live region (`role="alert"` for errors, `role="status"` otherwise, `aria-atomic="true"`) moved from `.qz-toast` to a new `.qz-toast__body`
+  that holds only the message or custom content; it is attached empty and filled one frame later (`data-qz-announced`). Built-in actions and the close
+  button are no longer part of the announcement. **Migration:** selectors such as `.qz-toast[role="status"]` should target `qz-toast [role="status"]`;
+  `.qz-toast__content > .qz-toast__title` becomes `.qz-toast__content .qz-toast__title`.
+
+### Fixed
+
+- FormField: labels, descriptions and errors belong to their nearest field, so nested fields no longer collect each other's parts.
+- Combobox: after typing, the first rendered option becomes active even when the re-filtered list keeps an earlier option element (the
+  re-activation now runs after render instead of in an animation frame that could precede it).
+- CLI: `quartz add combobox | listbox | select` now copies every file their `index.ts` re-exports (group directives, `combobox-request.ts`).
+
 ## [0.16.1] — pending guarded publication
 
 Patch release of `main` for consumers on Angular 22 and SSR. Acceptance record: `docs/releases/0.16.1-acceptance.md`.

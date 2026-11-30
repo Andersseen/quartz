@@ -3,7 +3,7 @@
 title: TabsOrientation
 description: Type alias reference for TabsOrientation.
 group: "API: Primitives"
-order: 1297
+order: 1298
 generated: doq-api
 category: type
 ---

@@ -165,16 +165,20 @@ function uniqueName(control: AbstractControl<string | null>) {
         <div qzFormField id="ff-name" data-testid="ff-name">
           <label qzFormFieldLabel for="ff-name-control">Username</label>
           <p qzFormFieldDescription id="ff-name-hint">Unique, checked asynchronously.</p>
-          @if (ff.controls.name.hasError('taken')) {
-            <p qzFormFieldError id="ff-name-error" role="alert">That name is taken.</p>
-          }
+          <!-- Async result arrives while the user is still in the field: a persistent polite
+               region announces it once; pending renders nothing, so it is silent. -->
+          <div role="status" data-testid="ff-name-live">
+            @if (ff.controls.name.hasError('taken')) {
+              <p qzFormFieldError id="ff-name-error">That name is taken.</p>
+            }
+          </div>
           <input qzFormFieldControl formControlName="name" />
         </div>
         <div qzFormField id="ff-agree" data-testid="ff-agree">
           <span qzFormFieldLabel id="ff-agree-label">Agree to terms</span>
           <p qzFormFieldDescription id="ff-agree-hint">Required.</p>
           @if (ff.controls.agree.touched && !ff.controls.agree.value) {
-            <p qzFormFieldError id="ff-agree-error" role="alert">You must agree.</p>
+            <p qzFormFieldError id="ff-agree-error">You must agree.</p>
           }
           <button qzCheckbox qzFormFieldControl formControlName="agree" type="button">Agree</button>
         </div>

@@ -47,9 +47,71 @@ The control receives `aria-labelledby`, `aria-describedby` and `aria-invalid` fr
 
 Import `FormFieldStateDirective` next to the control's native or Quartz Forms directive. The observer follows Angular control events for invalid, touched, dirty, disabled and pending state. Structural composition alone does not mark fields invalid or decide when to show errors.
 
-The root and control expose `data-invalid` and `data-disabled`; the root also exposes `data-touched`, `data-dirty` and `data-pending` when active. Consumer CSS owns presentation.
+With Forms state, `aria-invalid` follows `showInvalid()`: the control is invalid **and** the user has touched or edited it. An untouched required field is not announced as invalid before the user attempts it (ARIA: authors should not flag required fields the user has not yet attempted); a submit handler that calls `markAllAsTouched()` exposes every error at once. `writeValue`/`setValue` stays silent (neither touched nor dirty), and `reset()` clears it. Without Forms state, `aria-invalid` is exactly your `invalid` input — you choose the timing.
+
+The root and control expose `data-invalid` (raw validity, for styling) and `data-disabled`; the root also exposes `data-touched`, `data-dirty` and `data-pending` when active. Consumer CSS owns presentation.
 
 `FormFieldDirective` accepts `id` (required), `invalid`, `touched`, `dirty`, `disabled` and `required`. `FormFieldControlDirective` accepts an optional control `id`; the label resolves to `<root-id>-label` unless its `id` is supplied. Descriptions and errors require explicit IDs. The structural directives have no outputs. A disabled field state adds `aria-disabled` to its control and the native `disabled` attribute; validation visibility remains consumer-owned. Native labels preserve click/focus behavior. Button-like Quartz controls use a span or other non-label element for their field label.
+
+## Validation announcements
+
+FormField owns **relationships**, not announcements. What Quartz guarantees:
+
+- Every **rendered** error is referenced by `aria-describedby`, after the descriptions, in DOM order, whatever validity the field reports — when to show an error is your decision, and a visible error must stay associated. Render errors conditionally (`@if`); an error hidden with CSS is still read as a description. Adding or removing parts never leaves a dangling id.
+- Labels, descriptions and errors belong to their **nearest** `qzFormField`, so a field nested inside another (a group with its own fields) keeps its own relationships.
+- Pending async validation changes neither `aria-invalid` nor `aria-describedby`; the settled result changes each attribute once.
+- `qzFormFieldError` adds **no** `role="alert"` or `aria-live`. Changing `aria-invalid` or `aria-describedby` is read when the user next focuses the control; it is not announced by itself.
+
+What you choose, per scenario:
+
+| Scenario                                    | Recommended                                                                                                                                  | Avoid                                                                   |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Submit with errors (sync)                   | One persistent `role="status"` summary that exists before submit ("Please fix 2 errors"); optionally move focus to the first invalid control | `role="alert"` on every error — several assertive interruptions at once |
+| Error appears on blur                       | Nothing live: the user has moved on; `aria-invalid` + `aria-describedby` are read when they return                                           | `role="alert"`, which interrupts the field they are now in              |
+| Async result while the user is still typing | A persistent polite region around the error slot; render nothing while pending                                                               | "Checking…" text in a live region (noise on every keystroke)            |
+| Critical, blocking error (rare)             | `role="alert"` on one message                                                                                                                | Alerts for routine validation                                           |
+
+Synchronous validation with a submit summary:
+
+```html
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div qzFormField id="email" required #email="qzFormField">
+    <label qzFormFieldLabel for="email-control">Email</label>
+    <p qzFormFieldDescription id="email-hint">Work address.</p>
+    @if (email.showInvalid()) {
+    <p qzFormFieldError id="email-error">Enter a valid email.</p>
+    }
+    <input qzFormFieldControl formControlName="email" type="email" />
+  </div>
+  <button type="submit">Save</button>
+  <p role="status">{{ summary() }}</p>
+</form>
+```
+
+```ts
+submit() {
+  this.form.markAllAsTouched();
+  const errors = Object.values(this.form.controls).filter((c) => c.invalid).length;
+  this.summary.set(errors ? `Please fix ${errors} errors` : 'Saved'); // localize these
+}
+```
+
+Asynchronous validation, announced once when it settles:
+
+```html
+<div qzFormField id="username">
+  <label qzFormFieldLabel for="username-control">Username</label>
+  <p qzFormFieldDescription id="username-hint">Checked as you type.</p>
+  <div role="status">
+    @if (form.controls.username.hasError('taken')) {
+    <p qzFormFieldError id="username-error">That name is taken.</p>
+    }
+  </div>
+  <input qzFormFieldControl formControlName="username" />
+</div>
+```
+
+Automated tests check the attributes and DOM transitions above; what a screen reader speaks is recorded only by the manual matrix (rows 6 and 7).
 
 ## SSR and limitations
 

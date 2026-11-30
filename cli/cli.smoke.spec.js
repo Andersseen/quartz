@@ -253,3 +253,26 @@ describe('CLI smoke — quartz add', () => {
     expect(readFiles(outDir).overlay).toContain('overlay-arrow.ts');
   });
 });
+
+describe('registry completeness', () => {
+  it('lists every same-folder file that a registered file imports or re-exports', async () => {
+    const { createRequire } = await import('module');
+    const { REGISTRY } = createRequire(import.meta.url)('./registry.js');
+    const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+    const missing = [];
+    for (const [name, entry] of Object.entries(REGISTRY)) {
+      if (!entry.files) continue;
+      const listed = new Set(entry.files);
+      for (const file of entry.files) {
+        const source = path.join(root, 'packages', entry.layer, 'src', file);
+        if (!fs.existsSync(source)) continue;
+        const text = fs.readFileSync(source, 'utf8');
+        for (const match of text.matchAll(/from\s+'\.\/([^']+)'/g)) {
+          const target = `${path.dirname(file)}/${match[1]}.ts`;
+          if (!listed.has(target)) missing.push(`${name}: ${file} -> ${target}`);
+        }
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+});

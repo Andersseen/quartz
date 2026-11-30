@@ -9,6 +9,11 @@ import {
   signal,
 } from '@angular/core';
 
+/** Which field a label/description/error belongs to (its nearest `qzFormField`), kept internal. */
+const OWNER = new WeakMap<object, FormFieldDirective>();
+const ownedBy = <P extends object>(field: FormFieldDirective, parts: readonly P[]): P[] =>
+  parts.filter((part) => OWNER.get(part) === field);
+
 export interface FormFieldControlState {
   invalid: boolean;
   touched: boolean;
@@ -44,6 +49,17 @@ export class FormFieldDirective {
   readonly isDirty = computed(() => this.#formState()?.dirty ?? this.dirty());
   readonly isDisabled = computed(() => this.#formState()?.disabled ?? this.disabled());
   readonly isPending = computed(() => this.#formState()?.pending ?? false);
+  /**
+   * What the control exposes as `aria-invalid`. With Angular Forms state it is `invalid` only once
+   * the user has touched or edited the control (ARIA: do not flag a required field the user has
+   * not attempted yet); with the manual `invalid` input it is exactly that input. Use it to show
+   * error text with the same timing.
+   */
+  readonly showInvalid = computed(() => {
+    const state = this.#formState();
+    if (!state) return this.invalid();
+    return state.invalid && (state.touched || state.dirty);
+  });
 
   setFormState(state: FormFieldControlState | null): void {
     this.#formState.set(state);
@@ -64,10 +80,14 @@ export class FormFieldDirective {
     { descendants: true },
   );
 
-  readonly labelIds = computed(() => this.labels().map((part) => part.resolvedId()));
+  readonly labelIds = computed(() => ownedBy(this, this.labels()).map((part) => part.resolvedId()));
+  /**
+   * Descriptions, then errors, in DOM order. A rendered error is always referenced (its visibility
+   * is consumer-owned), so render errors conditionally rather than hiding them with CSS.
+   */
   readonly descriptionIds = computed(() => [
-    ...this.descriptions().map((part) => part.resolvedId()),
-    ...this.errors().map((part) => part.resolvedId()),
+    ...ownedBy(this, this.descriptions()).map((part) => part.resolvedId()),
+    ...ownedBy(this, this.errors()).map((part) => part.resolvedId()),
   ]);
   readonly labelledBy = computed(() => this.labelIds().join(' ') || null);
   readonly describedBy = computed(() => this.descriptionIds().join(' ') || null);
@@ -81,7 +101,7 @@ export class FormFieldDirective {
     '[attr.id]': 'id() || field.id() + "-control"',
     '[attr.aria-labelledby]': 'field.labelledBy()',
     '[attr.aria-describedby]': 'field.describedBy()',
-    '[attr.aria-invalid]': 'field.isInvalid() ? "true" : null',
+    '[attr.aria-invalid]': 'field.showInvalid() ? "true" : null',
     '[attr.aria-required]': 'field.required() ? "true" : null',
     '[attr.aria-disabled]': 'field.isDisabled() ? "true" : null',
     '[attr.disabled]': 'field.isDisabled() ? "" : null',
@@ -103,6 +123,9 @@ export class FormFieldControlDirective {
 export class FormFieldLabelDirective {
   private readonly field = inject(FormFieldDirective);
   readonly id = input<string>();
+  constructor() {
+    OWNER.set(this, this.field);
+  }
   readonly resolvedId = computed(() => this.id() || `${this.field.id()}-label`);
 }
 
@@ -113,6 +136,10 @@ export class FormFieldLabelDirective {
 })
 export class FormFieldDescriptionDirective {
   readonly id = input.required<string>();
+  constructor() {
+    const field = inject(FormFieldDirective, { optional: true });
+    if (field) OWNER.set(this, field);
+  }
   readonly resolvedId = computed(() => this.id());
 }
 
@@ -130,4 +157,8 @@ export class FormFieldErrorDirective {
   readonly resolvedId = computed(() => this.id());
 
   readonly invalid = this.field.isInvalid;
+
+  constructor() {
+    OWNER.set(this, this.field);
+  }
 }

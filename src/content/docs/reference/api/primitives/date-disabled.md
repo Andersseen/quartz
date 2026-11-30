@@ -3,7 +3,7 @@
 title: DateDisabled
 description: Type alias reference for DateDisabled.
 group: "API: Primitives"
-order: 1272
+order: 1273
 generated: doq-api
 category: type
 ---

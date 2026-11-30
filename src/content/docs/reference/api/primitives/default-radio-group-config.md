@@ -3,7 +3,7 @@
 title: DEFAULT_RADIO_GROUP_CONFIG
 description: Constant reference for DEFAULT_RADIO_GROUP_CONFIG.
 group: "API: Primitives"
-order: 1317
+order: 1318
 generated: doq-api
 category: constant
 ---

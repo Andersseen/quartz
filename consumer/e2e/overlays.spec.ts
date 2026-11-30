@@ -110,9 +110,39 @@ test.describe('overlays (hydrated)', () => {
     page,
   }) => {
     await boot(page, '/overlays');
-    await page.getByTestId('toast').click();
+    // Record what the toast live region contains when it is first attached, then every change.
+    await page.evaluate(() => {
+      const seen: string[] = [];
+      (window as unknown as { __toastRegion: string[] }).__toastRegion = seen;
+      new MutationObserver((records) => {
+        for (const record of records)
+          for (const node of record.addedNodes)
+            if (node instanceof HTMLElement) {
+              const region = node.matches('.qz-toast__body')
+                ? node
+                : node.querySelector('.qz-toast__body');
+              if (region) seen.push(`attached:${region.textContent?.trim() ?? ''}`);
+            }
+      }).observe(document.body, { childList: true, subtree: true });
+    });
+    const trigger = page.getByTestId('toast');
+    await trigger.focus();
+    await page.keyboard.press('Enter');
     const toast = page.getByText('File archived');
     await expect(toast).toBeVisible();
+    // Focus is not moved by the toast.
+    await expect(trigger).toBeFocused();
+    // One polite, atomic region per toast; it was attached empty and filled afterwards; the
+    // action and close buttons are outside it, so their labels are not part of the announcement.
+    const region = page.locator('qz-toast-container [role="status"]');
+    await expect(region).toHaveCount(1);
+    await expect(region).toHaveAttribute('aria-atomic', 'true');
+    await expect(region).toHaveText('File archived');
+    await expect(page.locator('qz-toast-container [role="alert"]')).toHaveCount(0);
+    expect(
+      await page.evaluate(() => (window as unknown as { __toastRegion: string[] }).__toastRegion),
+    ).toEqual(['attached:']);
+    await expect(region.getByRole('button')).toHaveCount(0);
     await axe(page, 'qz-toast-container');
     await page.getByRole('button', { name: 'Undo' }).click();
     await expect(page.getByTestId('toast-undo')).toHaveText('yes');

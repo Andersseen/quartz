@@ -3,7 +3,7 @@
 title: NavigationMenuConfig
 description: Interface reference for NavigationMenuConfig.
 group: "API: Primitives"
-order: 1237
+order: 1238
 generated: doq-api
 category: interface
 ---

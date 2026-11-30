@@ -3,7 +3,7 @@
 title: MenuGroupDirective
 description: "A named group of menu items: role=\"group\" labelled by its MenuLabelDirective."
 group: "API: Primitives"
-order: 1145
+order: 1146
 generated: doq-api
 category: directive
 ---

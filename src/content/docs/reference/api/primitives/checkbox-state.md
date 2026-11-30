@@ -3,7 +3,7 @@
 title: CheckboxState
 description: Type alias reference for CheckboxState.
 group: "API: Primitives"
-order: 1265
+order: 1266
 generated: doq-api
 category: type
 ---

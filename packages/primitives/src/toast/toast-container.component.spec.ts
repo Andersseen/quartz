@@ -30,8 +30,8 @@ describe('ToastContainerComponent', () => {
     service.info('FYI', undefined, { position: 'top-left' });
     fixture.detectChanges();
 
-    const errorToast = screen.getByText('Something broke').closest('.qz-toast');
-    const infoToast = screen.getByText('FYI').closest('.qz-toast');
+    const errorToast = (await screen.findByText('Something broke')).closest('.qz-toast__body');
+    const infoToast = (await screen.findByText('FYI')).closest('.qz-toast__body');
 
     expect(errorToast).toHaveAttribute('role', 'alert');
     expect(infoToast).toHaveAttribute('role', 'status');
@@ -43,7 +43,7 @@ describe('ToastContainerComponent', () => {
     TestBed.inject(ToastService).info('Hello', undefined, { position: 'bottom-right' });
     fixture.detectChanges();
 
-    const toast = screen.getByText('Hello').closest('qz-toast');
+    const toast = (await screen.findByText('Hello')).closest('qz-toast');
     expect(toast).not.toBeNull();
     expect(toast?.closest('.qz-toast-container--bottom-right')).not.toBeNull();
     expect(container.querySelectorAll('qz-toast')).toHaveLength(1);
@@ -65,4 +65,55 @@ describe('ToastContainerComponent', () => {
   // NOTE: the "empty containers must stay click-through" guarantee is verified in
   // e2e/behavior.spec.ts — jsdom's getComputedStyle does not apply `pointer-events`
   // from a component stylesheet, so it cannot be asserted here.
+
+  it('gives every toast exactly one live region and never nests live regions', async () => {
+    const { fixture, container } = await render(ToastContainerComponent);
+    const service = TestBed.inject(ToastService);
+    service.success('Saved');
+    service.info('Synced');
+    service.error('Failed', undefined, { position: 'top-center' });
+    fixture.detectChanges();
+    await screen.findByText('Failed');
+
+    const live = [...container.querySelectorAll('[role="status"], [role="alert"]')];
+    expect(live.map((el) => el.textContent?.trim())).toEqual(['Failed', 'Saved', 'Synced']);
+    for (const region of live) {
+      expect(region.parentElement?.closest('[role="status"], [role="alert"]')).toBeNull();
+      expect(region.querySelector('[role="status"], [role="alert"], [aria-live]')).toBeNull();
+    }
+  });
+
+  it('does not move focus when toasts appear or are dismissed', async () => {
+    const { fixture } = await render(ToastContainerComponent);
+    const outside = document.createElement('button');
+    document.body.appendChild(outside);
+    outside.focus();
+    const service = TestBed.inject(ToastService);
+    const id = service.show({
+      message: 'Archived',
+      duration: 0,
+      actions: [{ label: 'Undo', run: () => {} }],
+    });
+    fixture.detectChanges();
+    await screen.findByText('Archived');
+    expect(document.activeElement).toBe(outside);
+    service.dismiss(id);
+    fixture.detectChanges();
+    expect(screen.queryByText('Archived')).toBeNull();
+    expect(document.activeElement).toBe(outside);
+    outside.remove();
+  });
+
+  it('removes the live region with the toast (dismissAll, e.g. on route change)', async () => {
+    const { fixture, container } = await render(ToastContainerComponent);
+    const service = TestBed.inject(ToastService);
+    service.info('One');
+    service.error('Two');
+    fixture.detectChanges();
+    await screen.findByText('Two');
+    service.dismissAll();
+    fixture.detectChanges();
+    expect(container.querySelectorAll('[role="status"], [role="alert"]')).toHaveLength(0);
+    expect(container.querySelectorAll('.qz-toast-container')).toHaveLength(6);
+  });
 });

@@ -36,7 +36,7 @@ describe('ToastComponent', () => {
       },
     });
 
-    expect(screen.getByText('Test Message')).toBeInTheDocument();
+    expect(await screen.findByText('Test Message')).toBeInTheDocument();
   });
 
   it('should have success class', async () => {
@@ -100,9 +100,19 @@ describe('ToastComponent', () => {
       'aria-hidden',
       'true',
     );
+    await screen.findByText('Test Message');
+    const region = screen.getByRole('status');
+    const mutations: MutationRecord[] = [];
+    const observer = new MutationObserver((records) => mutations.push(...records));
+    observer.observe(region, { childList: true, subtree: true, characterData: true });
     fixture.componentRef.setInput('progress', 20);
+    // The polling timer replaces the toast object (remainingTime, isPaused) without new text.
+    fixture.componentRef.setInput('toast', { ...mockToast, remainingTime: 1200, isPaused: true });
     fixture.detectChanges();
-    expect(screen.getByRole('status')).toHaveTextContent('Test Message');
+    await fixture.whenStable();
+    expect(region).toHaveTextContent('Test Message');
+    expect(mutations).toEqual([]);
+    observer.disconnect();
   });
 
   it('exposes an accessibly named close button only when closable', async () => {
@@ -124,7 +134,7 @@ describe('ToastComponent', () => {
     });
     expect(fixture.componentInstance.componentInputs().context.dismiss).toBe(dismiss);
     expect(fixture.componentInstance.templateContext().dismiss).toBe(dismiss);
-    screen.getByRole('button', { name: 'Custom close' }).click();
+    (await screen.findByRole('button', { name: 'Custom close' })).click();
     expect(dismiss).toHaveBeenCalledOnce();
   });
 
@@ -143,5 +153,51 @@ describe('ToastComponent', () => {
     );
     expect(pauseSpy).toHaveBeenCalledOnce();
     expect(resumeSpy).toHaveBeenCalledOnce();
+  });
+
+  it('attaches the live region empty and fills it on a later frame', async () => {
+    const { fixture } = await render(ToastComponent, {
+      inputs: { toast: mockToast, progress: 100 },
+    });
+    const region = fixture.nativeElement.querySelector('.qz-toast__body') as HTMLElement;
+    expect(region).toHaveAttribute('role', 'status');
+    expect(region).toHaveAttribute('aria-atomic', 'true');
+    expect(region.textContent?.trim()).toBe('');
+    expect(fixture.nativeElement.querySelector('.qz-toast')).not.toHaveAttribute(
+      'data-qz-announced',
+    );
+    await screen.findByText('Test Message');
+    expect(region).toHaveTextContent('Test Message');
+    expect(fixture.nativeElement.querySelector('.qz-toast')).toHaveAttribute('data-qz-announced');
+  });
+
+  it('keeps actions and the close button out of the announced text', async () => {
+    await render(ToastComponent, {
+      inputs: {
+        toast: {
+          ...mockToast,
+          title: 'Archived',
+          message: '3 files',
+          actions: [{ label: 'Undo', run: () => {} }],
+        },
+        progress: 100,
+      },
+    });
+    const region = await screen.findByRole('status');
+    await screen.findByText('3 files');
+    expect(region).toHaveTextContent('Archived');
+    expect(region).toHaveTextContent('3 files');
+    expect(region).not.toHaveTextContent('Undo');
+    const undo = screen.getByRole('button', { name: 'Undo' });
+    const close = screen.getByRole('button', { name: 'Close notification' });
+    expect(region.contains(undo)).toBe(false);
+    expect(region.contains(close)).toBe(false);
+  });
+
+  it('uses a consumer-provided close label (localization)', async () => {
+    await render(ToastComponent, {
+      inputs: { toast: { ...mockToast, closeLabel: 'Cerrar notificación' }, progress: 100 },
+    });
+    expect(screen.getByRole('button', { name: 'Cerrar notificación' })).toBeInTheDocument();
   });
 });

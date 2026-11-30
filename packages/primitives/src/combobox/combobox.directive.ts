@@ -2,9 +2,11 @@ import { DOCUMENT } from '@angular/common';
 import {
   Directive,
   ElementRef,
+  Injector,
   OnDestroy,
   TemplateRef,
   ViewContainerRef,
+  afterNextRender,
   booleanAttribute,
   computed,
   contentChild,
@@ -55,6 +57,7 @@ export class ComboboxDirective<T> implements OnDestroy {
   private readonly viewContainerRef = inject(ViewContainerRef);
   private readonly overlayService = inject(OverlayService);
   private readonly document = inject(DOCUMENT);
+  private readonly injector = inject(Injector);
   private readonly collection = new CollectionStore<ComboboxOptionDirective<T> & CollectionItem>(
     { focusStrategy: 'aria-activedescendant', orientation: 'vertical' },
     this.document,
@@ -175,6 +178,12 @@ export class ComboboxDirective<T> implements OnDestroy {
     if (this.options()) return this.filteredOptions().length === 0;
     return this.collection.items().length === 0;
   });
+  /**
+   * Number of `qzComboboxOption`s currently rendered in the open popup (0 while closed). Unlike
+   * `filteredOptions().length` it also counts template-driven options and reflects any slicing
+   * the consumer applies, so it matches what the user can navigate.
+   */
+  readonly optionCount = computed(() => this.collection.items().length);
   readonly isComposing = this.composing.asReadonly();
   /** `loading` while the consumer fetches, `empty` with no options to show, otherwise `results`. */
   readonly status = computed<'loading' | 'empty' | 'results'>(() =>
@@ -273,13 +282,17 @@ export class ComboboxDirective<T> implements OnDestroy {
     this.clearSelectedValueIfInputDiverged(value);
     if (this.resolvedOpenOnTyping()) this.openPopup('input', { activate: 'first' });
     // Re-activate the first option once the filtered list has rendered, unless the user already
-    // moved the active option (arrow key / pointer) while this frame was pending: a lagging frame
-    // must not undo navigation that happened after the keystroke.
+    // moved the active option (arrow key / pointer) meanwhile: a lagging callback must not undo
+    // navigation that happened after the keystroke. `afterNextRender` (not an animation frame)
+    // guarantees the re-filtered options are in the DOM, so "first" is the first one shown.
     const epoch = ++this.#activationEpoch;
-    this.queueFrame(() => {
-      if (epoch === this.#activationEpoch) this.collection.first();
-      this.overlayRef?.updatePosition();
-    });
+    afterNextRender(
+      () => {
+        if (epoch === this.#activationEpoch) this.collection.first();
+        this.overlayRef?.updatePosition();
+      },
+      { injector: this.injector },
+    );
   }
 
   handleFocus(): void {

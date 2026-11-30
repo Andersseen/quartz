@@ -3,7 +3,7 @@
 title: SliderOrientation
 description: Type alias reference for SliderOrientation.
 group: "API: Primitives"
-order: 1292
+order: 1293
 generated: doq-api
 category: type
 ---

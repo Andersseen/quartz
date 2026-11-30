@@ -3,7 +3,7 @@
 title: SidebarSide
 description: Type alias reference for SidebarSide.
 group: "API: Primitives"
-order: 1290
+order: 1291
 generated: doq-api
 category: type
 ---

@@ -3,7 +3,7 @@
 title: AccordionType
 description: Type alias reference for AccordionType.
 group: "API: Primitives"
-order: 1264
+order: 1265
 generated: doq-api
 category: type
 ---

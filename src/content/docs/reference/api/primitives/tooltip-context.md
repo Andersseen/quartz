@@ -3,7 +3,7 @@
 title: TooltipContext
 description: "Template context of a TemplateRef tooltip (let-arrow=\"arrow\" let-placement=\"placement\")."
 group: "API: Primitives"
-order: 1259
+order: 1260
 generated: doq-api
 category: interface
 ---

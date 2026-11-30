@@ -3,7 +3,7 @@
 title: ToggleItemDirective
 description: "Directive reference for ToggleItemDirective with the selector button[qzToggleItem]."
 group: "API: Primitives"
-order: 1210
+order: 1211
 generated: doq-api
 category: directive
 ---

@@ -3,7 +3,7 @@
 title: ToggleGroupOrientation
 description: Type alias reference for ToggleGroupOrientation.
 group: "API: Primitives"
-order: 1300
+order: 1301
 generated: doq-api
 category: type
 ---

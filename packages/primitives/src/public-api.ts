@@ -91,6 +91,7 @@ export {
   ComboboxGroupLabelDirective,
   ComboboxSeparatorDirective,
   ComboboxTriggerDirective,
+  ComboboxStatusDirective,
   DEFAULT_COMBOBOX_CONFIG,
 } from './combobox';
 export type {

@@ -220,6 +220,43 @@ test.describe('Combobox', () => {
     await expect.poll(async () => (await value(page))['remote']).toBe('fast-1');
   });
 
+  test('result-count status: settled once per state, loading only when it lasts, focus kept', async ({
+    page,
+  }) => {
+    const remote = page.locator('#remote');
+    const status = page.locator('#remote-status');
+    await expect(status).toHaveAttribute('role', 'status');
+    await expect(status).toHaveAttribute('aria-atomic', 'true');
+    await status.evaluate((region) => {
+      const texts: string[] = [];
+      (window as unknown as { __remoteStatus: string[] }).__remoteStatus = texts;
+      new MutationObserver(() => {
+        const text = region.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+        if (text !== (texts.at(-1) ?? '')) texts.push(text);
+      }).observe(region, { childList: true, subtree: true, characterData: true });
+    });
+    await remote.click();
+    await remote.pressSequentially('fast', { delay: 15 }); // ~50 ms responses: never "Searching"
+    await expect(status).toHaveText('2 results');
+    await remote.press('ArrowDown');
+    await expect(remote).toHaveAttribute('aria-activedescendant', /.+/);
+    await remote.fill('slow'); // ~600 ms response: loading is announced, then the results
+    await expect(status).toHaveText('Searching');
+    await expect(status).toHaveText('2 results');
+    await expect(remote).toBeFocused();
+    // The status updates never leave a dangling active descendant.
+    const active = await remote.getAttribute('aria-activedescendant');
+    if (active) expect(await page.locator(`[id="${active}"]`).count()).toBe(1);
+    expect(
+      await page.evaluate(() => (window as unknown as { __remoteStatus: string[] }).__remoteStatus),
+    ).toEqual(['2 results', 'Searching', '2 results']);
+    await expect(page.getByRole('listbox', { name: 'Remote results' })).not.toHaveAttribute(
+      'aria-live',
+    );
+    await remote.press('Escape');
+    await expect(status).toHaveText('');
+  });
+
   test('IME composition is neither filtered nor committed until it ends', async ({ page }) => {
     const remote = page.locator('#remote');
     await remote.click();
@@ -280,6 +317,9 @@ test.describe('Combobox', () => {
     await expect(option(page, 'English')).toHaveAttribute('aria-selected', 'true');
     await option(page, 'Spanish').click();
     await expect.poll(async () => (await value(page))['langs']).toEqual(['English']);
+    // The reset query restores the full list; its count is announced once, focus stays put.
+    await expect(page.locator('#langs-status')).toHaveText('3 languages');
+    await expect(langs).toBeFocused();
   });
 });
 

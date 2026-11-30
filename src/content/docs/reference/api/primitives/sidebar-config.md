@@ -3,7 +3,7 @@
 title: SidebarConfig
 description: Interface reference for SidebarConfig.
 group: "API: Primitives"
-order: 1246
+order: 1247
 generated: doq-api
 category: interface
 ---
