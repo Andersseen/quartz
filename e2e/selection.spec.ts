@@ -239,12 +239,14 @@ test.describe('Combobox', () => {
     await remote.pressSequentially('fast', { delay: 15 }); // ~50 ms responses: never "Searching"
     await expect(status).toHaveText('2 results');
     await remote.press('ArrowDown');
-    const active = await remote.getAttribute('aria-activedescendant');
+    await expect(remote).toHaveAttribute('aria-activedescendant', /.+/);
     await remote.fill('slow'); // ~600 ms response: loading is announced, then the results
     await expect(status).toHaveText('Searching');
     await expect(status).toHaveText('2 results');
     await expect(remote).toBeFocused();
-    expect(active).toBeTruthy();
+    // The status updates never leave a dangling active descendant.
+    const active = await remote.getAttribute('aria-activedescendant');
+    if (active) expect(await page.locator(`[id="${active}"]`).count()).toBe(1);
     expect(
       await page.evaluate(() => (window as unknown as { __remoteStatus: string[] }).__remoteStatus),
     ).toEqual(['2 results', 'Searching', '2 results']);

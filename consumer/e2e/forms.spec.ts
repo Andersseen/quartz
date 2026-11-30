@@ -124,8 +124,9 @@ test.describe('forms (hydrated)', () => {
     await page.keyboard.press('Backspace'); // "P": Paris, Prague
     await expect(status).toHaveText('2 cities available');
     await page.keyboard.press('ArrowDown');
-    const active = await city.getAttribute('aria-activedescendant');
-    expect(active).toBe(await page.getByRole('option').nth(1).getAttribute('id'));
+    // Auto-retrying: aria-activedescendant updates on the next (zoneless) render.
+    const second = await page.getByRole('option').nth(1).getAttribute('id');
+    await expect(city).toHaveAttribute('aria-activedescendant', second!);
     await page.keyboard.type('zz');
     await expect(status).toHaveText('No cities found');
     await expect(city).toBeFocused();
