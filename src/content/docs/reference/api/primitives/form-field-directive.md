@@ -44,7 +44,7 @@ Accessible relationships for one field. Supply a stable, unique id per field for
 | `readonly isPending` | `Signal<boolean>` |  |
 | `readonly showInvalid` | `Signal<boolean>` | What the control exposes as `aria-invalid`. With Angular Forms state it is `invalid` only once the user has touched or edited the control (ARIA: do not flag a required field the user has not attempted yet); with the manual `invalid` input it is exactly that input. Use it to show error text with the same timing. |
 | `readonly labelIds` | `Signal<any[]>` |  |
-| `readonly descriptionIds` | `Signal<any[]>` | Descriptions, then errors — errors only while the field is invalid (no stale references). |
+| `readonly descriptionIds` | `Signal<any[]>` | Descriptions, then errors, in DOM order. A rendered error is always referenced (its visibility is consumer-owned), so render errors conditionally rather than hiding them with CSS. |
 | `readonly labelledBy` | `Signal<string \| null>` |  |
 | `readonly describedBy` | `Signal<string \| null>` |  |
 

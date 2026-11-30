@@ -57,7 +57,7 @@ The root and control expose `data-invalid` (raw validity, for styling) and `data
 
 FormField owns **relationships**, not announcements. What Quartz guarantees:
 
-- Errors are referenced by `aria-describedby` only while the field is invalid, after its descriptions, in DOM order. An error you keep in the DOM (hidden with CSS on `[data-invalid]`) is therefore not read as a description of a valid field, and removing or adding parts never leaves a dangling id.
+- Every **rendered** error is referenced by `aria-describedby`, after the descriptions, in DOM order, whatever validity the field reports — when to show an error is your decision, and a visible error must stay associated. Render errors conditionally (`@if`); an error hidden with CSS is still read as a description. Adding or removing parts never leaves a dangling id.
 - Labels, descriptions and errors belong to their **nearest** `qzFormField`, so a field nested inside another (a group with its own fields) keeps its own relationships.
 - Pending async validation changes neither `aria-invalid` nor `aria-describedby`; the settled result changes each attribute once.
 - `qzFormFieldError` adds **no** `role="alert"` or `aria-live`. Changing `aria-invalid` or `aria-describedby` is read when the user next focuses the control; it is not announced by itself.

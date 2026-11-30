@@ -81,10 +81,13 @@ export class FormFieldDirective {
   );
 
   readonly labelIds = computed(() => ownedBy(this, this.labels()).map((part) => part.resolvedId()));
-  /** Descriptions, then errors — errors only while the field is invalid (no stale references). */
+  /**
+   * Descriptions, then errors, in DOM order. A rendered error is always referenced (its visibility
+   * is consumer-owned), so render errors conditionally rather than hiding them with CSS.
+   */
   readonly descriptionIds = computed(() => [
     ...ownedBy(this, this.descriptions()).map((part) => part.resolvedId()),
-    ...(this.isInvalid() ? ownedBy(this, this.errors()).map((part) => part.resolvedId()) : []),
+    ...ownedBy(this, this.errors()).map((part) => part.resolvedId()),
   ]);
   readonly labelledBy = computed(() => this.labelIds().join(' ') || null);
   readonly describedBy = computed(() => this.descriptionIds().join(' ') || null);

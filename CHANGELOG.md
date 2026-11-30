@@ -31,8 +31,7 @@ Engineering milestone 0.25 — assistive technology & accessibility contracts (n
 
 ### Fixed
 
-- FormField: errors are referenced by `aria-describedby` only while the field is invalid (an always-rendered, CSS-hidden error is no longer read on a
-  valid field); labels, descriptions and errors belong to their nearest field, so nested fields no longer collect each other's parts.
+- FormField: labels, descriptions and errors belong to their nearest field, so nested fields no longer collect each other's parts.
 - CLI: `quartz add combobox | listbox | select` now copies every file their `index.ts` re-exports (group directives, `combobox-request.ts`).
 
 ## [0.16.1] — pending guarded publication

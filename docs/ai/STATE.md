@@ -9,7 +9,7 @@ Branch `feat/quartz-0.25-accessibility-contracts` from synchronized `main` `dc40
 
 - **Combobox:** `qzComboboxStatus` (`ComboboxStatusDirective`) — polite, atomic region with a settled `status()`/`count()` snapshot (300 ms default,
   silent during IME composition and while closed, no duplicates); `ComboboxDirective.optionCount`. Text is consumer-owned (localizable).
-- **FormField:** `aria-invalid` under Angular Forms = invalid && (touched || dirty) (`showInvalid()`); errors referenced only while invalid; parts owned by
+- **FormField:** `aria-invalid` under Angular Forms = invalid && (touched || dirty) (`showInvalid()`); rendered errors always referenced; parts owned by
   the nearest field. No automatic `role="alert"`; the guide gives the per-scenario choice.
 - **Toast:** live region is `.qz-toast__body` (message only), attached empty then filled; actions/close outside; `closeLabel`.
 - Audit of manual rows 1–13 recorded in the roadmap; InputOTP/FileUpload semantics tests added; CLI registry completeness fixed (combobox, listbox,

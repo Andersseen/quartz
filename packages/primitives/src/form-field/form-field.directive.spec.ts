@@ -79,24 +79,20 @@ describe('FormField', () => {
     expect(document.querySelectorAll('#phone-field-label')).toHaveLength(1);
   });
 
-  it('references an always-rendered error only while the field is invalid', async () => {
+  it('references every rendered error, even when the field is not marked invalid', async () => {
     const { fixture } = await render(PersistentErrorHost);
     const control = screen.getByRole('textbox', { name: 'Code' });
-    // The error stays in the DOM (hidden by consumer CSS via data-invalid). A described-by
-    // reference to it would make assistive technology read the error on a valid field.
-    expect(control).toHaveAttribute('aria-describedby', 'code-hint code-format');
+    // Error visibility is consumer-owned: a rendered (visible) error must stay associated with its
+    // control, whatever validity the field reports.
+    expect(control).toHaveAttribute('aria-describedby', 'code-hint code-format code-error');
     expect(control).not.toHaveAttribute('aria-invalid');
+    expect(document.getElementById('code-error')).not.toHaveAttribute('data-invalid');
 
     fixture.componentInstance.invalid.set(true);
     await fixture.whenStable();
     expect(control).toHaveAttribute('aria-describedby', 'code-hint code-format code-error');
     expect(control).toHaveAttribute('aria-invalid', 'true');
     expect(document.getElementById('code-error')).toHaveAttribute('data-invalid');
-
-    fixture.componentInstance.invalid.set(false);
-    await fixture.whenStable();
-    expect(control).toHaveAttribute('aria-describedby', 'code-hint code-format');
-    expect(control).not.toHaveAttribute('aria-invalid');
   });
 
   it("keeps nested fields from collecting each other's labels, descriptions and errors", async () => {

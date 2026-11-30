@@ -13,7 +13,7 @@ category: directive
 Use a native label for native controls; use this on a span for button-like controls.
 
 - **Kind:** Directive
-- **Source:** [packages/primitives/src/form-field/form-field.directive.ts:120](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/form-field/form-field.directive.ts#L120)
+- **Source:** [packages/primitives/src/form-field/form-field.directive.ts:123](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/form-field/form-field.directive.ts#L123)
 
 ## Selector
 
