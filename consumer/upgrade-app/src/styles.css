@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  padding: 1rem;
+}
+section {
+  margin: 0 0 1rem;
+  padding: 0.5rem;
+  border: 1px solid #767676;
+}
+h1,
+h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+}
+.panel {
+  background: #fff;
+  border: 1px solid #767676;
+  padding: 0.5rem;
+}
+.vs {
+  height: 120px;
+  overflow: auto;
+  position: relative;
+  border: 1px solid #595959;
+}
+.vs-content {
+  position: relative;
+}
+.vs-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 30px;
+}
+.nb-menu[hidden] {
+  display: none;
+}
+/*
+ * Consumer-owned styling hook written against 0.16.0: before 0.17 the toast ROOT carried role="status".
+ * Migration step "toast-css-hook" rewrites it to the stable data-qz-type hook.
+ */
+.qz-toast[role='status'] {
+  border-left: 6px solid rgb(0, 128, 0);
+}

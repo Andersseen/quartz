@@ -375,7 +375,9 @@ try {
       (async function poll() {
         if (serverExit) {
           clearTimeout(t);
-          rej(new Error(`consumer server exited before it was ready (${JSON.stringify(serverExit)})`));
+          rej(
+            new Error(`consumer server exited before it was ready (${JSON.stringify(serverExit)})`),
+          );
           return;
         }
         try {

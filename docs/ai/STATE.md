@@ -1,5 +1,20 @@
 # STATE — Current Project Status
 
+# 0.28 Release consolidation & final API contracts — engineering milestone, NOT an npm release (2026-12-02)
+
+Branch `feat/quartz-0.28-release-consolidation`. **Prepares npm `0.17.0`** (lockstep, Primitives peers Core `^0.17.0`); **nothing is published, tagged or released.** Latest published stays `0.16.0`; `0.17.0` is a candidate; the unpublished `0.16.1` candidate is superseded;
+the API is a freeze candidate, **not frozen**. Record: [spec](specs/0.28-release-consolidation.md), [roadmap](../roadmap/0.28-release-consolidation.md), [acceptance](../releases/0.28-acceptance.md), [0.17.0 acceptance](../releases/0.17.0-acceptance.md),
+[compatibility report](../releases/0.17.0-compatibility-report.md), [migration guide](../../src/content/docs/migration/upgrading-to-0-17.md).
+
+- **Against the real npm 0.16.0 tarballs:** 0 BREAKING, 11 ADDITIVE, every observable behaviour change classified (baseline stored in `docs/api/baselines/0.16.0`).
+- **Contracts closed:** Navbar trigger no longer claims `aria-haspopup`; Tree selection is an explicit, tested contract; accidental public API is documented, nothing removed ([`accidental-public-api.md`](../api/accidental-public-api.md)).
+- **Manual gates are executable:** per-pairing review files (scenarios 1–13 and 15–20) validated by `manual-review.mjs --validate`, bound to the candidate by preflight; evidence content is **attested by the tester**, never proven. **Still PENDING: no human ran a screen reader or genuine Autofill.**
+- **Upgrade proof:** `pnpm verify:consumer:upgrade` (published 0.16.0 → candidate tarballs, Angular 21.2 and the 21.2-min cell on Node 20.19.0); Angular 22 verified as a clean install. It found two 0.16.0 defects now documented as fixed (nested Tree keyboard, SSR ids).
+- **CLI consumer incident (0.27):** the failure mechanism was reproduced and the harness is now identity-verified; **the root cause of the original 0.27 occurrence is not proven.**
+- **Still open (maintainer/human):** approve `0.17.0` (supersedes `0.16.1`), execute or waive the manual gates, API freeze decision, `npm-release` environment, first guarded publication, then the post-publication website/README updates listed in `0.17.0-acceptance.md`.
+
+---
+
 # 0.27 Public surface hardening & V1 contract closure — engineering milestone, NOT an npm release (2026-12-02)
 
 Branch `feat/quartz-0.27-public-surface-hardening` from synchronized `main` `63d8da676c0b29c73aed7515278ca63be35276b9` (PR #64 merge; post-merge workflow `46471491247` green, Pages deployed, nothing published).

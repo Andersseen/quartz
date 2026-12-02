@@ -1,0 +1,25 @@
+{
+  "$comment": "The ONLY edits the upgrade scenario applies between published 0.16.0 and the 0.17.0 candidate. Each step must map to a section of src/content/docs/migration/upgrading-to-0-17.md (guideAnchor) and must be proven necessary: the scenario runs the migration-sensitive tests BEFORE applying it and expects exactly them to fail. Nothing else may be changed, and installed Quartz files are never patched.",
+  "from": "0.16.0",
+  "to": "0.17.0",
+  "steps": [
+    {
+      "id": "toast-css-hook",
+      "guideAnchor": "toast-dom-and-css-hooks",
+      "file": "src/styles.css",
+      "from": ".qz-toast[role='status'] {",
+      "to": ".qz-toast[data-qz-type='success'] {",
+      "why": "The live region (role) moved from the toast root to .qz-toast__body; data-qz-type is the stable hook on the root in both versions."
+    },
+    {
+      "id": "tree-template-select",
+      "guideAnchor": "tree-custom-templates",
+      "file": "src/app/pages/upgrade.page.ts",
+      "from": "(click)=\"treeAction(node.id)\"",
+      "to": "(click)=\"treeAction(node.id); select()\"",
+      "why": "A control inside a custom node template keeps its own click; it no longer selects the row as a side effect. Call select() from the template context to select explicitly."
+    }
+  ],
+  "baselineAngularMajors": [21],
+  "$comment2": "Published 0.16.0 peers @angular/*@^21, so an upgrade FROM 0.16.0 can only be exercised on Angular 21 fixtures. Angular 22 is covered by a clean 0.17.0 install (verify:consumer:runtime --fixture angular-22)."
+}

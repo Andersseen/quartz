@@ -1,5 +1,10 @@
 # Roadmap hacia Quartz Headless 1.0
 
+> **Current status · 2026-12-02 (0.28).** In progress: **0.28 — release consolidation** ([roadmap](docs/roadmap/0.28-release-consolidation.md)), an engineering milestone that **prepares** npm `0.17.0` and publishes nothing. Against the real
+> npm `0.16.0` tarballs the surface has 0 BREAKING and 11 ADDITIVE changes ([report](docs/releases/0.17.0-compatibility-report.md)); the upgrade from `0.16.0` is executed by `pnpm verify:consumer:upgrade` and described in the
+> [migration guide](src/content/docs/migration/upgrading-to-0-17.md). Latest published: `0.16.0`. Candidate: `0.17.0` (supersedes the unpublished `0.16.1`). The API is a freeze candidate, **not frozen**; manual screen-reader and Autofill gates remain
+> **pending** a human. The previous status follows.
+>
 > **Current status · 2026-12-02 (0.27).** 0.26 is **integrated**: PR #64 merged as `main` `63d8da6`, post-merge workflow `46471491247` green and Cloudflare Pages
 > deployed; nothing published. In progress: **0.27 — public surface hardening** ([roadmap](docs/roadmap/0.27-public-surface-hardening.md)): the five non-Volt families
 > (Drag & Drop, Virtual Scroll, Tree, Navbar, Stepper) were audited, 19 defects fixed with regressions, verified through the installed packages in three engines and given a

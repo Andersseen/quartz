@@ -58,8 +58,10 @@ async function answersWithNonce(url, nonce) {
 
 /**
  * @param {object} options
- * @param {string} options.root directory to serve
+ * @param {string} options.root directory that is BOTH served at `/` and receives the nonce file
  * @param {string} [options.entry] server script, `node <entry> <root> <port>` (default: preview-static.mjs)
+ * @param {(port:number) => {command:string, args:string[], cwd?:string, env?:object}} [options.launch]
+ *   full control of the server process (for example the consumer's SSR server); it must serve `root` at `/`
  * @param {number} [options.attempts] ports to try before giving up
  * @param {number} [options.deadlineMs] per-attempt time for the server to answer with the nonce
  * @param {() => Promise<number>} [options.pickPort] test seam
@@ -69,6 +71,7 @@ async function answersWithNonce(url, nonce) {
 export async function startVerifiedServer({
   root,
   entry = DEFAULT_ENTRY,
+  launch,
   attempts = 5,
   deadlineMs = 15_000,
   pickPort = freePort,
@@ -81,9 +84,11 @@ export async function startVerifiedServer({
   for (let attempt = 1; attempt <= attempts; attempt++) {
     const port = await pickPort();
     const output = [];
-    const child = spawn(process.execPath, [entry, root, String(port)], {
+    const spec = launch?.(port) ?? { command: process.execPath, args: [entry, root, String(port)] };
+    const child = spawn(spec.command, spec.args, {
+      cwd: spec.cwd,
       stdio: ['ignore', 'pipe', 'pipe'],
-      env,
+      env: spec.env ?? env,
     });
     const keep = (chunk) => output.push(String(chunk));
     child.stdout.on('data', keep);

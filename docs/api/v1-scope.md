@@ -77,6 +77,14 @@ needs a pre-1.0 breaking minor with migration guidance. Public API touched by 0.
 (`DraggableDirective.onPress`, `TreeService.tabbableId`, `StepperDirective.hasPanelFor`), 0 BREAKING — see the [spec](../ai/specs/0.27-public-surface-hardening.md) §3. The incidental public member
 `AccordionItemDirective.blurredThisTask` is analysed in the roadmap §4; it is unchanged.
 
+**Update after milestone 0.28 (2026-12-02) — recommendations only, the maintainer decides.**
+
+- **Navbar:** the open item above is resolved in code: the trigger no longer sets `aria-haspopup="menu"` (regression-tested; `aria-expanded`/`aria-controls` unchanged). Recommendation: _suitable with a narrow contract_ (link disclosure), with the manual disclosure row still to be executed by a human.
+- **Tree:** selection is now an explicit, tested contract and a real 0.16.0 defect was found and fixed (keyboard on a nested node also reached its ancestor). Still _conditional_ on manual screen-reader evidence; the deselect-on-activate and
+  `aria-selected="false"` decisions remain the maintainer's.
+- **Accidental public API:** [`accidental-public-api.md`](accidental-public-api.md) records, per member, why it is public and a pre-freeze recommendation (remove `blurredThisTask`, which never shipped in a published release; deprecate then remove `TreeNodeComponent.isFirst`; retain or hide the others). **Nothing was removed.**
+- **Against published `0.16.0`:** 0 BREAKING, 11 ADDITIVE ([report](../releases/0.17.0-compatibility-report.md)). No family is accepted, excluded or frozen by this file.
+
 ## Migration stance
 
 - No export is removed by this phase.

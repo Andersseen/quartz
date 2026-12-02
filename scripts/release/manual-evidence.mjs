@@ -105,7 +105,9 @@ export function validateReview(review, ctx) {
         `build.versions["${pkg}"] is "${build.versions?.[pkg]}", the candidate is ${ctx.version}`,
       );
   if (build.dirty !== false)
-    p.push('build.dirty must be false: the review was not run from a clean checkout of the source commit');
+    p.push(
+      'build.dirty must be false: the review was not run from a clean checkout of the source commit',
+    );
   for (const key of ['core', 'primitives'])
     if (!SHA256.test(build.tarballs?.[key]?.sha256 ?? ''))
       p.push(`build.tarballs.${key}.sha256 must be a sha256`);
