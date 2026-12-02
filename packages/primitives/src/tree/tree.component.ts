@@ -70,6 +70,7 @@ export interface TreeNodeContext {
   host: {
     role: 'tree',
     '[class.qz-tree-host]': 'true',
+    '[attr.aria-multiselectable]': 'treeService.config().multiSelect ? "true" : null',
   },
 })
 export class TreeComponent {

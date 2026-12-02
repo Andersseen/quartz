@@ -1,4 +1,4 @@
-import { Injectable, signal, computed, untracked } from '@angular/core';
+import { DestroyRef, Injectable, inject, signal, computed, untracked } from '@angular/core';
 import {
   TreeNode,
   TreeConfig,
@@ -21,6 +21,11 @@ const TYPEAHEAD_RESET_MS = 500;
 
 @Injectable()
 export class TreeService {
+  constructor() {
+    // A load still unresolved when the tree is destroyed must not write into a dead service.
+    inject(DestroyRef).onDestroy(() => this.#generation++);
+  }
+
   #nodes = signal<TreeNode[]>([]);
   #expandedIds = signal<Set<string>>(new Set());
   #selectedIds = signal<Set<string>>(new Set());
@@ -44,6 +49,19 @@ export class TreeService {
   readonly config = computed(() => this.#config());
   /** Per-node lazy-load state. Nodes never lazily loaded are absent from the map. */
   readonly loadStates = computed(() => this.#loadStates());
+
+  /**
+   * The one treeitem that is in the tab order: the active node while it is still visible and
+   * enabled, otherwise the first visible enabled node, otherwise `null`. Deriving it (instead
+   * of trusting `activeId`) keeps the tree reachable with Tab after the active node was
+   * removed, hidden by a collapsing ancestor or disabled.
+   */
+  readonly tabbableId = computed<string | null>(() => {
+    const focusable = this.visibleNodes().filter((f) => !f.node.disabled);
+    const active = this.#activeId();
+    if (active !== null && focusable.some((f) => f.node.id === active)) return active;
+    return focusable[0]?.node.id ?? null;
+  });
 
   /** Visible nodes (respecting expansion) in top-to-bottom traversal order. */
   readonly visibleNodes = computed<FlatTreeNode[]>(() => {
@@ -82,6 +100,7 @@ export class TreeService {
     this.#config.set(merged);
     this.#nodes.set(nodes);
     this.#activeId.set(null);
+    this.#pruneSelection(nodes, merged.multiSelect);
     // Any load still in flight belongs to the previous dataset — ignore its result.
     this.#generation++;
     this.#loadStates.set(new Map());
@@ -116,6 +135,22 @@ export class TreeService {
     }
 
     this.#loadExpandedNodes();
+  }
+
+  /** Selection survives a data change only for ids that still exist (and one id when single-select). */
+  #pruneSelection(nodes: TreeNode[], multiSelect: boolean): void {
+    const present = new Set<string>();
+    const collect = (list: TreeNode[]) => {
+      for (const n of list) {
+        present.add(n.id);
+        if (n.children) collect(n.children);
+      }
+    };
+    collect(nodes);
+    const current = untracked(this.#selectedIds);
+    let kept = [...current].filter((id) => present.has(id));
+    if (!multiSelect) kept = kept.slice(0, 1);
+    if (kept.length !== current.size) this.#selectedIds.set(new Set(kept));
   }
 
   /**
@@ -159,12 +194,24 @@ export class TreeService {
   }
 
   collapse(id: string): void {
+    // Focus that lived inside the collapsing subtree moves to the node being collapsed.
+    const active = untracked(this.#activeId);
+    if (active !== null && active !== id && this.#isDescendant(id, active)) this.#activeId.set(id);
     this.#expandedIds.update((set) => {
       if (!set.has(id)) return set;
       const next = new Set(set);
       next.delete(id);
       return next;
     });
+  }
+
+  #isDescendant(ancestorId: string, id: string): boolean {
+    const ancestor = untracked(() => this.findNode(ancestorId));
+    return !!ancestor?.children?.length && this.#contains(ancestor.children, id);
+  }
+
+  #contains(list: TreeNode[], id: string): boolean {
+    return list.some((n) => n.id === id || (!!n.children && this.#contains(n.children, id)));
   }
 
   /**

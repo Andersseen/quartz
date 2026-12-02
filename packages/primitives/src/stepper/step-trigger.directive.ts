@@ -21,7 +21,7 @@ import { StepperDirective } from './stepper.directive';
     '[attr.id]': 'id',
     '[attr.tabindex]': 'tabIndex()',
     '[attr.aria-current]': 'active() ? "step" : null',
-    '[attr.aria-controls]': 'panelId()',
+    '[attr.aria-controls]': 'controls()',
     '[attr.aria-disabled]': 'stepDisabled() ? "true" : null',
     '[attr.data-qz-step-trigger]': '""',
     '[attr.data-qz-active]': 'active() ? "" : null',
@@ -51,6 +51,10 @@ export class StepTriggerDirective<T> implements OnInit, OnDestroy {
     this.stepDisabled() ? -1 : this.stepper.activeTabIndex(this.id),
   );
   readonly panelId = computed(() => this.stepper.panelIdFor(this));
+  /** `aria-controls` is only emitted while a panel for this step is actually rendered. */
+  protected readonly controls = computed(() =>
+    this.stepper.hasPanelFor(this) ? this.panelId() : null,
+  );
 
   stepValue(): T {
     const value = this.value();

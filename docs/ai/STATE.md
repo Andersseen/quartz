@@ -1,5 +1,19 @@
 # STATE — Current Project Status
 
+# 0.27 Public surface hardening & V1 contract closure — engineering milestone, NOT an npm release (2026-12-02)
+
+Branch `feat/quartz-0.27-public-surface-hardening` from synchronized `main` `63d8da676c0b29c73aed7515278ca63be35276b9` (PR #64 merge; post-merge workflow `46471491247` green, Pages deployed, nothing published).
+**Versions unchanged:** latest published `0.16.0`; manifests the prepared, unpublished `0.16.1`. API: freeze candidate, not frozen; 0.27 adds 0 BREAKING / 3 ADDITIVE. Record: [spec](specs/0.27-public-surface-hardening.md),
+[roadmap](../roadmap/0.27-public-surface-hardening.md), [acceptance](../releases/0.27-acceptance.md), [v1 scope](../api/v1-scope.md).
+
+- **Five non-Volt families audited** (Virtual Scroll, Drag & Drop, Tree, Navbar, Stepper): 19 reproduced defects fixed, each with a regression that fails on the 0.26 code (roadmap §1). Recommendations in `v1-scope.md`: Virtual Scroll, Drag & Drop (as
+  pointer infrastructure) and Stepper — suitable with a narrow contract; Tree — conditional on manual screen-reader evidence; Navbar — conditional on a freeze-review decision about `aria-haspopup="menu"`. **No family is accepted, excluded or frozen.**
+- **Installed-package evidence:** `consumer/app` route `/surface` + `consumer/e2e/surface.spec.ts` (strict AOT, SSR, hydration, three engines, axe, real pointer-driven native drags). Not a Volt row; absent from `consumer/evidence-map.json`.
+- **0.26 acceptance record:** the original was never committed and is unrecoverable; `docs/releases/0.26-acceptance.md` is a clearly-labelled reconstruction from verifiable facts. **The first hosted five-round stability run has not been executed** (workflow registered, zero runs).
+- **`AccordionItemDirective.blurredThisTask`:** analysed (roadmap §4), unchanged; recommendation recorded.
+- **Still open (maintainer/human):** API freeze decision (incl. the 0.25/0.27 additions and `blurredThisTask`), manual screen-reader rows 1–13 and Autofill row 14 PENDING, decisions on the five families, `npm-release` environment + branch protection,
+  first hosted five-round run on the RC candidate, first guarded publication, two independent external integrations.
+
 # 0.26 RC stability evidence & release confidence — engineering milestone, NOT an npm release (2026-11-30)
 
 Branch `feat/quartz-0.26-rc-stability-evidence` from synchronized `main` `7668388d40c0507311c2d5031ab6e25973248686` (PR #63 merge).

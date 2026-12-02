@@ -17,7 +17,7 @@ alternative. Applications that need keyboard/AT-accessible reordering should pro
 alternative interaction (e.g. move-up/move-down buttons) alongside this.
 
 - **Kind:** Directive
-- **Source:** [packages/core/src/drag-drop/draggable.directive.ts:38](https://github.com/Andersseen/quartz/blob/main/packages/core/src/drag-drop/draggable.directive.ts#L38)
+- **Source:** [packages/core/src/drag-drop/draggable.directive.ts:44](https://github.com/Andersseen/quartz/blob/main/packages/core/src/drag-drop/draggable.directive.ts#L44)
 
 ## Selector
 
@@ -50,6 +50,16 @@ alternative interaction (e.g. move-up/move-down buttons) alongside this.
 | `readonly isDisabled` | `Signal<boolean>` | An explicit input wins; the object config remains a convenient shorthand. |
 
 ## Public methods
+
+### onPress
+
+```ts
+onPress(event: Event): void
+```
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `event` | `Event` |  |  |
 
 ### onDragStart
 

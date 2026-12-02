@@ -13,6 +13,22 @@ import { TreeNode } from './tree.types';
 import { TreeService } from './tree.service';
 import { TreeNodeContext } from './tree.component';
 
+const INTERACTIVE =
+  'button, a[href], input, select, textarea, summary, label, [contenteditable=""], [contenteditable="true"], [role="button"], [role="checkbox"], [role="switch"], [role="menuitem"], [role="link"], [role="textbox"], [role="combobox"]';
+const KEYBOARD_CONTROLS =
+  'button, a[href], input, select, textarea, summary, [contenteditable=""], [contenteditable="true"], [role="button"], [role="checkbox"], [role="switch"], [role="menuitem"], [role="link"], [role="textbox"], [role="combobox"]';
+
+/** An interactive element inside the row (not the row itself, not the Quartz toggle glyph). */
+function isInteractiveControl(target: Element, host: Element): boolean {
+  const control = target.closest(INTERACTIVE);
+  return !!control && control !== host && host.contains(control);
+}
+
+function isKeyboardControl(target: Element, host: Element): boolean {
+  const control = target.closest(KEYBOARD_CONTROLS);
+  return !!control && control !== host && host.contains(control);
+}
+
 /**
  * Quartz owns the accessible row — `role="treeitem"`, roving `tabindex`, every `aria-*`
  * attribute, and click/keydown/focus handling all live on this component's own host, not on
@@ -111,7 +127,10 @@ export class TreeNodeComponent {
   readonly setsize = input<number>(1);
   /** 1-based position among siblings (for `aria-posinset`). */
   readonly posinset = input<number>(1);
-  /** True for the very first node in the tree — seeds the roving tabindex. */
+  /**
+   * @deprecated No longer needed: the tabbable node is derived by `TreeService.tabbableId`
+   * (first enabled visible node until one is active). Kept for source compatibility.
+   */
   readonly isFirst = input<boolean>(false);
 
   readonly isExpanded = computed(() => this.treeService.expandedIds().has(this.node().id));
@@ -136,11 +155,7 @@ export class TreeNodeComponent {
   });
 
   /** Roving tabindex: only the active node (or the first, before any interaction) is tabbable. */
-  readonly tabindex = computed(() => {
-    const active = this.treeService.activeId();
-    if (active === null) return this.isFirst() ? 0 : -1;
-    return active === this.node().id ? 0 : -1;
-  });
+  readonly tabindex = computed(() => (this.treeService.tabbableId() === this.node().id ? 0 : -1));
 
   constructor() {
     // Move DOM focus to whichever node becomes active via keyboard navigation. Targets the
@@ -156,7 +171,21 @@ export class TreeNodeComponent {
     });
   }
 
+  /**
+   * Child nodes render *inside* their parent's host, so click/keydown bubble through every
+   * ancestor treeitem. A node only handles events whose nearest treeitem is itself; and
+   * events from interactive controls inside a custom template belong to that control.
+   */
+  #owns(event: Event, ignoreControls: (target: Element) => boolean): boolean {
+    const target = event.target;
+    if (!(target instanceof Element)) return true;
+    const host = this.hostElement.nativeElement;
+    if (target.closest('[role="treeitem"]') !== host) return false;
+    return target === host || !ignoreControls(target);
+  }
+
   onClick(_event: MouseEvent): void {
+    if (!this.#owns(_event, (t) => isInteractiveControl(t, this.hostElement.nativeElement))) return;
     if (this.node().disabled) return;
     const id = this.node().id;
     this.treeService.setActive(id);
@@ -178,11 +207,19 @@ export class TreeNodeComponent {
   }
 
   onFocus(): void {
+    if (this.node().disabled) return;
     this.treeService.setActive(this.node().id);
   }
 
   onKeydown(event: KeyboardEvent): void {
+    // Typing, arrows and Space inside an input/button of a custom template are not tree commands.
+    if (!this.#owns(event, (t) => isKeyboardControl(t, this.hostElement.nativeElement))) return;
     const id = this.node().id;
+    if (this.node().disabled && ['ArrowRight', 'ArrowLeft'].includes(event.key)) {
+      event.preventDefault();
+      if (event.key === 'ArrowLeft') this.treeService.focusParent(id);
+      return;
+    }
     switch (event.key) {
       case 'ArrowDown':
         event.preventDefault();

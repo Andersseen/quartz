@@ -121,3 +121,21 @@ treeService.toggle('node-id');
 treeService.select('node-id');
 treeService.clearSelection();
 ```
+
+## Contract
+
+**Event ownership.** Child nodes render _inside_ their parent's `treeitem`, so a node only reacts to events whose nearest `treeitem` is itself. Selecting, expanding or navigating a child never selects, toggles or moves its ancestors,
+and one key press produces one movement and one type-ahead character. Interactive controls you put in a custom template (`button`, `a[href]`, `input`, `select`, `textarea`, `[role=button]`, …) keep their own events:
+clicking them does not select or toggle the row, and typing, Space or arrows inside an input are not tree commands. To make a control act on the row, call `select()`/`toggle()` from the template context.
+
+**Focus.** Exactly one visible, enabled treeitem is tabbable (`TreeService.tabbableId`): the active node while it is still visible and enabled, otherwise the first enabled node. When an ancestor collapses around the active node,
+the ancestor becomes active. Disabled nodes are skipped by arrows, Home/End and type-ahead, are never tabbable, do not take the active state on click and ignore ArrowRight/Enter/Space. With no eligible node there is no tab stop.
+
+**State when inputs change.** Replacing `nodes` (or `config`) re-initializes the tree: expansion returns to the `expanded` flags / `expandAll`, the active node and lazy-load states reset, in-flight loads are discarded, and selection is
+kept only for ids that still exist (one id when single-select). Changing `loadChildren` identity resets nothing.
+
+**Lazy loading.** One request per node while pending; collapse/re-expand never repeats a successful load; an empty result leaves a leaf-like node; a failure collapses the node and exposes `retry()`; a response that arrives after the dataset was
+replaced or the tree was destroyed is discarded.
+
+**ARIA.** `role="tree"` (+ `aria-multiselectable` when `multiSelect`), `treeitem` with `aria-level`, `aria-setsize`, `aria-posinset`, `aria-expanded` (only for nodes with children), `aria-selected`, `aria-disabled`, `aria-busy`
+while loading, `role="group"` for children. Name the tree with `aria-label`/`aria-labelledby`. DOM and axe assertions do **not** prove screen-reader speech; manual rows remain pending.

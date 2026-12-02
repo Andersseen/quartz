@@ -12,6 +12,9 @@ import {
 import { DragDropService } from './drag-drop.service';
 import type { DropZoneConfig, QzDropInfo, QzDragOverInfo } from './drag-drop.types';
 
+/** `drop` events already consumed by an inner zone: only the innermost accepting zone handles a drop. */
+const handledDrops = new WeakSet<Event>();
+
 @Directive({
   selector: '[qzDropZone]',
   standalone: true,
@@ -71,7 +74,7 @@ export class DropZoneDirective {
 
   constructor() {
     effect(() => {
-      if (!this.dragDropService.isDragging() && this.dragCounter > 0) {
+      if (!this.dragDropService.isDragging() && this.dragCounter !== 0) {
         this.dragCounter = 0;
         this._isDragOver.set(false);
       }
@@ -119,7 +122,8 @@ export class DropZoneDirective {
   }
 
   onDragLeave(_event: DragEvent): void {
-    if (this.isDisabled()) return;
+    // Leaves of entries that were ignored (rejected type, disabled) must not unbalance the counter.
+    if (this.dragCounter === 0) return;
 
     this.dragCounter--;
 
@@ -133,7 +137,7 @@ export class DropZoneDirective {
     if (this.isDisabled() || !this.canDrop()) return;
 
     event.preventDefault();
-    event.dataTransfer!.dropEffect = 'move';
+    if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
 
     this.qzDragOver.emit({
       data: this.dragDropService.dragData(),
@@ -151,6 +155,13 @@ export class DropZoneDirective {
     }
 
     dragEvent.preventDefault();
+    if (handledDrops.has(dragEvent)) {
+      // An inner zone already handled this drop; only reset this zone's hover state.
+      this.dragCounter = 0;
+      this._isDragOver.set(false);
+      return;
+    }
+    handledDrops.add(dragEvent);
     this.dragCounter = 0;
     this._isDragOver.set(false);
 

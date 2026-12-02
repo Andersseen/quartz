@@ -18,7 +18,7 @@ rendering the items using `visibleItems()` and setting the content height.
 
 - **Kind:** Directive
 - **Export as:** `qzVirtualScroll`
-- **Source:** [packages/core/src/virtual-scroll/virtual-scroll.directive.ts:40](https://github.com/Andersseen/quartz/blob/main/packages/core/src/virtual-scroll/virtual-scroll.directive.ts#L40)
+- **Source:** [packages/core/src/virtual-scroll/virtual-scroll.directive.ts:42](https://github.com/Andersseen/quartz/blob/main/packages/core/src/virtual-scroll/virtual-scroll.directive.ts#L42)
 
 ## Selector
 
@@ -38,9 +38,9 @@ rendering the items using `visibleItems()` and setting the content height.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `readonly contentHeight` | `Signal<number>` | Total scrollable content height. |
-| `readonly startIndex` | `Signal<number>` | First index that should be rendered. |
-| `readonly endIndex` | `Signal<number>` | Last index that should be rendered. |
+| `readonly contentHeight` | `Signal<number>` | Total scrollable content height in pixels (`count * itemSize`). `0` for an empty collection or when `itemSize` is not a finite positive number. |
+| `readonly startIndex` | `Signal<number>` | First index that should be rendered (includes the buffer). Always within `[0, count - 1]` for a non-empty collection; `0` otherwise. |
+| `readonly endIndex` | `Signal<number>` | Last index that should be rendered (includes the buffer). `-1` when there is nothing to render (empty collection or invalid `itemSize`); otherwise within `[0, count - 1]`. |
 | `readonly visibleItems` | `Signal<VirtualScrollRow<T>[]>` | Items currently visible (plus buffer) with their pixel offsets. |
 | `readonly count` | `Signal<number>` | Number of items in the data set. |
 
@@ -52,7 +52,9 @@ rendering the items using `visibleItems()` and setting the content height.
 scrollToIndex(index: number, behavior?: ScrollBehavior): void
 ```
 
-Scroll the viewport so that the item at index is visible.
+Scroll the viewport so that the item at `index` is at the top. The index is clamped into
+`[0, count - 1]` (fractional values are floored); a non-finite index, an empty collection
+or an invalid `itemSize` is a no-op.
 
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
@@ -65,7 +67,8 @@ Scroll the viewport so that the item at index is visible.
 scrollToOffset(offset: number, behavior?: ScrollBehavior): void
 ```
 
-Scroll to a specific pixel offset.
+Scroll to a pixel offset, clamped into `[0, contentHeight - viewportHeight]`. A non-finite
+offset is a no-op.
 
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |

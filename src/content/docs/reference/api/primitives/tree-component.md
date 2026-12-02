@@ -11,7 +11,7 @@ category: component
 ## Overview
 
 - **Kind:** Component
-- **Source:** [packages/primitives/src/tree/tree.component.ts:75](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tree/tree.component.ts#L75)
+- **Source:** [packages/primitives/src/tree/tree.component.ts:76](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tree/tree.component.ts#L76)
 
 ## Selector
 

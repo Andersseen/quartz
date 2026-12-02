@@ -1,8 +1,14 @@
 # Roadmap hacia Quartz Headless 1.0
 
-> **Current status · 2026-11-30 (0.26).** 0.25 is **integrated**: PR #63 merged as `main` `7668388`, post-merge workflow `46395525596` green
+> **Current status · 2026-12-02 (0.27).** 0.26 is **integrated**: PR #64 merged as `main` `63d8da6`, post-merge workflow `46471491247` green and Cloudflare Pages
+> deployed; nothing published. In progress: **0.27 — public surface hardening** ([roadmap](docs/roadmap/0.27-public-surface-hardening.md)): the five non-Volt families
+> (Drag & Drop, Virtual Scroll, Tree, Navbar, Stepper) were audited, 19 defects fixed with regressions, verified through the installed packages in three engines and given a
+> V1 scope _recommendation_ in [`docs/api/v1-scope.md`](docs/api/v1-scope.md) (maintainer decides). 0.26's acceptance record was never committed and is reconstructed from verifiable
+> facts only ([`0.26-acceptance.md`](docs/releases/0.26-acceptance.md)); the first hosted five-round run **has not happened**. The previous status follows.
+>
+> **Status · 2026-11-30 (0.26).** 0.25 is **integrated**: PR #63 merged as `main` `7668388`, post-merge workflow `46395525596` green
 > and Cloudflare Pages deployed; npm and the GitHub Release were skipped (nothing published; latest published `0.16.0`, manifests the unpublished
-> `0.16.1`). In progress: **0.26 — RC stability evidence** ([roadmap](docs/roadmap/0.26-rc-stability-evidence.md)): the five-round, three-engine, zero-retry runner
+> `0.16.1`). 0.26 — RC stability evidence ([roadmap](docs/roadmap/0.26-rc-stability-evidence.md)): the five-round, three-engine, zero-retry runner
 > (`pnpm e2e:stability`), the dispatch-only `release-stability.yml` workflow, the `rc-stability` preflight gate for `-rc.N` / `1.0.0`, and the fix
 > for the Firefox catalogue flake. The RC gate itself is **not** satisfied (no candidate exists). Open gates unchanged: manual screen-reader matrix
 > (rows 1–13 PENDING), genuine Firefox/Safari Autofill, API freeze decision, `npm-release` environment, first guarded publication, two external

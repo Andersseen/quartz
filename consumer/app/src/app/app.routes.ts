@@ -17,6 +17,10 @@ export const routes: Routes = [
   },
   { path: 'parity', loadComponent: () => import('./pages/parity.page').then((m) => m.ParityPage) },
   {
+    path: 'surface',
+    loadComponent: () => import('./pages/surface.page').then((m) => m.SurfacePage),
+  },
+  {
     path: 'navigation',
     loadComponent: () => import('./pages/navigation.page').then((m) => m.NavigationPage),
   },

@@ -35,3 +35,19 @@ order: 119
   </div>
 </nav>
 ```
+
+## Contract
+
+Navbar is headless behaviour for a responsive bar, not a navigation framework. Quartz owns state, ARIA and dismissal; **you own layout and visual hiding**.
+
+- **Menu element.** `qzNavbarMenu` is the _disclosure panel_. While closed Quartz sets `display: none` and `aria-hidden="true"` at every breakpoint, so a closed menu is out of the tab order and the accessibility tree.
+  Put inline desktop links **outside** the menu element and hide the trigger yourself with CSS; do not rely on the menu to render a desktop layout.
+- **Breakpoint.** `data-qz-responsive` is `mobile` or `desktop` from `ViewportService` (SSR renders `mobile`, then the client corrects it after hydration). With `closeMenuOnDesktop` (default) an open menu closes when the
+  viewport crosses the breakpoint; every transition releases scroll lock and restores focus. `menuOpen` is a two-way model, so a parent can open and close it.
+- **Dismissal and focus.** Escape and outside pointer close the menu (the trigger is excluded from "outside"); focus enters the menu on open and returns to the previous element on close, on destroy and when the menu is removed.
+  `trapFocus` keeps Tab inside the menu; `scrollLock` locks body scroll for as long as the menu is open (turning it off while open unlocks).
+- **Scroll state.** The scrolled/stuck/direction hooks follow the page scroller **or any scrolling ancestor of the navbar**; scrolling an unrelated container is ignored. `scrollThreshold` and `directionThreshold` are pixel
+  thresholds; with `reveal="scroll-up"` an open menu keeps the bar visible.
+- **ARIA.** The trigger carries `aria-expanded` and `aria-controls`; `aria-controls` is emitted only while a menu is rendered, so it never points at a missing element. The trigger also sets `aria-haspopup="menu"`;
+  for a menu made of plain links this over-promises a `role=menu` widget — see the V1 scope record (open maintainer decision).
+- **Not provided:** submenus (use Navigation Menu), off-canvas navigation (use Sidebar), modal behaviour (use Dialog).

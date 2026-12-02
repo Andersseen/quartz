@@ -1,6 +1,6 @@
 # Quartz v1 scope decisions
 
-Status: phase 0.6 working decision record, revised in 0.9 for the Volt UI parity requirement. These decisions translate the roadmap proposal into an
+Status: phase 0.6 working decision record, revised in 0.9 for the Volt UI parity requirement and in 0.27 for the five non-Volt conditional families. These decisions translate the roadmap proposal into an
 initial v1 catalogue. A future removal still needs its own compatibility change and migration note;
 this file does not remove exports.
 
@@ -45,30 +45,37 @@ areas that already exist in Quartz were conditional before 0.9 and are now manda
 | ---------- | ------------------------ | ------------------------ | ------------------ | -------------------------------------------------------------------------------------- |
 | Primitives | Combobox                 | `combobox`               | 0.10 (done)        | closed in 0.10.0: multiple, IME, stale async guard, Forms, E2E                         |
 | Primitives | Select (multiple/groups) | `select`                 | 0.10 (done)        | closed in 0.10.0: multiple, groups/labels/separators, placeholder                      |
-| Primitives | Slider                   | `slider`, `range-slider` | 0.11               | browser pointer capture, decimal step, Forms, RangeSlider                              |
-| Primitives | Toggle / ToggleGroup     | `toggle`, `toggle-group` | 0.11               | Forms, deselection semantics, RTL                                                      |
+| Primitives | Slider                   | `slider`, `range-slider` | 0.11 (done)        | browser pointer capture, decimal step, Forms, RangeSlider                              |
+| Primitives | Toggle / ToggleGroup     | `toggle`, `toggle-group` | 0.11 (done)        | Forms, deselection semantics, RTL                                                      |
 | Primitives | Sidebar                  | `sidebar`                | 0.13 → 0.17 (done) | closed in 0.17: responsive, focus, scroll lock, collapsed rail, mobile-first hydration |
-| Primitives | NavigationMenu           | `navigation-menu`        | 0.13               | pointer, keyboard, overlay composition and accessible flyout proof                     |
-| Primitives | Toolbar                  | `toolbar`                | 0.13               | roving focus, mixed controls, dynamic DOM order and RTL proof                          |
-| Primitives | Pagination               | `pagination`             | 0.13               | bounded model, boundary focus and accessible current-page proof                        |
+| Primitives | NavigationMenu           | `navigation-menu`        | 0.13 → 0.17 (done) | pointer, keyboard, overlay composition and accessible flyout proof                     |
+| Primitives | Toolbar                  | `toolbar`                | 0.13 → 0.17 (done) | roving focus, mixed controls, dynamic DOM order and RTL proof                          |
+| Primitives | Pagination               | `pagination`             | 0.13 → 0.17 (done) | bounded model, boundary focus and accessible current-page proof                        |
 | Core       | Splitter                 | `resizable`              | 0.16 (done)        | closed in 0.16.0: pointer E2E, ARIA values, resizing state, RTL                        |
 
-Families Volt needs that Quartz does not have yet (new work, no “conditional” escape hatch):
+Families Volt needs that Quartz originally did not have (historical list; all are implemented — `volt-parity.md` holds the current per-row classification):
 Date/DateRange (0.12), NavigationMenu/Toolbar/Pagination (0.13), InputOTP/Autofill/FileUpload/FormField
-(0.14), Progress/Meter/Avatar and Toast content API (0.15), Drawer and Tooltip/Popover arrows (0.16, done).
+(0.14), Progress/Meter/Avatar and Toast content API (0.15), Drawer and Tooltip/Popover arrows (0.16).
 
 ## Explicit scope decisions still open (not required by Volt)
 
-| Package    | Area           | Default decision                                                                   | Decision needed by       |
-| ---------- | -------------- | ---------------------------------------------------------------------------------- | ------------------------ |
-| Core       | Drag and drop  | Keep exported during 0.x; pointer-only, not keyboard accessible.                   | Before 0.18 (API freeze) |
-| Core       | Virtual scroll | Keep exported during 0.x; fixed-size only, no browser contract yet.                | Before 0.18 (API freeze) |
-| Primitives | Tree           | Not in Volt. Lazy load, error/retry, template context and selection state needed.  | Before 0.18 (API freeze) |
-| Primitives | Navbar         | Not in Volt. Scroll-state and responsive menu contract needed to stay in the root. | Before 0.18 (API freeze) |
-| Primitives | Stepper        | Not in Volt. Linear mode, validation handoff and dynamic step recovery contract.   | Before 0.18 (API freeze) |
+Status after milestone 0.27 (2026-12-02): every row below now has an audited implementation, a written contract in its component guide, unit tests and **installed-package evidence in Chromium,
+Firefox and WebKit** (strict AOT, SSR, hydration, axe; `consumer/e2e/surface.spec.ts`). This evidence is _additional_: these families are deliberately absent from `volt-parity.md` and
+`consumer/evidence-map.json`, so they do not count toward the Volt inventory. The recommendations are engineering input; **no family is accepted, excluded or frozen by this file** — that is the maintainer's decision.
+Details, defects and limitations: [0.27 roadmap](../roadmap/0.27-public-surface-hardening.md) §1–§3.
+
+| Package    | Area           | Pre-0.27 default                                                            | 0.27 recommendation (engineering evidence)                                                                                                                                                                                                                                                                    | Remaining before the freeze                                                                                                                                |
+| ---------- | -------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Core       | Drag and drop  | Keep exported during 0.x; pointer-only, not keyboard accessible.            | **Suitable with a narrowly defined contract**: native HTML DnD _pointer_ infrastructure; keyboard, touch and announcements are consumer-owned (documented, working recipe sharing one `move()`). No redesign needed if that scope is the contract; a keyboard/touch DnD engine would be a separate milestone. | Maintainer accepts the narrow contract (or excludes the family with a migration plan). Physical touch devices and assistive technology are **unverified**. |
+| Core       | Virtual scroll | Keep exported during 0.x; fixed-size only, no browser contract yet.         | **Suitable with a narrowly defined contract**: fixed-height virtualization foundation with documented valid ranges, lifecycle and consumer-owned accessibility.                                                                                                                                               | Maintainer accepts the consumer-owned accessibility boundary (unmounted rows, focus, `aria-setsize`).                                                      |
+| Primitives | Tree           | Not in Volt. Lazy load, error/retry, template context and selection needed. | **Conditional pending specific evidence**: nested event ownership, tab stop, selection pruning and lazy lifecycle are fixed and verified; the manual screen-reader pass of nested treeitems does not exist yet.                                                                                               | Manual screen-reader evidence (VoiceOver + NVDA/JAWS); decision on single-select deselect-on-activate and `aria-selected="false"` on every row.            |
+| Primitives | Navbar         | Not in Volt. Scroll-state and responsive menu contract needed.              | **Conditional pending a specific decision**: responsive, dismissal, focus, scroll-lock and nested-scroller behaviour are fixed and verified; `aria-haspopup="menu"` over-promises for a link disclosure.                                                                                                      | Freeze review of dropping (or documenting) `aria-haspopup="menu"`.                                                                                         |
+| Primitives | Stepper        | Not in Volt. Linear mode, validation handoff, dynamic step recovery.        | **Suitable with a narrowly defined contract**: Quartz owns navigation from consumer-supplied completion; recovery never bypasses linear order; validated end-to-end with Angular Forms.                                                                                                                       | Maintainer acceptance; no manual AT row is defined for the `aria-current="step"` pattern yet.                                                              |
 
 An area in this table that is kept must meet the same bar as included areas; one that is dropped
-needs a pre-1.0 breaking minor with migration guidance.
+needs a pre-1.0 breaking minor with migration guidance. Public API touched by 0.27: three additive members
+(`DraggableDirective.onPress`, `TreeService.tabbableId`, `StepperDirective.hasPanelFor`), 0 BREAKING — see the [spec](../ai/specs/0.27-public-surface-hardening.md) §3. The incidental public member
+`AccordionItemDirective.blurredThisTask` is analysed in the roadmap §4; it is unchanged.
 
 ## Migration stance
 

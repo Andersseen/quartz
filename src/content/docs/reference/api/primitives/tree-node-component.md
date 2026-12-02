@@ -19,7 +19,7 @@ accessibility. (Before this, supplying a custom template silently dropped all of
 above — see docs/ai/STABILITY_AUDIT.md.)
 
 - **Kind:** Component
-- **Source:** [packages/primitives/src/tree/tree-node.component.ts:102](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tree/tree-node.component.ts#L102)
+- **Source:** [packages/primitives/src/tree/tree-node.component.ts:118](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tree/tree-node.component.ts#L118)
 
 ## Selector
 
@@ -36,7 +36,7 @@ qz-tree-node
 | `template` | `TemplateRef<TreeNodeContext> \| null` | `null` |  |  |
 | `setsize` | `number` | `1` |  | Number of sibling nodes at this level (for `aria-setsize`). |
 | `posinset` | `number` | `1` |  | 1-based position among siblings (for `aria-posinset`). |
-| `isFirst` | `boolean` | `false` |  | True for the very first node in the tree — seeds the roving tabindex. |
+| `isFirst` | `boolean` | `false` |  | **Deprecated.** No longer needed: the tabbable node is derived by `TreeService.tabbableId` (first enabled visible node until one is active). Kept for source compatibility. |
 
 ## Properties
 
