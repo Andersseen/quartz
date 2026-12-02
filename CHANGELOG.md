@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Engineering milestone 0.27 — public surface hardening (not released; no version change). Record: `docs/releases/0.27-acceptance.md`. The 0.25 notes below still apply to the next release.
+
+### Added (0.27)
+
+- `DraggableDirective.onPress`, `TreeService.tabbableId`, `StepperDirective.hasPanelFor`: host/implementation hooks required by the fixes below (0 BREAKING, 3 ADDITIVE in the API guard).
+- Installed-package consumer route `/surface` and `consumer/e2e/surface.spec.ts` for Virtual Scroll, Drag & Drop (+ accessible alternatives), Tree, Navbar and Stepper (additional evidence; not a Volt row).
+
+### Fixed (0.27)
+
+- **Tree:** a child node no longer selects, toggles or moves its ancestors (nodes nest inside their parent's `treeitem`); controls inside a custom node template (`button`, `a[href]`, `input`, …) keep their own click/keyboard events
+  (Space and arrows in an input are no longer cancelled); exactly one visible, enabled treeitem is tabbable (a disabled first node or a hidden active node no longer breaks Tab); disabled nodes are inert; selection is pruned to surviving ids when `nodes`
+  change; loads resolving after destroy are discarded; `aria-multiselectable` on `role="tree"`. **Migration:** a custom template that relied on clicking an inner `<button>` to also select the row should call `select()` / `toggle()` from the template context.
+- **Drag & Drop:** the drag state and drag image are released when the source is destroyed mid-drag; a rejected drop zone no longer breaks highlighting of later drags; the innermost drop zone/draggable owns `drop`, `dragstart` and `dragend`;
+  `qzDraggableHandle` works with real browser drags; no throw without a `DataTransfer`; the drag image carries no duplicate ids and is `aria-hidden`. The guide no longer claims keyboard/touch support and documents consumer-owned accessible alternatives.
+- **Virtual Scroll:** invalid `itemSize` (≤ 0, `NaN`, `±Infinity`) and `buffer` no longer produce negative heights or `NaN` indexes; the window is computed from the clamped scroll offset (no blank viewport after a shrink); `scrollToIndex`/`scrollToOffset` clamp
+  and ignore non-finite input; the host's scroll offset is adopted on measure; one resize owner.
+- **Navbar:** `aria-controls` is emitted only while a menu is rendered; scroll state follows the page scroller or any scrolling ancestor and ignores unrelated scrollers; turning `scrollLock` off while open releases it.
+- **Stepper:** steps disabled through `qzStepDisabled` are no longer default, arrow or type-ahead targets; step/panel registries are reactive (dynamic insertion updates `completed` and `aria-controls`); `aria-controls` only references a rendered panel;
+  keys typed in panel form fields are no longer cancelled; recovery after removing the active step never bypasses linear navigation; `next()`/`previous()` no longer move backwards from a disabled active step.
+
+### Deprecated (0.27)
+
+- `TreeNodeComponent.isFirst` (no effect any more; the tab stop is derived).
+
+### Documentation (0.27)
+
+- Contracts for the five families in their guides; `docs/api/v1-scope.md` recommendations; reconstructed `docs/releases/0.26-acceptance.md` (the original was never committed).
+
 Engineering milestone 0.25 — assistive technology & accessibility contracts (not released; no version change). Record:
 `docs/releases/0.25-accessibility-acceptance.md`. If merged before 0.16.1 is published, see the scope note in `docs/releases/0.16.1-acceptance.md`.
 
