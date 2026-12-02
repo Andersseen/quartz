@@ -16,7 +16,13 @@
  *  - The run is bound to the confirmed version, the source commit and the manifest sha256 that
  *    every consumer job verified; any mismatch blocks.
  */
-import { corePeerRangeFor } from './semver.mjs';
+import {
+  evaluateReviews,
+  REVIEW_EVIDENCE_FROM,
+  sha256Hex,
+  EVIDENCE_DIR,
+} from './manual-evidence.mjs';
+import { compare, corePeerRangeFor } from './semver.mjs';
 import { parseStabilityPointer, stabilityCheck } from './stability-evidence.mjs';
 
 export const PASS = 'PASS';
@@ -51,6 +57,25 @@ export const MANUAL_GATES = {
     scope: ['firefox', 'safari'],
   },
 };
+
+/**
+ * Gate definitions are versioned so historical records stay valid (0.28). Candidates before
+ * `REVIEW_EVIDENCE_FROM` are judged against the original rows and the Markdown matrix; from that
+ * version on, screen-reader coverage also includes rows 15-20 (the 0.27 families on the installed
+ * `/surface` page) and ALL manual gates are proven by validated review files, not by a PASS in a table.
+ */
+export const REVIEW_ROWS = {
+  'manual-screen-reader': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20],
+  'autofill-firefox-safari': [14],
+};
+
+export function manualGateFor(gateId, version) {
+  const base = MANUAL_GATES[gateId];
+  const reviews = Boolean(version) && compare(version, REVIEW_EVIDENCE_FROM) >= 0;
+  return reviews
+    ? { ...base, rows: REVIEW_ROWS[gateId], evidence: 'reviews' }
+    : { ...base, evidence: 'matrix' };
+}
 
 const SHA = /^[0-9a-f]{40}$/;
 const LOGIN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
@@ -240,15 +265,20 @@ function jobsCheck({ jobs, mode }) {
 
 function evidenceProblems(gateId, gate, ctx) {
   const problems = [];
+  const definition = manualGateFor(gateId, ctx.version);
   if (!SHA.test(gate.testedCommit ?? '')) problems.push('testedCommit must be a full commit SHA');
   if (!DATE.test(gate.date ?? '')) problems.push('date must be YYYY-MM-DD');
   if (!gate.tester || !LOGIN.test(gate.tester)) problems.push('tester must be a GitHub login');
-  const outcomes = matrixOutcomes(ctx.matrixText);
-  const notPassed = MANUAL_GATES[gateId].rows.filter((row) => outcomes[row] !== 'PASS');
-  if (notPassed.length)
-    problems.push(
-      `0.17-manual-a11y.md rows ${notPassed.join(', ')} are not PASS (${notPassed.map((r) => outcomes[r] ?? 'missing').join(', ')})`,
-    );
+  if (definition.evidence === 'reviews')
+    problems.push(...reviewProblems(gateId, definition, gate, ctx));
+  else {
+    const outcomes = matrixOutcomes(ctx.matrixText);
+    const notPassed = definition.rows.filter((row) => outcomes[row] !== 'PASS');
+    if (notPassed.length)
+      problems.push(
+        `0.17-manual-a11y.md rows ${notPassed.join(', ')} are not PASS (${notPassed.map((r) => outcomes[r] ?? 'missing').join(', ')})`,
+      );
+  }
   if (!problems.length && ctx.headCommit) {
     if (!ctx.git?.isAncestor(gate.testedCommit, ctx.headCommit))
       problems.push(`testedCommit ${gate.testedCommit} is not an ancestor of ${ctx.headCommit}`);
@@ -263,8 +293,71 @@ function evidenceProblems(gateId, gate, ctx) {
   return problems;
 }
 
+/**
+ * 0.28: a manual gate for `REVIEW_EVIDENCE_FROM` onwards is accepted only through review files that
+ * the record lists with their sha256, that are bound to this candidate (version, installed versions,
+ * source commit) and that cover every required scenario and pairing. A PASS in the Markdown matrix is
+ * not evidence by itself.
+ */
+function reviewProblems(gateId, definition, gate, ctx) {
+  const manual = ctx.manual;
+  if (!manual?.scenarios?.length)
+    return ['review scenario definitions are unavailable (consumer/manual-review/scenarios.json)'];
+  const declared = Array.isArray(gate.reviews) ? gate.reviews : [];
+  if (!declared.length) return ['no review files are listed in the record (gate.reviews)'];
+  const problems = [];
+  const files = [];
+  const seen = new Set();
+  for (const entry of declared) {
+    const file = entry?.file;
+    if (
+      typeof file !== 'string' ||
+      !file.startsWith(EVIDENCE_DIR) ||
+      file.includes('..') ||
+      !file.endsWith('.json')
+    ) {
+      problems.push(`review file "${file}" must be a .json path under ${EVIDENCE_DIR}`);
+      continue;
+    }
+    if (seen.has(file)) {
+      problems.push(`review file ${file} is listed twice`);
+      continue;
+    }
+    seen.add(file);
+    const text = manual.files?.[file];
+    if (typeof text !== 'string') {
+      problems.push(`review file ${file} is missing from the repository`);
+      continue;
+    }
+    if (!/^[0-9a-f]{64}$/.test(entry.sha256 ?? '') || sha256Hex(text) !== entry.sha256)
+      problems.push(
+        `review file ${file} does not match its recorded sha256 (it was edited after it was listed)`,
+      );
+    files.push({ file, text });
+  }
+  if (problems.length) return problems;
+  const { problems: found } = evaluateReviews(files, {
+    scenarios: manual.scenarios,
+    pairings: manual.pairings,
+    defaultRequiredPairings: manual.defaultRequiredPairings,
+    rows: definition.rows,
+    version: ctx.version,
+    git: ctx.git,
+    headCommit: ctx.headCommit,
+    exists: manual.exists,
+    allowSynthetic: manual.allowSynthetic === true,
+  });
+  problems.push(...found);
+  if (gate.tester && !found.length) {
+    const operators = files.map(({ text }) => JSON.parse(text).environment?.operator);
+    if (!operators.includes(gate.tester))
+      problems.push(`tester ${gate.tester} is not the operator of any listed review`);
+  }
+  return problems;
+}
+
 function gateCheck(gateId, ctx) {
-  const { label, scope } = MANUAL_GATES[gateId];
+  const { label, scope } = manualGateFor(gateId, ctx.version);
   const id = `gate:${gateId}`;
   const gate = ctx.record?.gates?.[gateId];
   if (!gate) return check(id, label, BLOCKED, 'no acceptance record entry');

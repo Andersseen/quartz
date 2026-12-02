@@ -92,6 +92,42 @@ function ghGet(path) {
   throw new Error(redact(text.trim().split('\n').slice(-1)[0] || `gh exited ${r.status}`));
 }
 
+/**
+ * 0.28: scenario definitions and the review files the acceptance record lists (read from the checkout;
+ * the evidence module validates them). Missing files are left out so the gate reports them as missing.
+ */
+function loadManualReview(recordText) {
+  const definitions = JSON.parse(
+    readFileSync(join(ROOT, 'consumer/manual-review/scenarios.json'), 'utf8'),
+  );
+  const files = {};
+  const block = /```json release-acceptance\n([\s\S]*?)\n```/.exec(recordText ?? '');
+  try {
+    const gates = block ? (JSON.parse(block[1]).gates ?? {}) : {};
+    for (const gate of Object.values(gates))
+      for (const entry of Array.isArray(gate?.reviews) ? gate.reviews : []) {
+        const file = entry?.file;
+        if (
+          typeof file !== 'string' ||
+          file.includes('..') ||
+          !file.startsWith('docs/releases/evidence/')
+        )
+          continue;
+        const path = join(ROOT, file);
+        if (existsSync(path)) files[file] = readFileSync(path, 'utf8');
+      }
+  } catch {
+    // An unreadable record is reported by the acceptance-record check.
+  }
+  return {
+    scenarios: definitions.scenarios,
+    pairings: definitions.pairings,
+    defaultRequiredPairings: definitions.defaultRequiredPairings,
+    files,
+    exists: (path) => existsSync(join(ROOT, path)),
+  };
+}
+
 function main() {
   const mode = String(opt('mode', 'local'));
   const offline = Boolean(opt('offline', false));
@@ -133,6 +169,7 @@ function main() {
   if (existsSync(recordFile)) input.recordText = readFileSync(recordFile, 'utf8');
   else input.recordError = 'acceptance record not found';
   input.matrixText = readFileSync(join(ROOT, 'docs/releases/0.17-manual-a11y.md'), 'utf8');
+  input.manual = loadManualReview(input.recordText);
 
   if (process.env['NEEDS_JSON']) {
     try {

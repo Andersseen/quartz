@@ -1,5 +1,5 @@
 {
-  "$comment": "Source for the generated manual review index. The record of truth for outcomes stays docs/releases/0.17-manual-a11y.md; scripts/consumer/manual-review.mjs --check fails if the two disagree on ids or pages. Expectations are copied from that matrix, not invented here.",
+  "$comment": "Source for the generated manual review index. The human-readable record of outcomes is docs/releases/0.17-manual-a11y.md; scripts/consumer/manual-review.mjs --check fails if the two disagree on ids or pages. Machine-checked evidence is the review JSON files validated by scripts/release/manual-evidence.mjs. Rows 1-14 and their ids are historical and stable; rows 15-20 (0.28) cover the 0.27 families on the installed-package /surface page. Expectations describe the implemented contract; nothing here records an outcome.",
   "scenarios": [
     {
       "id": 1,
@@ -221,7 +221,166 @@
       "expectedAnnouncement": "No duplicate announcements; data-autofilled appears, the Forms value updates; record which engines emit an observable event",
       "browsers": "Firefox and Safari (genuine Chrome autofill is already verified by automation). A throwaway profile with synthetic saved data.",
       "assistiveTechnology": "Optional: a screen reader confirms no duplicate announcements. The row is about genuine browser autofill evidence.",
-      "evidence": "Screenshot or recording of the autofill UI plus the page's \"Observed state\" section; record the browser version and whether an observable event fired (see docs/releases/0.19-autofill-verification.md)."
+      "evidence": "Screenshot or recording of the autofill UI plus the page's \"Observed state\" section; record the browser version and whether an observable event fired (see docs/releases/0.19-autofill-verification.md).",
+      "requiredPairings": [["firefox"], ["safari"]]
+    },
+    {
+      "id": 15,
+      "title": "Tree keyboard navigation and nested announcements",
+      "page": "/surface",
+      "control": "Tree \"Project\"",
+      "keys": "Tab into the tree; Down/Up arrows; Right/Left arrows; Home/End; Enter or Space; type-ahead letter",
+      "steps": [
+        "Open /surface and move to the \"Project\" tree (reload fresh first)",
+        "Tab into the tree and listen to the first treeitem",
+        "Press Down arrow through src, app and main.ts, listening to level, position and expanded state",
+        "Press Left arrow on \"app\" (collapse), then Right arrow (expand)",
+        "Press Enter on \"README\" to select it, press Enter again to deselect it",
+        "Press Down onto \"archive\" (disabled) and try to reach it with arrows and Enter",
+        "Press End, then Home",
+        "Type \"m\" while \"app\" has focus"
+      ],
+      "expectedFocus": "Exactly one treeitem is in the tab order; arrows, Home/End and type-ahead move focus only (selection does not change); the disabled \"archive\" node is skipped by arrows and never receives focus; Tab leaves the tree after one stop.",
+      "expectedAnnouncement": "The tree is announced by its name \"Project\"; each treeitem is announced with its label, level, position in set and — for parents — expanded or collapsed; children of an expanded node are announced as nested (deeper level) and not as a repeat of the parent; Enter announces selected, the second Enter announces not selected / deselected; the disabled node is announced as dimmed/unavailable if reached by browse mode; nothing is announced twice for a single key press.",
+      "reviewTarget": "Child nodes are rendered inside the parent treeitem and the tree uses roving tabindex (not aria-activedescendant). Automated tests prove the DOM attributes only; record what is actually spoken, including whether level/position are heard for nested nodes and whether selection is announced on Enter and Space.",
+      "browsers": "Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version. Serve the installed-package consumer (`pnpm review:manual`) and reload /surface fresh before the scenario.",
+      "assistiveTechnology": "Two pairings are required for the V1 recommendation: macOS VoiceOver (Safari or Chrome) AND a supported Windows pairing (NVDA or JAWS with Firefox or Chrome). Record each pairing in its own review; exact versions of browser and screen reader.",
+      "evidence": "Speech Viewer (NVDA) or Caption Panel (VoiceOver) screenshot, or a screen recording with audio, covering every step; name it row-15-<browser>-<sr>.png|mp4. Record the exact words spoken for the nested nodes and for the Enter / Enter-again steps.",
+      "requiredPairings": [["macos-voiceover"], ["windows-nvda", "windows-jaws"]]
+    },
+    {
+      "id": 16,
+      "title": "Tree lazy loading, error and retry",
+      "page": "/surface",
+      "control": "Tree \"Project\" › lazy, flaky",
+      "keys": "Right arrow or Enter on \"lazy\" and \"flaky\"; Tab to the Retry button",
+      "steps": [
+        "Focus the \"lazy\" node and press Right arrow; wait for the children",
+        "Collapse and expand \"lazy\" again",
+        "Focus the \"flaky\" node and press Right arrow (the first attempt fails)",
+        "Listen for the failure; Tab to the \"Retry flaky\" button and activate it",
+        "Listen for the recovered child \"recovered\""
+      ],
+      "expectedFocus": "Focus stays on the node that was expanded while loading; after a failure the node stays in place and the Retry button is reachable with Tab; after a successful retry focus is not moved unexpectedly.",
+      "expectedAnnouncement": "While loading the node is announced as busy (aria-busy) or the template's \"(loading)\" text is heard; on success the new child is reachable and announced as a nested item; collapse/re-expand of \"lazy\" does not announce another load; on failure the failure state is perceivable (the node collapses, the Retry button is announced by its name); after Retry the child \"recovered\" is reachable.",
+      "reviewTarget": "Quartz exposes aria-busy on the loading treeitem but does not add a live region of its own; the template owns load/error text. Record whether the loading and failed states are perceivable with the screen reader without sighted cues, and whether that needs a consumer-owned live region.",
+      "browsers": "Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version. Serve the installed-package consumer (`pnpm review:manual`) and reload /surface fresh before the scenario.",
+      "assistiveTechnology": "Two pairings are required: macOS VoiceOver AND NVDA or JAWS on Windows (see scenario 15). Exact versions of browser and screen reader.",
+      "evidence": "Speech Viewer / Caption Panel screenshot or a recording with audio covering expand, failure, retry and recovery; name it row-16-<browser>-<sr>.png|mp4. State explicitly whether the loading and the error were announced.",
+      "requiredPairings": [["macos-voiceover"], ["windows-nvda", "windows-jaws"]]
+    },
+    {
+      "id": 17,
+      "title": "Navbar disclosure",
+      "page": "/surface",
+      "control": "Navbar \"Surface navigation\" › Menu",
+      "keys": "Enter or Space on Menu; Tab through the revealed links; Escape; click elsewhere",
+      "steps": [
+        "Narrow the browser window to a phone width (below 768 px) so the Menu button is visible",
+        "Tab to the \"Menu\" button and listen",
+        "Press Enter to open; listen; Tab through the revealed links",
+        "Press Escape",
+        "Open again and click outside the navbar",
+        "Open again and widen the window above 768 px"
+      ],
+      "expectedFocus": "Opening moves focus to the first link in the menu; Escape returns focus to the Menu button; the closed menu's links are not reachable with Tab; crossing the breakpoint closes the menu.",
+      "expectedAnnouncement": "\"Menu\" is announced as a button — NOT as a menu button or a popup — with collapsed / expanded state that changes when toggled; the revealed links are announced as links in a navigation landmark named \"Surface navigation\"; no menu-widget interaction hints are given (since 0.28 the trigger does not set aria-haspopup).",
+      "reviewTarget": "0.28 removed aria-haspopup=\"menu\" because the panel is a disclosure of links. Confirm the screen reader announces a plain expandable button and that the expanded state is spoken on each toggle.",
+      "browsers": "Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version. Serve the installed-package consumer (`pnpm review:manual`) and reload /surface fresh before the scenario.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred from automated tests.",
+      "evidence": "Caption Panel / Speech Viewer screenshot or recording with audio covering open, Escape and outside-click; name it row-17-<browser>-<sr>.png|mp4. Quote what was announced for the trigger (role words and expanded state)."
+    },
+    {
+      "id": 18,
+      "title": "Stepper active-step announcements and linear navigation",
+      "page": "/surface",
+      "control": "Stepper (Account, Extra, Review)",
+      "keys": "Tab; arrow keys between step triggers; Enter or Space; Next / Previous buttons",
+      "steps": [
+        "Focus the \"Account\" step trigger and listen",
+        "Try to activate \"Review\" while Account is invalid (linear mode)",
+        "Type a name and a valid email in the panel and use the arrow keys inside the fields",
+        "Press Right arrow to the next step trigger and activate it; listen",
+        "Use \"Next\" and \"Previous\" and listen to which step is announced",
+        "Activate \"Toggle extra step\" and listen to the step list"
+      ],
+      "expectedFocus": "One step trigger is in the tab order; arrows move between enabled step triggers; arrow and Home/End keys typed inside panel fields move the caret (they are not stepper commands); focus is not moved into the panel automatically.",
+      "expectedAnnouncement": "Each step trigger is announced as a button with its label; the active step is announced as the current step (aria-current=\"step\") — record the exact wording; a step blocked by linear navigation is not activated; panel content is reachable after activation; adding or removing the optional step changes what is announced without breaking the order.",
+      "reviewTarget": "The stepper exposes aria-current=\"step\" and aria-controls on triggers; completion and validation messages are consumer-owned. Record how the screen reader announces the active step and whether a blocked linear step gives any feedback (consumer responsibility).",
+      "browsers": "Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version. Serve the installed-package consumer (`pnpm review:manual`) and reload /surface fresh before the scenario.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred from automated tests.",
+      "evidence": "Caption Panel / Speech Viewer screenshot or recording with audio; name it row-18-<browser>-<sr>.png|mp4. State the exact words for the active step."
+    },
+    {
+      "id": 19,
+      "title": "Drag & Drop accessible alternative actions",
+      "page": "/surface",
+      "control": "Task lists To do / Done › move buttons",
+      "keys": "Tab to the Move buttons; Enter or Space",
+      "steps": [
+        "Tab to a task's \"Move <task> down\" button and activate it",
+        "Listen to the status message and note where focus is",
+        "Activate \"Move <task> to Done\"",
+        "Activate \"Move <task> up\" on the first item (disabled)",
+        "Do NOT attempt to drag with the keyboard or touch: native drag is pointer-only"
+      ],
+      "expectedFocus": "Focus stays on the control that was used (it is re-rendered in its new place); the first item's \"up\" button and the last item's \"down\" button are disabled and skipped.",
+      "expectedAnnouncement": "The polite status region speaks the result once, for example: Moved \"<task>\" to Done, position 1 of N; each move button has a descriptive name; list items are announced with their list name (To do / Done).",
+      "reviewTarget": "Native drag and drop is pointer-only by browser design; Quartz promises no keyboard, touch or screen-reader dragging. The consumer-owned buttons are the accessible alternative and must be verifiable. A physical touch limitation is not a promise of native touch drag support.",
+      "browsers": "Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version. Serve the installed-package consumer (`pnpm review:manual`) and reload /surface fresh before the scenario.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred from automated tests.",
+      "evidence": "Caption Panel / Speech Viewer screenshot or recording with audio of a move and its status announcement; name it row-19-<browser>-<sr>.png|mp4. Note whether the status was spoken once and where focus landed."
+    },
+    {
+      "id": 20,
+      "title": "Virtual Scroll consumer-owned accessibility and focus limitations",
+      "page": "/surface",
+      "control": "Virtual rows region",
+      "keys": "Tab to the region; arrow keys and Page Down to scroll; \"Scroll to 5000\"",
+      "steps": [
+        "Tab to the \"Virtual rows\" region and listen to its role and name",
+        "Scroll with the keyboard (Down arrow, Page Down) and listen",
+        "Use browse mode / virtual cursor to read the rows and note how many are reachable",
+        "Activate \"Scroll to 5000\" and listen",
+        "Note whether the total row count is available to the screen reader without scrolling"
+      ],
+      "expectedFocus": "The scroll region is a single tab stop; focus is on the region (rows are not focusable); rows that scroll out are removed from the DOM, so focus inside an unmounted row would be lost (the consumer must manage it).",
+      "expectedAnnouncement": "The region is announced with its name \"Virtual rows\"; only the rendered window of rows is available in browse mode and the total count is NOT announced by Quartz (the consumer must provide aria-setsize / aria-posinset or aria-rowindex if the count matters); record what is and is not exposed. This scenario documents limits; a missing total count is expected, not a defect.",
+      "reviewTarget": "Virtual Scroll is fixed-height virtualization infrastructure: accessibility of rows (names, setsize/posinset, focus handling for unmounted rows, find-in-page) is consumer-owned. The review should record the actual experience so the limitation can be documented honestly.",
+      "browsers": "Safari or Chrome (macOS); Firefox or Chrome (Windows). Record the exact browser version. Serve the installed-package consumer (`pnpm review:manual`) and reload /surface fresh before the scenario.",
+      "assistiveTechnology": "VoiceOver (macOS) or NVDA/JAWS (Windows), exact version recorded; screen-reader speech must be heard or captured, not inferred from automated tests.",
+      "evidence": "Caption Panel / Speech Viewer screenshot or recording with audio; name it row-20-<browser>-<sr>.png|mp4. Record how many rows were reachable in browse mode and whether any count was announced."
     }
-  ]
+  ],
+  "pairings": {
+    "macos-voiceover": {
+      "label": "macOS VoiceOver",
+      "kind": "screen-reader",
+      "os": "macOS"
+    },
+    "windows-nvda": {
+      "label": "Windows NVDA",
+      "kind": "screen-reader",
+      "os": "Windows"
+    },
+    "windows-jaws": {
+      "label": "Windows JAWS",
+      "kind": "screen-reader",
+      "os": "Windows"
+    },
+    "ios-voiceover": {
+      "label": "iOS VoiceOver",
+      "kind": "screen-reader",
+      "os": "iOS"
+    },
+    "firefox": {
+      "label": "Firefox Autofill (genuine browser autofill)",
+      "kind": "autofill-engine"
+    },
+    "safari": {
+      "label": "Safari Autofill (genuine browser autofill)",
+      "kind": "autofill-engine"
+    }
+  },
+  "defaultRequiredPairings": [["macos-voiceover", "windows-nvda", "windows-jaws", "ios-voiceover"]]
 }

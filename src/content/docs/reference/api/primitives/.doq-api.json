@@ -2,8 +2,8 @@
   "generator": "doq-api",
   "files": {
     "accordion-config.md": "a8f4a3f4dca9458a1b43426baf4c7e83dc9c17557d03792eaad6120f9aea0cf3",
-    "accordion-directive.md": "f430ac9f5512dabbc37b8431e982673d05e49667c622459c98904263470ed3ca",
-    "accordion-item-directive.md": "e4bafe60b0c33f56dbb99425692b78efdda918a8ec47019c193d356aaebe950f",
+    "accordion-directive.md": "2e7278c31d58596d2bb173d12fd53213d4a48d47b8455393a92581bcfa291823",
+    "accordion-item-directive.md": "62863a07bb226b39a8e19f093fec00ad8e0c7e0e38669b2546310c3d02d4ab59",
     "accordion-orientation.md": "2327c1131b13b9254982f3f87cd68637cd50bc6af0fa6cffe1d16213b37bf38d",
     "accordion-panel-directive.md": "fafb25713b0f2af4896dfff0042ee9d98e5daddb6c45c226de98a14b1a3653f6",
     "accordion-trigger-directive.md": "74e7a651784a7568643a0a65fc3c13b588e3791830b5fef7586e54f977fef8ed",
@@ -115,7 +115,7 @@
     "navbar-menu-directive.md": "afd10d56ea778391ad7828a1ebf161b61334b0f1506bbc023834a6181ee74c43",
     "navbar-reveal-mode.md": "a41fa2a4f99de92a8213458a46736539d9f56028a6b35afc7a052cfc4e817d1f",
     "navbar-scroll-direction.md": "9dc5d4edd208279b528f7e47e374366f413e68f51f26f4f0c294fc13e04c7947",
-    "navbar-trigger-directive.md": "32e419f9775710cc22b37fb639f8032c1f69842573440233da22bd074316bf89",
+    "navbar-trigger-directive.md": "0c4b3016b10435afbc887f8e54943f915139ba913a13de4e39a993842d337d4c",
     "navigation-menu-config.md": "b012f1e74c501597e1df8b5a2757f4fcce7529b05f6d260a29346c134aec05ea",
     "navigation-menu-content-directive.md": "4edf7341f3eec571225a4f0e669e49773bd88c2a7359ceffa7de1b6bf13200b4",
     "navigation-menu-directive.md": "739fd819bd184fcb5d0bbe7674296ff77b3207828bea9e93582bf630eeb297fa",
@@ -185,7 +185,7 @@
     "step-trigger-directive.md": "5e66cb37bc41c56da82d8922a1f2911477e55ca46e81e0c1c9116b53114baaed",
     "stepper-activation-mode.md": "e43a429bb4abc28b96f9f01c4b44e55ef1439ce77c72b9dee0a354846d252e18",
     "stepper-config.md": "466aa05980060dc4f03e3d067ac8322a930ef9d5b6e689af19f4a885497989ed",
-    "stepper-directive.md": "ff50b228667d3094d81da3c679cb4902d94235766bffbbad1fe7452227ff12c0",
+    "stepper-directive.md": "727926a590e1ea805a1fd4edbd4132149154547ebd0e71482b794b16e184af2b",
     "stepper-next-directive.md": "658a874b213377bf66ebae8dd211d3d0894fdd53c2d33aec5c47add1276e736b",
     "stepper-orientation.md": "9c641d3dc77c0373d1f2e60355f8c309841f9c08fd1bbdb2dcde8b00df9affd0",
     "stepper-previous-directive.md": "cd3130e87040298824c9f35f763db1dc94077d95017e1d6fdac781b861b7e20c",
@@ -230,7 +230,7 @@
     "tree-node-context.md": "452ff8d4a5ac98c0fa79bc6a11ade860c4222a1395dca3334aa6ecf4fe72b32a",
     "tree-node-load-state.md": "378fa8d200de294187962acbfcb01170224f1a32f15e75dfae403ec9edc950d9",
     "tree-node.md": "5cd3fb1a31e3427e90f8c01f7a775189239b02c4b24823d5f48db53c620bba18",
-    "tree-service.md": "32886583e428ed23656437b6e3ed26908fea941ff2729bdd6151af250b820661"
+    "tree-service.md": "f5523e8074859c7256a31615c5deb03baa875c79bc48c57270bd3e8b062dd692"
   },
   "symbols": {
     "AccordionConfig": "/docs/reference/api/primitives/accordion-config",

@@ -128,6 +128,14 @@ treeService.clearSelection();
 and one key press produces one movement and one type-ahead character. Interactive controls you put in a custom template (`button`, `a[href]`, `input`, `select`, `textarea`, `[role=button]`, …) keep their own events:
 clicking them does not select or toggle the row, and typing, Space or arrows inside an input are not tree commands. To make a control act on the row, call `select()`/`toggle()` from the template context.
 
+**Selection.** Selection may be empty (it starts empty). In single-select mode click, Enter or Space on a node selects it and replaces any previous selection; **activating the selected node again deselects it**, so the selection returns to
+empty. In multi-select mode (`aria-multiselectable="true"`) the same gesture toggles only that node. Every treeitem exposes `aria-selected` (`true` or `false`). `select()` from a template context only selects (it never toggles);
+`TreeService.toggleSelection()` / `deselect()` / `clearSelection()` are the programmatic equivalents. Disabled nodes cannot be selected. Clicking a parent row also expands or collapses it while `toggleOnClick` is on (default).
+There is no "required selection" mode; if your app needs one, ignore the deselect by re-selecting from the `selectedIds` effect.
+
+**Focus is not selection.** The tree uses roving `tabindex` (never `aria-activedescendant`). Arrow keys, Home/End, type-ahead and DOM focus move the tab stop only; click, Enter and Space change selection. Enter and Space never
+expand a node (use ArrowRight/ArrowLeft), and arrows never select. Custom templates take part through the template context (`select`, `toggle`, `retry`, `expanded`, `loading`, `error`): the host already owns `role`, `tabindex` and `aria-*`.
+
 **Focus.** Exactly one visible, enabled treeitem is tabbable (`TreeService.tabbableId`): the active node while it is still visible and enabled, otherwise the first enabled node. When an ancestor collapses around the active node,
 the ancestor becomes active. Disabled nodes are skipped by arrows, Home/End and type-ahead, are never tabbable, do not take the active state on click and ignore ArrowRight/Enter/Space. With no eligible node there is no tab stop.
 

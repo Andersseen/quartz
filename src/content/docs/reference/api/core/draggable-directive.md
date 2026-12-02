@@ -57,6 +57,12 @@ alternative interaction (e.g. move-up/move-down buttons) alongside this.
 onPress(event: Event): void
 ```
 
+Host listener for `pointerdown`/`mousedown` (records which element was pressed so `qzDraggableHandle`
+can accept or cancel a native drag).
+
+Implementation detail: it is public only because it is an Angular host-listener target. It is not a
+supported consumer API and is listed for the pre-freeze review in `docs/api/accidental-public-api.md`.
+
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
 | `event` | `Event` |  |  |

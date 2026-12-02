@@ -330,6 +330,7 @@ const REGISTRY = {
     files: [
       'accordion/accordion.directive.ts',
       'accordion/accordion-item.directive.ts',
+      'accordion/accordion-focus-memory.ts',
       'accordion/accordion-trigger.directive.ts',
       'accordion/accordion-panel.directive.ts',
       'accordion/accordion.types.ts',

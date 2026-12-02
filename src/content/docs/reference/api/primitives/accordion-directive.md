@@ -12,7 +12,7 @@ category: directive
 
 - **Kind:** Directive
 - **Export as:** `qzAccordion`
-- **Source:** [packages/primitives/src/accordion/accordion.directive.ts:34](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/accordion/accordion.directive.ts#L34)
+- **Source:** [packages/primitives/src/accordion/accordion.directive.ts:35](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/accordion/accordion.directive.ts#L35)
 
 ## Selector
 

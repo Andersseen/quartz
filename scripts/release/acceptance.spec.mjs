@@ -19,6 +19,7 @@ import {
 import { packArtifacts, sha256 } from './artifacts.mjs';
 import { fakeRegistry, makeRoot } from './fixtures.mjs';
 import { executePublication, planPublication } from './publish.mjs';
+import { syntheticReviewSet } from './manual-evidence.fixtures.mjs';
 import { corePeerRangeFor } from './semver.mjs';
 
 /**
@@ -37,6 +38,13 @@ const { root } = makeRoot(VERSION);
 const artifactDir = mkdtempSync(join(tmpdir(), 'quartz-acceptance-'));
 const manifest = packArtifacts({ root, outDir: artifactDir, sourceCommit: COMMIT });
 const manifestSha256 = sha256(readFileSync(join(artifactDir, 'release-manifest.json')));
+
+// 0.28: from 0.17.0 the manual gates are proven by review files; SYNTHETIC fixtures, tests only.
+const synth = syntheticReviewSet({
+  version: VERSION,
+  sourceCommit: TESTED,
+  operator: MAINTAINER,
+});
 
 const row = (n, page, outcome) =>
   `| ${n}   | NVDA 2026.3 / Firefox 140 | \`${page}\` · Control | steps | expected | heard it | ${outcome} | recording-${n}.mp4 |`;
@@ -60,8 +68,11 @@ const recordText = (gates, version = VERSION) =>
       schema: 1,
       version,
       gates: {
-        'manual-screen-reader': executed(),
-        'autofill-firefox-safari': executed({ scope: ['firefox', 'safari'] }),
+        'manual-screen-reader': executed({ reviews: synth.gates['manual-screen-reader'] }),
+        'autofill-firefox-safari': executed({
+          scope: ['firefox', 'safari'],
+          reviews: synth.gates['autofill-firefox-safari'],
+        }),
         ...gates,
       },
     },
@@ -108,6 +119,7 @@ const valid = (over = {}) => ({
   recordPath: `docs/releases/${VERSION}-acceptance.md`,
   recordText: recordText({}),
   matrixText: matrix(),
+  manual: synth.manual,
   git: { isAncestor: () => true, changedPaths: () => [] },
   environment: normalizeEnvironment(protectedEnvironment),
   approvals: approvalBy(MAINTAINER),
@@ -145,11 +157,19 @@ describe('release acceptance gate (fail closed)', () => {
     );
   });
 
-  it('1b. "executed" claimed while the 0.17 matrix still has PENDING rows → BLOCKED', () => {
+  it('1b. a PASS in the Markdown matrix is not evidence: "executed" without review files → BLOCKED', () => {
     expectBlocked(
-      evaluateRelease(valid({ matrixText: matrix((n) => (n === 5 ? 'PENDING' : 'PASS')) })),
+      evaluateRelease(
+        valid({
+          matrixText: matrix(),
+          recordText: recordText({
+            'manual-screen-reader': executed(),
+            'autofill-firefox-safari': executed({ scope: ['firefox', 'safari'] }),
+          }),
+        }),
+      ),
       'gate:manual-screen-reader',
-      /rows 5 are not PASS/,
+      /no review files are listed/,
     );
   });
 
