@@ -16,7 +16,6 @@ import { NavbarDirective } from './navbar.directive';
   standalone: true,
   host: {
     type: 'button',
-    '[attr.aria-haspopup]': '"menu"',
     '[attr.aria-expanded]': 'navbar.menuOpen()',
     '[attr.aria-controls]': 'menuId()',
     '[attr.aria-disabled]': 'disabled() ? "true" : null',

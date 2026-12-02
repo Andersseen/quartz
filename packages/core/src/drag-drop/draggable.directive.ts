@@ -92,6 +92,13 @@ export class DraggableDirective {
     return typeof cfg === 'object' && cfg !== null ? cfg : {};
   }
 
+  /**
+   * Host listener for `pointerdown`/`mousedown` (records which element was pressed so `qzDraggableHandle`
+   * can accept or cancel a native drag).
+   *
+   * Implementation detail: it is public only because it is an Angular host-listener target. It is not a
+   * supported consumer API and is listed for the pre-freeze review in `docs/api/accidental-public-api.md`.
+   */
   onPress(event: Event): void {
     this.pressTarget = event.target;
   }

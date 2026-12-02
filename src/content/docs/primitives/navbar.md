@@ -48,6 +48,5 @@ Navbar is headless behaviour for a responsive bar, not a navigation framework. Q
   `trapFocus` keeps Tab inside the menu; `scrollLock` locks body scroll for as long as the menu is open (turning it off while open unlocks).
 - **Scroll state.** The scrolled/stuck/direction hooks follow the page scroller **or any scrolling ancestor of the navbar**; scrolling an unrelated container is ignored. `scrollThreshold` and `directionThreshold` are pixel
   thresholds; with `reveal="scroll-up"` an open menu keeps the bar visible.
-- **ARIA.** The trigger carries `aria-expanded` and `aria-controls`; `aria-controls` is emitted only while a menu is rendered, so it never points at a missing element. The trigger also sets `aria-haspopup="menu"`;
-  for a menu made of plain links this over-promises a `role=menu` widget — see the V1 scope record (open maintainer decision).
+- **ARIA.** The trigger is a native `<button>` that carries `aria-expanded` and `aria-controls`; `aria-controls` is emitted only while a menu is rendered, so it never points at a missing element. The menu is a **disclosure of ordinary links**, not an ARIA menu widget, so since 0.28 the trigger no longer sets `aria-haspopup="menu"` (earlier builds announced a "menu button" and implied `role="menu"` keyboard semantics that Navbar never provided). If you need a real menu (menu items, arrow-key navigation), use the Menu primitive.
 - **Not provided:** submenus (use Navigation Menu), off-canvas navigation (use Sidebar), modal behaviour (use Dialog).

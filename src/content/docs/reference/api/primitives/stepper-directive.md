@@ -187,6 +187,9 @@ hasPanelFor(trigger: StepTriggerDirective<T>): boolean
 
 Whether a rendered panel exists for the trigger's step (`aria-controls` needs a real target).
 
+Implementation-facing: called by `StepTriggerDirective`. Consumers should not depend on it (see
+`docs/api/accidental-public-api.md`).
+
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
 | `trigger` | `StepTriggerDirective<T>` |  |  |

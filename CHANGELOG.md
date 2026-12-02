@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+**Candidate `0.17.0`** (prepared by engineering milestone 0.28; **not published** — latest published is `0.16.0`; supersedes the unpublished `0.16.1`). Against the published `0.16.0` tarballs: 0 BREAKING, 11 ADDITIVE
+([compatibility report](docs/releases/0.17.0-compatibility-report.md); [migration guide](src/content/docs/migration/upgrading-to-0-17.md)). Record: `docs/releases/0.28-acceptance.md`.
+
+### Changed (0.28)
+
+- **Navbar:** `qzNavbarTrigger` no longer sets `aria-haspopup="menu"` (it is a disclosure); `aria-expanded`/`aria-controls` are unchanged.
+- **Tree:** the selection contract is documented and pinned by tests (single/multi, re-activation, disabled, focus is not selection, custom templates).
+- **Accordion:** focus-recovery state moved to an internal module; `AccordionItemDirective.blurredThisTask` is deprecated (never in a published release). Nothing was removed.
+- **Versions:** `@quartz-headless/core` and `@quartz-headless/primitives` `0.17.0`; Primitives peers Core `^0.17.0`.
+
+### Fixed (0.28, found by running one app on published 0.16.0 and on the candidate)
+
+- **Tree:** `Enter`/`Space` on a nested node no longer also reaches its ancestor (the ancestor was selected instead of the focused node in 0.16.0).
+- **SSR:** generated `qz-*` ids survive hydration (a module counter made server and browser ids differ in 0.16.0).
+
+### Tooling and documentation (0.28)
+
+- `pnpm verify:consumer:upgrade`: published 0.16.0 → candidate tarballs, strict AOT, SSR, hydration; proves the documented migration is necessary and sufficient. Manual accessibility evidence is now review-file based and bound to the candidate.
+  The `verify:consumer:cli` harness serves through an identity-verified server (the root cause of the 0.27 failure is not proven).
+- Migration guide `upgrading-to-0-17`, `0.17.0` acceptance record, [accidental public API](docs/api/accidental-public-api.md).
+
 Engineering milestone 0.27 — public surface hardening (not released; no version change). Record: `docs/releases/0.27-acceptance.md`. The 0.25 notes below still apply to the next release.
 
 ### Added (0.27)

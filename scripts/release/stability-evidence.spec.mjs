@@ -1,3 +1,4 @@
+import { syntheticReviewSet } from './manual-evidence.fixtures.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -38,6 +39,8 @@ const COMMIT = 'a'.repeat(40); // release commit
 const TESTED = 'b'.repeat(40); // commit the stability series ran on
 const STABILITY_RUN = '555000111';
 const MAINTAINER = 'release-maintainer';
+// 0.28: manual gates are proven by review files from 0.17.0 on (SYNTHETIC fixtures, tests only).
+const synth = syntheticReviewSet({ version: RC, sourceCommit: TESTED, operator: MAINTAINER });
 
 const apiRun = (over = {}) => ({
   id: Number(STABILITY_RUN),
@@ -482,8 +485,12 @@ describe('evaluateRelease end to end for an RC candidate', () => {
       schema: 1,
       version: RC,
       gates: {
-        'manual-screen-reader': executed,
-        'autofill-firefox-safari': { ...executed, scope: ['firefox', 'safari'] },
+        'manual-screen-reader': { ...executed, reviews: synth.gates['manual-screen-reader'] },
+        'autofill-firefox-safari': {
+          ...executed,
+          scope: ['firefox', 'safari'],
+          reviews: synth.gates['autofill-firefox-safari'],
+        },
       },
       ...(stability ? { stability } : {}),
     })}\n\`\`\`\n`;
@@ -507,6 +514,7 @@ describe('evaluateRelease end to end for an RC candidate', () => {
     recordPath: `docs/releases/${RC}-acceptance.md`,
     recordText: recordText(pointer),
     matrixText: matrix,
+    manual: synth.manual,
     git: fakeGit(),
     environment: normalizeEnvironment({
       name: RELEASE_ENVIRONMENT,

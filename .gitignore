@@ -55,6 +55,7 @@ Thumbs.db
 
 # Consumer fixture runtime output
 /test-results-consumer
+/test-results-upgrade
 
 # Consumer evidence is recorded in docs/releases/0.17-acceptance.md
 /consumer/results

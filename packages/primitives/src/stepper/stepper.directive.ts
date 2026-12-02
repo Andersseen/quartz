@@ -178,7 +178,12 @@ export class StepperDirective<T> implements OnDestroy {
     return this.matchesValue(value, this.value());
   }
 
-  /** Whether a rendered panel exists for the trigger's step (`aria-controls` needs a real target). */
+  /**
+   * Whether a rendered panel exists for the trigger's step (`aria-controls` needs a real target).
+   *
+   * Implementation-facing: called by `StepTriggerDirective`. Consumers should not depend on it (see
+   * `docs/api/accidental-public-api.md`).
+   */
   hasPanelFor(trigger: StepTriggerDirective<T>): boolean {
     return this.panels().some((panel) =>
       this.compareWith()(panel.stepValue(), trigger.stepValue()),

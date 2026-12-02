@@ -200,3 +200,50 @@ describe('API compatibility guard', () => {
     );
   });
 });
+
+describe('compatibility with the PUBLISHED 0.16.0 packages (0.28)', () => {
+  // docs/api/baselines/0.16.0 is the surface of the tarballs actually on npm (integrity-checked by
+  // scripts/release/published-baseline.mjs), not an earlier committed snapshot of this repository.
+  const root = join(import.meta.dirname, '..');
+  const read = (dir, name) => JSON.parse(readFileSync(join(root, dir, `${name}.json`), 'utf8'));
+  const names = ['core', 'primitives', 'primitives-forms'];
+  const changes = Object.fromEntries(
+    names.map((name) => [
+      name,
+      compareSurface(read('docs/api/baselines/0.16.0', name), read('docs/api/snapshots', name)),
+    ]),
+  );
+
+  it('has no BREAKING change against the published packages', () => {
+    for (const name of names)
+      expect(
+        changes[name].filter((c) => c.severity === 'breaking'),
+        name,
+      ).toEqual([]);
+  });
+
+  it('lists exactly the reviewed ADDITIVE changes (any new one needs a compatibility entry)', () => {
+    const added = Object.entries(changes).flatMap(([name, list]) =>
+      list.map((c) => `${name}:${c.at}`),
+    );
+    expect(added.sort()).toEqual(
+      [
+        'core:exports.DraggableDirective.members.onPress',
+        'core:exports.QzIdGenerator',
+        'primitives:defaults.DEFAULT_TOAST_OPTIONS.closeLabel',
+        'primitives:exports.AccordionItemDirective.members.blurredThisTask',
+        'primitives:exports.ComboboxDirective.members.optionCount',
+        'primitives:exports.ComboboxStatusDirective',
+        'primitives:exports.FormFieldDirective.members.showInvalid',
+        'primitives:exports.StepperDirective.members.hasPanelFor',
+        'primitives:exports.Toast.members.closeLabel',
+        'primitives:exports.ToastOptions.members.closeLabel',
+        'primitives:exports.TreeService.members.tabbableId',
+      ].sort(),
+    );
+  });
+
+  it('keeps the Forms entry point unchanged', () => {
+    expect(changes['primitives-forms']).toEqual([]);
+  });
+});

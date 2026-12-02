@@ -90,6 +90,25 @@ maintainer's own click in the run's "Review deployments" dialog.
 | `executed` | `testedCommit` (full SHA), `date` (YYYY-MM-DD), `tester` (GitHub login); Autofill also `scope: ["firefox", "safari"]` | the gate's rows in `0.17-manual-a11y.md` are `PASS` (screen reader: rows 1–13, Autofill: row 14), and `testedCommit` is an ancestor of the release commit with no `packages/` change since |
 | `waived`   | `waiver: { by, date, reason, version }`                                                                               | **only** in the publish job, when `by` approved that run's `npm-release` deployment as a required reviewer; before that it is shown as WAIVED "not yet verified"                           |
 
+#### Evidence mode from `0.17.0` (review files)
+
+For a candidate `>= 0.17.0`, an `executed` manual gate is accepted **only through review files**, never through a `PASS` typed into the Markdown matrix. The gate lists them:
+
+```json
+"manual-screen-reader": {
+  "status": "executed", "testedCommit": "<full sha>", "date": "YYYY-MM-DD", "tester": "<github login>",
+  "reviews": [{ "file": "docs/releases/evidence/0.17.0/<pairing>.json", "sha256": "<shasum -a 256>" }]
+},
+"autofill-firefox-safari": { "status": "executed", "...": "same fields", "scope": ["firefox", "safari"], "reviews": [ ... ] }
+```
+
+The preflight verifies that every listed file is under `docs/releases/evidence/<version>/`, exists and **matches its recorded sha256** (an edit after listing is rejected), is bound to this candidate (version, installed versions, source commit/tarballs),
+and that the files together cover every required scenario (rows 1–13 and 15–20 for the screen-reader gate; row 14 for Autofill) and every required pairing (Tree rows 15–16 need two pairings). Produce the files with `pnpm review:manual` and check them with
+`node scripts/consumer/manual-review.mjs --validate <file…> --version <v>`. Records for versions before `0.17.0` keep the legacy matrix definition and remain valid.
+
+**Trust boundary:** the checks validate form, consistency and binding. The _content_ of a review (what was heard, which recording shows it) is **attested by the tester** and is not independently proven by the pipeline; the human authorization of a release is the
+required reviewer's approval of the `npm-release` deployment. Waivers are still maintainer-owned and effective only in the publish job (above).
+
 Only the maintainer edits the decision. An agent records evidence and may prepare the block with `pending`; it never writes `executed` without real results
 in the matrix, and never writes a waiver.
 

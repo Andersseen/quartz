@@ -70,6 +70,26 @@ describe('Navbar responsive and lifecycle contract', () => {
     expect(trigger.getAttribute('aria-controls')).toBe(screen.getByTestId('menu').id);
   });
 
+  it('is a disclosure button: no aria-haspopup, native button semantics, expanded state follows the menu', async () => {
+    const { fixture } = await render(Host);
+    TestBed.inject(ViewportService).setSize(500, 800);
+    await flush(fixture);
+    const trigger = screen.getByRole('button', { name: 'Menu' });
+    // 0.28: the panel is a disclosure of plain links, not a role="menu" widget, so the trigger must not
+    // announce a menu popup (and must not advertise a different popup type either).
+    expect(trigger.hasAttribute('aria-haspopup')).toBe(false);
+    expect(trigger.tagName).toBe('BUTTON');
+    expect(trigger.hasAttribute('role')).toBe(false);
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.getByTestId('menu').hasAttribute('role')).toBe(false);
+
+    fireEvent.click(trigger);
+    await flush(fixture);
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(trigger.hasAttribute('aria-haspopup')).toBe(false);
+    expect(trigger.getAttribute('aria-controls')).toBe(screen.getByTestId('menu').id);
+  });
+
   it('a closed menu is display:none (not focusable) and aria-hidden', async () => {
     await render(Host);
     const menu = screen.getByTestId('menu');

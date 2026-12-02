@@ -12,7 +12,7 @@ category: directive
 
 - **Kind:** Directive
 - **Export as:** `qzNavbarTrigger`
-- **Source:** [packages/primitives/src/navbar/navbar-trigger.directive.ts:28](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/navbar/navbar-trigger.directive.ts#L28)
+- **Source:** [packages/primitives/src/navbar/navbar-trigger.directive.ts:27](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/navbar/navbar-trigger.directive.ts#L27)
 
 ## Selector
 

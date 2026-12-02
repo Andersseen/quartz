@@ -8,8 +8,9 @@ verified. Every claim below is backed by a command you can run (see
 > Status: the 0.17 consumer gate is merged but **not accepted** — see `docs/releases/0.17-acceptance.md` and
 > `docs/releases/0.19-acceptance.md` for the recorded results and the gate that remains open (manual
 > screen-reader review). Genuine browser autofill was verified in Chrome in 0.19. The latest published
-> version is `0.16.0`; the manifests on `main` are the prepared, **unpublished** `0.16.1` candidate, and the
-> peer ranges below are what it declares (see `docs/releases/0.16.1-acceptance.md`).
+> version is `0.16.0`; the manifests on `main` are the prepared, **unpublished** `0.17.0` candidate (superseding the
+> unpublished `0.16.1`), and the peer ranges below are what it declares (see `docs/releases/0.17.0-acceptance.md`; Angular 22 is verified
+> as a clean `0.17.0` install, and published `0.16.0` peers Angular `^21` only).
 
 ## Supported versions
 

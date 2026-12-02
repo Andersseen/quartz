@@ -1,0 +1,70 @@
+---
+title: Upgrading 0.16 to 0.17
+description: What changes when you move from the published 0.16.0 to 0.17.0 - additive API, and the few observable behaviour changes to check (FormField, Toast, Navbar, Tree, Accordion).
+group: Migration
+order: 951
+---
+
+`0.17.0` is the first npm release after `0.16.0`. It has **no breaking API change**: the API guard run against the published `0.16.0` tarballs reports 0 BREAKING and 11 ADDITIVE members.
+Both packages move in lockstep, and `@quartz-headless/primitives` peers on `@quartz-headless/core@^0.17.0`.
+
+> Status: `0.17.0` is a **prepared candidate**. The latest published version is still `0.16.0`. This guide describes the candidate; the API is a freeze candidate, not frozen.
+
+## Upgrade
+
+```bash
+npm install @quartz-headless/core@^0.17.0 @quartz-headless/primitives@^0.17.0
+```
+
+Install both together and never mix lines. What npm does with a mixed pair depends on the direction (measured by the upgrade scenario): Primitives 0.17 next to Core 0.16 is refused with `ERESOLVE`; Core 0.17 next to Primitives 0.16 is **not** refused: npm prints an `ERESOLVE overriding peer dependency` warning, installs it, and `npm ls` then fails with an `invalid` entry. Treat that warning as an error in CI. Do not silence this with `--force` or `--legacy-peer-deps`. If you use the CLI (`quartz add`), re-run it for the pieces you copied and review the diff; copied files are yours.
+
+## Behaviour to check
+
+| Area                          | 0.16.0                                                                                   | 0.17.0                                                                | Action                                                             |
+| ----------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| FormField `aria-invalid`      | Set on a pristine invalid control                                                        | Set only once the field is touched or the form was submitted          | None, unless a test asserts it before interaction                  |
+| Toast live region             | `role="status"`/`alert` on the `.qz-toast` root                                          | On `.qz-toast__body`; the root has no role                            | See [Toast DOM and CSS hooks](#toast-dom-and-css-hooks)            |
+| Navbar trigger                | `aria-haspopup="menu"` (a disclosure, not a menu)                                        | Removed; `aria-expanded` and `aria-controls` remain                   | None, unless a test or style keys on `aria-haspopup`               |
+| Tree custom node template     | A control inside the template also selected its row                                      | The control keeps its own click; select explicitly                    | See [Tree custom templates](#tree-custom-templates)                |
+| Tree keyboard in nested nodes | `Enter`/`Space` on a child also reached the parent row, so the **ancestor** was selected | Only the focused node handles its keys                                | None (this fixes 0.16.0); update tests that encoded the old result |
+| Generated ids and SSR         | `qz-*-N` ids came from a module counter and differed between server and browser          | Application-scoped ids; the server's ids survive hydration            | None; remove any workaround that pinned ids                        |
+| Tree selection                | Implicit                                                                                 | Explicit, tested contract (see the Tree guide)                        | None                                                               |
+| Accordion focus recovery      | Internal state on a public member                                                        | Internal module; the public member is deprecated, behaviour unchanged | None                                                               |
+
+## Toast DOM and CSS hooks
+
+The live region moved from the toast root to its body so assistive technology announces the message rather than the whole container. If your stylesheet or test selected the root by role, for example
+`.qz-toast[role='status']`, select by the stable attribute instead:
+
+```css
+/* before */
+.qz-toast[role='status'] {
+  border-left-width: 6px;
+}
+/* after: works in 0.16.0 and 0.17.0 */
+.qz-toast[data-qz-type='success'] {
+  border-left-width: 6px;
+}
+```
+
+Tests that look up the announcement should query `getByRole('status')` (it now resolves to the body), not the root element.
+
+## Tree custom templates
+
+In a custom node template (`qzTreeNode`), an interactive control such as a button keeps its own click. It no longer selects the row as a side effect. Call `select()` from the template context where you want both:
+
+```html
+<button (click)="open(node.id); select()">Open</button>
+```
+
+Plain rows (default template) and keyboard selection are unchanged.
+
+## Additive API
+
+See the [compatibility report](https://github.com/Andersseen/quartz/blob/main/docs/releases/0.17.0-compatibility-report.md) for the full list with classification. Members that are public only because of TypeScript
+visibility limits are listed in [`accidental-public-api.md`](https://github.com/Andersseen/quartz/blob/main/docs/api/accidental-public-api.md); none were removed.
+
+## Verified
+
+The repository's upgrade scenario installs the real `0.16.0` packages, builds and exercises one application (overlays, Forms, Select, Combobox, FormField, Toast, Accordion, Tree, Navbar, Stepper, VirtualScroll, SSR and hydration), swaps in
+the `0.17.0` candidate tarballs, and then applies only the two edits above. It does not patch installed Quartz files.

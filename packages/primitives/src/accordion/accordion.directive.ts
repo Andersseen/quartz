@@ -14,6 +14,7 @@ import {
   resolveDirection,
   type CollectionItem,
 } from '@quartz-headless/core';
+import { blurredInThisTask } from './accordion-focus-memory';
 import type { AccordionItemDirective } from './accordion-item.directive';
 import {
   DEFAULT_ACCORDION_CONFIG,
@@ -64,7 +65,7 @@ export class AccordionDirective<T> implements OnDestroy {
   unregisterItem(item: AccordionItemDirective<T>): void {
     const wasOpen = this.isOpen(item);
     const wasFocused =
-      this.document.activeElement === item.element() || item.hasFocus || item.blurredThisTask;
+      this.document.activeElement === item.element() || item.hasFocus || blurredInThisTask(item);
     this.collection.unregister(item as AccordionItemDirective<T> & CollectionItem);
     // Settle first: the accordion may be torn down as a whole (the bound value must survive) or
     // the item re-created with the same value (@for), in which case nothing was really removed.

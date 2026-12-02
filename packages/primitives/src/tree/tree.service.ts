@@ -55,6 +55,9 @@ export class TreeService {
    * enabled, otherwise the first visible enabled node, otherwise `null`. Deriving it (instead
    * of trusting `activeId`) keeps the tree reachable with Tab after the active node was
    * removed, hidden by a collapsing ancestor or disabled.
+   *
+   * Implementation-facing: read by `TreeNodeComponent` to set `tabindex`. Consumers should not
+   * depend on it (see `docs/api/accidental-public-api.md`).
    */
   readonly tabbableId = computed<string | null>(() => {
     const focusable = this.visibleNodes().filter((f) => !f.node.disabled);

@@ -333,6 +333,10 @@ test.describe('navbar (installed package)', () => {
     await expect(menu).toBeHidden();
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
     await expect(trigger).toHaveAttribute('aria-controls', (await menu.getAttribute('id'))!);
+    // 0.28: a disclosure of links is not a menu widget — no popup announcement, native button.
+    await expect(trigger).not.toHaveAttribute('aria-haspopup');
+    await expect(trigger).not.toHaveAttribute('role');
+    expect(await trigger.evaluate((el) => el.tagName)).toBe('BUTTON');
 
     // Hidden menu links are not reachable with Tab.
     await trigger.focus();
@@ -349,6 +353,7 @@ test.describe('navbar (installed package)', () => {
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await expect(menu).toBeVisible();
     await expect(page.getByRole('link', { name: 'Forms (menu)' })).toBeFocused();
+    await expect(trigger).not.toHaveAttribute('aria-haspopup');
     await axe(page, '[aria-labelledby="nb-h"]');
 
     await page.keyboard.press('Escape');
