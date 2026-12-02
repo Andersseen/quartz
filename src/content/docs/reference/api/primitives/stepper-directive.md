@@ -12,7 +12,7 @@ category: directive
 
 - **Kind:** Directive
 - **Export as:** `qzStepper`
-- **Source:** [packages/primitives/src/stepper/stepper.directive.ts:38](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/stepper/stepper.directive.ts#L38)
+- **Source:** [packages/primitives/src/stepper/stepper.directive.ts:50](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/stepper/stepper.directive.ts#L50)
 
 ## Selector
 
@@ -178,6 +178,18 @@ isActiveValue(value: T): boolean
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
 | `value` | `T` |  |  |
+
+### hasPanelFor
+
+```ts
+hasPanelFor(trigger: StepTriggerDirective<T>): boolean
+```
+
+Whether a rendered panel exists for the trigger's step (`aria-controls` needs a real target).
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `trigger` | `StepTriggerDirective<T>` |  |  |
 
 ### isCompletedValue
 

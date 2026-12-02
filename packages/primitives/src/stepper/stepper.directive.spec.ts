@@ -113,10 +113,9 @@ describe('Stepper', () => {
     fixture.componentInstance.dir.set('rtl');
     fixture.detectChanges();
 
-    screen.getByRole('button', { name: 'Account' }).focus();
-    fireEvent.keyDown(fixture.nativeElement.querySelector('[data-qz-stepper]'), {
-      key: 'ArrowLeft',
-    });
+    const account = screen.getByRole('button', { name: 'Account' });
+    account.focus();
+    fireEvent.keyDown(account, { key: 'ArrowLeft' });
 
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Profile' }));
     expect(fixture.componentInstance.value()).toBe('account');

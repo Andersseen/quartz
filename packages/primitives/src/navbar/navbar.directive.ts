@@ -66,6 +66,8 @@ export class NavbarDirective implements OnDestroy {
   private removeScrollListener: (() => void) | null = null;
   private frame = 0;
   private lastScrollY = 0;
+  /** Last observed offset per scroller, so switching between scrollers keeps direction meaningful. */
+  private readonly scrollPositions = new WeakMap<object, number>();
 
   readonly menuOpen = model(false);
   readonly sticky = input(DEFAULT_NAVBAR_CONFIG.sticky, { transform: booleanAttribute });
@@ -120,7 +122,7 @@ export class NavbarDirective implements OnDestroy {
 
   registerTrigger(trigger: NavbarTriggerDirective): void {
     this.triggers.add(trigger);
-    trigger.setControlledMenuId(this.menuId());
+    trigger.setControlledMenuId(this.menu()?.id ?? null);
   }
 
   unregisterTrigger(trigger: NavbarTriggerDirective): void {
@@ -158,19 +160,47 @@ export class NavbarDirective implements OnDestroy {
 
   private ensureScrollListener(): void {
     if (this.removeScrollListener || !this.document.defaultView) return;
-    const view = this.document.defaultView;
-    const target = findScrollParent(this.elementRef.nativeElement) ?? view;
+    const doc = this.document;
+    const view = doc.defaultView!;
+    const host = this.elementRef.nativeElement;
+    let target: Window | HTMLElement = view;
     this.lastScrollY = getScrollY(target);
     this.updateScrollState(this.lastScrollY);
-    const onScroll = (): void => {
+
+    // One capturing listener on the document observes the page scroller *and* any nested
+    // scroll container. A scroll event counts only when it comes from the document or from an
+    // ancestor of the navbar (the container the navbar actually lives in), so unrelated
+    // scrollers (a listbox, a code block) cannot flip the reveal state. This also copes with a
+    // scroll container that only starts to overflow after the first render.
+    const onScroll = (event: Event): void => {
+      const source = event.target;
+      const scroller: Window | HTMLElement | null =
+        source === view || source === doc || source === doc.documentElement || source === doc.body
+          ? view
+          : source instanceof HTMLElement && source.contains(host)
+            ? source
+            : null;
+      if (!scroller) return;
+      // Pending work reads the scroller of the latest event.
+      if (scroller !== target) {
+        target = scroller;
+        this.lastScrollY = this.scrollPositions.get(scroller) ?? 0;
+      }
       if (this.frame) return;
       this.frame = view.requestAnimationFrame(() => {
         this.frame = 0;
-        this.updateScrollState(getScrollY(target));
+        const y = getScrollY(target);
+        this.scrollPositions.set(target, y);
+        this.updateScrollState(y);
       });
     };
-    target.addEventListener('scroll', onScroll, { passive: true });
-    this.removeScrollListener = () => target.removeEventListener('scroll', onScroll);
+    doc.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    // A scroll aimed straight at the window does not pass through the document.
+    view.addEventListener('scroll', onScroll, { passive: true });
+    this.removeScrollListener = () => {
+      doc.removeEventListener('scroll', onScroll, true);
+      view.removeEventListener('scroll', onScroll);
+    };
   }
 
   private updateScrollState(scrollY: number): void {
@@ -207,6 +237,7 @@ export class NavbarDirective implements OnDestroy {
     }
 
     if (this.scrollLock() && !this.scrollLockController.locked) this.scrollLockController.lock();
+    if (!this.scrollLock() && this.scrollLockController.locked) this.scrollLockController.unlock();
 
     if (!this.focusRestorer) {
       this.focusRestorer = createFocusRestorer(this.document);
@@ -233,24 +264,12 @@ export class NavbarDirective implements OnDestroy {
   }
 
   private updateTriggers(): void {
-    for (const trigger of this.triggers) trigger.setControlledMenuId(this.menuId());
+    // `aria-controls` must reference an element that exists: no menu registered, no reference.
+    const id = this.menu()?.id ?? null;
+    for (const trigger of this.triggers) trigger.setControlledMenuId(id);
   }
 }
 
 function getScrollY(target: Window | HTMLElement): number {
   return 'scrollY' in target ? target.scrollY : target.scrollTop;
-}
-
-function findScrollParent(element: HTMLElement): HTMLElement | null {
-  let parent = element.parentElement;
-  while (parent) {
-    const view = parent.ownerDocument.defaultView;
-    if (!view) return null;
-    const { overflowY } = view.getComputedStyle(parent);
-    if (/(auto|scroll|overlay)/.test(overflowY) && parent.scrollHeight > parent.clientHeight) {
-      return parent;
-    }
-    parent = parent.parentElement;
-  }
-  return null;
 }

@@ -26,9 +26,9 @@
     "dismiss-reason.md": "86542527bcddcbd4e7dfdda942b94b5e1aa5077ed12ed2043a64b1c5b0cffb0f",
     "drag-drop-config.md": "e9369bf1a14eec4370d4a460b25e4f33cefec7548d7c80ce00783dcd74c33c75",
     "drag-drop-service.md": "1d0d378099601b2c58f438a2362fbd19cc93212dc2de064eb6c3c9cb3d032640",
-    "draggable-directive.md": "13edc096a1e89df1a040576caaed565e9cee21411fe7ebec08f6321b2fe107f7",
+    "draggable-directive.md": "d559ffd248f851daeb64df7a881315b3961f29f8076fdb1611c2d18f83a12c7b",
     "drop-zone-config.md": "62dbf765957714278b819ee414579ec337bc388702c5458a8e77c1229748753b",
-    "drop-zone-directive.md": "d42db6b463b5c08aca7da781df2307c9a0296b4f39bed3ed8a1b75b58d1a9bda",
+    "drop-zone-directive.md": "b5021eb91a2609120f0101861199ae40ffd265c98b5528145b9720f11c17bbd1",
     "find-by-typeahead.md": "beeb3a6a8649e9e4390a11bd2bd68ce786529fa8178b0ad72f0c7a94e8837ef1",
     "find-relative-item.md": "6beec33559af2ca965f85a4bb941bb8a334d66b0cd3e6d0068c619e38f22f604",
     "first-item.md": "6adaca06f6ac9715e5cd8724e1e839ef6341a3043a233dd2d241554d7a166ae7",
@@ -88,7 +88,7 @@
     "viewport-match-result.md": "b95f61101db3b2c06a2b9d55b1ac719c93e3d6c095cc199cb02de0104c5dfe02",
     "viewport-service.md": "0e06671fb8d3d90124fa68d7a65d1ec9402b1a1d1da002801fbcd2532dce83e9",
     "virtual-scroll-config.md": "d58fae0158ff67f25ef4b64261ccfecb6e223d01d68dff4c1b6fa2bd861038dd",
-    "virtual-scroll-directive.md": "b06a254d87118966b9957e1e715d87017892306112f8d59a5ac7f1fa7e6ec6ad",
+    "virtual-scroll-directive.md": "70917e83cbe70e1e19c59a2d4a51076024ae2bd8c05371f35ab7bde02821a317",
     "virtual-scroll-row.md": "dadde35cf4188f2ea171bb48630293336ab8ede3161df26431cfe6c98f0be4ad"
   },
   "symbols": {

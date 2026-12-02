@@ -11,7 +11,7 @@ category: directive
 ## Overview
 
 - **Kind:** Directive
-- **Source:** [packages/core/src/drag-drop/drop-zone.directive.ts:32](https://github.com/Andersseen/quartz/blob/main/packages/core/src/drag-drop/drop-zone.directive.ts#L32)
+- **Source:** [packages/core/src/drag-drop/drop-zone.directive.ts:35](https://github.com/Andersseen/quartz/blob/main/packages/core/src/drag-drop/drop-zone.directive.ts#L35)
 
 ## Selector
 
