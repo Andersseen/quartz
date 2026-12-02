@@ -39,6 +39,7 @@ import { delimiter, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveTarballs } from './tarballs.mjs';
 import { loadScenarios, startReviewServer } from './manual-review.mjs';
+import { freePort } from './static-server.mjs';
 import { FIXTURES_MANIFEST, verifyFixtures } from './playground-fixtures.mjs';
 import { assertRepositoryToolchain, nodeMatchesSpec } from '../toolchain.mjs';
 
@@ -146,6 +147,13 @@ console.log(
 );
 let server;
 process.on('exit', () => server?.kill());
+// An interrupted run must not leave its server behind: an orphan holding a port makes a later harness
+// run talk to the wrong application (0.28 investigation of the unexplained 0.27 CLI-consumer failure).
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'])
+  process.on(signal, () => {
+    server?.kill();
+    process.exit(130);
+  });
 
 try {
   const tarballs = resolveTarballs(work);
@@ -351,18 +359,27 @@ try {
   if (stage === 'build') {
     console.log(`\n✓ consumer(${fixture}) build passed`);
   } else {
-    const port = 4300 + Math.floor(Math.random() * 500);
+    // OS-assigned port (free on every interface) instead of a random one in a fixed range, plus one for
+    // the review page, so a stale server can never be mistaken for this build.
+    const port = await freePort();
     console.log(`→ serving on :${port}`);
     server = spawn(consumerNode, ['serve.mjs', 'dist'], {
       cwd: app,
       env: { ...consumerEnv, PORT: String(port) },
       stdio: 'inherit',
     });
+    let serverExit = null;
+    server.once('exit', (code, signal) => (serverExit = { code, signal }));
     await new Promise((res, rej) => {
       const t = setTimeout(() => rej(new Error('server start timeout')), 30000);
       (async function poll() {
+        if (serverExit) {
+          clearTimeout(t);
+          rej(new Error(`consumer server exited before it was ready (${JSON.stringify(serverExit)})`));
+          return;
+        }
         try {
-          const r = await fetch(`http://localhost:${port}/forms`);
+          const r = await fetch(`http://localhost:${port}/forms`, { redirect: 'manual' });
           if (r.ok) {
             clearTimeout(t);
             res();
@@ -377,7 +394,7 @@ try {
 
     if (stage === 'serve') {
       const appUrl = `http://localhost:${port}`;
-      const reviewPort = port + 1;
+      const reviewPort = await freePort();
       const review = startReviewServer({
         port: reviewPort,
         scenarios: loadScenarios(),

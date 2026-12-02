@@ -8,8 +8,11 @@ export default defineConfig({
   reporter: [['list']],
   outputDir: 'test-results-consumer',
   use: {
-    baseURL: process.env.CONSUMER_BASE_URL ?? 'http://localhost:4300',
+    baseURL: process.env.CONSUMER_BASE_URL ?? 'http://127.0.0.1:4300',
     reducedMotion: 'no-preference',
+    // Failures keep their own evidence (no retries, no raised timeouts).
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },

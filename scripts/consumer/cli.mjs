@@ -7,7 +7,7 @@
  * Usage: node scripts/consumer/cli.mjs [--fixture angular-21.2] [--project chromium,...] [--keep]
  * Prerequisite: `pnpm build:lib` (only the Core tarball is installed: copied Primitives import it).
  */
-import { execFileSync, spawn, spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import {
   cpSync,
   existsSync,
@@ -20,6 +20,7 @@ import {
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { startVerifiedServer } from './static-server.mjs';
 import { resolveTarballs } from './tarballs.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -35,10 +36,24 @@ const run = (cmd, a, o = {}) => execFileSync(cmd, a, { stdio: 'inherit', env, ..
 const work = mkdtempSync(join(tmpdir(), 'quartz-cli-consumer-'));
 const app = join(work, 'my app'); // a space in the project path is deliberate
 let server;
+const cleanup = () => {
+  server?.stop();
+  server = undefined;
+};
+// An interrupted run (Ctrl+C, a closed terminal, CI cancellation) must not leave a server behind: an
+// orphan holding a port was the mechanism behind the unexplained 0.27 failure.
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'])
+  process.on(signal, () => {
+    cleanup();
+    process.exit(130);
+  });
+process.on('exit', cleanup);
 const fail = (m) => {
   console.error(`\n✗ cli-consumer: ${m}\n`);
   process.exitCode = 1;
-  throw new Error(m);
+  const error = new Error(`cli-consumer: ${m}`);
+  error.printed = true;
+  throw error;
 };
 const cli = (cliArgs) =>
   spawnSync('node', [join(ROOT, 'cli/bin/quartz.js'), ...cliArgs], { cwd: app, encoding: 'utf8' });
@@ -92,18 +107,10 @@ try {
   run('npx', ['ng', 'build'], { cwd: app });
 
   const root = join(app, 'dist/browser');
-  const port = 4300 + Math.floor(Math.random() * 500);
-  server = spawn('node', [join(ROOT, 'scripts/preview-static.mjs'), root, String(port)], {
-    stdio: 'ignore',
-  });
-  for (let i = 0; i < 60; i++) {
-    try {
-      if ((await fetch(`http://localhost:${port}/`)).ok) break;
-    } catch {
-      /* not up yet */
-    }
-    await new Promise((res) => setTimeout(res, 250));
-  }
+  // Identity-verified server on an OS-assigned port (see static-server.mjs): readiness proves that the
+  // address the browsers use reaches THIS build, not a foreign or orphaned server.
+  server = await startVerifiedServer({ root });
+  console.log(`→ serving ${root} at ${server.url} (verified)`);
 
   console.log('→ Playwright: copied components in a real browser');
   run(
@@ -118,15 +125,18 @@ try {
     ],
     {
       cwd: ROOT,
-      env: { ...env, CONSUMER_BASE_URL: `http://localhost:${port}` },
+      env: { ...env, CONSUMER_BASE_URL: server.url },
     },
   );
   console.log('\n✓ cli-consumer passed');
 } catch (error) {
+  // Print unexpected failures (the child's own output is already on stdio). Harness `fail()` calls have
+  // printed their message; a failed child process has printed its output.
+  if (!error.printed && !error.status && !String(error.message).startsWith('cli-consumer'))
+    console.error(error);
   process.exitCode = 1;
-  if (!String(error.message).startsWith('run `pnpm') && !process.exitCode) console.error(error);
 } finally {
-  server?.kill();
+  cleanup();
   if (opt('keep', false)) console.log(`(kept ${work})`);
   else rmSync(work, { recursive: true, force: true });
 }
