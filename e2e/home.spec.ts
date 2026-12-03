@@ -297,13 +297,13 @@ test.describe('Install section', () => {
   }) => {
     await go(page, '/');
     const install = page.locator('#install');
-    await expect(install).toContainText('npm install @quartz-headless/core');
+    await expect(install).toContainText('npm install @quartz-headless/core@0.16.0');
     await expect(install).toContainText(
-      'npm install @quartz-headless/core @quartz-headless/primitives',
+      'npm install @quartz-headless/core@0.16.0 @quartz-headless/primitives@0.16.0',
     );
     await install.getByRole('tab', { name: 'pnpm' }).click();
     await expect(install).toContainText(
-      'pnpm add @quartz-headless/core @quartz-headless/primitives',
+      'pnpm add @quartz-headless/core@0.16.0 @quartz-headless/primitives@0.16.0',
     );
     await expect(install).not.toContainText('bun ');
   });
@@ -373,7 +373,7 @@ test.describe('Install section', () => {
       )
       .toBe(true);
     expect(await page.evaluate(() => (window as unknown as Probe).__copied)).toEqual([
-      'npm install @quartz-headless/core @quartz-headless/primitives',
+      'npm install @quartz-headless/core@0.16.0 @quartz-headless/primitives@0.16.0',
     ]);
   });
 
