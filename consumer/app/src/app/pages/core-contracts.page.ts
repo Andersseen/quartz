@@ -208,33 +208,6 @@ export class ViewportProbe {
           </button>
         </div>
       </div>
-      <!-- Popup semantics belong to the consumer: none by default, preserved when supplied. -->
-      <div
-        qzOverlayTrigger
-        role="button"
-        tabindex="0"
-        [overlayTemplate]="plainPopup"
-        data-testid="plain-trigger"
-      >
-        Plain popup
-      </div>
-      <button
-        type="button"
-        qzOverlayTrigger
-        aria-haspopup="dialog"
-        [overlayTemplate]="dialogPopup"
-        data-testid="dialog-popup-trigger"
-      >
-        Dialog popup
-      </button>
-      <ng-template #plainPopup
-        ><div class="panel" data-testid="plain-popup">Plain content</div></ng-template
-      >
-      <ng-template #dialogPopup
-        ><div class="panel" role="dialog" aria-label="Details" data-testid="dialog-popup">
-          Details content
-        </div></ng-template
-      >
       <ng-template #follow><div class="panel" data-testid="follow">Follows</div></ng-template>
       <ng-template #dismiss><div class="panel" data-testid="dismissed">Closes</div></ng-template>
 
@@ -287,6 +260,37 @@ export class ViewportProbe {
           <div [qzSplitterPanel]="false">D</div>
         </div>
       </div>
+    </section>
+
+    <!-- Popup semantics are the consumer's. Last on the page, so it cannot move measured anchors. -->
+    <section aria-labelledby="popup-h">
+      <h2 id="popup-h">Popup semantics</h2>
+      <div
+        qzOverlayTrigger
+        role="button"
+        tabindex="0"
+        [overlayTemplate]="plainPopup"
+        data-testid="plain-trigger"
+      >
+        Plain popup
+      </div>
+      <button
+        type="button"
+        qzOverlayTrigger
+        aria-haspopup="dialog"
+        [overlayTemplate]="dialogPopup"
+        data-testid="dialog-popup-trigger"
+      >
+        Dialog popup
+      </button>
+      <ng-template #plainPopup
+        ><div class="panel" data-testid="plain-popup">Plain content</div></ng-template
+      >
+      <ng-template #dialogPopup
+        ><div class="panel" role="dialog" aria-label="Details" data-testid="dialog-popup">
+          Details content
+        </div></ng-template
+      >
     </section>
   `,
   host: {
