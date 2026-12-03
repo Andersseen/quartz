@@ -22,9 +22,24 @@ export interface FocusRestorer {
 }
 
 export function getFocusableElements(container: HTMLElement): HTMLElement[] {
-  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+  const candidates = Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
     (el) => isFocusable(el) && !hasNegativeTabIndex(el),
   );
+  // A native radio group is a single Tab stop: once a member is checked, the others are only
+  // reachable with the arrow keys. With nothing checked every member stays listed, because the
+  // browser then picks one according to the direction of travel.
+  const checked = candidates.filter((el) => isRadio(el) && el.checked);
+  return candidates.filter(
+    (el) => checked.includes(el) || !checked.some((other) => sameRadioGroup(el, other)),
+  );
+}
+
+function isRadio(element: Element | null): element is HTMLInputElement {
+  return element?.tagName === 'INPUT' && (element as HTMLInputElement).type === 'radio';
+}
+
+function sameRadioGroup(a: Element | null, b: Element | null): boolean {
+  return isRadio(a) && isRadio(b) && !!a.name && a.name === b.name && a.form === b.form;
 }
 
 // Checks the `tabindex` attribute directly rather than the live `tabIndex` IDL property:
@@ -43,11 +58,13 @@ function hasNegativeTabIndex(el: HTMLElement): boolean {
  * - Must be connected, and match the focusable selector or carry a `tabindex` attribute
  *   (so `tabindex="-1"` is a valid script-focus target; a plain `<div>` is not).
  * - Excluded: `disabled` itself or inside a disabled `<fieldset>`, `hidden`/`inert`/
- *   `aria-hidden="true"` ancestors, `display: none` on the element or any ancestor, and
- *   `visibility: hidden`.
+ *   `aria-hidden="true"` ancestors, content of a closed `<details>` (its summary stays
+ *   focusable), `display: none` on the element or any ancestor, and `visibility: hidden`.
  *
  * Sequential (Tab) reachability is stricter — see `getFocusableElements`, which also drops
- * negative tabindex.
+ * negative tabindex and the unchecked members of a radio group that has a checked one.
+ *
+ * Only the element's own document is inspected: Shadow DOM hosts are not traversed.
  */
 export function isFocusable(element: HTMLElement): boolean {
   if (!element.isConnected) return false;
@@ -55,6 +72,7 @@ export function isFocusable(element: HTMLElement): boolean {
   if (!matchesFocusTarget(element)) return false;
   if (element.closest('[hidden], [inert], [aria-hidden="true"]')) return false;
   if (isInDisabledFieldset(element)) return false;
+  if (isInClosedDetails(element)) return false;
   const view = element.ownerDocument.defaultView;
   if (!view) return true;
   if (view.getComputedStyle(element).visibility === 'hidden') return false;
@@ -79,6 +97,19 @@ function isInDisabledFieldset(element: HTMLElement): boolean {
   ) {
     const legend = Array.from(fieldset.children).find((child) => child.tagName === 'LEGEND');
     if (!legend?.contains(element)) return true;
+  }
+  return false;
+}
+
+// A closed `<details>` renders only its first `<summary>`; everything else cannot take focus.
+function isInClosedDetails(element: HTMLElement): boolean {
+  for (
+    let details = element.parentElement?.closest('details:not([open])') ?? null;
+    details;
+    details = details.parentElement?.closest('details:not([open])') ?? null
+  ) {
+    const summary = Array.from(details.children).find((child) => child.tagName === 'SUMMARY');
+    if (!summary?.contains(element)) return true;
   }
   return false;
 }
@@ -169,13 +200,16 @@ export function createFocusTrap(container: HTMLElement, document: Document): Foc
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
 
-      if (event.shiftKey && (active === first || !container.contains(active))) {
+      // Tab leaves a radio group from whichever member has focus, so the group counts as one edge.
+      const atEdge = (edge: HTMLElement) => active === edge || sameRadioGroup(active, edge);
+
+      if (event.shiftKey && (atEdge(first) || !container.contains(active))) {
         event.preventDefault();
         focusSafely(last);
         return;
       }
 
-      if (!event.shiftKey && (active === last || !container.contains(active))) {
+      if (!event.shiftKey && (atEdge(last) || !container.contains(active))) {
         event.preventDefault();
         focusSafely(first);
       }

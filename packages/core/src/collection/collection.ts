@@ -85,10 +85,12 @@ export class CollectionStore<T extends CollectionItem> {
   }
 
   first(options: { focus?: boolean } = {}): T | null {
+    this.#syncOrder();
     return this.#activate(this.enabledItems()[0] ?? null, options);
   }
 
   last(options: { focus?: boolean } = {}): T | null {
+    this.#syncOrder();
     const items = this.enabledItems();
     return this.#activate(items[items.length - 1] ?? null, options);
   }
@@ -145,6 +147,7 @@ export class CollectionStore<T extends CollectionItem> {
 
   typeahead(character: string, options: { focus?: boolean } = {}): T | null {
     if (this.#destroyed) return null;
+    this.#syncOrder();
     const items = this.enabledItems();
     if (!items.length) return null;
 
@@ -186,6 +189,16 @@ export class CollectionStore<T extends CollectionItem> {
     this.#clearTypeahead();
   }
 
+  /**
+   * A keyed list can move DOM nodes without re-registering them, so navigation re-checks the
+   * rendered order. The items signal is only written when the order really changed.
+   */
+  #syncOrder(): void {
+    const items = this.#items();
+    const sorted = sortByDomOrder(items);
+    if (sorted.some((item, index) => item !== items[index])) this.#items.set(sorted);
+  }
+
   /** Enabled item closest to `index` in the current list: the one at/after it, else before. */
   #nearestEnabled(index: number): T | null {
     const items = this.#items();
@@ -206,6 +219,7 @@ export class CollectionStore<T extends CollectionItem> {
   }
 
   #move(direction: 1 | -1, options: { focus?: boolean; wrap?: boolean } = {}): T | null {
+    this.#syncOrder();
     const result = findRelativeItem(this.#items(), this.#activeId(), direction, {
       wrap: options.wrap ?? this.#config.wrap,
     });
