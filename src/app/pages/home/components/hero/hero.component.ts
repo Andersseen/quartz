@@ -74,7 +74,7 @@ import { HeroPlasmaComponent } from './hero-plasma.component';
           <li class="max-sm:hidden" aria-hidden="true">/</li>
           <li>SSR-safe</li>
           <li class="max-sm:hidden" aria-hidden="true">/</li>
-          <li>0 bytes of CSS</li>
+          <li>no theme stylesheet</li>
         </ul>
       </div>
 

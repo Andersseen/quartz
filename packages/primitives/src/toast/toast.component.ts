@@ -2,6 +2,7 @@ import { DOCUMENT, NgComponentOutlet, NgTemplateOutlet, isPlatformBrowser } from
 import {
   Component,
   DestroyRef,
+  ElementRef,
   PLATFORM_ID,
   input,
   output,
@@ -10,6 +11,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { ToastFocusReturn } from './toast-focus-return';
 import { Toast, ToastAction, ToastContentContext } from './toast.types';
 
 @Component({
@@ -25,8 +27,8 @@ import { Toast, ToastAction, ToastContentContext } from './toast.types';
       [attr.data-qz-announced]="announced() ? '' : null"
       (mouseenter)="onMouseEnter()"
       (mouseleave)="onMouseLeave()"
-      (focusin)="onFocusIn()"
-      (focusout)="onFocusOut($event)"
+      (focusin)="focusReturn.focusIn($event); onFocusIn()"
+      (focusout)="focusReturn.focusOut($event); onFocusOut($event)"
     >
       @if (toast().showProgress && toast().duration > 0) {
         <div class="qz-toast__progress" aria-hidden="true">
@@ -103,7 +105,9 @@ export class ToastComponent {
   readonly componentInputs = computed(() => ({
     context: { toast: this.toast(), dismiss: this.dismissContext() } satisfies ToastContentContext,
   }));
+  protected readonly focusReturn = new ToastFocusReturn(inject(ElementRef).nativeElement);
   constructor() {
+    inject(DestroyRef).onDestroy(() => this.focusReturn.destroy());
     const view = inject(DOCUMENT).defaultView;
     if (!isPlatformBrowser(inject(PLATFORM_ID)) || !view?.requestAnimationFrame) {
       this.announced.set(true);

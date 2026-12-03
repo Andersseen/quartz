@@ -83,7 +83,7 @@ import { SectionHeadingComponent } from '../section-heading/section-heading.comp
             >
           </li>
           <li [move]="'fade-up'" [moveDelay]="240" class="layer layer-angular">
-            <p class="layer-title">Angular 21.2+ and 22</p>
+            <p class="layer-title">Angular 21.2+</p>
             <p class="layer-text">Signals, zoneless change detection, SSR and hydration.</p>
           </li>
         </ol>

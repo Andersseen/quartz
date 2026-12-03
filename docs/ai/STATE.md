@@ -1,5 +1,13 @@
 # STATE — Current Project Status
 
+# 0.31 Distribution accuracy, Toast focus return, release integrity — engineering milestone, NOT an npm release (2026-12-03)
+
+Branch `feat/quartz-0.31-distribution-accessibility-assurance` from `main` `0f96b15` (PR #69, npm Trusted Publishing). The 0.30 post-merge run `47136533324` **failed** (Firefox NavigationMenu, a test race; diagnosed in the [roadmap](../roadmap/0.31-distribution-accessibility-assurance.md)). Record: [acceptance](../releases/0.31-acceptance.md).
+
+- Toast returns focus after removal while focused; candidate stays `0.17.0` (0 BREAKING / 7 ADDITIVE). Published stays `0.16.0` (Angular 21.2 tested; Angular 22 does not install).
+- Actions SHA-pinned. ng-packagr export warnings kept and explained.
+- Pending, maintainer-owned: manual screen-reader and Autofill gates, `npm-release` environment, `main` protection, npm Trusted Publisher connections, API freeze.
+
 # 0.30 Pre-publication API cleanup — engineering milestone, NOT an npm release (2026-12-03)
 
 Branch `feat/quartz-0.30-prepublication-contract-cleanup` from `main` `622669d` (0.29 integrated: PR #67, post-merge workflow `47082872245` green). Record: [spec](specs/0.30-prepublication-api-cleanup.md), [roadmap](../roadmap/0.30-prepublication-api-cleanup.md), [acceptance](../releases/0.30-acceptance.md).

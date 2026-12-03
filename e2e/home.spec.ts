@@ -46,10 +46,13 @@ test.describe('Home page content', () => {
     await expect(page.getByRole('link', { name: 'Browse the catalogue' })).toBeVisible();
   });
 
-  test('states the verified Angular support and the published npm version', async ({ page }) => {
+  test('states the published npm version with the support that version has', async ({ page }) => {
     const body = page.locator('body');
-    await expect(body).toContainText('Angular 21.2+ and 22');
-    await expect(body).toContainText('npm 0.16.0');
+    await expect(body).toContainText(/npm 0\.16\.0\s*·\s*tested on Angular 21\.2/);
+    // 0.16.0 does not install on Angular 22: the page must not offer it as a published capability.
+    await expect(body).not.toContainText('21.2+ and 22');
+    await expect(body).toContainText('does not install on Angular 22');
+    await expect(body).toContainText('npm install @quartz-headless/core@0.16.0');
     for (const unpublished of ['0.17.0', '0.18.0', '0.19.0', '0.20.0']) {
       await expect(body).not.toContainText(unpublished);
     }
@@ -294,13 +297,13 @@ test.describe('Install section', () => {
   }) => {
     await go(page, '/');
     const install = page.locator('#install');
-    await expect(install).toContainText('npm install @quartz-headless/core');
+    await expect(install).toContainText('npm install @quartz-headless/core@0.16.0');
     await expect(install).toContainText(
-      'npm install @quartz-headless/core @quartz-headless/primitives',
+      'npm install @quartz-headless/core@0.16.0 @quartz-headless/primitives@0.16.0',
     );
     await install.getByRole('tab', { name: 'pnpm' }).click();
     await expect(install).toContainText(
-      'pnpm add @quartz-headless/core @quartz-headless/primitives',
+      'pnpm add @quartz-headless/core@0.16.0 @quartz-headless/primitives@0.16.0',
     );
     await expect(install).not.toContainText('bun ');
   });
@@ -370,7 +373,7 @@ test.describe('Install section', () => {
       )
       .toBe(true);
     expect(await page.evaluate(() => (window as unknown as Probe).__copied)).toEqual([
-      'npm install @quartz-headless/core @quartz-headless/primitives',
+      'npm install @quartz-headless/core@0.16.0 @quartz-headless/primitives@0.16.0',
     ]);
   });
 

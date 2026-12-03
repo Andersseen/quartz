@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { axe, boot, expectHealthy } from './helpers';
 
 // WebKit does not focus buttons on mouse click; activate from the keyboard so focus-restoration
@@ -164,5 +164,101 @@ test.describe('overlays (hydrated)', () => {
       overflow: document.body.style.overflow,
     }));
     expect(residue).toEqual({ backdrops: 0, wrappers: 0, overflow: '' });
+  });
+});
+
+test.describe('toast focus return (hydrated)', () => {
+  // WebKit follows macOS Full Keyboard Access: buttons are in the sequential order with Alt+Tab.
+  const tab = (browserName: string) => (browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+
+  test.beforeEach(async ({ page }) => {
+    await boot(page, '/overlays');
+  });
+
+  const undo = (page: Page, n: number) => page.getByRole('button', { name: `Undo draft ${n}` });
+  const close = (page: Page, n: number) => page.getByRole('button', { name: `Close draft ${n}` });
+
+  async function showAndTabToClose(page: Page, browserName: string) {
+    const opener = page.getByTestId('toast-focus');
+    await activate(page, 'toast-focus');
+    await expect(close(page, 1)).toBeVisible();
+    await expect(opener).toBeFocused();
+    await page.keyboard.press(tab(browserName));
+    await expect(undo(page, 1)).toBeFocused();
+    await page.keyboard.press(tab(browserName));
+    await expect(close(page, 1)).toBeFocused();
+    return opener;
+  }
+
+  test('keyboard close returns focus to the opener', async ({ page, browserName }) => {
+    const opener = await showAndTabToClose(page, browserName);
+    await page.keyboard.press('Enter');
+    await expect(close(page, 1)).toHaveCount(0);
+    await expect(opener).toBeFocused();
+  });
+
+  test('action dismissal returns focus to the opener', async ({ page, browserName }) => {
+    await activate(page, 'toast-focus');
+    await expect(undo(page, 1)).toBeVisible();
+    await page.keyboard.press(tab(browserName));
+    await expect(undo(page, 1)).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(undo(page, 1)).toHaveCount(0);
+    await expect(page.getByTestId('toast-focus')).toBeFocused();
+  });
+
+  test('stack eviction and dismissAll never strand focus', async ({ page, browserName }) => {
+    const opener = await showAndTabToClose(page, browserName);
+    await page.keyboard.press('F2'); // second toast
+    await expect(close(page, 2)).toBeVisible();
+    await expect(close(page, 1)).toBeFocused();
+    await page.keyboard.press('F2'); // third toast evicts the focused first one
+    await expect(close(page, 1)).toHaveCount(0);
+    await expect(opener).toBeFocused();
+
+    await page.keyboard.press(tab(browserName));
+    expect(await page.evaluate(() => !!document.activeElement?.closest('qz-toast'))).toBe(true);
+    await page.keyboard.press('F4');
+    await expect(page.locator('qz-toast')).toHaveCount(0);
+    await expect(opener).toBeFocused();
+  });
+
+  test('an opener removed meanwhile is left alone', async ({ page, browserName }) => {
+    const opener = await showAndTabToClose(page, browserName);
+    await page.keyboard.press('F8');
+    await expect(opener).toHaveCount(0);
+    await expect(close(page, 1)).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(close(page, 1)).toHaveCount(0);
+    expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+  });
+
+  test('timed and programmatic dismissal from outside do not steal focus', async ({ page }) => {
+    const elsewhere = page.getByTestId('open-dialog');
+    await activate(page, 'toast-focus');
+    await elsewhere.focus();
+    await page.keyboard.press('F3');
+    await expect(page.getByText('Expiring')).toBeVisible();
+    await expect(page.getByText('Expiring')).toHaveCount(0);
+    await expect(elsewhere).toBeFocused();
+    await page.keyboard.press('F4');
+    await expect(page.locator('qz-toast')).toHaveCount(0);
+    await expect(elsewhere).toBeFocused();
+  });
+
+  test('route destruction leaves no focus state behind', async ({ page, browserName }) => {
+    const health: string[] = [];
+    page.on('pageerror', (error) => health.push(error.message));
+    await showAndTabToClose(page, browserName);
+    await page.keyboard.press('F9'); // navigate away while focus is inside the toast
+    await expect(page.locator('qz-toast')).toHaveCount(0);
+    await page.getByRole('link', { name: 'Overlays' }).click();
+    await expect(close(page, 1)).toBeVisible();
+    const elsewhere = page.getByTestId('open-dialog');
+    await elsewhere.focus();
+    await page.keyboard.press('F4');
+    await expect(page.locator('qz-toast')).toHaveCount(0);
+    await expect(elsewhere).toBeFocused();
+    expect(health).toEqual([]);
   });
 });

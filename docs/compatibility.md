@@ -12,7 +12,25 @@ verified. Every claim below is backed by a command you can run (see
 > unpublished `0.16.1`), and the peer ranges below are what it declares (see `docs/releases/0.17.0-acceptance.md`; Angular 22 is verified
 > as a clean `0.17.0` install, and published `0.16.0` peers Angular `^21` only).
 
-## Supported versions
+## Published release: `0.16.0`
+
+What `npm install` gives you today. Its evidence is narrower than the candidate's and none of the candidate matrix below applies to it.
+
+| Angular | Result for published `0.16.0`                                                                                                   |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 21.0    | **fails to compile** (Toast template arrow function needs 21.2), although the declared peer `^21.0.0` accepts it                |
+| 21.1    | **unverified**                                                                                                                  |
+| 21.2.0  | upgrade-scenario baseline: strict AOT, SSR, hydration, three engines ([0.28 record](releases/0.28-acceptance.md) §4)            |
+| 21.2.25 | same baseline; also an independent browser probe (audit of 2026-12-03, not reproducible from this repository)                   |
+| 22      | **fails to install** (`ERESOLVE`, peer `@angular/common@^21.0.0`; reproduced 2026-12-03 with `npm install --package-lock-only`) |
+
+The upgrade scenario exercises one application, not every primitive: it is not a full consumer matrix. It also found two defects in `0.16.0` (nested Tree keyboard events, SSR ids).
+
+## Candidate `0.17.0` (not published)
+
+Everything from here on describes the candidate. It cannot be installed from the public registry.
+
+### Supported versions
 
 | Angular | Verified as                               | TypeScript | Node (official table)                 | RxJS                 |
 | ------- | ----------------------------------------- | ---------- | ------------------------------------- | -------------------- |
@@ -164,7 +182,7 @@ workspace, a destination path containing a space, strict AOT, and a browser inte
 - **Screen readers.** No real screen-reader pass has been executed; axe and keyboard assertions are not a
   substitute. The manual matrix is in `docs/releases/0.17-manual-a11y.md` and is **pending**.
 - **Touch input** is not exercised (desktop pointer and keyboard only); Resizable pointer capture is verified with a mouse.
-- **Angular 21.0 / 21.1** are not supported (21.0 fails to build, see above).
+- **Angular 21.0 / 21.1** are not supported by the candidate (21.0 fails to build, 21.1 untested).
 - **Directory pickers** only set `webkitdirectory`; directory contents are never traversed or read, and
   there is no upload or file-content validation.
 - Node 20 and 24 cells are reproducible locally only with a separately installed Node binary passed as

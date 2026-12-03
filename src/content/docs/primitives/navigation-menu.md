@@ -48,6 +48,8 @@ import {
 
 The root is a named navigation landmark. Triggers are buttons with expanded/control relationships only while a panel is mounted; panels are labelled regions. Destinations use ordinary anchors and keep browser navigation behavior. Arrow keys navigate triggers, Home/End select endpoints, and native Tab leaves the navigation. Escape restores focus to the trigger; outside pointer dismissal closes without stealing focus. Hover does not steal keyboard focus.
 
+An open panel is an overlay: if your layout stacks triggers under it, it covers them and pointer users cannot hover the sibling. Lay out triggers or choose `placement` accordingly.
+
 Quartz uses Core Overlay for positioning and a single dismissal owner for the active nonmodal panel. It composes with Dialog and other overlays. Timers, document listeners and overlay references are cleaned up on close and destroy. Browser-only overlay creation occurs after render, so SSR emits the closed navigation state.
 
 Use [Navbar](/docs/primitives/navbar) for a site header shell, [Menu](/docs/primitives/menu) for popup commands, [Toolbar](/docs/primitives/toolbar) for grouped actions, and [Pagination](/docs/primitives/pagination) for page controls. NavigationMenu represents site destinations; it is not a command menu or an action toolbar.

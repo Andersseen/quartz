@@ -10,6 +10,10 @@ Both packages move in lockstep, and `@quartz-headless/primitives` peers on `@qua
 
 > Status: `0.17.0` is a **prepared candidate**. The latest published version is still `0.16.0`. This guide describes the candidate; the API is a freeze candidate, not frozen.
 
+## Peer dependencies
+
+`0.16.0` declares `@angular/*@^21.0.0` (21.0 does not actually compile; Angular 22 does not install). `0.17.0` declares `^21.2.0 || ^22.0.0`. Move to Angular 21.2 or later before upgrading.
+
 ## Upgrade
 
 ```bash
@@ -30,6 +34,7 @@ Install both together and never mix lines. What npm does with a mixed pair depen
 | Tree custom node template     | A control inside the template also selected its row                                      | The control keeps its own click; select explicitly           | See [Tree custom templates](#tree-custom-templates)                |
 | Tree keyboard in nested nodes | `Enter`/`Space` on a child also reached the parent row, so the **ancestor** was selected | Only the focused node handles its keys                       | None (this fixes 0.16.0); update tests that encoded the old result |
 | Generated ids and SSR         | `qz-*-N` ids came from a module counter and differed between server and browser          | Application-scoped ids; the server's ids survive hydration   | None; remove any workaround that pinned ids                        |
+| Toast dismissal and focus     | Dismissing a focused toast left focus on `body`                                          | Focus returns to the element you came from                   | None; no API change. Update tests that expected `body`             |
 | Tree selection                | Implicit                                                                                 | Explicit, tested contract (see the Tree guide)               | None                                                               |
 
 ## Core corrections

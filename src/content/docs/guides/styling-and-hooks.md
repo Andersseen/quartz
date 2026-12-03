@@ -1,11 +1,11 @@
 ---
 title: Styling and data-qz hooks
-description: Quartz ships no CSS. Style from data-qz-* attributes and ARIA state.
+description: Quartz ships no theme. Style from data-qz-* attributes and ARIA state.
 group: Guides
 order: 14
 ---
 
-**You own the styles — Quartz owns the behaviour.** The libraries ship no theme. Structural portal styles exist only where behaviour requires them (an overlay container is positioned `fixed`).
+**You own the styles — Quartz owns the behaviour.** The libraries ship no theme. Structural styles exist only where behaviour requires them (an overlay container is positioned `fixed`; Toast and Tree carry layout rules).
 
 ## State hooks
 

@@ -13,8 +13,12 @@ export const GITHUB_URL = 'https://github.com/Andersseen/quartz';
 export const NPM_CORE_URL = 'https://www.npmjs.com/package/@quartz-headless/core';
 export const NPM_PRIMITIVES_URL = 'https://www.npmjs.com/package/@quartz-headless/primitives';
 
-/** Verified Angular support (see docs/compatibility.md): 21.2 minimum, 21.2 current and 22. */
-export const ANGULAR_SUPPORT = 'Angular 21.2+ and 22';
+/**
+ * What the PUBLISHED version (`LATEST_NPM_VERSION`) was actually run on (docs/compatibility.md), not
+ * what the manifests on `main` declare: 0.16.0 peers Angular `^21` only and does not install on 22.
+ * Update it together with `LATEST_NPM_VERSION`.
+ */
+export const ANGULAR_SUPPORT = 'tested on Angular 21.2';
 
 export const SITE_NAME = 'Quartz Headless';
 export const DEFAULT_DESCRIPTION =

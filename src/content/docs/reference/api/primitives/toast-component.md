@@ -11,7 +11,7 @@ category: component
 ## Overview
 
 - **Kind:** Component
-- **Source:** [packages/primitives/src/toast/toast.component.ts:85](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/toast/toast.component.ts#L85)
+- **Source:** [packages/primitives/src/toast/toast.component.ts:87](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/toast/toast.component.ts#L87)
 
 ## Selector
 
