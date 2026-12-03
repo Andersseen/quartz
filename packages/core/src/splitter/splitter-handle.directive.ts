@@ -109,8 +109,13 @@ export class SplitterHandleDirective implements OnDestroy {
     this.stopDrag();
   }
 
+  /**
+   * Only unmodified Arrow/Home/End keys are handled. A combination with Alt, Ctrl, Meta or Shift
+   * belongs to the browser or the application: it is neither consumed nor acted on.
+   */
   onKeydown(event: KeyboardEvent): void {
     if (this.splitterService.disabled()) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const step = this.splitterService.step();
     let newPosition = this.splitterService.position();
     const isHorizontal = this.splitterService.isHorizontal();

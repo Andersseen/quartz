@@ -123,4 +123,23 @@ describe('DraggableDirective', () => {
     expect(clones[0].style.opacity).toBe('');
     expect(clones[0].style.transform).toBe('');
   });
+
+  it('records a mouse press privately and releases its listeners with the directive', async () => {
+    const { fixture } = await render(HandleHost);
+    const directive = fixture.debugElement.children[0].injector.get(DraggableDirective);
+    expect('onPress' in directive).toBe(false);
+
+    const handle = screen.getByText('Handle');
+    const host = handle.closest('[qzDraggable]') as HTMLElement;
+    handle.dispatchEvent(new Event('mousedown', { bubbles: true }));
+    const start = new Event('dragstart', { bubbles: true, cancelable: true }) as DragEvent;
+    host.dispatchEvent(start);
+    expect(start.defaultPrevented).toBe(false);
+    host.dispatchEvent(new Event('dragend', { bubbles: true }));
+
+    fixture.destroy();
+    const recorded = () => (directive as unknown as { pressTarget: unknown }).pressTarget;
+    handle.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    expect(recorded()).toBeNull();
+  });
 });

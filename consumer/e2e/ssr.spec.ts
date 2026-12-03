@@ -17,6 +17,16 @@ const idsOf = (html: string) => [...html.matchAll(/\sid="([^"]+)"/g)].map((m) =>
 const strip = (html: string) => html.replace(/ng-server-context="[^"]*"/, '');
 
 test.describe('SSR output', () => {
+  test('server markup of qzOverlayTrigger carries only consumer-owned popup semantics', async ({
+    request,
+  }) => {
+    const html = await (await request.get('/core-contracts')).text();
+    const tag = (id: string) => new RegExp(`<[a-z]+[^>]*data-testid="${id}"[^>]*>`).exec(html)![0];
+    expect(tag('plain-trigger')).toContain('aria-expanded="false"');
+    expect(tag('plain-trigger')).not.toContain('aria-haspopup');
+    expect(tag('dialog-popup-trigger')).toContain('aria-haspopup="dialog"');
+  });
+
   for (const route of routes) {
     test(`${route} renders real content with no browser-only artefacts`, async ({ request }) => {
       const html = await (await request.get(route)).text();

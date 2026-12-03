@@ -23,7 +23,6 @@ category: service
 | `readonly activeId` | `Signal<string \| null>` |  |
 | `readonly config` | `Signal<TreeConfig>` | Resolved configuration (defaults merged with the `config` input). |
 | `readonly loadStates` | `Signal<ReadonlyMap<string, TreeNodeLoadState>>` | Per-node lazy-load state. Nodes never lazily loaded are absent from the map. |
-| `readonly tabbableId` | `Signal<string \| null>` | The one treeitem that is in the tab order: the active node while it is still visible and enabled, otherwise the first visible enabled node, otherwise `null`. Deriving it (instead of trusting `activeId`) keeps the tree reachable with Tab after the active node was removed, hidden by a collapsing ancestor or disabled. Implementation-facing: read by `TreeNodeComponent` to set `tabindex`. Consumers should not depend on it (see `docs/api/accidental-public-api.md`). |
 | `readonly visibleNodes` | `Signal<FlatTreeNode[]>` | Visible nodes (respecting expansion) in top-to-bottom traversal order. |
 | `readonly selectedNodes` | `Signal<TreeNode<unknown>[]>` |  |
 

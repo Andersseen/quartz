@@ -187,4 +187,36 @@ describe('Accordion', () => {
     fixture.detectChanges();
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Two' }));
   });
+
+  it('recovers from removing a focused middle item, and forgets a blur from an earlier task', async () => {
+    const { fixture } = await render(AccordionHost);
+    const host = fixture.componentInstance;
+    const settle = async () => {
+      fixture.detectChanges();
+      await Promise.resolve();
+      fixture.detectChanges();
+    };
+    host.collapsible.set(true);
+    fixture.detectChanges();
+
+    screen.getByRole('button', { name: 'Two' }).focus();
+    host.items.set(['One', 'Three']);
+    await settle();
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'One' }));
+
+    // The user left the accordion; a later removal must not pull focus back.
+    (document.activeElement as HTMLElement).blur();
+    await Promise.resolve();
+    host.items.set(['Three']);
+    await settle();
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('keeps focus-recovery state off the item (internal since 0.30)', async () => {
+    const { fixture } = await render(AccordionHost);
+    const item = fixture.debugElement
+      .query((el) => el.injector.get(AccordionItemDirective, null) !== null)
+      .injector.get(AccordionItemDirective);
+    expect('blurredThisTask' in item).toBe(false);
+  });
 });

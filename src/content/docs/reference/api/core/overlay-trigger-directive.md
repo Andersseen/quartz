@@ -25,9 +25,13 @@ Usage:
 
 Or pass a TemplateRef programmatically via [overlayTemplate].
 
+Semantics: the trigger reports `aria-expanded` and nothing else about the popup. The content is
+yours, so are its role, its name and the matching `aria-haspopup` / `aria-controls` on the host
+(for example `aria-haspopup="dialog"`). No `aria-haspopup` is set for you.
+
 - **Kind:** Directive
 - **Export as:** `qzOverlay`
-- **Source:** [packages/core/src/overlay/overlay-trigger.directive.ts:46](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay-trigger.directive.ts#L46)
+- **Source:** [packages/core/src/overlay/overlay-trigger.directive.ts:49](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay-trigger.directive.ts#L49)
 
 ## Selector
 

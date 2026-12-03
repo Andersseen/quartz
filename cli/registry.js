@@ -224,6 +224,7 @@ const REGISTRY = {
       'tree/tree.component.ts',
       'tree/tree-node.component.ts',
       'tree/tree.service.ts',
+      'tree/tree-tab-stop.ts',
       'tree/tree.types.ts',
       'tree/index.ts',
     ],
@@ -408,6 +409,7 @@ const REGISTRY = {
     layer: 'primitives',
     files: [
       'stepper/stepper.directive.ts',
+      'stepper/stepper-panel-presence.ts',
       'stepper/step.directive.ts',
       'stepper/step-trigger.directive.ts',
       'stepper/step-panel.directive.ts',

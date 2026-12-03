@@ -1,11 +1,11 @@
 ---
 title: Upgrading 0.16 to 0.17
-description: What changes when you move from the published 0.16.0 to 0.17.0 - additive API, and the few observable behaviour changes to check (FormField, Toast, Navbar, Tree, Accordion).
+description: What changes when you move from the published 0.16.0 to 0.17.0 - additive API, and the few observable behaviour changes to check (FormField, Toast, Navbar, Overlay trigger, Splitter, Tree).
 group: Migration
 order: 951
 ---
 
-`0.17.0` is the first npm release after `0.16.0`. It has **no breaking API change**: the API guard run against the published `0.16.0` tarballs reports 0 BREAKING and 11 ADDITIVE members.
+`0.17.0` is the first npm release after `0.16.0`. It has **no breaking API change**: the API guard run against the published `0.16.0` tarballs reports 0 BREAKING and 7 ADDITIVE changes.
 Both packages move in lockstep, and `@quartz-headless/primitives` peers on `@quartz-headless/core@^0.17.0`.
 
 > Status: `0.17.0` is a **prepared candidate**. The latest published version is still `0.16.0`. This guide describes the candidate; the API is a freeze candidate, not frozen.
@@ -20,16 +20,17 @@ Install both together and never mix lines. What npm does with a mixed pair depen
 
 ## Behaviour to check
 
-| Area                          | 0.16.0                                                                                   | 0.17.0                                                                | Action                                                             |
-| ----------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| FormField `aria-invalid`      | Set on a pristine invalid control                                                        | Set only once the field is touched or the form was submitted          | None, unless a test asserts it before interaction                  |
-| Toast live region             | `role="status"`/`alert` on the `.qz-toast` root                                          | On `.qz-toast__body`; the root has no role                            | See [Toast DOM and CSS hooks](#toast-dom-and-css-hooks)            |
-| Navbar trigger                | `aria-haspopup="menu"` (a disclosure, not a menu)                                        | Removed; `aria-expanded` and `aria-controls` remain                   | None, unless a test or style keys on `aria-haspopup`               |
-| Tree custom node template     | A control inside the template also selected its row                                      | The control keeps its own click; select explicitly                    | See [Tree custom templates](#tree-custom-templates)                |
-| Tree keyboard in nested nodes | `Enter`/`Space` on a child also reached the parent row, so the **ancestor** was selected | Only the focused node handles its keys                                | None (this fixes 0.16.0); update tests that encoded the old result |
-| Generated ids and SSR         | `qz-*-N` ids came from a module counter and differed between server and browser          | Application-scoped ids; the server's ids survive hydration            | None; remove any workaround that pinned ids                        |
-| Tree selection                | Implicit                                                                                 | Explicit, tested contract (see the Tree guide)                        | None                                                               |
-| Accordion focus recovery      | Internal state on a public member                                                        | Internal module; the public member is deprecated, behaviour unchanged | None                                                               |
+| Area                          | 0.16.0                                                                                   | 0.17.0                                                       | Action                                                             |
+| ----------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------ |
+| FormField `aria-invalid`      | Set on a pristine invalid control                                                        | Set only once the field is touched or the form was submitted | None, unless a test asserts it before interaction                  |
+| Toast live region             | `role="status"`/`alert` on the `.qz-toast` root                                          | On `.qz-toast__body`; the root has no role                   | See [Toast DOM and CSS hooks](#toast-dom-and-css-hooks)            |
+| Navbar trigger                | `aria-haspopup="menu"` (a disclosure, not a menu)                                        | Removed; `aria-expanded` and `aria-controls` remain          | None, unless a test or style keys on `aria-haspopup`               |
+| `qzOverlayTrigger` ARIA       | Always set `aria-haspopup="true"` (read as "menu")                                       | No `aria-haspopup`; a value you set yourself is kept         | See [Overlay trigger semantics](#overlay-trigger-semantics)        |
+| Splitter modified keys        | Arrow/Home/End with Alt, Ctrl, Meta or Shift moved the separator and were consumed       | Ignored; the browser or your application receives them       | Update shortcuts or tests that relied on a modified key moving it  |
+| Tree custom node template     | A control inside the template also selected its row                                      | The control keeps its own click; select explicitly           | See [Tree custom templates](#tree-custom-templates)                |
+| Tree keyboard in nested nodes | `Enter`/`Space` on a child also reached the parent row, so the **ancestor** was selected | Only the focused node handles its keys                       | None (this fixes 0.16.0); update tests that encoded the old result |
+| Generated ids and SSR         | `qz-*-N` ids came from a module counter and differed between server and browser          | Application-scoped ids; the server's ids survive hydration   | None; remove any workaround that pinned ids                        |
+| Tree selection                | Implicit                                                                                 | Explicit, tested contract (see the Tree guide)               | None                                                               |
 
 ## Core corrections
 
@@ -63,6 +64,16 @@ The live region moved from the toast root to its body so assistive technology an
 
 Tests that look up the announcement should query `getByRole('status')` (it now resolves to the body), not the root element.
 
+## Overlay trigger semantics
+
+`aria-expanded` and activation are unchanged. If your overlay really is a menu or a dialog, say so on the host; `qzOverlayTrigger` no longer guesses:
+
+```html
+<button qzOverlayTrigger [overlayTemplate]="tpl" aria-haspopup="dialog">Filters</button>
+```
+
+This is a change in rendered accessibility semantics even though no TypeScript declaration changed. Tests or styles that select `[aria-haspopup]` on such a trigger need another hook (`.qz-overlay-trigger` exists in both versions).
+
 ## Tree custom templates
 
 In a custom node template (`qzTreeNode`), an interactive control such as a button keeps its own click. It no longer selects the row as a side effect. Call `select()` from the template context where you want both:
@@ -76,9 +87,9 @@ Plain rows (default template) and keyboard selection are unchanged.
 ## Additive API
 
 See the [compatibility report](https://github.com/Andersseen/quartz/blob/main/docs/releases/0.17.0-compatibility-report.md) for the full list with classification. Members that are public only because of TypeScript
-visibility limits are listed in [`accidental-public-api.md`](https://github.com/Andersseen/quartz/blob/main/docs/api/accidental-public-api.md); none were removed.
+visibility limits are listed in [`accidental-public-api.md`](https://github.com/Andersseen/quartz/blob/main/docs/api/accidental-public-api.md). No member that exists in the published `0.16.0` was removed.
 
 ## Verified
 
-The repository's upgrade scenario installs the real `0.16.0` packages, builds and exercises one application (overlays, Forms, Select, Combobox, FormField, Toast, Accordion, Tree, Navbar, Stepper, VirtualScroll, SSR and hydration), swaps in
+The repository's upgrade scenario installs the real `0.16.0` packages, builds and exercises one application (overlays, Forms, Select, Combobox, FormField, Toast, Accordion, Tree, Navbar, Stepper, Overlay trigger, VirtualScroll, SSR and hydration), swaps in
 the `0.17.0` candidate tarballs, and then applies only the two edits above. It does not patch installed Quartz files.

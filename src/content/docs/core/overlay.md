@@ -71,10 +71,29 @@ const overlayRef = this.overlayService.create(templateRef, viewContainerRef, anc
 overlayRef.open();
 ```
 
+## Accessibility of the trigger
+
+`qzOverlayTrigger` is a generic positioning and interaction primitive. It sets `aria-expanded` to the open state and handles activation (a native `<button>` or `<a href>` through its click; any other focusable host through Enter and Space). It does **not** know what your template contains, so it sets no `aria-haspopup`, no `aria-controls` and no role on the content.
+
+Supply the semantics that match what you render:
+
+```html
+<button qzOverlayTrigger [overlayTemplate]="details" aria-haspopup="dialog">Details</button>
+
+<ng-template #details>
+  <div role="dialog" aria-label="Details">…</div>
+</ng-template>
+```
+
+Use `aria-haspopup="menu"` only for a real ARIA menu with menu keyboard behaviour (or use [Menu](/docs/primitives/menu), which provides both). A disclosure of ordinary content or links needs no `aria-haspopup`. A non-native host also needs `tabindex="0"` and a role such as `role="button"`.
+
+Releases up to 0.16.0 set `aria-haspopup="true"`, which assistive technology reads as "menu".
+
 ## Tracking and limits
 
 - While open, the overlay follows window resize, border-box size changes of its content and anchor (including an anchor set with `setAnchor`) and, with `closeOnScroll: false`, ancestor scroll. Removing the anchor closes it.
 - A move that changes neither size nor scroll needs `updatePosition()`.
 - Oversized content is clamped to the viewport margin, not resized: give it `max-height` and `overflow`.
-- Hiding an anchor without removing it does not close the overlay.
+- Hiding an anchor without removing it does not close the overlay. An anchor with no box (`display: none`) is measured as a zero rectangle at the viewport origin, so the overlay moves to the corner; a `visibility: hidden` anchor keeps its box and the overlay stays put. Close the overlay yourself when you hide its anchor.
+- One Angular application per document is the verified setup: generated ids are unique per application, not per page.
 - The scroll containers that dismiss an overlay are the ones found when it opened.

@@ -50,22 +50,6 @@ export class TreeService {
   /** Per-node lazy-load state. Nodes never lazily loaded are absent from the map. */
   readonly loadStates = computed(() => this.#loadStates());
 
-  /**
-   * The one treeitem that is in the tab order: the active node while it is still visible and
-   * enabled, otherwise the first visible enabled node, otherwise `null`. Deriving it (instead
-   * of trusting `activeId`) keeps the tree reachable with Tab after the active node was
-   * removed, hidden by a collapsing ancestor or disabled.
-   *
-   * Implementation-facing: read by `TreeNodeComponent` to set `tabindex`. Consumers should not
-   * depend on it (see `docs/api/accidental-public-api.md`).
-   */
-  readonly tabbableId = computed<string | null>(() => {
-    const focusable = this.visibleNodes().filter((f) => !f.node.disabled);
-    const active = this.#activeId();
-    if (active !== null && focusable.some((f) => f.node.id === active)) return active;
-    return focusable[0]?.node.id ?? null;
-  });
-
   /** Visible nodes (respecting expansion) in top-to-bottom traversal order. */
   readonly visibleNodes = computed<FlatTreeNode[]>(() => {
     const expanded = this.#expandedIds();

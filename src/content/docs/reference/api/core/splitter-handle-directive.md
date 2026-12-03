@@ -66,6 +66,9 @@ pointerup, pointercancel and lostpointercapture all end the drag.
 onKeydown(event: KeyboardEvent): void
 ```
 
+Only unmodified Arrow/Home/End keys are handled. A combination with Alt, Ctrl, Meta or Shift
+belongs to the browser or the application: it is neither consumed nor acted on.
+
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
 | `event` | `KeyboardEvent` |  |  |

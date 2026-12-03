@@ -17,7 +17,7 @@ alternative. Applications that need keyboard/AT-accessible reordering should pro
 alternative interaction (e.g. move-up/move-down buttons) alongside this.
 
 - **Kind:** Directive
-- **Source:** [packages/core/src/drag-drop/draggable.directive.ts:44](https://github.com/Andersseen/quartz/blob/main/packages/core/src/drag-drop/draggable.directive.ts#L44)
+- **Source:** [packages/core/src/drag-drop/draggable.directive.ts:42](https://github.com/Andersseen/quartz/blob/main/packages/core/src/drag-drop/draggable.directive.ts#L42)
 
 ## Selector
 
@@ -50,22 +50,6 @@ alternative interaction (e.g. move-up/move-down buttons) alongside this.
 | `readonly isDisabled` | `Signal<boolean>` | An explicit input wins; the object config remains a convenient shorthand. |
 
 ## Public methods
-
-### onPress
-
-```ts
-onPress(event: Event): void
-```
-
-Host listener for `pointerdown`/`mousedown` (records which element was pressed so `qzDraggableHandle`
-can accept or cancel a native drag).
-
-Implementation detail: it is public only because it is an Angular host-listener target. It is not a
-supported consumer API and is listed for the pre-freeze review in `docs/api/accidental-public-api.md`.
-
-| Parameter | Type | Optional | Description |
-| --- | --- | --- | --- |
-| `event` | `Event` |  |  |
 
 ### onDragStart
 

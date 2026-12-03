@@ -190,7 +190,6 @@
         "isDragging": "readonly _angular_core.WritableSignal<boolean>",
         "onDragEnd": "(event: DragEvent) => void",
         "onDragStart": "(event: DragEvent) => void",
-        "onPress": "(event: Event) => void",
         "qzDragEnd": "readonly _angular_core.OutputEmitterRef<QzDragEndInfo>",
         "qzDraggable": "readonly _angular_core.InputSignal<DragDropConfig | string>",
         "qzDraggableData": "readonly _angular_core.InputSignal<unknown>",

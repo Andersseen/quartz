@@ -29,6 +29,10 @@ import { OverlayConfig, OverlayFlipAxis, OverlayPlacement } from './overlay.type
  * ```
  *
  * Or pass a TemplateRef programmatically via [overlayTemplate].
+ *
+ * Semantics: the trigger reports `aria-expanded` and nothing else about the popup. The content is
+ * yours, so are its role, its name and the matching `aria-haspopup` / `aria-controls` on the host
+ * (for example `aria-haspopup="dialog"`). No `aria-haspopup` is set for you.
  */
 @Directive({
   selector: '[qzOverlayTrigger]',
@@ -38,7 +42,6 @@ import { OverlayConfig, OverlayFlipAxis, OverlayPlacement } from './overlay.type
     '[class.qz-overlay-trigger]': 'true',
     '[class.qz-overlay-trigger--open]': 'isOpen()',
     '[attr.aria-expanded]': 'isOpen()',
-    '[attr.aria-haspopup]': '"true"',
     '(click)': 'toggle()',
     '(keydown)': 'onKeydown($event)',
   },

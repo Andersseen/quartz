@@ -228,22 +228,30 @@ describe('compatibility with the PUBLISHED 0.16.0 packages (0.28)', () => {
     );
     expect(added.sort()).toEqual(
       [
-        'core:exports.DraggableDirective.members.onPress',
         'core:exports.QzIdGenerator',
         'primitives:defaults.DEFAULT_TOAST_OPTIONS.closeLabel',
-        'primitives:exports.AccordionItemDirective.members.blurredThisTask',
         'primitives:exports.ComboboxDirective.members.optionCount',
         'primitives:exports.ComboboxStatusDirective',
         'primitives:exports.FormFieldDirective.members.showInvalid',
-        'primitives:exports.StepperDirective.members.hasPanelFor',
         'primitives:exports.Toast.members.closeLabel',
         'primitives:exports.ToastOptions.members.closeLabel',
-        'primitives:exports.TreeService.members.tabbableId',
       ].sort(),
     );
   });
 
   it('keeps the Forms entry point unchanged', () => {
     expect(changes['primitives-forms']).toEqual([]);
+  });
+
+  it('does not expose the implementation members internalized in 0.30', () => {
+    const core = read('docs/api/snapshots', 'core').exports;
+    const primitives = read('docs/api/snapshots', 'primitives').exports;
+    expect(core.DraggableDirective.members).not.toHaveProperty('onPress');
+    expect(primitives.AccordionItemDirective.members).not.toHaveProperty('blurredThisTask');
+    expect(primitives.StepperDirective.members).not.toHaveProperty('hasPanelFor');
+    expect(primitives.TreeService.members).not.toHaveProperty('tabbableId');
+    // Published in 0.16.0: these stay until a deprecation has actually been released.
+    expect(primitives.AccordionItemDirective.members).toHaveProperty('hasFocus');
+    expect(primitives.TreeNodeComponent.angular.inputs).toHaveProperty('isFirst');
   });
 });

@@ -11,6 +11,7 @@ import {
 import { QzIdGenerator } from '@quartz-headless/core';
 import { StepDirective } from './step.directive';
 import { StepperDirective } from './stepper.directive';
+import { hasRenderedPanel } from './stepper-panel-presence';
 
 @Directive({
   selector: '[qzStepTrigger]',
@@ -53,7 +54,7 @@ export class StepTriggerDirective<T> implements OnInit, OnDestroy {
   readonly panelId = computed(() => this.stepper.panelIdFor(this));
   /** `aria-controls` is only emitted while a panel for this step is actually rendered. */
   protected readonly controls = computed(() =>
-    this.stepper.hasPanelFor(this) ? this.panelId() : null,
+    hasRenderedPanel(this.stepper, this.stepValue()) ? this.panelId() : null,
   );
 
   stepValue(): T {
