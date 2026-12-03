@@ -11,7 +11,7 @@ category: function
 ## Overview
 
 - **Kind:** Function
-- **Source:** [packages/core/src/collection/collection.ts:339](https://github.com/Andersseen/quartz/blob/main/packages/core/src/collection/collection.ts#L339)
+- **Source:** [packages/core/src/collection/collection.ts:353](https://github.com/Andersseen/quartz/blob/main/packages/core/src/collection/collection.ts#L353)
 
 ## Signature
 

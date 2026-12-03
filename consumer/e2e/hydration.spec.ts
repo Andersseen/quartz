@@ -9,6 +9,7 @@ const routes = [
   '/controls',
   '/autofill',
   '/surface',
+  '/core-contracts',
 ];
 const idsOf = (html: string) => [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
 

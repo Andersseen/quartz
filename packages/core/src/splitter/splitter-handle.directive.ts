@@ -87,6 +87,14 @@ export class SplitterHandleDirective implements OnDestroy {
 
   onPointerMove(event: PointerEvent): void {
     if (this.pointerId !== event.pointerId || !this.isDragging) return;
+    // The drag was ended from outside (resizing was disabled): drop it so it cannot resume.
+    if (!this.splitterService.isDragging()) {
+      this.releaseCapture();
+      this.stopDrag();
+      return;
+    }
+    // The container may have been resized or scrolled since the drag started.
+    this.updateContainerRect();
     const newPosition = this.splitterService.calculatePositionFromEvent(
       event.clientX,
       event.clientY,

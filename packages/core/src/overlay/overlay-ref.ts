@@ -115,6 +115,8 @@ export class OverlayRef {
     if (firstChild) {
       this.#mounted$.next(firstChild);
     }
+    // A subscriber may have closed (or reopened) the overlay synchronously.
+    if (this.#session !== session) return;
 
     // Position after render so we have real dimensions
     this.#cancelFrame = this.queueFrame(() => {
@@ -163,12 +165,20 @@ export class OverlayRef {
   }
 
   setVirtualAnchor(anchor: OverlayVirtualAnchor): void {
-    this.anchor = anchor;
-    this.updatePosition();
+    this.setAnchor(anchor);
   }
 
+  /**
+   * Replaces the anchor and re-positions. While open, size tracking moves to the new anchor.
+   * The scroll containers that dismiss the overlay (`closeOnScroll`) stay those found at open.
+   */
   setAnchor(anchor: OverlayAnchor): void {
+    const previous = this.getAnchorElement();
     this.anchor = anchor;
+    if (this.#untrack && this.getAnchorElement() !== previous) {
+      this.#untrack();
+      this.#startTracking(this.#session);
+    }
     this.updatePosition();
   }
 
@@ -308,9 +318,11 @@ export class OverlayRef {
     if (ViewResizeObserver) {
       const observer = new ViewResizeObserver(schedule);
       const content = this.wrapperEl?.firstElementChild;
-      if (content) observer.observe(content);
+      // Border box: padding and border changes move edges too, and the default content box
+      // would not report them.
+      if (content) observer.observe(content, { box: 'border-box' });
       const anchorEl = this.getAnchorElement();
-      if (anchorEl) observer.observe(anchorEl);
+      if (anchorEl) observer.observe(anchorEl, { box: 'border-box' });
       cleanups.push(() => observer.disconnect());
     }
 

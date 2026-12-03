@@ -1,6 +1,10 @@
 # Roadmap hacia Quartz Headless 1.0
 
-> **Current status · 2026-12-02 (0.28).** In progress: **0.28 — release consolidation** ([roadmap](docs/roadmap/0.28-release-consolidation.md)), an engineering milestone that **prepares** npm `0.17.0` and publishes nothing. Against the real
+> **Current status · 2026-12-03 (0.29).** 0.28 is **integrated**: PR #66 merged as `main` `61a07c2`, post-merge workflow `46961305475` green. In progress: **0.29 — Core foundation contracts**
+> ([roadmap](docs/roadmap/0.29-core-foundation-contracts.md)). Engineering milestones are not npm versions: latest published `0.16.0`, candidate `0.17.0` (unpublished), API **not frozen**, no external adopter accepted, manual gates pending.
+> The table in §4 below records the original 0.7–0.19 plan; every one of those milestones has since been implemented, and its `0.x` labels were never all npm releases. The remaining path is §4's beta → RC → 1.0 rows. The previous status follows.
+>
+> **Status · 2026-12-02 (0.28).** Then in progress: **0.28 — release consolidation** ([roadmap](docs/roadmap/0.28-release-consolidation.md)), an engineering milestone that **prepares** npm `0.17.0` and publishes nothing. Against the real
 > npm `0.16.0` tarballs the surface has 0 BREAKING and 11 ADDITIVE changes ([report](docs/releases/0.17.0-compatibility-report.md)); the upgrade from `0.16.0` is executed by `pnpm verify:consumer:upgrade` and described in the
 > [migration guide](src/content/docs/migration/upgrading-to-0-17.md). Latest published: `0.16.0`. Candidate: `0.17.0` (supersedes the unpublished `0.16.1`). The API is a freeze candidate, **not frozen**; manual screen-reader and Autofill gates remain
 > **pending** a human. The previous status follows.

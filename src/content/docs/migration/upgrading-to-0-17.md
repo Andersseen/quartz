@@ -31,6 +31,20 @@ Install both together and never mix lines. What npm does with a mixed pair depen
 | Tree selection                | Implicit                                                                                 | Explicit, tested contract (see the Tree guide)                        | None                                                               |
 | Accordion focus recovery      | Internal state on a public member                                                        | Internal module; the public member is deprecated, behaviour unchanged | None                                                               |
 
+## Core corrections
+
+These fix defects whose code is unchanged since the 0.16.0 release. Review them if your tests encoded the old results.
+
+| Area                | 0.16.0                                                       | 0.17.0                                                               |
+| ------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------- |
+| Focus, radio groups | Every radio counted as a Tab stop; a modal could leak Tab    | A checked group is one stop; initial focus goes to the checked radio |
+| Focus, `<details>`  | Content of a closed `<details>` counted as focusable         | Only its summary                                                     |
+| Scroll lock         | Closing a dialog could erase an inline `overflow-x`/`-y`     | Inline overflow is restored exactly                                  |
+| Collections         | After a keyed reorder, arrows followed the old order         | Arrows follow the rendered order                                     |
+| Overlay             | Anchor padding/border changes and `setAnchor` were untracked | Tracked; the portal container is removed with the application        |
+| Escape and IME      | Escape during text composition closed the layer              | It only cancels the composition                                      |
+| Splitter            | A drag survived `disabled`                                   | It ends                                                              |
+
 ## Toast DOM and CSS hooks
 
 The live region moved from the toast root to its body so assistive technology announces the message rather than the whole container. If your stylesheet or test selected the root by role, for example

@@ -1,4 +1,11 @@
-import { Injectable, TemplateRef, ViewContainerRef, inject, DOCUMENT } from '@angular/core';
+import {
+  DestroyRef,
+  Injectable,
+  TemplateRef,
+  ViewContainerRef,
+  inject,
+  DOCUMENT,
+} from '@angular/core';
 import { OverlayRef } from './overlay-ref';
 import {
   OverlayAnchor,
@@ -11,6 +18,11 @@ import {
 export class OverlayService {
   private document = inject(DOCUMENT);
   #containerEl: HTMLElement | null = null;
+  // The portal container belongs to this application: destroying the application removes it.
+  readonly #releaseContainer = inject(DestroyRef).onDestroy(() => {
+    this.#containerEl?.remove();
+    this.#containerEl = null;
+  });
 
   private get containerEl(): HTMLElement | null {
     // SSR guard: do not create DOM elements when there is no browser window.

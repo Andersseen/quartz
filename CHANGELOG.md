@@ -10,6 +10,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 **Candidate `0.17.0`** (prepared by engineering milestone 0.28; **not published** — latest published is `0.16.0`; supersedes the unpublished `0.16.1`). Against the published `0.16.0` tarballs: 0 BREAKING, 11 ADDITIVE
 ([compatibility report](docs/releases/0.17.0-compatibility-report.md); [migration guide](src/content/docs/migration/upgrading-to-0-17.md)). Record: `docs/releases/0.28-acceptance.md`.
 
+Engineering milestone 0.29 adds Core corrections to the same candidate (no export or signature change). Record: `docs/releases/0.29-acceptance.md`.
+
+### Fixed (0.29)
+
+- **Scroll lock:** releasing restores an inline `overflow-x`/`overflow-y` and `!important` priority (they were erased), and leaves no empty `style` attribute.
+- **Focus:** content of a closed `<details>` is not focusable; a radio group with a checked member is one Tab stop and a focus trap no longer leaks Tab from it.
+- **Collections:** arrows, Home/End and typeahead follow the rendered order after a keyed reorder.
+- **Overlay:** padding/border changes and `setAnchor` re-position; no frame is scheduled after a synchronous close; the portal container is removed with the application.
+- **Dismiss:** Escape during text composition no longer closes the layer.
+- **Splitter:** disabling mid-drag ends the drag; the container is measured on every move.
+
 ### Changed (0.28)
 
 - **Navbar:** `qzNavbarTrigger` no longer sets `aria-haspopup="menu"` (it is a disclosure); `aria-expanded`/`aria-controls` are unchanged.

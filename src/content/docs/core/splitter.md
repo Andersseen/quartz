@@ -54,3 +54,7 @@ order: 34
 ## Resizable behavior
 
 The Splitter backs the **Resizable** pattern; see [Resizable](/docs/primitives/resizable) for units (percent of the container), the ARIA contract (`aria-orientation` is the separator's own axis), RTL mirroring, `disabled`, the `resizing` state and the pointer lifecycle (`pointerup`, `pointercancel` and `lostpointercapture` end a drag).
+
+## Interrupted drags
+
+Disabling the container ends a drag; re-enabling does not resume it. The container is measured on every move, so resizing it mid-drag is safe. One handle and one primary panel per container.

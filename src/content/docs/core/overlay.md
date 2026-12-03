@@ -70,3 +70,11 @@ const overlayRef = this.overlayService.create(templateRef, viewContainerRef, anc
 
 overlayRef.open();
 ```
+
+## Tracking and limits
+
+- While open, the overlay follows window resize, border-box size changes of its content and anchor (including an anchor set with `setAnchor`) and, with `closeOnScroll: false`, ancestor scroll. Removing the anchor closes it.
+- A move that changes neither size nor scroll needs `updatePosition()`.
+- Oversized content is clamped to the viewport margin, not resized: give it `max-height` and `overflow`.
+- Hiding an anchor without removing it does not close the overlay.
+- The scroll containers that dismiss an overlay are the ones found when it opened.

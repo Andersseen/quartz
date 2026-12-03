@@ -93,7 +93,8 @@ class DismissControllerImpl implements DismissController {
   }
 
   #onKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Escape') return;
+    // While an input method is composing, Escape cancels the composition, not the layer.
+    if (event.key !== 'Escape' || event.isComposing) return;
     this.#dismiss('escape', event);
   };
 

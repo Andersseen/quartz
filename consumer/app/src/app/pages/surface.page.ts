@@ -50,6 +50,7 @@ type ListName = 'todo' | 'done';
  */
 @Component({
   selector: 'app-surface-page',
+  host: { '(document:keydown.f9)': 'finishLazyLoad()' },
   imports: [
     DraggableDirective,
     DropZoneDirective,
@@ -461,6 +462,7 @@ export class SurfacePage {
 
   // ── Tree ────────────────────────────────────────────────────────────────────
   readonly lazyCalls = signal(0);
+  finishLazyLoad: () => void = () => undefined;
   readonly flakyCalls = signal(0);
   readonly treeActions = signal('');
   readonly treeNodes: TreeNode[] = [
@@ -486,8 +488,10 @@ export class SurfacePage {
   readonly loadChildren = (node: TreeNode): Promise<TreeNode[]> => {
     if (node.id === 'lazy') {
       this.lazyCalls.update((n) => n + 1);
-      return new Promise((resolve) =>
-        setTimeout(() => resolve([{ id: 'lazy-1', label: 'loaded-one' }]), 150),
+      // Resolved by the test (F9), so "pending" lasts exactly as long as it needs: a timer let a
+      // slow run deliver the second ArrowRight after the load and move focus into the child.
+      return new Promise(
+        (resolve) => (this.finishLazyLoad = () => resolve([{ id: 'lazy-1', label: 'loaded-one' }])),
       );
     }
     this.flakyCalls.update((n) => n + 1);

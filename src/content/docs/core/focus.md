@@ -28,4 +28,10 @@ restorer.restore(); // returns focus if the element still exists
 | `createFocusTrap(container, document)` | Keyboard focus containment                                                                                                |
 | `createFocusRestorer(document)`        | Capture now, restore later                                                                                                |
 
+## Boundaries
+
+- A native radio group with a checked member is one Tab stop; `focusInitialElement` therefore focuses the checked radio.
+- Content of a closed `<details>` (other than its first `<summary>`) is not focusable.
+- Shadow DOM is not traversed. Positive `tabindex` ordering and iframes are not modelled.
+
 `focusSafely` is what popups call when they return focus to their trigger, so a trigger destroyed during close is not an error.
