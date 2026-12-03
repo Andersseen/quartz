@@ -1,6 +1,9 @@
 # Roadmap hacia Quartz Headless 1.0
 
-> **Current status · 2026-12-03 (0.29).** 0.28 is **integrated**: PR #66 merged as `main` `61a07c2`, post-merge workflow `46961305475` green. In progress: **0.29 — Core foundation contracts**
+> **Current status · 2026-12-03 (0.30).** 0.29 is **integrated**: PR #67 merged as `main` `622669d`, post-merge workflow `47082872245` green. On branch: **0.30 — pre-publication API cleanup**
+> ([roadmap](docs/roadmap/0.30-prepublication-api-cleanup.md)), an engineering milestone, not an npm version. Latest published `0.16.0`, candidate `0.17.0` (unpublished), API **not frozen**, manual gates pending. Open decisions: [register](docs/api/v1-scope.md#v1-decision-register). Older status blocks below are history.
+>
+> **Status · 2026-12-03 (0.29).** 0.28 is **integrated**: PR #66 merged as `main` `61a07c2`, post-merge workflow `46961305475` green. Then in progress: **0.29 — Core foundation contracts**
 > ([roadmap](docs/roadmap/0.29-core-foundation-contracts.md)). Engineering milestones are not npm versions: latest published `0.16.0`, candidate `0.17.0` (unpublished), API **not frozen**, no external adopter accepted, manual gates pending.
 > The table in §4 below records the original 0.7–0.19 plan; every one of those milestones has since been implemented, and its `0.x` labels were never all npm releases. The remaining path is §4's beta → RC → 1.0 rows. The previous status follows.
 >

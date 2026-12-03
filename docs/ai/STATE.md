@@ -1,8 +1,16 @@
 # STATE — Current Project Status
 
+# 0.30 Pre-publication API cleanup — engineering milestone, NOT an npm release (2026-12-03)
+
+Branch `feat/quartz-0.30-prepublication-contract-cleanup` from `main` `622669d` (0.29 integrated: PR #67, post-merge workflow `47082872245` green). Record: [spec](specs/0.30-prepublication-api-cleanup.md), [roadmap](../roadmap/0.30-prepublication-api-cleanup.md), [acceptance](../releases/0.30-acceptance.md).
+
+- Four never-published implementation members internalized; `qzOverlayTrigger` sets no `aria-haspopup`; the splitter ignores modified keys.
+- npm candidate `0.17.0`: 0 BREAKING / 7 ADDITIVE against published `0.16.0`. Latest published: `0.16.0`. API: **not frozen**.
+- Open decisions and human gates: [V1 decision register](../api/v1-scope.md#v1-decision-register). Nothing accepted, waived or published.
+
 # 0.29 Core foundation contracts — engineering milestone, NOT an npm release (2026-12-03)
 
-Branch `feat/quartz-0.29-core-foundation-contracts`, from `main` `61a07c2` (0.28 integrated: PR #66, workflow `46961305475` green; nothing published). No component or public member added.
+**Integrated:** PR #67, `main` `622669d`. Developed from `main` `61a07c2` (0.28 integrated: PR #66, workflow `46961305475` green; nothing published). No component or public member added.
 
 - Eleven Core defects fixed with regressions ([spec](specs/0.29-core-foundation-contracts.md)); composition proven through installed packages at `/core-contracts`; contract matrix and limitation classes in the [0.29 roadmap](../roadmap/0.29-core-foundation-contracts.md); results in [acceptance](../releases/0.29-acceptance.md).
 - npm candidate: still `0.17.0`, repacked with these fixes. Latest published: `0.16.0`. API: **not frozen**.
