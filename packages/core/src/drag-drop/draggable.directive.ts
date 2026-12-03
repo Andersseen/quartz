@@ -35,8 +35,6 @@ const handledDragStarts = new WeakSet<Event>();
     '[class.qz-disabled]': 'isDisabled()',
     '[attr.data-qz-dragging]': 'isDragging() ? "" : null',
     '[attr.data-qz-disabled]': 'isDisabled() ? "" : null',
-    '(pointerdown)': 'onPress($event)',
-    '(mousedown)': 'onPress($event)',
     '(dragstart)': 'onDragStart($event)',
     '(dragend)': 'onDragEnd($event)',
   },
@@ -74,6 +72,16 @@ export class DraggableDirective {
   private pressTarget: EventTarget | null = null;
 
   constructor() {
+    // Registered here instead of in `host` metadata so that recording the pressed element stays
+    // private: a host listener would have to be a public member.
+    const press = (event: Event) => {
+      this.pressTarget = event.target;
+    };
+    const unlisten = ['pointerdown', 'mousedown'].map((type) =>
+      this.renderer.listen(this.elementRef.nativeElement, type, press),
+    );
+    this.destroyRef.onDestroy(() => unlisten.forEach((stop) => stop()));
+
     // A source removed mid-drag never receives `dragend`: release the global drag state and
     // the off-screen drag image here so nothing outlives the element.
     this.destroyRef.onDestroy(() => {
@@ -90,17 +98,6 @@ export class DraggableDirective {
   private getConfig(): DragDropConfig {
     const cfg = this.qzDraggable();
     return typeof cfg === 'object' && cfg !== null ? cfg : {};
-  }
-
-  /**
-   * Host listener for `pointerdown`/`mousedown` (records which element was pressed so `qzDraggableHandle`
-   * can accept or cancel a native drag).
-   *
-   * Implementation detail: it is public only because it is an Angular host-listener target. It is not a
-   * supported consumer API and is listed for the pre-freeze review in `docs/api/accidental-public-api.md`.
-   */
-  onPress(event: Event): void {
-    this.pressTarget = event.target;
   }
 
   onDragStart(event: DragEvent): void {

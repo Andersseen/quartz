@@ -70,6 +70,8 @@ Every size is a **percentage (0–100) of the container's main-axis size** taken
 | Arrow Left / Up    | shrink primary (LTR) | shrink primary    |
 | Home / End         | minimum / maximum    | minimum / maximum |
 
+Only unmodified keys are handled. A key pressed with Alt, Ctrl, Meta or Shift is not consumed (no `preventDefault`), moves nothing and leaves a drag in progress untouched, so browser and application shortcuts keep working. While `disabled`, no key is consumed.
+
 In RTL the horizontal axis mirrors: Arrow Left grows the primary panel, which sits on the right. Cross-axis arrows are ignored and keep their browser behavior.
 
 ## Pointer

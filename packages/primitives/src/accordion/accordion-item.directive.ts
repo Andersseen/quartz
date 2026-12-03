@@ -27,15 +27,6 @@ export class AccordionItemDirective<T> implements OnInit, OnDestroy {
   private readonly accordion = inject(AccordionDirective<T>);
   private triggerElement: HTMLElement | null = null;
   hasFocus = false;
-  /**
-   * True until the end of the task in which the trigger blurred.
-   *
-   * @deprecated Implementation detail that was never part of the supported contract (it became public
-   * only because a sibling class reads it). Accordion no longer reads it: the state is owned internally
-   * (`accordion-focus-memory.ts`). The member is kept, and still maintained, so 0.16.0 consumers keep
-   * compiling; it is a candidate for removal in the pre-freeze API review — do not depend on it.
-   */
-  blurredThisTask = false;
 
   readonly value = input.required<T>({ alias: 'qzAccordionItem' });
   readonly disabled = input(false, {
@@ -70,8 +61,6 @@ export class AccordionItemDirective<T> implements OnInit, OnDestroy {
       // before Angular runs ngOnDestroy in the same task. Remember it so teardown still knows the
       // trigger held focus and can move focus to a surviving trigger.
       rememberBlur(this);
-      this.blurredThisTask = true;
-      queueMicrotask(() => (this.blurredThisTask = false));
     }
   }
 

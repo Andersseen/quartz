@@ -12,6 +12,7 @@ import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { TreeNode } from './tree.types';
 import { TreeService } from './tree.service';
 import { TreeNodeContext } from './tree.component';
+import { tabStopOf } from './tree-tab-stop';
 
 const INTERACTIVE =
   'button, a[href], input, select, textarea, summary, label, [contenteditable=""], [contenteditable="true"], [role="button"], [role="checkbox"], [role="switch"], [role="menuitem"], [role="link"], [role="textbox"], [role="combobox"]';
@@ -128,8 +129,8 @@ export class TreeNodeComponent {
   /** 1-based position among siblings (for `aria-posinset`). */
   readonly posinset = input<number>(1);
   /**
-   * @deprecated No longer needed: the tabbable node is derived by `TreeService.tabbableId`
-   * (first enabled visible node until one is active). Kept for source compatibility.
+   * @deprecated No longer needed: the tree derives its tab stop itself (the first enabled visible
+   * node until one is active). Kept for source compatibility.
    */
   readonly isFirst = input<boolean>(false);
 
@@ -154,8 +155,9 @@ export class TreeNodeComponent {
     }
   });
 
+  private readonly tabStop = tabStopOf(this.treeService);
   /** Roving tabindex: only the active node (or the first, before any interaction) is tabbable. */
-  readonly tabindex = computed(() => (this.treeService.tabbableId() === this.node().id ? 0 : -1));
+  readonly tabindex = computed(() => (this.tabStop() === this.node().id ? 0 : -1));
 
   constructor() {
     // Move DOM focus to whichever node becomes active via keyboard navigation. Targets the

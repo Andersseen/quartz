@@ -136,7 +136,7 @@ There is no "required selection" mode; if your app needs one, ignore the deselec
 **Focus is not selection.** The tree uses roving `tabindex` (never `aria-activedescendant`). Arrow keys, Home/End, type-ahead and DOM focus move the tab stop only; click, Enter and Space change selection. Enter and Space never
 expand a node (use ArrowRight/ArrowLeft), and arrows never select. Custom templates take part through the template context (`select`, `toggle`, `retry`, `expanded`, `loading`, `error`): the host already owns `role`, `tabindex` and `aria-*`.
 
-**Focus.** Exactly one visible, enabled treeitem is tabbable (`TreeService.tabbableId`): the active node while it is still visible and enabled, otherwise the first enabled node. When an ancestor collapses around the active node,
+**Focus.** Exactly one visible, enabled treeitem is tabbable: the active node while it is still visible and enabled, otherwise the first enabled node. When an ancestor collapses around the active node,
 the ancestor becomes active. Disabled nodes are skipped by arrows, Home/End and type-ahead, are never tabbable, do not take the active state on click and ignore ArrowRight/Enter/Space. With no eligible node there is no tab stop.
 
 **State when inputs change.** Replacing `nodes` (or `config`) re-initializes the tree: expansion returns to the `expanded` flags / `expandAll`, the active node and lazy-load states reset, in-flight loads are discarded, and selection is

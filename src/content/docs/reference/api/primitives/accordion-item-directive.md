@@ -32,7 +32,6 @@ category: directive
 | Name | Type | Description |
 | --- | --- | --- |
 | `hasFocus` | `boolean` |  |
-| `blurredThisTask` | `boolean` | True until the end of the task in which the trigger blurred. **Deprecated.** Implementation detail that was never part of the supported contract (it became public only because a sibling class reads it). Accordion no longer reads it: the state is owned internally (`accordion-focus-memory.ts`). The member is kept, and still maintained, so 0.16.0 consumers keep compiling; it is a candidate for removal in the pre-freeze API review — do not depend on it. |
 | `readonly id` | `string` |  |
 | `readonly panelId` | `string` |  |
 | `readonly itemDisabled` | `Signal<boolean>` |  |

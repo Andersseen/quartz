@@ -65,7 +65,6 @@
       },
       "members": {
         "activeTabIndex": "() => -1 | 0",
-        "blurredThisTask": "boolean",
         "disabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "element": "readonly () => any",
         "handleKeydown": "(event: KeyboardEvent) => void",
@@ -2883,7 +2882,6 @@
         "disabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "goTo": "(value: T, options?: { focus?: boolean; }) => boolean",
         "handleKeydown": "(event: KeyboardEvent) => void",
-        "hasPanelFor": "(trigger: StepTriggerDirective<T>) => boolean",
         "isActiveValue": "(value: T) => boolean",
         "isCompletedValue": "(value: T) => boolean",
         "isDisabledValue": "(value: T) => boolean",
@@ -3641,7 +3639,6 @@
         "selectedNodes": "readonly _angular_core.Signal<TreeNode<unknown>[]>",
         "setActive": "(id: string) => void",
         "setLoadChildren": "(fn: TreeLoadChildrenFn | null) => void",
-        "tabbableId": "readonly _angular_core.Signal<string>",
         "toggle": "(id: string) => void",
         "toggleSelection": "(id: string) => void",
         "typeahead": "(char: string, currentId: null | string) => void",

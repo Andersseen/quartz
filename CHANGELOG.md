@@ -7,10 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-**Candidate `0.17.0`** (prepared by engineering milestone 0.28; **not published** — latest published is `0.16.0`; supersedes the unpublished `0.16.1`). Against the published `0.16.0` tarballs: 0 BREAKING, 11 ADDITIVE
+**Candidate `0.17.0`** (prepared by engineering milestone 0.28; **not published** — latest published is `0.16.0`; supersedes the unpublished `0.16.1`). Against the published `0.16.0` tarballs: 0 BREAKING, 7 ADDITIVE
 ([compatibility report](docs/releases/0.17.0-compatibility-report.md); [migration guide](src/content/docs/migration/upgrading-to-0-17.md)). Record: `docs/releases/0.28-acceptance.md`.
 
 Engineering milestone 0.29 adds Core corrections to the same candidate (no export or signature change). Record: `docs/releases/0.29-acceptance.md`.
+
+Engineering milestone 0.30 cleans the candidate's surface before first publication. Record: `docs/releases/0.30-acceptance.md`.
+
+### Changed (0.30)
+
+- **Overlay:** `qzOverlayTrigger` no longer sets `aria-haspopup="true"` (read as "menu"). Supply the value that matches your popup; `aria-expanded` and activation are unchanged. Observable change against `0.16.0`.
+- **Splitter:** Arrow/Home/End pressed with Alt, Ctrl, Meta or Shift are no longer consumed and no longer move the separator.
+
+### Removed (0.30) — never published
+
+- `AccordionItemDirective.blurredThisTask`, `DraggableDirective.onPress`, `TreeService.tabbableId`, `StepperDirective.hasPanelFor`: implementation details, now internal. None exists in `0.16.0`; behaviour is unchanged.
 
 ### Fixed (0.29)
 

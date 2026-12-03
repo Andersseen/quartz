@@ -3,6 +3,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import {
   DraggableDirective,
   DropZoneDirective,
+  OverlayTriggerDirective,
   VirtualScrollDirective,
 } from '@quartz-headless/core';
 import {
@@ -70,6 +71,7 @@ interface Row {
     FormFieldDirective,
     FormFieldErrorDirective,
     FormFieldLabelDirective,
+    OverlayTriggerDirective,
     NavbarDirective,
     NavbarMenuDirective,
     NavbarTriggerDirective,
@@ -216,6 +218,14 @@ interface Row {
         <section qzStepPanel="plan">Plan panel</section>
         <section qzStepPanel="review">Review panel</section>
       </div>
+    </section>
+
+    <section aria-labelledby="overlay-trigger-h">
+      <h2 id="overlay-trigger-h">Overlay trigger</h2>
+      <button type="button" qzOverlayTrigger [overlayTemplate]="hint" data-testid="plain-overlay">
+        Hint
+      </button>
+      <ng-template #hint><div>Plain hint</div></ng-template>
     </section>
 
     <section aria-labelledby="vs-h">

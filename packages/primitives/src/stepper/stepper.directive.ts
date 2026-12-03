@@ -16,6 +16,7 @@ import {
   type CollectionItem,
   QzIdGenerator,
 } from '@quartz-headless/core';
+import { providePanelPresence } from './stepper-panel-presence';
 import type { StepDirective } from './step.directive';
 import type { StepPanelDirective } from './step-panel.directive';
 import type { StepTriggerDirective } from './step-trigger.directive';
@@ -75,6 +76,12 @@ export class StepperDirective<T> implements OnDestroy {
   readonly activeTrigger = computed(
     () => this.collection.activeItem()?.trigger as StepTriggerDirective<T> & CollectionItem,
   );
+
+  constructor() {
+    providePanelPresence(this, (stepValue) =>
+      this.panels().some((panel) => this.compareWith()(panel.stepValue(), stepValue as T)),
+    );
+  }
 
   registerStep(step: StepDirective<T>): void {
     this.steps.update((steps) => [...steps, step]);
@@ -176,18 +183,6 @@ export class StepperDirective<T> implements OnDestroy {
 
   isActiveValue(value: T): boolean {
     return this.matchesValue(value, this.value());
-  }
-
-  /**
-   * Whether a rendered panel exists for the trigger's step (`aria-controls` needs a real target).
-   *
-   * Implementation-facing: called by `StepTriggerDirective`. Consumers should not depend on it (see
-   * `docs/api/accidental-public-api.md`).
-   */
-  hasPanelFor(trigger: StepTriggerDirective<T>): boolean {
-    return this.panels().some((panel) =>
-      this.compareWith()(panel.stepValue(), trigger.stepValue()),
-    );
   }
 
   isCompletedValue(value: T): boolean {

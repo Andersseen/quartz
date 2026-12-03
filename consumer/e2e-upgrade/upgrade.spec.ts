@@ -213,6 +213,15 @@ test.describe('navigation and structure', () => {
     else await expect(trigger).not.toHaveAttribute('aria-haspopup');
   });
 
+  test('generic overlay trigger popup announcement (documented change)', async ({ page }) => {
+    await boot(page);
+    const trigger = page.getByTestId('plain-overlay');
+    if (baseline) await expect(trigger).toHaveAttribute('aria-haspopup', 'true');
+    else await expect(trigger).not.toHaveAttribute('aria-haspopup');
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  });
+
   test('stepper: arrows move between step triggers and Enter activates', async ({ page }) => {
     await boot(page);
     const account = page.getByRole('button', { name: 'Account', exact: true }).last();

@@ -334,6 +334,69 @@ test.describe('overlay geometry and independent instances', () => {
     await page.mouse.up();
   });
 
+  test('qzOverlayTrigger leaves popup semantics to the consumer', async ({ page }) => {
+    const health = await boot(page, '/core-contracts');
+    const plain = page.getByTestId('plain-trigger');
+    const supplied = page.getByTestId('dialog-popup-trigger');
+    await expect(plain).not.toHaveAttribute('aria-haspopup');
+    await expect(plain).not.toHaveAttribute('aria-controls');
+    await expect(supplied).toHaveAttribute('aria-haspopup', 'dialog');
+    await axe(page, '[data-testid="plain-trigger"]');
+    await axe(page, '[data-testid="dialog-popup-trigger"]');
+
+    // Non-native host: Enter and Space each toggle once. Native button: one toggle per key.
+    for (const [trigger, popup] of [
+      [plain, page.getByTestId('plain-popup')],
+      [supplied, page.getByTestId('dialog-popup')],
+    ] as const) {
+      await trigger.focus();
+      for (const key of ['Enter', 'Space']) {
+        await page.keyboard.press(key);
+        await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+        await expect(popup).toBeVisible();
+        await page.keyboard.press(key);
+        await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+        await expect(popup).toHaveCount(0);
+      }
+      await page.keyboard.press('Enter');
+      await expect(popup).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    }
+    await expect(plain).not.toHaveAttribute('aria-haspopup');
+    await expect(supplied).toHaveAttribute('aria-haspopup', 'dialog');
+    await expectHealthy(page, health);
+  });
+
+  test('a splitter leaves modified keys to the application', async ({ page }) => {
+    await boot(page, '/core-contracts');
+    for (const id of ['split-ltr', 'split-rtl']) {
+      const handle = page.getByTestId(id);
+      await handle.focus();
+      // Synthetic keydown: real browser shortcuts (Alt+Left) would navigate away.
+      const consumed = await handle.evaluate((el) => {
+        const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+        const taken: string[] = [];
+        for (const modifier of ['altKey', 'ctrlKey', 'metaKey', 'shiftKey']) {
+          for (const key of keys) {
+            const init = { key, [modifier]: true, bubbles: true, cancelable: true };
+            if (!el.dispatchEvent(new KeyboardEvent('keydown', init)))
+              taken.push(`${modifier}+${key}`);
+          }
+        }
+        return taken;
+      });
+      expect(consumed).toEqual([]);
+      await expect(handle).toHaveAttribute('aria-valuenow', '50');
+      await expect(handle).not.toHaveAttribute('data-qz-resizing');
+      // A real modified press, one with no browser-level shortcut to leave the page.
+      await page.keyboard.press('Shift+End');
+      await expect(handle).toHaveAttribute('aria-valuenow', '50');
+      await page.keyboard.press('End');
+      await expect(handle).toHaveAttribute('aria-valuenow', '80');
+    }
+  });
+
   test('overlays created after hydration use stable ids and a single portal', async ({ page }) => {
     const health = await boot(page, '/core-contracts');
     await activate(page, page.getByTestId('open-layers'));
