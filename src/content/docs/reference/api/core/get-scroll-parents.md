@@ -11,7 +11,7 @@ category: function
 ## Overview
 
 - **Kind:** Function
-- **Source:** [packages/core/src/overlay/overlay-ref.ts:410](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay-ref.ts#L410)
+- **Source:** [packages/core/src/overlay/overlay-ref.ts:422](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay-ref.ts#L422)
 
 ## Signature
 

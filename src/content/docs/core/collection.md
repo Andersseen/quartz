@@ -41,3 +41,7 @@ store.activeId(); // signal<string | null>
 - Typeahead ignores a no-match key rather than dropping the user's position; the buffer expires after `typeaheadTimeoutMs`.
 
 See the generated [API reference](/docs/reference/api/core) for every export.
+
+## Reordering
+
+A keyed list can move items without re-registering them. Navigation and typeahead check the rendered order first; `items()` itself updates then, on registration, or when you call `refreshOrder()`.

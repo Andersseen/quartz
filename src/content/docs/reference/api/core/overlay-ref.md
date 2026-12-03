@@ -65,6 +65,9 @@ setVirtualAnchor(anchor: OverlayVirtualAnchor): void
 setAnchor(anchor: OverlayAnchor): void
 ```
 
+Replaces the anchor and re-positions. While open, size tracking moves to the new anchor.
+The scroll containers that dismiss the overlay (`closeOnScroll`) stay those found at open.
+
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
 | `anchor` | [`OverlayAnchor`](/docs/reference/api/core/overlay-anchor) |  |  |

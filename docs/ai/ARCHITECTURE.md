@@ -175,6 +175,8 @@ carry a `peerDeps` pointing at `@quartz-headless/primitives` (see boundary rule 
   context, so templates do `let-ref` and call `ref.close(result)`.
 - **Toast**: `#toasts = signal<Toast[]>([])` internally, `computed()` groups by position,
   a polling timer handles duration-based auto-dismiss. `ToastContainerComponent` renders groups.
+- **Core contracts (0.29)**: ownership, evidence and limits per area are in
+  `docs/roadmap/0.29-core-foundation-contracts.md`.
 - **Splitter**: three cooperating directives (container / handle / panel) coordinated by a
   container-scoped `SplitterService`. Keyboard + touch support live in the handle.
 - **VirtualScroll / Viewport**: directives/services with **no DOM side effects at import

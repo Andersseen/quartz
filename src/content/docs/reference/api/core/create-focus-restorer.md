@@ -16,7 +16,7 @@ never a real target (`body`/`documentElement`) — it never throws and never rec
 for a destroyed target.
 
 - **Kind:** Function
-- **Source:** [packages/core/src/focus/focus.ts:118](https://github.com/Andersseen/quartz/blob/main/packages/core/src/focus/focus.ts#L118)
+- **Source:** [packages/core/src/focus/focus.ts:149](https://github.com/Andersseen/quartz/blob/main/packages/core/src/focus/focus.ts#L149)
 
 ## Signature
 

@@ -161,6 +161,17 @@ Additive and behavioural changes:
 - `ToastService.pause()` freezes the exact remaining time; `resume()` on an unpaused toast is a no-op.
 - `OverlayRef` no longer re-destroys a view Angular is already destroying.
 
+## 0.29 contract notes
+
+No export or signature change (`docs/api/snapshots/` unchanged). Behaviour clarified:
+
+- `isFocusable`: `false` inside a closed `<details>` except its first summary. `getFocusableElements`: a radio group with a checked member contributes only that radio.
+- `createScrollLock`: restores the body's inline `overflow-x`/`overflow-y` and priority.
+- `CollectionStore` navigation and typeahead follow the rendered order after a keyed reorder.
+- `OverlayRef`: tracks border-box size changes and the anchor set by `setAnchor`; the portal container is removed with the application.
+- `createDismissController`: ignores Escape while an input method is composing.
+- Splitter: disabling ends a drag for good; the container is measured on every move.
+
 ## 0.10.0 additions (deliberate, additive)
 
 Snapshots in `docs/api/snapshots/` were regenerated and reviewed; nothing was removed or re-signed.

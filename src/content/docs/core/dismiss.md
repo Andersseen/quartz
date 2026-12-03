@@ -33,3 +33,7 @@ controller.destroy();
 | `scroll`          | Scroll on `scrollTargets` (defaults to the document) |
 
 Nested layers (a Select inside a Dialog) work because the top-most registered layer claims the event first.
+
+## Text composition
+
+Escape pressed while an input method is composing (`event.isComposing`) cancels the composition and does not dismiss a layer.

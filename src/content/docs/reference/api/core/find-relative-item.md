@@ -16,7 +16,7 @@ direction is chosen rather than jumping to an end. Unknown/`null` ids start from
 (forward) or last (backward) enabled item.
 
 - **Kind:** Function
-- **Source:** [packages/core/src/collection/collection.ts:236](https://github.com/Andersseen/quartz/blob/main/packages/core/src/collection/collection.ts#L236)
+- **Source:** [packages/core/src/collection/collection.ts:250](https://github.com/Andersseen/quartz/blob/main/packages/core/src/collection/collection.ts#L250)
 
 ## Signature
 

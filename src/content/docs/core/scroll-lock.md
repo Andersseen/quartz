@@ -34,3 +34,9 @@ lock(): void {
   this.locked.set(true);
 }
 ```
+
+## Contract and limits
+
+- The last release restores the body's inline `overflow`, `overflow-x`, `overflow-y` and `!important` priority exactly, and removes a `style` attribute the lock created.
+- Only `body` overflow is locked. If your CSS makes `<html>` the scroll container, lock it yourself.
+- No scrollbar-width compensation is applied; do not change body overflow while a lock is held.

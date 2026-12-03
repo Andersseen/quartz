@@ -12,7 +12,7 @@ category: service
 
 - **Kind:** Service
 - **Provided in:** `root`
-- **Source:** [packages/core/src/overlay/overlay.service.ts:11](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay.service.ts#L11)
+- **Source:** [packages/core/src/overlay/overlay.service.ts:18](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay.service.ts#L18)
 
 ## Public methods
 

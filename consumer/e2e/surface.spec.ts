@@ -293,6 +293,8 @@ test.describe('tree (installed package)', () => {
     await page.keyboard.press('ArrowRight');
     await expect(lazy).toHaveAttribute('aria-busy', 'true');
     await page.keyboard.press('ArrowRight'); // pending: no second request
+    await expect(page.getByTestId('tree-lazy-calls')).toHaveText('1');
+    await page.keyboard.press('F9'); // finish the pending load
     await expect(page.getByRole('treeitem', { name: /loaded-one/ })).toBeVisible();
     await expect(lazy).not.toHaveAttribute('aria-busy', 'true');
     await page.keyboard.press('ArrowLeft');

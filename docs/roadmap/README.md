@@ -1,6 +1,9 @@
 # Manual de ejecución del roadmap 1.0
 
-> **Current status · 2026-11-30 (0.26).** 0.25 is **integrated**: PR #63 merged as `main` `7668388`, post-merge workflow `46395525596` green
+> **Current status · 2026-12-03 (0.29).** 0.26, 0.27 and 0.28 are integrated (PRs #64, #65, #66; `main` `61a07c2`). In progress: [0.29 — Core foundation contracts](0.29-core-foundation-contracts.md).
+> Latest published `0.16.0`; candidate `0.17.0`; API not frozen; manual gates and external adoption pending. Next after 0.29: [1.0 validation](1.0-validation.md). Older status blocks below are history.
+>
+> **Status · 2026-11-30 (0.26).** 0.25 is **integrated**: PR #63 merged as `main` `7668388`, post-merge workflow `46395525596` green
 > and Cloudflare Pages deployed; npm and the GitHub Release were skipped (nothing published; latest published `0.16.0`, manifests the unpublished
 > `0.16.1`). In progress: **0.26 — RC stability evidence** ([roadmap](0.26-rc-stability-evidence.md)): the five-round, three-engine, zero-retry runner
 > (`pnpm e2e:stability`), the dispatch-only `release-stability.yml` workflow, the `rc-stability` preflight gate for `-rc.N` / `1.0.0`, and the fix

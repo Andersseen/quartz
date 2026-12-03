@@ -1,5 +1,13 @@
 # STATE — Current Project Status
 
+# 0.29 Core foundation contracts — engineering milestone, NOT an npm release (2026-12-03)
+
+Branch `feat/quartz-0.29-core-foundation-contracts`, from `main` `61a07c2` (0.28 integrated: PR #66, workflow `46961305475` green; nothing published). No component or public member added.
+
+- Eleven Core defects fixed with regressions ([spec](specs/0.29-core-foundation-contracts.md)); composition proven through installed packages at `/core-contracts`; contract matrix and limitation classes in the [0.29 roadmap](../roadmap/0.29-core-foundation-contracts.md); results in [acceptance](../releases/0.29-acceptance.md).
+- npm candidate: still `0.17.0`, repacked with these fixes. Latest published: `0.16.0`. API: **not frozen**.
+- Pending, maintainer-owned: manual screen-reader scenarios, genuine Firefox/Safari Autofill, `npm-release` environment, branch protection enforcement, two external integrations, first hosted RC stability run, the decisions in `v1-scope.md`.
+
 # 0.28 Release consolidation & final API contracts — engineering milestone, NOT an npm release (2026-12-02)
 
 Branch `feat/quartz-0.28-release-consolidation`. **Prepares npm `0.17.0`** (lockstep, Primitives peers Core `^0.17.0`); **nothing is published, tagged or released.** Latest published stays `0.16.0`; `0.17.0` is a candidate; the unpublished `0.16.1` candidate is superseded;

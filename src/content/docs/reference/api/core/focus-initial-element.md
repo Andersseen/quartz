@@ -11,7 +11,7 @@ category: function
 ## Overview
 
 - **Kind:** Function
-- **Source:** [packages/core/src/focus/focus.ts:92](https://github.com/Andersseen/quartz/blob/main/packages/core/src/focus/focus.ts#L92)
+- **Source:** [packages/core/src/focus/focus.ts:123](https://github.com/Andersseen/quartz/blob/main/packages/core/src/focus/focus.ts#L123)
 
 ## Signature
 

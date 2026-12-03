@@ -15,14 +15,16 @@ Whether `element` can receive *programmatic* focus (`element.focus()`) right now
 - Must be connected, and match the focusable selector or carry a `tabindex` attribute
   (so `tabindex="-1"` is a valid script-focus target; a plain `<div>` is not).
 - Excluded: `disabled` itself or inside a disabled `<fieldset>`, `hidden`/`inert`/
-  `aria-hidden="true"` ancestors, `display: none` on the element or any ancestor, and
-  `visibility: hidden`.
+  `aria-hidden="true"` ancestors, content of a closed `<details>` (its summary stays
+  focusable), `display: none` on the element or any ancestor, and `visibility: hidden`.
 
 Sequential (Tab) reachability is stricter — see `getFocusableElements`, which also drops
-negative tabindex.
+negative tabindex and the unchecked members of a radio group that has a checked one.
+
+Only the element's own document is inspected: Shadow DOM hosts are not traversed.
 
 - **Kind:** Function
-- **Source:** [packages/core/src/focus/focus.ts:52](https://github.com/Andersseen/quartz/blob/main/packages/core/src/focus/focus.ts#L52)
+- **Source:** [packages/core/src/focus/focus.ts:69](https://github.com/Andersseen/quartz/blob/main/packages/core/src/focus/focus.ts#L69)
 
 ## Signature
 
