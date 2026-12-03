@@ -6,7 +6,7 @@
 /*
  * Website design tokens (landing, catalogue, header, footer). Semantic roles instead of one-off
  * hex values; text roles are chosen for >= 4.5:1 contrast on the surface they sit on. The Quartz
- * packages themselves ship no CSS: these tokens belong to the demo/docs site only.
+ * packages themselves ship no theme: these tokens belong to the demo/docs site only.
  */
 @theme {
   --color-surface-0: #0a0a0c;

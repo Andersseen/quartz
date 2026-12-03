@@ -1,5 +1,7 @@
 # Roadmap hacia Quartz Headless 1.0
 
+> **Current status · 2026-12-03 (0.31).** 0.30 is integrated (PR #68, `1d8589e`; its post-merge run `47136533324` failed on a Firefox test race), as is PR #69 (npm Trusted Publishing, `0f96b15`). On branch: [0.31 — distribution accuracy, Toast focus return, release integrity](docs/roadmap/0.31-distribution-accessibility-assurance.md). Latest published `0.16.0`, candidate `0.17.0` (unpublished), API **not frozen**, manual gates pending. Older status blocks below are history.
+>
 > **Current status · 2026-12-03 (0.30).** 0.29 is **integrated**: PR #67 merged as `main` `622669d`, post-merge workflow `47082872245` green. On branch: **0.30 — pre-publication API cleanup**
 > ([roadmap](docs/roadmap/0.30-prepublication-api-cleanup.md)), an engineering milestone, not an npm version. Latest published `0.16.0`, candidate `0.17.0` (unpublished), API **not frozen**, manual gates pending. Open decisions: [register](docs/api/v1-scope.md#v1-decision-register). Older status blocks below are history.
 >

@@ -53,7 +53,17 @@ this.toast.show({ type: 'info', content: this.toastTemplate, duration: 0 });
 </ng-template>
 ```
 
-Actions are native buttons with accessible labels; `dismiss: true` closes after activation. Actionable toasts pause while focus is inside and resume when focus leaves. Quartz never moves focus into a newly shown toast. If focused content is removed, the browser's normal focus fallback applies; consumers should keep durations long enough for their actions or use `duration: 0`.
+Actions are native buttons with accessible labels; `dismiss: true` closes after activation. Actionable toasts pause while focus is inside and resume when focus leaves. Quartz never moves focus into a newly shown toast. Keep durations long enough for their actions, or use `duration: 0`.
+
+### Focus when a toast is removed
+
+Applies from `0.17.0` (unpublished); `0.16.0` leaves focus on `body`.
+
+- If a toast is removed **while focus is inside it** (close button, `dismiss: true` action, `dismiss()`, `dismissAll()`, `maxVisible` eviction), focus returns to the element it came from when it entered the toast. Tabbing from one toast into another keeps that original element.
+- The element must still be connected and able to take focus. If it was removed, disabled, hidden or made inert, Quartz does nothing and the browser's fallback (`body`) applies. It never picks a substitute.
+- If focus is outside the toast, removal does not move it. That includes timed dismissal and a toast that was focused earlier.
+- If your action handler moves focus itself, that wins.
+- Focus that entered from nowhere (for example from `body`) has no origin, so nothing is restored.
 
 ## State and accessibility
 
@@ -67,7 +77,7 @@ What Quartz guarantees (unit, browser and installed-package tests check the DOM,
 - The region is attached **empty** and filled about one frame later (`data-qz-announced` on `.qz-toast` marks the moment). A `role="status"` element inserted together with its text is not reliably announced; this order makes the text a change inside an existing region.
 - The region contains only the title and message, or your template/component content. Built-in action buttons and the close button sit **outside** it, so "Undo" and "Close notification" are not read as part of the message.
 - The progress bar is `aria-hidden`, and timer, pause and resume updates never change the region's text, so nothing is re-announced while a toast counts down.
-- Showing or dismissing a toast never moves focus. Dismissal (including `dismissAll()` on a route change) removes the region with the toast.
+- Showing a toast never moves focus, and dismissing one moves it only as described under "Focus when a toast is removed". Dismissal (including `dismissAll()` on a route change) removes the region with the toast.
 
 What you provide:
 

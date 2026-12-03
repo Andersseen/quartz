@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
 
 test.beforeEach(async ({ page }) => {
@@ -60,6 +61,16 @@ test.describe('Toolbar', () => {
   });
 });
 
+/**
+ * Freezes the page's timers so that two hovers are ordered against the show delay, not against the
+ * speed of the runner. Without this a slow second hover lets the first panel open, and that panel
+ * covers the sibling trigger in this fixture (the 0.30 post-merge Firefox failure).
+ */
+async function freezeTimers(page: Page): Promise<void> {
+  await page.clock.install();
+  await page.clock.pauseAt(Date.now() + 60_000);
+}
+
 test.describe('NavigationMenu', () => {
   test('opens by hover, keeps open across the trigger-panel gap, and closes after pointer exit', async ({
     page,
@@ -79,10 +90,13 @@ test.describe('NavigationMenu', () => {
   }) => {
     const products = page.locator('#nav-products');
     const company = page.locator('#nav-company');
+    await freezeTimers(page);
     await products.hover();
     await company.hover();
+    await page.clock.runFor(1_000);
     await expect(page.locator('#company-link')).toBeVisible();
     await expect(page.locator('#products-link')).toHaveCount(0);
+    await page.clock.resume();
 
     await products.focus();
     await page.keyboard.press('ArrowRight');

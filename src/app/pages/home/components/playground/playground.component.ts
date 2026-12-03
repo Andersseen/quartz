@@ -116,9 +116,9 @@ export class HomePlaygroundComponent {
       note: 'aria-valuenow, valuetext and aria-disabled are kept in sync.',
     },
     {
-      title: 'CSS shipped by Quartz',
-      value: '0 bytes',
-      note: 'Every visual is a class in the file under Code.',
+      title: 'Theme shipped by Quartz',
+      value: 'none',
+      note: 'Only structural styles where behaviour needs them; every visual is a class in the file under Code.',
     },
   ];
 }

@@ -15,7 +15,7 @@ type Visual = 'api' | 'signals' | 'forms' | 'ssr' | 'cli' | 'matrix';
       <div class="mx-auto max-w-6xl">
         <app-section-heading headingId="dx-title" eyebrow="Developer experience" tone="brand">
           <ng-container heading>Built for the Angular you write today.</ng-container>
-          Signals in, signals out. No zone.js, no NgModules, no CSS to override, and every claim
+          Signals in, signals out. No zone.js, no NgModules, no theme to override, and every claim
           below links to the page that proves it.
         </app-section-heading>
 
@@ -164,7 +164,7 @@ export class HomeDxComponent {
     },
     {
       title: 'Verified compatibility',
-      text: 'Tested as installed packages in AOT-compiled apps on Angular 21.2 (minimum and current) and 22.',
+      text: 'The npm release is tested on Angular 21.2. The next, unpublished one is also verified on Angular 22.',
       link: 'Compatibility',
       path: '/docs/guides/compatibility',
       visual: 'matrix',

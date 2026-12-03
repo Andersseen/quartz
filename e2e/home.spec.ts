@@ -46,10 +46,13 @@ test.describe('Home page content', () => {
     await expect(page.getByRole('link', { name: 'Browse the catalogue' })).toBeVisible();
   });
 
-  test('states the verified Angular support and the published npm version', async ({ page }) => {
+  test('states the published npm version with the support that version has', async ({ page }) => {
     const body = page.locator('body');
-    await expect(body).toContainText('Angular 21.2+ and 22');
-    await expect(body).toContainText('npm 0.16.0');
+    await expect(body).toContainText(/npm 0\.16\.0\s*·\s*tested on Angular 21\.2/);
+    // 0.16.0 does not install on Angular 22: the page must not offer it as a published capability.
+    await expect(body).not.toContainText('21.2+ and 22');
+    await expect(body).toContainText('does not install on Angular 22');
+    await expect(body).toContainText('npm install @quartz-headless/core@0.16.0');
     for (const unpublished of ['0.17.0', '0.18.0', '0.19.0', '0.20.0']) {
       await expect(body).not.toContainText(unpublished);
     }

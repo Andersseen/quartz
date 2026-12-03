@@ -1,4 +1,5 @@
 import { Component, TemplateRef, ViewContainerRef, inject, signal, viewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import {
   DialogRef,
   DialogService,
@@ -20,6 +21,14 @@ import {
 
 @Component({
   selector: 'app-overlays-page',
+  // Function keys drive toasts without moving focus, which a button click could not do.
+  host: {
+    '(document:keydown.f2)': 'focusToast()',
+    '(document:keydown.f3)': 'timedToast()',
+    '(document:keydown.f4)': 'toasts.dismissAll()',
+    '(document:keydown.f8)': 'focusOpener.set(false)',
+    '(document:keydown.f9)': 'leave()',
+  },
   imports: [
     MenuDirective,
     MenuItemDirective,
@@ -103,6 +112,11 @@ import {
     <section>
       <button type="button" data-testid="toast" (click)="toast()">Show toast</button>
       <output data-testid="toast-undo">{{ undone() }}</output>
+      @if (focusOpener()) {
+        <button type="button" data-testid="toast-focus" (click)="focusToast()">
+          Show focusable toast
+        </button>
+      }
       <qz-toast-container />
     </section>
   `,
@@ -110,7 +124,9 @@ import {
 export class OverlaysPage {
   private readonly dialogs = inject(DialogService);
   private readonly drawers = inject(DrawerService);
-  private readonly toasts = inject(ToastService);
+  protected readonly toasts = inject(ToastService);
+  private readonly router = inject(Router);
+  readonly focusOpener = signal(true);
   private readonly vcr = inject(ViewContainerRef);
   readonly dialogTpl = viewChild.required<TemplateRef<unknown>>('dialogTpl');
   readonly drawerTpl = viewChild.required<TemplateRef<unknown>>('drawerTpl');
@@ -131,6 +147,25 @@ export class OverlaysPage {
 
   openDrawer(): void {
     this.drawers.open(this.drawerTpl(), this.vcr, { side: 'inline-end' });
+  }
+
+  focusToast(): void {
+    const index = this.toasts.toasts().length + 1;
+    this.toasts.show({
+      message: `Draft ${index} saved`,
+      duration: 0,
+      maxVisible: 2,
+      closeLabel: `Close draft ${index}`,
+      actions: [{ label: `Undo draft ${index}`, run: () => {}, dismiss: true }],
+    });
+  }
+
+  leave(): void {
+    void this.router.navigateByUrl('/forms');
+  }
+
+  timedToast(): void {
+    this.toasts.show({ message: 'Expiring', duration: 1000 });
   }
 
   toast(): void {

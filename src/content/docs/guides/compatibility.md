@@ -7,7 +7,13 @@ order: 17
 
 Quartz is verified against **installed package tarballs** in a separate Angular application, not against the monorepo. The full statement, with reproduction commands, is in [`docs/compatibility.md`](https://github.com/Andersseen/quartz/blob/main/docs/compatibility.md).
 
-## Supported versions
+## Published release: 0.16.0
+
+`0.16.0` is the version npm installs. It was run on Angular **21.2.0 and 21.2.25** (installed packages, strict AOT, SSR and hydration, upgrade scenario only, not the full matrix below). Its metadata declares `^21.0.0`, which is broader than what works: **21.0 fails to compile**, 21.1 is unverified, and **Angular 22 fails to install**.
+
+## Candidate 0.17.0 (not published)
+
+Everything below describes the `0.17.0` candidate on `main`. It is not available from npm.
 
 | Angular          | TypeScript | Node (Angular's table)                | Verified as          |
 | ---------------- | ---------- | ------------------------------------- | -------------------- |

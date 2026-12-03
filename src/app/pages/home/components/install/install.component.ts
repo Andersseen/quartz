@@ -24,14 +24,17 @@ interface Command {
   text: Record<Manager, string>;
 }
 
+// Pinned to what is actually on npm, so the command cannot resolve to something the copy does not describe.
+const V = `@${LATEST_NPM_VERSION}`;
+
 const COMMANDS: Command[] = [
   {
     id: 'core',
     label: 'Core only',
     note: 'Overlay, focus, dismiss, collection and the other infrastructure.',
     text: {
-      npm: 'npm install @quartz-headless/core',
-      pnpm: 'pnpm add @quartz-headless/core',
+      npm: `npm install @quartz-headless/core${V}`,
+      pnpm: `pnpm add @quartz-headless/core${V}`,
     },
   },
   {
@@ -39,8 +42,8 @@ const COMMANDS: Command[] = [
     label: 'Core + Primitives',
     note: 'The accessible patterns. Primitives needs Core installed beside it.',
     text: {
-      npm: 'npm install @quartz-headless/core @quartz-headless/primitives',
-      pnpm: 'pnpm add @quartz-headless/core @quartz-headless/primitives',
+      npm: `npm install @quartz-headless/core${V} @quartz-headless/primitives${V}`,
+      pnpm: `pnpm add @quartz-headless/core${V} @quartz-headless/primitives${V}`,
     },
   },
 ];
@@ -72,7 +75,8 @@ const COMMANDS: Command[] = [
           </h2>
           <p class="mt-5 max-w-lg text-base leading-7 text-fg-muted sm:text-lg sm:leading-8">
             Latest on npm: <span class="font-mono text-fg">{{ npmVersion }}</span
-            >. Requires Angular 21.2+ or 22 with zoneless change detection.
+            >. That release is tested on Angular 21.2 and does not install on Angular 22. Use
+            zoneless change detection.
           </p>
 
           <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

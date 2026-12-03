@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Engineering milestone 0.31 (not an npm version). Record: `docs/releases/0.31-acceptance.md`.
+
+### Changed (0.31) — behaviour and accessibility, no API change
+
+- **Toast:** removing a toast that holds focus (close, action, `dismiss`, `dismissAll`, `maxVisible` eviction) returns focus to the element the user came from, when it can still take focus. Focus outside the toast is never moved.
+
+### Fixed (0.31)
+
+- Public site, README and docs no longer attribute the candidate's Angular 22 support to the published `0.16.0`, and no longer claim zero CSS (no theme is shipped; structural styles are).
+- The NavigationMenu delayed-hover tests no longer depend on runner speed.
+
+### Security / tooling (0.31)
+
+- Every external GitHub Action is pinned to a full commit SHA; workflow token permissions default to `contents: read`.
+
 **Candidate `0.17.0`** (prepared by engineering milestone 0.28; **not published** — latest published is `0.16.0`; supersedes the unpublished `0.16.1`). Against the published `0.16.0` tarballs: 0 BREAKING, 7 ADDITIVE
 ([compatibility report](docs/releases/0.17.0-compatibility-report.md); [migration guide](src/content/docs/migration/upgrading-to-0-17.md)). Record: `docs/releases/0.28-acceptance.md`.
 

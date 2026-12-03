@@ -199,6 +199,7 @@ const REGISTRY = {
     files: [
       'toast/toast.service.ts',
       'toast/toast.component.ts',
+      'toast/toast-focus-return.ts',
       'toast/toast-container.component.ts',
       'toast/toast.types.ts',
       'toast/index.ts',

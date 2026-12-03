@@ -112,7 +112,7 @@ describe('publication approval gate', () => {
     expect(publish).toMatch(/^      id-token: write\b/m);
     expect(workflow.match(/id-token: write/g)).toHaveLength(1);
     expect(workflow).not.toMatch(/\b(?:NPM_TOKEN|NODE_AUTH_TOKEN)\b/);
-    expect(publish).toContain('actions/setup-node@v7');
+    expect(publish).toMatch(/actions\/setup-node@[0-9a-f]{40} # v7\./);
     expect(publish).toContain('node-version: 24');
     expect(publish).toContain('package-manager-cache: false');
     expect(publish).toContain("registry-url: 'https://registry.npmjs.org'");
@@ -170,5 +170,17 @@ describe('consumer matrix toolchain boundary', () => {
   it('a failed cell fails the job (no retries, no continue-on-error)', () => {
     expect(matrix).toContain('fail-fast: false');
     expect(matrix).not.toMatch(/continue-on-error|retry/i);
+  });
+});
+
+describe('workflow supply chain', () => {
+  it('pins every external Action to a full commit SHA with its release in a comment', () => {
+    for (const file of ['deploy.yml', 'release-stability.yml']) {
+      const source = readFileSync(resolve(import.meta.dirname, '../../.github/workflows', file), 'utf8');
+      const references = source.match(/uses: .+/g) ?? [];
+      expect(references.length).toBeGreaterThan(0);
+      for (const reference of references)
+        expect(reference).toMatch(/^uses: [\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$/);
+    }
   });
 });

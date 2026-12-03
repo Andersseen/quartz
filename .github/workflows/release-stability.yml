@@ -45,7 +45,7 @@ jobs:
           fi
 
       - name: Checkout the requested source
-        uses: actions/checkout@v4
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ inputs.source_sha }}
           persist-credentials: false
@@ -59,10 +59,10 @@ jobs:
           test "$HEAD_SHA" = "$SOURCE_SHA"
 
       - name: Setup Pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: 'pnpm'
@@ -85,7 +85,7 @@ jobs:
       # too: a BLOCKED report is evidence as well, and the run conclusion stays `failure`.
       - name: Upload stability evidence (report)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: release-stability-evidence
           path: |
@@ -96,7 +96,7 @@ jobs:
 
       - name: Upload stability diagnostics (Playwright reports, traces, server logs)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: release-stability-diagnostics
           path: e2e-stability/
