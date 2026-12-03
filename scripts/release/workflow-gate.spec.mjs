@@ -112,7 +112,9 @@ describe('publication approval gate', () => {
     expect(publish).toMatch(/^      id-token: write\b/m);
     expect(workflow.match(/id-token: write/g)).toHaveLength(1);
     expect(workflow).not.toMatch(/\b(?:NPM_TOKEN|NODE_AUTH_TOKEN)\b/);
+    expect(publish).toContain('actions/setup-node@v7');
     expect(publish).toContain('node-version: 24');
+    expect(publish).toContain('package-manager-cache: false');
     expect(publish).toContain("registry-url: 'https://registry.npmjs.org'");
     const cliCheck = stepIndex('Require an OIDC-capable npm');
     expect(cliCheck).toBeGreaterThan(-1);
