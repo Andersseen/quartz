@@ -607,7 +607,7 @@ jobs:
   # waits until a required reviewer approves THIS run. The publish-mode preflight then reads that
   # approval back from the GitHub API, re-checks the environment protection and every gate, and
   # binds the result to the version, commit, manifest sha256 and run id; `release.mjs publish`
-  # refuses without it. NPM_TOKEN belongs to the environment's secrets (RELEASE_RUNBOOK §0.1).
+  # refuses without it. npm authenticates through Trusted Publishing (see RELEASE_RUNBOOK §0.1).
   publish:
     name: Publish validated artifacts to npm
     runs-on: ubuntu-24.04
@@ -631,19 +631,33 @@ jobs:
     permissions:
       contents: read
       actions: read # read this run's deployment approvals
-      id-token: write # npm provenance attestation
+      id-token: write # npm Trusted Publishing and provenance
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           ref: ${{ inputs.source_ref }}
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      - name: Require an OIDC-capable npm
+        run: |
+          node --input-type=module <<'JS'
+          import { execFileSync } from 'node:child_process';
+          const version = execFileSync('npm', ['--version'], { encoding: 'utf8' }).trim();
+          const [major, minor, patch] = version.split('.').map(Number);
+          if (!(major > 11 || (major === 11 && (minor > 5 || (minor === 5 && patch >= 1))))) {
+            throw new Error(`npm ${version} does not support Trusted Publishing (requires >= 11.5.1)`);
+          }
+          console.log(`Using npm ${version} for Trusted Publishing`);
+          JS
 
       - name: Source commit must be on main
         run: |
@@ -686,7 +700,6 @@ jobs:
 
       - name: Publish (Core, then Primitives) with provenance
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           CONFIRM_VERSION: ${{ inputs.confirm_version }}
         run: |
           node scripts/release/release.mjs publish \

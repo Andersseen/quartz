@@ -115,9 +115,19 @@ test.describe('NavigationMenu', () => {
   test('delayed hover uses current state and route destruction removes the portal', async ({
     page,
   }) => {
+    const start = new Date();
+    await page.clock.install({ time: start });
+    // Finish both pointer moves within the show delay, even on a busy CI runner.
+    await page.clock.pauseAt(new Date(start.getTime() + 60_000));
     await page.locator('#navigation-delay').click();
+    await page.clock.runFor(32); // Apply the fixture's updated delay before hovering.
     await page.locator('#nav-products').hover();
+    await page.clock.runFor(200);
     await page.locator('#nav-company').hover();
+    await page.clock.runFor(299);
+    await expect(page.locator('#products-link')).toHaveCount(0);
+    await expect(page.locator('#company-link')).toHaveCount(0);
+    await page.clock.resume();
     await expect(page.locator('#company-link')).toBeVisible();
     await expect(page.locator('#products-link')).toHaveCount(0);
 

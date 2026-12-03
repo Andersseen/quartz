@@ -108,11 +108,18 @@ describe('publication approval gate', () => {
     expect(publish).not.toMatch(/--advisory/);
   });
 
-  it('the npm token is exposed only to the publish step', () => {
-    const uses = workflow.match(/secrets\.NPM_TOKEN/g) ?? [];
-    expect(uses).toHaveLength(1);
-    const step = publish.slice(stepIndex('- name: Publish (Core, then Primitives)'));
-    expect(step).toContain('NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}');
+  it('uses npm Trusted Publishing only in the protected publish job', () => {
+    expect(publish).toMatch(/^      id-token: write\b/m);
+    expect(workflow.match(/id-token: write/g)).toHaveLength(1);
+    expect(workflow).not.toMatch(/\b(?:NPM_TOKEN|NODE_AUTH_TOKEN)\b/);
+    expect(publish).toContain('actions/setup-node@v7');
+    expect(publish).toContain('node-version: 24');
+    expect(publish).toContain('package-manager-cache: false');
+    expect(publish).toContain("registry-url: 'https://registry.npmjs.org'");
+    const cliCheck = stepIndex('Require an OIDC-capable npm');
+    expect(cliCheck).toBeGreaterThan(-1);
+    expect(cliCheck).toBeLessThan(stepIndex('node scripts/release/release.mjs publish'));
+    expect(publish).toContain('--provenance');
   });
 });
 

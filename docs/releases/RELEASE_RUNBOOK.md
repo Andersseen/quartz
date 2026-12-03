@@ -40,10 +40,10 @@ all of the above ─► release-acceptance (preflight, no secrets)
 - `main` is green on the last push (`gh run list --branch main --limit 3`).
 - Required gates are accepted in the acceptance record for the version (`docs/releases/<version>-acceptance.md`). Manual gates (screen reader,
   genuine Autofill) are either executed or **explicitly waived in writing by the maintainer** — an agent cannot grant the waiver.
-- `NPM_TOKEN` (an automation token with publish rights on the `@quartz-headless` scope) is an **`npm-release` environment secret** (§0.1).
-  `GITHUB_TOKEN` is provided by Actions. Provenance needs the publish job's `id-token: write` permission, which is already declared. Never print or echo
-  the token; the tooling redacts `npm_…`, `_authToken=` and `Bearer …` values from every message.
-- Repository tooling (pnpm, Vite/Vitest, release and consumer scripts) needs Node `^22.12.0 || >=24`; CI uses Node 22. Consumer compatibility cells run
+- Both packages have an [npm Trusted Publisher](https://docs.npmjs.com/trusted-publishers/) for the protected publish job (§0.1).
+  The job runs on a GitHub-hosted runner with Node 24, checks npm is at least 11.5.1, and uses its `id-token: write` permission for OIDC
+  authentication and provenance. `GITHUB_TOKEN` is provided by Actions for the GitHub API.
+- Repository tooling (pnpm, Vite/Vitest, release and consumer scripts) needs Node `^22.12.0 || >=24`; CI uses Node 22 outside the publish job. Consumer compatibility cells run
   their own Node via `--consumer-node` (see `docs/compatibility.md`).
 - `pnpm release:preflight` lists what is still BLOCKED for the candidate (read-only; §2).
 
@@ -57,12 +57,14 @@ The publish job deploys to the environment `npm-release`. **Until it exists with
    leave "Prevent self-review" off, otherwise nobody can approve.
 3. Untick **Allow administrators to bypass configured protection rules**.
 4. **Deployment branches and tags** → _Selected branches and tags_ → add the rule `main`.
-5. **Environment secrets** → add `NPM_TOKEN`. Then delete the repository-level `NPM_TOKEN` (Settings → Secrets and variables → Actions), so only a job
-   that passed the environment review can read it.
-6. Recommended: protect `main` (require a pull request and passing checks). The workflow that publishes is always the one on `main`, so unreviewed workflow
+5. Recommended: protect `main` (require a pull request and passing checks). The workflow that publishes is always the one on `main`, so unreviewed workflow
    edits are the remaining way around these gates.
-7. Verify (read-only): `gh api repos/{owner}/{repo}/environments/npm-release --jq '{bypass: .can_admins_bypass, branch: .deployment_branch_policy, rules: [.protection_rules[] | {type, reviewers: [.reviewers[]?.reviewer.login]}]}'`
+6. Verify (read-only): `gh api repos/{owner}/{repo}/environments/npm-release --jq '{bypass: .can_admins_bypass, branch: .deployment_branch_policy, rules: [.protection_rules[] | {type, reviewers: [.reviewers[]?.reviewer.login]}]}'`
    and `pnpm release:preflight` (the `GitHub environment "npm-release" protection` line must be PASS).
+7. In npm, open **Settings → Trusted Publisher → GitHub Actions** on **each** of `@quartz-headless/core` and `@quartz-headless/primitives`. Use owner
+   `Andersseen`, repository `quartz`, workflow filename `deploy.yml`, environment `npm-release`, and allow `npm publish`.
+   Create the connections when ready to publish: npm expires a new connection if its first successful publication takes longer than two days.
+8. After both packages have published through OIDC, remove any obsolete `NPM_TOKEN` secrets from GitHub Actions and revoke unused publishing tokens on npm.
 
 Do not give a coding agent a token that can approve deployments (`POST …/pending_deployments`) or administer the repository. The approval must be a
 maintainer's own click in the run's "Review deployments" dialog.
