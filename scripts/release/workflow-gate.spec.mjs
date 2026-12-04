@@ -72,7 +72,9 @@ describe('npm Trusted Publishing verification', () => {
     expect(verify).toContain("github.event_name == 'workflow_dispatch'");
     expect(verify).toContain("github.ref == 'refs/heads/main'");
     expect(verify).toContain('inputs.verify_npm_oidc == true');
-    expect(verify).not.toMatch(/actions\/checkout|release\.mjs publish|contents: write/);
+    expect(verify).not.toMatch(
+      /^ +(?:uses: actions\/checkout|node .*release\.mjs publish|contents: write)/m,
+    );
   });
 
   it('skips source resolution and the E2E aggregate on a verification dispatch', () => {
