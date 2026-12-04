@@ -4,6 +4,7 @@
  *
  *   pack            --out DIR [--commit SHA]     build outputs -> tarballs + release-manifest.json
  *   verify          --dir DIR [--commit SHA]     re-hash + re-inspect tarballs against the manifest
+ *   compare         --dir DIR --other DIR        same tarballs? (manifest metadata may differ)
  *   plan            --dir DIR                    read-only registry reconciliation (fails closed)
  *   publish         --dir DIR --commit SHA --confirm-version V --preflight FILE [--run-id ID]
  *                   [--provenance] [--dry-run]
@@ -17,7 +18,13 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { assertPreflightBinding } from './acceptance.mjs';
-import { MANIFEST_FILE, packArtifacts, readManifest, verifyManifestFiles } from './artifacts.mjs';
+import {
+  MANIFEST_FILE,
+  packArtifacts,
+  packageDifferences,
+  readManifest,
+  verifyManifestFiles,
+} from './artifacts.mjs';
 import {
   ReleaseConflictError,
   assertConfirmed,
@@ -81,6 +88,19 @@ function main() {
       });
       console.log(
         `✓ artifacts verified: ${m.packages.map((p) => `${p.name}@${p.version}`).join(', ')} (${m.sourceCommit})`,
+      );
+      return;
+    }
+    case 'compare': {
+      const [a, b] = ['dir', 'other'].map((name) => {
+        if (typeof opt(name) !== 'string') throw new Error(`--${name} DIR is required`);
+        return verifyManifestFiles(resolve(opt(name)));
+      });
+      const differences = packageDifferences(a, b);
+      if (differences.length)
+        throw new Error(`artifacts differ:\n  - ${differences.join('\n  - ')}`);
+      console.log(
+        `✓ identical package artifacts (${a.version}; sources ${a.sourceCommit} and ${b.sourceCommit})`,
       );
       return;
     }
@@ -171,7 +191,7 @@ function main() {
     }
     default:
       throw new Error(
-        `unknown command "${command ?? ''}" (pack|verify|plan|publish|github-release|manifest-field)`,
+        `unknown command "${command ?? ''}" (pack|verify|compare|plan|publish|github-release|manifest-field)`,
       );
   }
 }

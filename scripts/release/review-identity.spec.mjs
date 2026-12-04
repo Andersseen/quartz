@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { evaluateRelease, RELEASE_ENVIRONMENT } from './acceptance.mjs';
-import { packArtifacts } from './artifacts.mjs';
+import { packArtifacts, packageDifferences } from './artifacts.mjs';
 import { makeRoot } from './fixtures.mjs';
 import { evaluateReviews, sha256Hex } from './manual-evidence.mjs';
 import {
@@ -137,7 +137,7 @@ describe('evidence-only commit lifecycle', () => {
 
     expect(publication.manifestSha256).not.toBe(reviewed.manifestSha256);
     expect(publication.manifest.sourceCommit).toBe(b);
-    expect(tarballsOf(publication.manifest)).toEqual(tarballsOf(reviewed.manifest));
+    expect(packageDifferences(reviewed.manifest, publication.manifest)).toEqual([]);
     expect(gates(repo, { head: b, reviewed, publication }).statuses).toEqual(['PASS', 'PASS']);
   });
 

@@ -274,6 +274,20 @@ export function verifyManifestFiles(dir, { expectedCommit } = {}) {
   return manifest;
 }
 
+/**
+ * Package identity differences between two manifests. Source commit and toolchain are manifest
+ * metadata: an evidence-only commit changes them while the tarballs stay the same bytes.
+ */
+export function packageDifferences(a, b) {
+  const out = a.version === b.version ? [] : [`version ${a.version} != ${b.version}`];
+  for (const { key } of PACKAGES) {
+    const [x, y] = [a, b].map((m) => m.packages.find((p) => p.key === key));
+    for (const field of ['filename', 'sha256', 'integrity'])
+      if (x?.[field] !== y?.[field]) out.push(`${key} ${field}: ${x?.[field]} != ${y?.[field]}`);
+  }
+  return out;
+}
+
 /** Copy verified tarballs into `dest` and return { core, primitives } absolute paths. */
 export function stageVerifiedTarballs(dir, dest, opts) {
   const manifest = verifyManifestFiles(dir, opts);

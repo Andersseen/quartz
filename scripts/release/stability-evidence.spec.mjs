@@ -521,17 +521,20 @@ describe('evaluateRelease end to end for an RC candidate', () => {
     matrixText: matrix,
     manual: synth.manual,
     git: fakeGit(),
-    environment: normalizeEnvironment({
-      name: RELEASE_ENVIRONMENT,
-      can_admins_bypass: false,
-      deployment_branch_policy: { protected_branches: false, custom_branch_policies: true },
-      protection_rules: [
-        {
-          type: 'required_reviewers',
-          reviewers: [{ type: 'User', reviewer: { login: MAINTAINER } }],
-        },
-      ],
-    }),
+    environment: normalizeEnvironment(
+      {
+        name: RELEASE_ENVIRONMENT,
+        can_admins_bypass: false,
+        deployment_branch_policy: { protected_branches: false, custom_branch_policies: true },
+        protection_rules: [
+          {
+            type: 'required_reviewers',
+            reviewers: [{ type: 'User', reviewer: { login: MAINTAINER } }],
+          },
+        ],
+      },
+      { branch_policies: [{ name: 'main', type: 'branch' }] },
+    ),
     approvals: normalizeApprovals('4242', [
       {
         state: 'approved',
