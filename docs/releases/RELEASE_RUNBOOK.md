@@ -71,6 +71,16 @@ The publish job deploys to the environment `npm-release`. **Until it exists with
 Do not give a coding agent a token that can approve deployments (`POST …/pending_deployments`) or administer the repository. The approval must be a
 maintainer's own click in the run's "Review deployments" dialog.
 
+To check both Trusted Publishers from GitHub Actions before a release, dispatch:
+
+```bash
+gh workflow run deploy.yml --ref main -f source_ref=main -f publish=false -f verify_npm_oidc=true
+```
+
+Approve the **Verify npm Trusted Publishing** job in `npm-release`. The job exchanges the workflow's OIDC identity with npm for each package and
+discards the credentials. It writes no package versions, tags or releases. npm still requires a successful publication within two days to validate
+a new connection.
+
 ### 0.2 Acceptance record format
 
 `docs/releases/<version>-acceptance.md` contains exactly one block read by the preflight:

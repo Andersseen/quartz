@@ -27,6 +27,11 @@ on:
         description: Exact lockstep package version to publish (required when publish is enabled)
         required: false
         type: string
+      verify_npm_oidc:
+        description: Verify both npm Trusted Publisher connections with no publication
+        required: false
+        default: false
+        type: boolean
 
 # A new push to a PR supersedes the previous run. Pushes to main, schedule and manual runs (deploy /
 # publish) have a unique group per run, so they are never cancelled.
@@ -45,6 +50,7 @@ jobs:
   source:
     name: Resolve source commit
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.verify_npm_oidc != true
     outputs:
       sha: ${{ steps.resolve.outputs.sha }}
     steps:
@@ -505,7 +511,7 @@ jobs:
     name: E2E Tests
     runs-on: ubuntu-24.04
     needs: e2e-shard
-    if: always()
+    if: always() && (github.event_name != 'workflow_dispatch' || inputs.verify_npm_oidc != true)
     steps:
       - name: Require every engine shard to pass
         env:
@@ -625,6 +631,54 @@ jobs:
             --confirm-version "$CONFIRM_VERSION" \
             --expect-manifest-sha256 "$EXPECTED_MANIFEST_SHA256" \
             --run-id "${{ github.run_id }}" "$@"
+
+  # No checkout or artifacts: verify the same repository, workflow and environment with npm.
+  verify-npm-oidc:
+    name: Verify npm Trusted Publishing
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.verify_npm_oidc == true
+    runs-on: ubuntu-24.04
+    environment:
+      name: npm-release
+    permissions:
+      id-token: write
+    steps:
+      - name: Check both publisher connections
+        env:
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          node --input-type=module <<'JS'
+          if (process.env.PUBLISH === 'true') {
+            throw new Error('Choose either verification or publication in a single run.');
+          }
+
+          const requestUrl = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
+          const requestToken = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
+          if (!requestUrl || !requestToken) throw new Error('GitHub OIDC identity is unavailable.');
+
+          const url = new URL(requestUrl);
+          url.searchParams.set('audience', 'npm:registry.npmjs.org');
+          const auth = (token) => ({
+            headers: { accept: 'application/json', authorization: `Bearer ${token}` },
+            redirect: 'error',
+            signal: AbortSignal.timeout(15_000),
+          });
+          const exchange = 'https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/';
+          for (const name of ['@quartz-headless/core', '@quartz-headless/primitives']) {
+            const identity = await fetch(url, auth(requestToken));
+            if (!identity.ok) throw new Error(`GitHub OIDC request failed (HTTP ${identity.status}).`);
+            const { value: idToken } = await identity.json();
+            if (!idToken) throw new Error('GitHub did not return an OIDC token.');
+
+            const response = await fetch(exchange + name.replace('/', '%2f'), {
+              ...auth(idToken),
+              method: 'POST',
+            });
+            if (!response.ok || !(await response.json())?.token) {
+              throw new Error(`${name}: npm OIDC exchange failed (HTTP ${response.status}). Verify its Trusted Publisher settings.`);
+            }
+            console.log(`${name}: npm accepted the GitHub OIDC identity.`);
+          }
+          JS
 
   # Explicit manual release only. The publish job never builds: it downloads the tarballs the
   # `package` job produced and that the consumer matrix installed, re-verifies them against the
