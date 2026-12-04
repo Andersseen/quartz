@@ -31,6 +31,13 @@ jobs:
   stability:
     name: Five-round E2E stability (3 engines, 0 retries)
     runs-on: ubuntu-24.04
+    # Browsers and their system libraries come preinstalled in Playwright's image: no apt downloads
+    # at run time. The tag must match the locked @playwright/test version (workflow-gate.spec.mjs).
+    container:
+      image: mcr.microsoft.com/playwright:v1.59.0-noble@sha256:11707c5282fec52f0705aad3a23f46b3409b3de4aed378b3dbe118d8b8c87b67
+      options: --ipc=host
+    env:
+      HOME: /root # Firefox refuses to run as root with a HOME owned by another user
     # 15 browser executions (~4–8 min each on a hosted runner) plus one build; a hung series must
     # fail (and keep its artifacts) instead of holding a runner for the 6 h maximum.
     timeout-minutes: 300
@@ -49,6 +56,9 @@ jobs:
         with:
           ref: ${{ inputs.source_sha }}
           persist-credentials: false
+
+      - name: Trust the checkout inside the container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Verify the checked-out commit
         env:
@@ -69,9 +79,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-
-      - name: Install Playwright browsers (version pinned by the lockfile)
-        run: pnpm exec playwright install --with-deps chromium firefox webkit
 
       # Builds the documentation site, validates it with docs:check, then runs the five rounds
       # against that exact output, restarting the preview server for every browser execution.

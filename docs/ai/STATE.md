@@ -1,5 +1,9 @@
 # STATE — Current Project Status
 
+# CI: browser jobs run in the Playwright image (2026-12-04)
+
+The `main` runs of PR #69 and #70 failed because `playwright install --with-deps webkit` spent the shard's 30 minutes downloading apt packages; no test ran. Every browser job (`CI / CD` and release stability) now runs in the digest-pinned `mcr.microsoft.com/playwright` image. Upgrading `@playwright/test` means updating the image tag and digest in both workflows (`workflow-gate.spec.mjs` enforces the match).
+
 # 0.31 Distribution accuracy, Toast focus return, release integrity — engineering milestone, NOT an npm release (2026-12-03)
 
 Branch `feat/quartz-0.31-distribution-accessibility-assurance` from `main` `0f96b15` (PR #69, npm Trusted Publishing). The 0.30 post-merge run `47136533324` **failed** (Firefox NavigationMenu, a test race; diagnosed in the [roadmap](../roadmap/0.31-distribution-accessibility-assurance.md)). Record: [acceptance](../releases/0.31-acceptance.md).
