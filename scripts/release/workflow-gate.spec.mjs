@@ -64,6 +64,30 @@ describe('immutable source selection', () => {
   });
 });
 
+describe('npm Trusted Publishing verification', () => {
+  it('uses the same protected environment and runs only on an explicit main dispatch', () => {
+    const verify = job('verify-npm-oidc');
+    expect(verify).toMatch(/^    environment:\n      name: npm-release$/m);
+    expect(verify).toMatch(/^      id-token: write$/m);
+    expect(verify).toContain("github.event_name == 'workflow_dispatch'");
+    expect(verify).toContain("github.ref == 'refs/heads/main'");
+    expect(verify).toContain('inputs.verify_npm_oidc == true');
+    expect(verify).not.toMatch(
+      /^ +(?:uses: actions\/checkout|node .*release\.mjs publish|contents: write)/m,
+    );
+  });
+
+  it('skips source resolution and the E2E aggregate on a verification dispatch', () => {
+    for (const name of ['source', 'e2e-tests']) {
+      const condition = job(name).match(/^    if: (.+)$/m)?.[1] ?? '';
+      expect(condition, name).toContain("github.event_name != 'workflow_dispatch'");
+      expect(condition, name).toContain('inputs.verify_npm_oidc != true');
+    }
+    expect(needs('publish')).toContain('source');
+    expect(needs('release')).toContain('publish');
+  });
+});
+
 describe('release workflow gate', () => {
   it('publishes only after every mandatory quality and consumer job', () => {
     expect(needs('publish')).toEqual(
@@ -147,9 +171,9 @@ describe('publication approval gate', () => {
     expect(publish).not.toMatch(/--advisory/);
   });
 
-  it('uses npm Trusted Publishing only in the protected publish job', () => {
+  it('uses npm Trusted Publishing only in the protected publish and verification jobs', () => {
     expect(publish).toMatch(/^      id-token: write\b/m);
-    expect(workflow.match(/id-token: write/g)).toHaveLength(1);
+    expect(workflow.match(/id-token: write/g)).toHaveLength(2);
     expect(workflow).not.toMatch(/\b(?:NPM_TOKEN|NODE_AUTH_TOKEN)\b/);
     expect(publish).toMatch(/actions\/setup-node@[0-9a-f]{40} # v7\./);
     expect(publish).toContain('node-version: 24');
