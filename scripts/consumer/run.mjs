@@ -39,6 +39,7 @@ import { delimiter, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveTarballs } from './tarballs.mjs';
 import { loadScenarios, startReviewServer } from './manual-review.mjs';
+import { reviewBuildIdentity } from '../release/review-identity.mjs';
 import { freePort } from './static-server.mjs';
 import { FIXTURES_MANIFEST, verifyFixtures } from './playground-fixtures.mjs';
 import { assertRepositoryToolchain, nodeMatchesSpec } from '../toolchain.mjs';
@@ -111,26 +112,6 @@ const runTooling = (cmd, cmdArgs, opts = {}) =>
     ...opts,
   });
 const sha = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
-
-/**
- * Identity of the build a manual review is bound to (0.28): the candidate version, the source commit and
- * whether the packages were packed from a clean checkout. With release artifacts the commit comes from
- * the verified manifest; otherwise from HEAD, and `dirty` is true when package sources differ from it.
- */
-function reviewBuildIdentity() {
-  const artifacts = process.env['QUARTZ_RELEASE_ARTIFACTS'];
-  const version = evidence.versions['@quartz-headless/core'];
-  const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
-  // Conservative: any uncommitted change under packages/ means the tarballs may not match the commit.
-  const dirty = git('status', '--porcelain', '--', 'packages/').length > 0;
-  if (artifacts) {
-    const manifest = JSON.parse(
-      readFileSync(join(resolve(artifacts), 'release-manifest.json'), 'utf8'),
-    );
-    return { version, sourceCommit: manifest.sourceCommit, dirty };
-  }
-  return { version, sourceCommit: git('rev-parse', 'HEAD'), dirty };
-}
 
 const work = mkdtempSync(join(tmpdir(), `quartz-consumer-${fixture}-`));
 const app = join(work, 'app');
@@ -404,7 +385,12 @@ try {
         run: {
           fixture,
           source: evidence.tarballSource,
-          ...reviewBuildIdentity(),
+          version: evidence.versions['@quartz-headless/core'],
+          ...reviewBuildIdentity({
+            root: ROOT,
+            fixture,
+            artifactsDir: process.env['QUARTZ_RELEASE_ARTIFACTS'],
+          }),
           versions: evidence.versions,
           tarballs: evidence.tarballs,
         },

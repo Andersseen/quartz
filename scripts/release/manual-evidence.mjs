@@ -8,7 +8,8 @@
  *
  * What this module can and cannot establish:
  *  - It checks FORM and CONSISTENCY: schema, the environment that was used, the build that was tested
- *    (version, source commit, installed versions, tarball hashes), that PASS carries verbatim
+ *    (version, source commit, installed versions, tarball hashes — compared with the verified
+ *    publication manifest, 0.32), that PASS carries verbatim
  *    observations and evidence references, that FAIL carries an observation and reproduction steps,
  *    that no row is observed twice without an explicit supersession, and that every required scenario
  *    has a PASS for every required pairing.
@@ -18,6 +19,7 @@
  *  - Automation never creates a review and never turns PENDING into PASS or FAIL.
  */
 import { createHash } from 'node:crypto';
+import { reviewedPaths, REVIEW_FIXTURES } from './review-identity.mjs';
 
 export const REVIEW_SCHEMA = 'quartz-manual-review/1';
 export const OUTCOMES = ['PENDING', 'PASS', 'FAIL'];
@@ -64,7 +66,9 @@ function referenceProblems(value, exists) {
 /**
  * Validate ONE parsed review.
  * @param {object} review
- * @param {object} ctx { scenarios, pairings, version, git?, headCommit?, exists?, allowSynthetic? }
+ * @param {object} ctx { scenarios, pairings, version, manifest?, git?, headCommit?, exists?, allowSynthetic? }
+ *   With `manifest` (the verified release manifest) the review must be bound to exactly those tarballs.
+ *   The release gate always passes it; without it (`--validate`) only the form is checked.
  * @returns {string[]} problems (empty = well-formed)
  */
 export function validateReview(review, ctx) {
@@ -108,18 +112,44 @@ export function validateReview(review, ctx) {
     p.push(
       'build.dirty must be false: the review was not run from a clean checkout of the source commit',
     );
-  for (const key of ['core', 'primitives'])
-    if (!SHA256.test(build.tarballs?.[key]?.sha256 ?? ''))
+  if (build.source !== 'release-artifacts')
+    p.push(
+      `build.source is "${build.source}": a review counts only when it ran on manifest-verified release artifacts`,
+    );
+  if (!REVIEW_FIXTURES.includes(build.fixture))
+    p.push(`build.fixture "${build.fixture}" is not a known consumer fixture`);
+  for (const key of ['core', 'primitives']) {
+    const tested = build.tarballs?.[key];
+    if (!SHA256.test(tested?.sha256 ?? '')) {
       p.push(`build.tarballs.${key}.sha256 must be a sha256`);
+      continue;
+    }
+    if (!ctx.manifest) continue;
+    const published = ctx.manifest.packages?.find((entry) => entry.key === key);
+    if (!published)
+      p.push(`the publication manifest has no ${key} package to compare the review with`);
+    else {
+      if (tested.sha256 !== published.sha256)
+        p.push(
+          `build.tarballs.${key}.sha256 ${tested.sha256} is not the publication artifact ${published.sha256}`,
+        );
+      if (tested.file !== published.filename)
+        p.push(`build.tarballs.${key}.file "${tested.file}" is not ${published.filename}`);
+    }
+  }
   if (!SHA.test(build.sourceCommit ?? '')) p.push('build.sourceCommit must be a full commit SHA');
   else if (ctx.git && ctx.headCommit) {
     if (!ctx.git.isAncestor(build.sourceCommit, ctx.headCommit))
       p.push(`build.sourceCommit ${build.sourceCommit} is not an ancestor of ${ctx.headCommit}`);
     else {
-      const changed = ctx.git.changedPaths(build.sourceCommit, ctx.headCommit, ['packages/']);
+      const changed = ctx.git.changedPaths(
+        build.sourceCommit,
+        ctx.headCommit,
+        reviewedPaths(build.fixture),
+      );
       if (changed.length)
         p.push(
-          `package sources changed after the reviewed commit (${changed.slice(0, 3).join(', ')}${changed.length > 3 ? ', …' : ''})`,
+          `package sources or the reviewed application changed after the reviewed commit (${changed.slice(0, 3).join(', ')}${changed.length > 3 ? ', …' : ''})`,
         );
     }
   }

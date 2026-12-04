@@ -16,6 +16,7 @@
  *
  * Usage: node scripts/consumer/manual-review.mjs --check
  *        node scripts/consumer/manual-review.mjs --validate <review.json...> [--version X.Y.Z]
+ *             [--artifacts release-artifacts]
  *        node scripts/consumer/manual-review.mjs --markdown <review.json>
  *        node scripts/consumer/manual-review.mjs --html <out.html> [--base http://localhost:4300]
  * `scripts/consumer/run.mjs --stage serve` imports this module and serves the page next to the app.
@@ -30,6 +31,7 @@ import {
   REVIEW_SCHEMA,
   validateReview,
 } from '../release/manual-evidence.mjs';
+import { verifyManifestFiles } from '../release/artifacts.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const SCENARIOS_FILE = join(ROOT, 'consumer/manual-review/scenarios.json');
@@ -322,6 +324,11 @@ export function buildReviewHtml({
 <p><label for="env-supersedes">Supersedes review id (only when this review deliberately replaces an earlier file; keep the earlier file)</label><input id="env-supersedes" type="text" data-env="supersedesId"></p>
 <p><label for="env-supersedes-reason">Why it supersedes (required with a review id)</label><input id="env-supersedes-reason" type="text" data-env="supersedesReason"></p>
 <h2>Tested build</h2>
+<p>${
+    run.hostedRun
+      ? `Candidate from hosted validation run <a href="${esc(run.hostedRun.url)}">${esc(run.hostedRun.id)}</a>.`
+      : 'No hosted validation run is recorded for these tarballs (obtain the candidate with <code>pnpm release:candidate</code>).'
+  }</p>
 <p>Fixture <strong>${esc(run.fixture ?? 'unknown')}</strong> · tarball source <strong>${esc(run.source ?? 'unknown')}</strong> · version <strong>${esc(run.version ?? 'unknown')}</strong> · source commit <code>${esc(run.sourceCommit ?? 'unknown')}</code> · checkout ${run.dirty === false ? 'clean' : '<strong>NOT clean or unknown (the release gate rejects the review)</strong>'} · app at <code>${esc(base)}</code></p>
 <table><caption>Installed versions</caption><tbody>${versions}</tbody></table>
 <table><caption>Tarballs (sha256)</caption><tbody>${tarballs}</tbody></table>
@@ -342,7 +349,8 @@ ${sections}
 (() => {
   const DATA = ${data};
   const matrixRow = ${matrixRow.toString()};
-  const KEY = 'quartz-manual-review:' + (DATA.run.fixture || '') + ':' + (DATA.run.sourceCommit || '') + ':' + location.port;
+  const digests = (build) => ['core', 'primitives'].map((k) => (build.tarballs && build.tarballs[k] && build.tarballs[k].sha256) || '').join(':');
+  const KEY = 'quartz-manual-review:' + (DATA.run.fixture || '') + ':' + (DATA.run.sourceCommit || '') + ':' + digests(DATA.run) + ':' + location.port;
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
   const write = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* storage unavailable */ } };
   const state = read();
@@ -389,7 +397,7 @@ ${sections}
     const build = {
       fixture: DATA.run.fixture, source: DATA.run.source, version: DATA.run.version,
       sourceCommit: DATA.run.sourceCommit, dirty: DATA.run.dirty,
-      versions: DATA.run.versions, tarballs: DATA.run.tarballs,
+      versions: DATA.run.versions, tarballs: DATA.run.tarballs, hostedRun: DATA.run.hostedRun,
     };
     return {
       schema: DATA.schema,
@@ -426,7 +434,9 @@ ${sections}
     try {
       const review = JSON.parse(await file.text());
       if (review.schema !== DATA.schema) throw new Error('not a ' + DATA.schema + ' file');
-      if (review.build && review.build.sourceCommit !== DATA.run.sourceCommit) throw new Error('it was recorded against another source commit; start a new review for this build');
+      const build = review.build || {};
+      if (build.sourceCommit !== DATA.run.sourceCommit) throw new Error('it was recorded against another source commit; start a new review for this build');
+      if (build.version !== DATA.run.version || digests(build) !== digests(DATA.run)) throw new Error('it was recorded against different package artifacts; start a new review for this build');
       const s = read();
       s.reviewId = review.reviewId;
       for (const [k, v] of Object.entries(review.environment || {})) { const input = document.querySelector('[data-env="' + k + '"]'); if (input) { input.value = v; s[input.id] = v; } }
@@ -472,8 +482,12 @@ export function startReviewServer({
 function validateFiles(args) {
   const scenarios = loadScenarios();
   const pairings = loadPairings();
-  const files = args.slice(args.indexOf('--validate') + 1).filter((a) => !a.startsWith('--'));
-  const version = args.includes('--version') ? args[args.indexOf('--version') + 1] : undefined;
+  const rest = args.slice(args.indexOf('--validate') + 1);
+  const files = rest.filter((a, i) => !a.startsWith('--') && !rest[i - 1]?.startsWith('--'));
+  const value = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
+  const version = value('--version');
+  const artifacts = value('--artifacts');
+  const manifest = artifacts ? verifyManifestFiles(resolve(artifacts)) : undefined;
   if (!files.length) throw new Error('--validate needs at least one review file');
   let bad = 0;
   for (const file of files) {
@@ -481,13 +495,17 @@ function validateFiles(args) {
     const problems = validateReview(review, {
       scenarios,
       pairings,
-      version: version ?? review.build?.version,
+      version: version ?? manifest?.version ?? review.build?.version,
+      manifest,
       exists: (path) => existsSync(join(ROOT, path)),
     });
     if (problems.length) {
       bad++;
       console.error(`✗ ${file}\n  ${problems.join('\n  ')}`);
-    } else console.log(`✓ ${file} is well-formed (form only; the release gate decides coverage)`);
+    } else
+      console.log(
+        `✓ ${file} is well-formed${manifest ? ' and bound to these artifacts' : ' (form only; pass --artifacts DIR to check the tarball hashes)'}; the release gate decides coverage`,
+      );
   }
   if (bad) process.exit(1);
 }

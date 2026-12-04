@@ -19,7 +19,7 @@ import {
 import { packArtifacts, sha256 } from './artifacts.mjs';
 import { fakeRegistry, makeRoot } from './fixtures.mjs';
 import { executePublication, planPublication } from './publish.mjs';
-import { syntheticReviewSet } from './manual-evidence.fixtures.mjs';
+import { syntheticReviewSet, tarballsOf } from './manual-evidence.fixtures.mjs';
 import { corePeerRangeFor } from './semver.mjs';
 
 /**
@@ -44,6 +44,7 @@ const synth = syntheticReviewSet({
   version: VERSION,
   sourceCommit: TESTED,
   operator: MAINTAINER,
+  tarballs: tarballsOf(manifest),
 });
 
 const row = (n, page, outcome) =>
@@ -266,7 +267,7 @@ describe('release acceptance gate (fail closed)', () => {
         valid({ git: { isAncestor: () => true, changedPaths: () => ['packages/core/src/x.ts'] } }),
       ),
       'gate:manual-screen-reader',
-      /package sources changed/,
+      /package sources (or the reviewed application )?changed/,
     );
   });
 

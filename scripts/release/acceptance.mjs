@@ -305,6 +305,8 @@ function reviewProblems(gateId, definition, gate, ctx) {
     return ['review scenario definitions are unavailable (consumer/manual-review/scenarios.json)'];
   const declared = Array.isArray(gate.reviews) ? gate.reviews : [];
   if (!declared.length) return ['no review files are listed in the record (gate.reviews)'];
+  if (!ctx.manifest?.packages?.length)
+    return ['no verified publication manifest to compare the reviewed artifacts with'];
   const problems = [];
   const files = [];
   const seen = new Set();
@@ -342,12 +344,21 @@ function reviewProblems(gateId, definition, gate, ctx) {
     defaultRequiredPairings: manual.defaultRequiredPairings,
     rows: definition.rows,
     version: ctx.version,
+    manifest: ctx.manifest,
     git: ctx.git,
     headCommit: ctx.headCommit,
     exists: manual.exists,
     allowSynthetic: manual.allowSynthetic === true,
   });
   problems.push(...found);
+  if (!found.length)
+    for (const { file, text } of files) {
+      const reviewed = JSON.parse(text).build?.sourceCommit;
+      if (reviewed !== gate.testedCommit)
+        problems.push(
+          `${file} reviewed commit ${reviewed}, but the record declares testedCommit ${gate.testedCommit}`,
+        );
+    }
   if (gate.tester && !found.length) {
     const operators = files.map(({ text }) => JSON.parse(text).environment?.operator);
     if (!operators.includes(gate.tester))

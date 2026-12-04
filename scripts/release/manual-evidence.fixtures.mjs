@@ -43,6 +43,15 @@ const ENVIRONMENTS = {
   safari: { os: 'macOS (synthetic)', browser: 'Safari', browserVersion: '0.0 (synthetic)' },
 };
 
+export const SYNTHETIC_TARBALLS = {
+  core: { file: 'core.tgz', sha256: 'c'.repeat(64) },
+  primitives: { file: 'primitives.tgz', sha256: 'd'.repeat(64) },
+};
+
+/** The `build.tarballs` a review of exactly this release manifest records. */
+export const tarballsOf = (manifest) =>
+  Object.fromEntries(manifest.packages.map((p) => [p.key, { file: p.filename, sha256: p.sha256 }]));
+
 /** One synthetic review. `rows` defaults to nothing; pass ids to mark PASS. */
 export function syntheticReview({
   version,
@@ -53,6 +62,7 @@ export function syntheticReview({
   recordedAt = '2026-12-01T10:00:00.000Z',
   operator = SYNTHETIC_OPERATOR,
   outcome = 'PASS',
+  tarballs = SYNTHETIC_TARBALLS,
   mutate,
 }) {
   const review = {
@@ -62,8 +72,9 @@ export function syntheticReview({
     synthetic: true,
     environment: { pairing, operator, ...ENVIRONMENTS[pairing] },
     build: {
-      fixture: 'synthetic',
-      source: 'synthetic',
+      // The shape a real export has; `synthetic: true` above is what marks it as a test fixture.
+      fixture: 'angular-21.2',
+      source: 'release-artifacts',
       version,
       sourceCommit,
       dirty: false,
@@ -71,10 +82,7 @@ export function syntheticReview({
         '@quartz-headless/core': version,
         '@quartz-headless/primitives': version,
       },
-      tarballs: {
-        core: { file: 'core.tgz', sha256: 'c'.repeat(64) },
-        primitives: { file: 'primitives.tgz', sha256: 'd'.repeat(64) },
-      },
+      tarballs: structuredClone(tarballs),
     },
     results: rows.map((id) => ({
       id,
@@ -98,8 +106,13 @@ const asFile = (review) => ({
  * VoiceOver covers every screen-reader row, NVDA adds the second Tree pairing, Firefox and Safari
  * cover Autofill.
  */
-export function syntheticReviewSet({ version, sourceCommit, operator = SYNTHETIC_OPERATOR }) {
-  const base = { version, sourceCommit, operator };
+export function syntheticReviewSet({
+  version,
+  sourceCommit,
+  operator = SYNTHETIC_OPERATOR,
+  tarballs,
+}) {
+  const base = { version, sourceCommit, operator, tarballs };
   const reviews = {
     voiceover: syntheticReview({
       ...base,
