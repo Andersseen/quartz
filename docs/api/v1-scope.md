@@ -146,7 +146,7 @@ One entry per open or recently closed decision. Statuses: **Resolved by implemen
 | QZ-REL-01   | Approve `0.17.0` (replaces `0.16.1`)  | Pending maintainer decision | Pending                                    | 0.17.0 |
 | QZ-REL-02   | Manual screen-reader matrix           | Pending human evidence      | Pending                                    | 0.17.0 |
 | QZ-REL-03   | Genuine Firefox/Safari Autofill       | Pending human evidence      | Pending                                    | 0.17.0 |
-| QZ-REL-04   | `npm-release` environment, ruleset    | Pending maintainer decision | Pending                                    | 0.17.0 |
+| QZ-REL-04   | `npm-release` environment, ruleset    | Environment done (0.32)     | Ruleset and Trusted Publisher pending      | 0.17.0 |
 | QZ-REL-05   | Two independent integrations          | Pending human evidence      | Pending                                    | 1.0    |
 | QZ-REL-06   | Five-round RC stability run           | Pending human evidence      | n/a                                        | 1.0    |
 | QZ-LATER-01 | Features outside V1                   | Deferred post-1.0           | Pending                                    | —      |

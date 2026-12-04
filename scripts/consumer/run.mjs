@@ -405,7 +405,7 @@ try {
       for (const page of ['forms', 'overlays', 'navigation', 'parity', 'controls', 'autofill'])
         console.log(`    ${appUrl}/${page}`);
       console.log(
-        '\nRecord outcomes in docs/releases/0.17-manual-a11y.md (the index can export rows). Ctrl+C to stop.',
+        '\nRecord outcomes in the review index and download the review JSON (docs/releases/RELEASE_RUNBOOK.md). Ctrl+C to stop.',
       );
       await new Promise(() => {});
     }

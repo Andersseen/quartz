@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Engineering milestone 0.32 (not an npm version; no package change). Record: `docs/releases/0.32-acceptance.md`.
+
+### Release tooling (0.32)
+
+- Manual review evidence must match the publication tarball hashes; `pnpm release:candidate` fetches the hosted candidate; publishing accepts only an eligible `main` commit; the environment must deploy from `main` only.
+
 Engineering milestone 0.31 (not an npm version). Record: `docs/releases/0.31-acceptance.md`.
 
 ### Changed (0.31) — behaviour and accessibility, no API change

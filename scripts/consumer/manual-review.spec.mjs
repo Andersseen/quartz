@@ -378,6 +378,26 @@ describe('review page: export, validation feedback and re-import (real page scri
     expect(page.$('status').textContent).toMatch(/another source commit/);
   });
 
+  it.each([
+    ['other tarballs', { tarballs: { ...run.tarballs, core: { sha256: 'e'.repeat(64) } } }],
+    ['no recorded tarballs', { tarballs: undefined }],
+    ['another version', { version: '0.16.0' }],
+  ])('refuses to import a review of the same commit with %s', async (_label, over) => {
+    const page = open();
+    const other = {
+      schema: 'quartz-manual-review/1',
+      reviewId: 'review-other',
+      build: { ...run, ...over },
+      results: [{ id: 1, outcome: 'PASS' }],
+    };
+    const input = page.$('import');
+    Object.defineProperty(input, 'files', { value: [{ text: async () => JSON.stringify(other) }] });
+    input.dispatchEvent(new page.window.Event('change'));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(page.$('status').textContent).toMatch(/different package artifacts/);
+    expect(page.$('o1').value).toBe('PENDING');
+  });
+
   it('exports a superseding review only with a reason', async () => {
     const page = open();
     page.fillEnvironment();

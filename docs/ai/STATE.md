@@ -1,5 +1,12 @@
 # STATE — Current Project Status
 
+# 0.32 Release evidence integrity — engineering milestone, NOT an npm release (2026-12-04)
+
+Branch `feat/quartz-0.32-release-evidence-integrity` from `main` `31c9380` (PRs #70, #71 integrated; run `47292706690` green). Record: [acceptance](../releases/0.32-acceptance.md).
+
+- Reviews are bound to the publication tarball hashes; `pnpm release:candidate` fetches the hosted candidate; one `source` job pins every checkout. Package bytes unchanged.
+- `npm-release` is configured. Pending, maintainer-owned: manual screen-reader and Autofill gates, `main` protection, Trusted Publisher confirmation, publication, API freeze. Handoff: `RELEASE_RUNBOOK.md` §13.
+
 # CI: browser jobs run in the Playwright image (2026-12-04)
 
 The `main` runs of PR #69 and #70 failed because `playwright install --with-deps webkit` spent the shard's 30 minutes downloading apt packages; no test ran. Every browser job (`CI / CD` and release stability) now runs in the digest-pinned `mcr.microsoft.com/playwright` image. Upgrading `@playwright/test` means updating the image tag and digest in both workflows (`workflow-gate.spec.mjs` enforces the match).
