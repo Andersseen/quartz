@@ -121,7 +121,7 @@ export function matrixOutcomes(markdown) {
 }
 
 /** Normalize `GET /repos/{o}/{r}/environments/{name}` (or a 404) for the evaluator. */
-export function normalizeEnvironment(response) {
+export function normalizeEnvironment(response, branchPolicies) {
   if (!response) return { exists: false };
   const reviewersRule = (response.protection_rules ?? []).find(
     (r) => r.type === 'required_reviewers',
@@ -136,6 +136,10 @@ export function normalizeEnvironment(response) {
     teamReviewers: reviewers.filter((r) => r.type === 'Team').length,
     preventSelfReview: Boolean(reviewersRule?.prevent_self_review),
     branchPolicy: response.deployment_branch_policy ?? null,
+    // `GET .../deployment-branch-policies`, read by the preflight; null = not established.
+    selectedPolicies: Array.isArray(branchPolicies?.branch_policies)
+      ? branchPolicies.branch_policies.map((p) => ({ name: p.name, type: p.type ?? 'branch' }))
+      : null,
     canAdminsBypass: response.can_admins_bypass !== false,
   };
 }
@@ -153,7 +157,29 @@ export function normalizeApprovals(runId, response) {
   };
 }
 
-const check = (id, label, status, detail) => ({ id, label, status, detail });
+const check = (id, label, status, detail, kind) => ({
+  id,
+  label,
+  status,
+  detail,
+  ...(kind ? { kind } : {}),
+});
+
+/** What a BLOCKED check is waiting for (0.32 reporting; it never changes whether it blocks). */
+export const BLOCKER_KINDS = {
+  automated: 'Automated validation failed or did not run',
+  'missing-evidence': 'Evidence not collected yet',
+  'invalid-evidence': 'Evidence present but rejected',
+  external: 'External configuration not established',
+  approval: 'Maintainer approval pending',
+};
+
+function blockerKind(c) {
+  if (c.kind) return c.kind;
+  if (c.id === 'maintainer-approval') return 'approval';
+  if (c.id === 'environment-protection' || c.id === 'registry') return 'external';
+  return 'automated';
+}
 
 function versionsCheck({ packages, manifest, expected }) {
   const id = 'versions';
@@ -305,6 +331,8 @@ function reviewProblems(gateId, definition, gate, ctx) {
     return ['review scenario definitions are unavailable (consumer/manual-review/scenarios.json)'];
   const declared = Array.isArray(gate.reviews) ? gate.reviews : [];
   if (!declared.length) return ['no review files are listed in the record (gate.reviews)'];
+  if (!ctx.manifest?.packages?.length)
+    return ['no verified publication manifest to compare the reviewed artifacts with'];
   const problems = [];
   const files = [];
   const seen = new Set();
@@ -342,12 +370,21 @@ function reviewProblems(gateId, definition, gate, ctx) {
     defaultRequiredPairings: manual.defaultRequiredPairings,
     rows: definition.rows,
     version: ctx.version,
+    manifest: ctx.manifest,
     git: ctx.git,
     headCommit: ctx.headCommit,
     exists: manual.exists,
     allowSynthetic: manual.allowSynthetic === true,
   });
   problems.push(...found);
+  if (!found.length)
+    for (const { file, text } of files) {
+      const reviewed = JSON.parse(text).build?.sourceCommit;
+      if (reviewed !== gate.testedCommit)
+        problems.push(
+          `${file} reviewed commit ${reviewed}, but the record declares testedCommit ${gate.testedCommit}`,
+        );
+    }
   if (gate.tester && !found.length) {
     const operators = files.map(({ text }) => JSON.parse(text).environment?.operator);
     if (!operators.includes(gate.tester))
@@ -360,7 +397,7 @@ function gateCheck(gateId, ctx) {
   const { label, scope } = manualGateFor(gateId, ctx.version);
   const id = `gate:${gateId}`;
   const gate = ctx.record?.gates?.[gateId];
-  if (!gate) return check(id, label, BLOCKED, 'no acceptance record entry');
+  if (!gate) return check(id, label, BLOCKED, 'no acceptance record entry', 'missing-evidence');
   if (scope && gate.status !== 'pending') {
     const accepted = Array.isArray(gate.scope) ? gate.scope : [];
     const missing = scope.filter((engine) => !accepted.includes(engine));
@@ -369,11 +406,17 @@ function gateCheck(gateId, ctx) {
   }
   switch (gate.status) {
     case 'pending':
-      return check(id, label, BLOCKED, 'PENDING — not executed and not waived');
+      return check(id, label, BLOCKED, 'PENDING — not executed and not waived', 'missing-evidence');
     case 'executed': {
       const problems = evidenceProblems(gateId, gate, ctx);
       return problems.length
-        ? check(id, label, BLOCKED, `executed evidence rejected: ${problems.join('; ')}`)
+        ? check(
+            id,
+            label,
+            BLOCKED,
+            `executed evidence rejected: ${problems.join('; ')}`,
+            'invalid-evidence',
+          )
         : check(
             id,
             label,
@@ -391,7 +434,13 @@ function gateCheck(gateId, ctx) {
       if (w.version !== ctx.version)
         problems.push(`waiver is for version "${w.version}", candidate is ${ctx.version}`);
       if (problems.length)
-        return check(id, label, BLOCKED, `unsigned or invalid waiver: ${problems.join('; ')}`);
+        return check(
+          id,
+          label,
+          BLOCKED,
+          `unsigned or invalid waiver: ${problems.join('; ')}`,
+          'invalid-evidence',
+        );
       if (ctx.mode !== 'publish')
         return check(
           id,
@@ -445,15 +494,26 @@ function environmentCheck({ environment, environmentError }) {
   if (!environment.userReviewers?.length)
     problems.push('no required user reviewers (team-only or none cannot be verified)');
   if (environment.canAdminsBypass) problems.push('administrators can bypass the protection');
+  // RELEASE_RUNBOOK §0.1: "Selected branches and tags" holding exactly the branch rule `main`.
+  // "Protected branches only" is not accepted: which branches that means is not fixed here.
   const policy = environment.branchPolicy;
-  if (!policy || (!policy.protected_branches && !policy.custom_branch_policies))
+  if (!policy || !policy.custom_branch_policies || policy.protected_branches)
     problems.push('deployments are not restricted to selected branches');
+  else if (!environment.selectedPolicies)
+    problems.push('the selected deployment branch rules could not be read');
+  else {
+    const rules = environment.selectedPolicies.map((p) => `${p.type} ${p.name}`);
+    if (rules.length !== 1 || rules[0] !== 'branch main')
+      problems.push(
+        `deployment rules must be exactly "branch main", found ${rules.join(', ') || 'none'}`,
+      );
+  }
   if (problems.length) return check(id, label, BLOCKED, problems.join('; '));
   return check(
     id,
     label,
     PASS,
-    `required reviewers: ${environment.userReviewers.join(', ')}; admin bypass off; branch-restricted`,
+    `required reviewers: ${environment.userReviewers.join(', ')}; admin bypass off; deploys from main only`,
   );
 }
 
@@ -561,6 +621,7 @@ export function evaluateRelease(input) {
     registryCheck(ctx),
   ];
   const blockers = checks.filter((c) => c.status === BLOCKED);
+  for (const blocker of blockers) blocker.kind = blockerKind(blocker);
   return {
     mode,
     binding: {
@@ -595,7 +656,27 @@ export function assertPreflightBinding(preflight, { version, commit, manifestSha
     );
 }
 
-export function formatReport(result) {
+/** Plain-language verdict: what is blocked, by category, and whether anything was authorized. */
+export function summaryLines(result, { advisory = false } = {}) {
+  const lines = Object.entries(BLOCKER_KINDS).flatMap(([kind, title]) => {
+    const found = result.blockers.filter((b) => b.kind === kind);
+    return found.length ? [`${title}: ${found.map((b) => b.label).join(', ')}`] : [];
+  });
+  if (result.mode !== 'publish')
+    lines.push('Maintainer approval: not granted (not read in this mode)');
+  lines.push(
+    result.mode === 'publish' && result.ok
+      ? 'Publication authorization: GRANTED for this run, version, commit and manifest'
+      : 'Publication authorization: NOT GRANTED',
+  );
+  if (advisory && !result.ok)
+    lines.push(
+      'Advisory run: a green job here is NOT a passed publication gate. The result is BLOCKED.',
+    );
+  return lines;
+}
+
+export function formatReport(result, options) {
   const width = Math.max(...result.checks.map((c) => c.label.length));
   const lines = [
     `Release preflight (${result.mode}) — ${result.binding.version ?? '?'} @ ${result.binding.commit ?? '?'}`,
@@ -611,6 +692,8 @@ export function formatReport(result) {
     result.ok
       ? 'RESULT: PASS — no blockers'
       : `RESULT: BLOCKED — ${result.blockers.length} blocker(s): ${result.blockers.map((b) => b.id).join(', ')}`,
+    '',
+    ...summaryLines(result, options),
   ];
   return lines.join('\n');
 }

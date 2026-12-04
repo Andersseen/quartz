@@ -11,15 +11,17 @@ import {
   WAIVED,
   assertPreflightBinding,
   evaluateRelease,
+  formatReport,
   inspectRegistry,
   normalizeApprovals,
   normalizeEnvironment,
   parseAcceptanceRecord,
+  summaryLines,
 } from './acceptance.mjs';
 import { packArtifacts, sha256 } from './artifacts.mjs';
 import { fakeRegistry, makeRoot } from './fixtures.mjs';
 import { executePublication, planPublication } from './publish.mjs';
-import { syntheticReviewSet } from './manual-evidence.fixtures.mjs';
+import { syntheticReviewSet, tarballsOf } from './manual-evidence.fixtures.mjs';
 import { corePeerRangeFor } from './semver.mjs';
 
 /**
@@ -44,6 +46,7 @@ const synth = syntheticReviewSet({
   version: VERSION,
   sourceCommit: TESTED,
   operator: MAINTAINER,
+  tarballs: tarballsOf(manifest),
 });
 
 const row = (n, page, outcome) =>
@@ -93,6 +96,7 @@ const protectedEnvironment = {
     },
   ],
 };
+const mainOnly = { total_count: 1, branch_policies: [{ name: 'main', type: 'branch' }] };
 const approvalBy = (login, state = 'approved', env = RELEASE_ENVIRONMENT) =>
   normalizeApprovals(RUN, [{ state, user: { login }, environments: [{ name: env }] }]);
 
@@ -121,7 +125,7 @@ const valid = (over = {}) => ({
   matrixText: matrix(),
   manual: synth.manual,
   git: { isAncestor: () => true, changedPaths: () => [] },
-  environment: normalizeEnvironment(protectedEnvironment),
+  environment: normalizeEnvironment(protectedEnvironment, mainOnly),
   approvals: approvalBy(MAINTAINER),
   registry: inspectRegistry(manifest, (m) => planPublication(m, { exec: fakeRegistry().exec })),
   ...over,
@@ -266,7 +270,7 @@ describe('release acceptance gate (fail closed)', () => {
         valid({ git: { isAncestor: () => true, changedPaths: () => ['packages/core/src/x.ts'] } }),
       ),
       'gate:manual-screen-reader',
-      /package sources changed/,
+      /package sources (or the reviewed application )?changed/,
     );
   });
 
@@ -421,7 +425,8 @@ describe('release acceptance gate (fail closed)', () => {
       'environment-protection',
       /does not exist/,
     );
-    const without = (patch) => normalizeEnvironment({ ...protectedEnvironment, ...patch });
+    const without = (patch, policies = mainOnly) =>
+      normalizeEnvironment({ ...protectedEnvironment, ...patch }, policies);
     expectBlocked(
       evaluateRelease(valid({ environment: without({ protection_rules: [] }) })),
       'environment-protection',
@@ -437,6 +442,24 @@ describe('release acceptance gate (fail closed)', () => {
       'environment-protection',
       /branches/,
     );
+    // 0.32: unrestricted, "protected branches", unreadable, or anything other than exactly `main`.
+    const rules = (...names) => ({
+      branch_policies: names.map(([name, type = 'branch']) => ({ name, type })),
+    });
+    for (const [environment, detail] of [
+      [
+        without({
+          deployment_branch_policy: { protected_branches: true, custom_branch_policies: false },
+        }),
+        /selected branches/,
+      ],
+      [without({}, null), /could not be read/],
+      [without({}, rules()), /found none/],
+      [without({}, rules(['*'])), /exactly "branch main"/],
+      [without({}, rules(['main'], ['release/*'])), /exactly "branch main"/],
+      [without({}, rules(['main', 'tag'])), /found tag main/],
+    ])
+      expectBlocked(evaluateRelease(valid({ environment })), 'environment-protection', detail);
     expectBlocked(
       evaluateRelease(valid({ environmentError: 'HTTP 403' })),
       'environment-protection',
@@ -591,5 +614,40 @@ describe('preflight binding and recovery behaviour (fake registry, no real npm)'
     expect(execFileSync('git', ['status', '--porcelain'], { cwd: ROOT, encoding: 'utf8' })).toBe(
       before,
     );
+  });
+});
+
+describe('preflight verdict reporting (0.32)', () => {
+  const kinds = (result) => Object.fromEntries(result.blockers.map((b) => [b.id, b.kind]));
+
+  it('separates failed automation, missing and invalid evidence, external setup and approval', () => {
+    const result = evaluateRelease(
+      valid({
+        jobs: { ...allJobs, quality: { result: 'failure' } },
+        recordText: recordText({
+          'manual-screen-reader': { status: 'pending' },
+          'autofill-firefox-safari': executed({ scope: ['firefox', 'safari'], reviews: [] }),
+        }),
+        environment: undefined,
+        approvals: undefined,
+      }),
+    );
+    expect(kinds(result)).toEqual({
+      'ci-jobs': 'automated',
+      'gate:manual-screen-reader': 'missing-evidence',
+      'gate:autofill-firefox-safari': 'invalid-evidence',
+      'environment-protection': 'external',
+      'maintainer-approval': 'approval',
+    });
+    const report = formatReport(result, { advisory: true });
+    expect(report).toContain('Publication authorization: NOT GRANTED');
+    expect(report).toContain('a green job here is NOT a passed publication gate');
+  });
+
+  it('never reports authorization outside a passing publish-mode run', () => {
+    const preApproval = evaluateRelease(valid({ mode: 'pre-approval' }));
+    expect(preApproval.ok).toBe(true);
+    expect(summaryLines(preApproval)).toContain('Publication authorization: NOT GRANTED');
+    expect(summaryLines(evaluateRelease(valid())).join()).toMatch(/authorization: GRANTED/);
   });
 });

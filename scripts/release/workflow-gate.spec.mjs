@@ -26,6 +26,44 @@ const needs = (name) => {
   return block ? [...block[1].matchAll(/[a-z][a-z0-9-]*/g)].map((m) => m[0]) : [];
 };
 
+describe('immutable source selection', () => {
+  it('every checkout after the source job uses its single resolved SHA', () => {
+    const rest = workflow.slice(workflow.indexOf('\n  quality:'));
+    const checkouts = rest.match(/uses: actions\/checkout@/g);
+    expect(rest.match(/ref: \$\{\{ needs\.source\.outputs\.sha \}\}/g)).toHaveLength(
+      checkouts.length,
+    );
+    expect(rest).not.toContain('inputs.source_ref');
+  });
+
+  it('every job that checks out depends on the source job directly', () => {
+    for (const name of [
+      'quality',
+      'unit-tests',
+      'package',
+      'consumer-smoke',
+      'consumer-matrix',
+      'cli-consumer',
+      'e2e-shard',
+      'deploy',
+      'release-acceptance',
+      'publish',
+      'release',
+    ])
+      expect(needs(name), name).toContain('source');
+  });
+
+  it('the eligibility policy sees the publish flag and the dispatch ref', () => {
+    expect(job('source')).toContain('PUBLISH: ${{ inputs.publish }}');
+    expect(job('source')).toContain('WORKFLOW_REF: ${{ github.ref }}');
+    expect(job('source')).toContain('fetch-depth: 0');
+  });
+
+  it('packs with an exact Node version', () => {
+    expect(job('package')).toMatch(/node-version: \d+\.\d+\.\d+\n/);
+  });
+});
+
 describe('release workflow gate', () => {
   it('publishes only after every mandatory quality and consumer job', () => {
     expect(needs('publish')).toEqual(

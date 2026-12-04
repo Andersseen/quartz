@@ -3,3 +3,5 @@ src/content/docs/reference/api/
 dist/
 src/content/docs/guides/how-these-docs-work.md
 src/authoring/
+# Human review evidence is bound by sha256 in the acceptance record: no tool may rewrite it.
+docs/releases/evidence/

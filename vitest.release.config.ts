@@ -7,6 +7,7 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     include: ['scripts/**/*.spec.mjs'],
+    setupFiles: ['scripts/vitest.git-isolation.mjs'],
     testTimeout: 30000,
     reporters: ['default'],
   },

@@ -6,6 +6,7 @@ import {
   scenarioDefinitions,
   syntheticReview,
   syntheticReviewSet,
+  SYNTHETIC_TARBALLS,
 } from './manual-evidence.fixtures.mjs';
 
 /**
@@ -384,10 +385,20 @@ describe('manual review evidence (synthetic fixtures)', () => {
             git: { isAncestor: () => true, changedPaths: () => ['packages/primitives/src/x.ts'] },
           }),
         ).join(),
-      ).toMatch(/package sources changed after the reviewed commit/);
+      ).toMatch(/package sources or the reviewed application changed after the reviewed commit/);
     });
   });
 });
+
+/** The publication manifest the synthetic reviews were (pretend) run against. */
+const MANIFEST = {
+  version: VERSION,
+  packages: Object.entries(SYNTHETIC_TARBALLS).map(([key, t]) => ({
+    key,
+    filename: t.file,
+    sha256: t.sha256,
+  })),
+};
 
 describe('release gate integration', () => {
   const set = syntheticReviewSet({
@@ -415,6 +426,7 @@ describe('release gate integration', () => {
       mode: 'local',
       packages: { core: { version: VERSION }, primitives: { version: VERSION } },
       headCommit: HEAD,
+      manifest: MANIFEST,
       recordPath: 'r.md',
       recordText: record(gates()),
       matrixText: '',

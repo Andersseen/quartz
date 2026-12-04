@@ -49,6 +49,8 @@ all of the above ─► release-acceptance (preflight, no secrets)
 
 ### 0.1 One-time GitHub setup [MANUAL — maintainer only]
 
+State verified 2026-12-04: steps 1–4 are done (reviewer `Andersseen`, bypass off, rule `main`). Step 5 is not (`Protect main` ruleset disabled) and step 7 is unverified. The preflight re-reads the environment on every run.
+
 The publish job deploys to the environment `npm-release`. **Until it exists with the protection below, every publication is BLOCKED by the preflight**
 (GitHub would otherwise create a referenced environment silently and without protection). An agent must not perform these steps or approve deployments.
 
@@ -86,11 +88,11 @@ maintainer's own click in the run's "Review deployments" dialog.
 ```
 ````
 
-| `status`   | Required fields                                                                                                       | Accepted when                                                                                                                                                                              |
-| ---------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `pending`  | —                                                                                                                     | never (BLOCKED)                                                                                                                                                                            |
-| `executed` | `testedCommit` (full SHA), `date` (YYYY-MM-DD), `tester` (GitHub login); Autofill also `scope: ["firefox", "safari"]` | the gate's rows in `0.17-manual-a11y.md` are `PASS` (screen reader: rows 1–13, Autofill: row 14), and `testedCommit` is an ancestor of the release commit with no `packages/` change since |
-| `waived`   | `waiver: { by, date, reason, version }`                                                                               | **only** in the publish job, when `by` approved that run's `npm-release` deployment as a required reviewer; before that it is shown as WAIVED "not yet verified"                           |
+| `status`   | Required fields                                                                                                       | Accepted when                                                                                                                                                                                               |
+| ---------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pending`  | —                                                                                                                     | never (BLOCKED)                                                                                                                                                                                             |
+| `executed` | `testedCommit` (full SHA), `date` (YYYY-MM-DD), `tester` (GitHub login); Autofill also `scope: ["firefox", "safari"]` | before `0.17.0`: the gate's rows in `0.17-manual-a11y.md` are `PASS` (screen reader: rows 1–13, Autofill: row 14), and `testedCommit` is an ancestor of the release commit with no `packages/` change since |
+| `waived`   | `waiver: { by, date, reason, version }`                                                                               | **only** in the publish job, when `by` approved that run's `npm-release` deployment as a required reviewer; before that it is shown as WAIVED "not yet verified"                                            |
 
 #### Evidence mode from `0.17.0` (review files)
 
@@ -104,9 +106,11 @@ For a candidate `>= 0.17.0`, an `executed` manual gate is accepted **only throug
 "autofill-firefox-safari": { "status": "executed", "...": "same fields", "scope": ["firefox", "safari"], "reviews": [ ... ] }
 ```
 
-The preflight verifies that every listed file is under `docs/releases/evidence/<version>/`, exists and **matches its recorded sha256** (an edit after listing is rejected), is bound to this candidate (version, installed versions, source commit/tarballs),
+The preflight verifies that every listed file is under `docs/releases/evidence/<version>/`, exists and **matches its recorded sha256** (an edit after listing is rejected), is bound to this candidate (version, installed versions, tarball sha256 equal to the publication manifest, source `release-artifacts`, `sourceCommit` equal to the record's `testedCommit`),
 and that the files together cover every required scenario (rows 1–13 and 15–20 for the screen-reader gate; row 14 for Autofill) and every required pairing (Tree rows 15–16 need two pairings). Produce the files with `pnpm review:manual` and check them with
 `node scripts/consumer/manual-review.mjs --validate <file…> --version <v>`. Records for versions before `0.17.0` keep the legacy matrix definition and remain valid.
+
+**What invalidates a review (0.32):** different tarball bytes, or any change after the reviewed commit to `packages/`, `consumer/app/`, `consumer/fixtures/<reviewed fixture>/` or `consumer/manual-review/scenarios.json`. Committing evidence and records does not. `README.md` and `LICENSE` ship in the tarballs, so editing them does.
 
 **Trust boundary:** the checks validate form, consistency and binding. The _content_ of a review (what was heard, which recording shows it) is **attested by the tester** and is not independently proven by the pipeline; the human authorization of a release is the
 required reviewer's approval of the `npm-release` deployment. Waivers are still maintainer-owned and effective only in the publish job (above).
@@ -212,7 +216,7 @@ gh run watch $(gh run list --workflow "CI / CD" --limit 1 --json databaseId --jq
   summary (version, commit, manifest sha256, any waiver signed with their own login) → **Approve**. The publish job re-runs the preflight in publish mode,
   which reads that approval from the GitHub API; without it, or for another version/commit/artifact/run, it stops before npm.
 - `confirm_version` must equal the artifact version exactly; otherwise `publish` refuses before any registry write.
-- Use the full commit SHA, not a branch name: the artifact is bound to that commit.
+- **Eligible source (enforced by the `source` job):** dispatched from `main`; a full 40-character SHA; on main's first-parent history; and only `docs/`, `CHANGELOG.md` or `ROADMAP.md` changed on `main` since. Every job checks out that one SHA. Non-publishing dispatches may name any ref.
 - The `publish` job has `concurrency: quartz-npm-release` with `cancel-in-progress: false`; a second dispatch waits instead of racing.
 - Stable versions publish to `latest`; `-beta.N`/`-rc.N` publish to `next` and are marked **prerelease** on GitHub. Promoting a pre-release to `latest`
   is a separate deliberate act (§9), never an automatic side effect.
@@ -262,6 +266,7 @@ Exit codes of `scripts/release/release.mjs`: `0` ok, `1` failure, `3` conflict w
 ## 8. Partial release recovery [MANUAL decision]
 
 Never "just rerun everything" blindly: re-run the **same** dispatch (same `source_ref`, same `confirm_version`) only after reading the failed step.
+If anything other than records merged since, a new dispatch of that SHA is refused as stale: use **Re-run failed jobs** on the original run.
 
 | Situation                                    | Action                                                                                                                                                                                                                                                   |
 | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -306,3 +311,43 @@ days), npm integrity values and provenance attestation, the acceptance record (`
 Stop and hand over to the repository owner (do not improvise) if: exit code 3 (immutable content differs), an `E403` on a scope you should be able to
 publish to, provenance rejected, a tag that points to another commit, or Core/Primitives on the registry disagree. Include the run URL, the
 `plan` output and `npm view <pkg>@<v> --json` for both packages.
+
+## 13. Maintainer handoff checklist (first publication of `0.17.0`)
+
+Who: **[agent]** a coding agent may run it; **[tester]** a person with the assistive technology; **[maintainer]** repository owner; **[IRREVERSIBLE]**.
+
+1. **[agent]** Validate the final merged commit, publishing nothing:
+   ```bash
+   git fetch origin && SHA=$(git rev-parse origin/main)
+   gh workflow run deploy.yml --ref main -f source_ref="$SHA" -f publish=false -f confirm_version=0.17.0
+   ```
+   Wait for success. A green `release-acceptance` job here is advisory; read its summary.
+2. **[agent or tester]** Obtain the verified artifacts (needs `gh` read access; artifacts expire after 30 days):
+   ```bash
+   pnpm release:candidate --commit "$SHA" --version 0.17.0
+   ```
+3. **[tester]** From that commit, serve them (no Docker needed), and open the review index it prints:
+   ```bash
+   git switch --detach "$SHA" && pnpm install --frozen-lockfile
+   QUARTZ_RELEASE_ARTIFACTS=release-artifacts/candidate-${SHA:0:12} pnpm review:manual
+   ```
+   The page must show the hosted run, commit `$SHA`, "checkout clean" and the hashes printed in step 2.
+4. **[tester]** Screen-reader rows 1–13 and 15–20.
+5. **[tester]** Row 14 with genuine Firefox **and** Safari Autofill.
+6. **[tester]** Tree rows 15–16 with both pairings: macOS VoiceOver, and NVDA or JAWS on Windows (use the same downloaded artifacts and commit).
+7. **[tester]** Download one review JSON per pairing. Put them and their recordings under `docs/releases/evidence/0.17.0/`.
+8. **[agent or tester]** Check them, list them in `0.17.0-acceptance.md` with `shasum -a 256`, set `testedCommit` to `$SHA`, and merge that records-only pull request:
+   ```bash
+   node scripts/consumer/manual-review.mjs --validate docs/releases/evidence/0.17.0/*.json --artifacts release-artifacts/candidate-${SHA:0:12}
+   ```
+   Then repeat step 1 on the new `main` head and confirm the summary shows both manual gates `PASS`. To check the rebuild yourself, download it with step 2 and run
+   `node scripts/release/release.mjs compare --dir <first> --other <second>`.
+9. **[maintainer]** Confirm the `npm-release` protection (§0.1) and decide on `main` protection.
+10. **[maintainer]** Confirm the Trusted Publisher on **both** npm packages (§0.1 step 7). A new connection expires if unused for two days.
+11. **[maintainer] [IRREVERSIBLE]** Start publication with the new head:
+    ```bash
+    gh workflow run deploy.yml --ref main -f source_ref="$(git rev-parse origin/main)" -f publish=true -f confirm_version=0.17.0
+    ```
+12. **[maintainer] [IRREVERSIBLE]** Read the preflight summary (version, commit, manifest sha256), then approve that deployment yourself. An agent never approves.
+13. **[agent]** Verify integrity and provenance (§5).
+14. **[agent]** Update the website and documentation to the published version (§5, last paragraph; `0.17.0-acceptance.md` "After publication").

@@ -31,6 +31,7 @@ import {
   inspectRegistry,
   normalizeApprovals,
   normalizeEnvironment,
+  summaryLines,
 } from './acceptance.mjs';
 import { planPublication } from './publish.mjs';
 import {
@@ -181,8 +182,13 @@ function main() {
 
   if (!offline) {
     try {
+      const path = `repos/{owner}/{repo}/environments/${RELEASE_ENVIRONMENT}`;
+      const environment = ghGet(path);
       input.environment = normalizeEnvironment(
-        ghGet(`repos/{owner}/{repo}/environments/${RELEASE_ENVIRONMENT}`),
+        environment,
+        environment?.deployment_branch_policy?.custom_branch_policies
+          ? ghGet(`${path}/deployment-branch-policies?per_page=100`)
+          : undefined,
       );
     } catch (error) {
       input.environmentError = error.message;
@@ -224,12 +230,19 @@ function main() {
   }
 
   const result = evaluateRelease(input);
-  console.log(formatReport(result));
+  const advisory = Boolean(opt('advisory', false));
+  console.log(formatReport(result, { advisory }));
+  if (advisory && !result.ok && process.env['GITHUB_ACTIONS'])
+    console.log(
+      `::warning title=Release preflight BLOCKED (advisory)::${result.blockers.length} blocker(s); this green job did not pass the publication gate.`,
+    );
   if (process.env['GITHUB_STEP_SUMMARY'])
     writeFileSync(
       process.env['GITHUB_STEP_SUMMARY'],
       [
-        `### Release preflight (${result.mode}) — ${result.ok ? 'PASS' : 'BLOCKED'}`,
+        `### Release preflight (${result.mode}) — ${result.ok ? 'PASS' : advisory ? 'BLOCKED (advisory, not a publication gate)' : 'BLOCKED'}`,
+        '',
+        ...summaryLines(result, { advisory }).map((line) => `- ${line}`),
         '',
         `Version \`${result.binding.version}\`, commit \`${result.binding.commit}\`, manifest sha256 \`${result.binding.manifestSha256 ?? 'n/a'}\``,
         '',
@@ -244,7 +257,7 @@ function main() {
     );
   if (typeof opt('out') === 'string')
     writeFileSync(resolve(opt('out')), JSON.stringify(result, null, 2) + '\n');
-  if (!result.ok && !opt('advisory', false)) process.exit(1);
+  if (!result.ok && !advisory) process.exit(1);
 }
 
 try {
