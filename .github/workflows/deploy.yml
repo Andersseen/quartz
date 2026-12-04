@@ -180,12 +180,22 @@ jobs:
   consumer-smoke:
     name: Consumer Smoke (Angular 21.2 / Chromium)
     runs-on: ubuntu-24.04
+    # Browsers and their system libraries come preinstalled in Playwright's image: no apt downloads
+    # at run time. The tag must match the locked @playwright/test version (workflow-gate.spec.mjs).
+    container:
+      image: mcr.microsoft.com/playwright:v1.59.0-noble@sha256:11707c5282fec52f0705aad3a23f46b3409b3de4aed378b3dbe118d8b8c87b67
+      options: --ipc=host
+    env:
+      HOME: /root # Firefox refuses to run as root with a HOME owned by another user
     needs: package
     steps:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && inputs.source_ref || github.sha }}
+
+      - name: Trust the checkout inside the container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Setup Pnpm
         uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
@@ -198,19 +208,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-
-      - name: Resolve Playwright version
-        id: pw
-        run: echo "version=$(pnpm exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Playwright browsers
-        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium
-
-      - name: Install Playwright Chromium
-        run: pnpm exec playwright install --with-deps chromium
 
       - name: Download release artifacts
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
@@ -249,6 +246,13 @@ jobs:
   consumer-matrix:
     name: Consumer ${{ matrix.fixture }} / Node ${{ matrix.node }}
     runs-on: ubuntu-24.04
+    # Browsers and their system libraries come preinstalled in Playwright's image: no apt downloads
+    # at run time. The tag must match the locked @playwright/test version (workflow-gate.spec.mjs).
+    container:
+      image: mcr.microsoft.com/playwright:v1.59.0-noble@sha256:11707c5282fec52f0705aad3a23f46b3409b3de4aed378b3dbe118d8b8c87b67
+      options: --ipc=host
+    env:
+      HOME: /root # Firefox refuses to run as root with a HOME owned by another user
     needs: package
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     strategy:
@@ -264,6 +268,9 @@ jobs:
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && inputs.source_ref || github.sha }}
 
+      - name: Trust the checkout inside the container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
       - name: Setup Pnpm
         uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
 
@@ -275,19 +282,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-
-      - name: Resolve Playwright version
-        id: pw
-        run: echo "version=$(pnpm exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Playwright browsers
-        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-all
-
-      - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps
 
       - name: Download release artifacts
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
@@ -350,6 +344,13 @@ jobs:
   cli-consumer:
     name: CLI source-copy consumer (3 engines)
     runs-on: ubuntu-24.04
+    # Browsers and their system libraries come preinstalled in Playwright's image: no apt downloads
+    # at run time. The tag must match the locked @playwright/test version (workflow-gate.spec.mjs).
+    container:
+      image: mcr.microsoft.com/playwright:v1.59.0-noble@sha256:11707c5282fec52f0705aad3a23f46b3409b3de4aed378b3dbe118d8b8c87b67
+      options: --ipc=host
+    env:
+      HOME: /root # Firefox refuses to run as root with a HOME owned by another user
     needs: package
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     steps:
@@ -357,6 +358,9 @@ jobs:
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && inputs.source_ref || github.sha }}
+
+      - name: Trust the checkout inside the container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Setup Pnpm
         uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
@@ -369,19 +373,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-
-      - name: Resolve Playwright version
-        id: pw
-        run: echo "version=$(pnpm exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Playwright browsers
-        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-all
-
-      - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps
 
       - name: Download release artifacts
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
@@ -401,11 +392,18 @@ jobs:
         run: pnpm verify:consumer:cli
 
   # One job per engine, run in parallel (wall time = slowest engine instead of the sum of three).
-  # Each shard builds the demo itself (~35 s) so it needs no artifact hand-off, and installs only its
-  # own browser. Same CI profile as `pnpm e2e:ci`, restricted with E2E_BROWSERS.
+  # Each shard builds the demo itself (~35 s) so it needs no artifact hand-off.
+  # Same CI profile as `pnpm e2e:ci`, restricted with E2E_BROWSERS.
   e2e-shard:
     name: E2E (${{ matrix.browser }})
     runs-on: ubuntu-24.04
+    # Browsers and their system libraries come preinstalled in Playwright's image: no apt downloads
+    # at run time. The tag must match the locked @playwright/test version (workflow-gate.spec.mjs).
+    container:
+      image: mcr.microsoft.com/playwright:v1.59.0-noble@sha256:11707c5282fec52f0705aad3a23f46b3409b3de4aed378b3dbe118d8b8c87b67
+      options: --ipc=host
+    env:
+      HOME: /root # Firefox refuses to run as root with a HOME owned by another user
     # A hung browser must fail the job (and keep its artifacts), not occupy a runner for hours.
     timeout-minutes: 30
     strategy:
@@ -418,6 +416,9 @@ jobs:
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && inputs.source_ref || github.sha }}
 
+      - name: Trust the checkout inside the container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
       - name: Setup Pnpm
         uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
 
@@ -429,19 +430,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-
-      - name: Resolve Playwright version
-        id: pw
-        run: echo "version=$(pnpm exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Playwright browsers
-        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-${{ matrix.browser }}
-
-      - name: Install Playwright ${{ matrix.browser }}
-        run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
 
       - name: Build and verify documentation output
         run: |

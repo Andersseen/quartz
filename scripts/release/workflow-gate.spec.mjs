@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -176,11 +177,41 @@ describe('consumer matrix toolchain boundary', () => {
 describe('workflow supply chain', () => {
   it('pins every external Action to a full commit SHA with its release in a comment', () => {
     for (const file of ['deploy.yml', 'release-stability.yml']) {
-      const source = readFileSync(resolve(import.meta.dirname, '../../.github/workflows', file), 'utf8');
+      const source = readFileSync(
+        resolve(import.meta.dirname, '../../.github/workflows', file),
+        'utf8',
+      );
       const references = source.match(/uses: .+/g) ?? [];
       expect(references.length).toBeGreaterThan(0);
       for (const reference of references)
         expect(reference).toMatch(/^uses: [\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$/);
     }
+  });
+});
+
+/**
+ * `playwright install --with-deps` downloads system packages from the Ubuntu mirror; a slow mirror
+ * used up the WebKit shard's whole 30 minute budget on main (2026-12-03). Browser jobs run in the
+ * official image instead, which must match the locked Playwright version.
+ */
+describe('browser toolchain', () => {
+  const { version } = createRequire(import.meta.url)('@playwright/test/package.json');
+  const sources = ['deploy.yml', 'release-stability.yml'].map((file) =>
+    readFileSync(resolve(import.meta.dirname, '../../.github/workflows', file), 'utf8'),
+  );
+
+  it('every browser job uses the digest-pinned image of the locked Playwright version', () => {
+    const images = sources.flatMap((source) => source.match(/^      image: .+$/gm) ?? []);
+    expect(images).toHaveLength(5);
+    expect(new Set(images).size).toBe(1);
+    expect(images[0]).toMatch(
+      new RegExp(
+        `mcr\\.microsoft\\.com/playwright:v${version.replaceAll('.', '\\.')}-noble@sha256:[0-9a-f]{64}$`,
+      ),
+    );
+  });
+
+  it('no job installs browsers or system packages at run time', () => {
+    for (const source of sources) expect(source).not.toMatch(/run: .*playwright install/);
   });
 });
