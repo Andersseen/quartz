@@ -178,6 +178,16 @@ test.describe('Dialog → floating surface', () => {
     await activate(page, '#x-menu-trigger');
     await expect(page.locator('#x-menu')).toBeVisible();
 
+    // A new overlay sits at the top-left corner until its first positioning frame: visible is not
+    // yet "out of the way", and a click there would land on the menu instead of the backdrop.
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          document.elementFromPoint(2, 2)?.hasAttribute('data-qz-dialog-backdrop'),
+        ),
+      )
+      .toBe(true);
+
     await page.mouse.click(2, 2); // backdrop
     await expect(page.locator('#x-menu')).toHaveCount(0);
     await expect(page.locator('#x-content')).toBeVisible();
