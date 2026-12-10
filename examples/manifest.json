@@ -1,0 +1,114 @@
+{
+  "$comment": "Complete, copyable examples shown on the website through doq content ::source (0.33). Each file is compiled with strict AOT and SSR against every artifact it lists by scripts/consumer/adoption.mjs, outside the workspace. 'published' = the npm latest version in docs/api/version-context.json; 'candidate' = the verified candidate tarballs. A file that lists only 'candidate' uses unreleased API and must say so in its header comment and on its page.",
+  "schema": 1,
+  "examples": [
+    {
+      "id": "filters-popover",
+      "file": "core/filters-popover.ts",
+      "className": "FiltersPopover",
+      "selector": "app-filters-popover",
+      "artifacts": ["published", "candidate"],
+      "scenarios": ["core-only", "full"],
+      "page": "getting-started/installation"
+    },
+    {
+      "id": "field-ids",
+      "file": "core/field-ids.ts",
+      "className": "FieldIds",
+      "selector": "app-field-ids",
+      "artifacts": ["candidate"],
+      "scenarios": ["core-only", "full"],
+      "page": "guides/ssr-and-lifecycle"
+    },
+    {
+      "id": "country-select",
+      "file": "quick-start/country-select.ts",
+      "className": "CountrySelect",
+      "selector": "app-country-select",
+      "artifacts": ["published", "candidate"],
+      "scenarios": ["full"],
+      "page": "getting-started/quick-start"
+    },
+    {
+      "id": "subscription-form",
+      "file": "forms/subscription-form.ts",
+      "className": "SubscriptionForm",
+      "selector": "app-subscription-form",
+      "artifacts": ["published", "candidate"],
+      "scenarios": ["full"],
+      "page": "guides/angular-forms"
+    },
+    {
+      "id": "confirm-dialog",
+      "file": "dialog/confirm-dialog.ts",
+      "className": "ConfirmDialog",
+      "selector": "app-confirm-dialog",
+      "artifacts": ["published", "candidate"],
+      "scenarios": ["full"],
+      "page": "primitives/dialog"
+    },
+    {
+      "id": "fruit-combobox",
+      "file": "combobox/fruit-combobox.ts",
+      "className": "FruitCombobox",
+      "selector": "app-fruit-combobox",
+      "artifacts": ["published", "candidate"],
+      "scenarios": ["full"],
+      "page": "primitives/combobox"
+    },
+    {
+      "id": "city-combobox-status",
+      "file": "combobox/city-combobox-status.ts",
+      "className": "CityComboboxStatus",
+      "selector": "app-city-combobox-status",
+      "artifacts": ["candidate"],
+      "scenarios": ["full"],
+      "page": "primitives/combobox"
+    },
+    {
+      "id": "email-field",
+      "file": "form-field/email-field.ts",
+      "className": "EmailField",
+      "selector": "app-email-field",
+      "artifacts": ["published", "candidate"],
+      "scenarios": ["full"],
+      "page": "primitives/form-field"
+    },
+    {
+      "id": "save-toast",
+      "file": "toast/save-toast.ts",
+      "className": "SaveToast",
+      "selector": "app-save-toast",
+      "artifacts": ["published", "candidate"],
+      "scenarios": ["full"],
+      "page": "primitives/toast"
+    },
+    {
+      "id": "team-members",
+      "file": "recipes/crud-form/team-members.ts",
+      "className": "TeamMembers",
+      "selector": "app-team-members",
+      "artifacts": ["published", "candidate"],
+      "scenarios": ["full"],
+      "page": "guides/recipe-crud-form"
+    },
+    {
+      "id": "app-shell",
+      "file": "recipes/app-shell/app-shell.ts",
+      "className": "AppShell",
+      "selector": "app-shell",
+      "artifacts": ["published", "candidate"],
+      "scenarios": ["full"],
+      "page": "guides/recipe-app-shell"
+    },
+    {
+      "id": "inventory-panel",
+      "file": "recipes/ssr/inventory-panel.ts",
+      "className": "InventoryPanel",
+      "selector": "app-inventory-panel",
+      "artifacts": ["published", "candidate"],
+      "scenarios": ["full"],
+      "page": "guides/recipe-ssr"
+    }
+  ]
+}

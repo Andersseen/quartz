@@ -124,6 +124,9 @@ treeService.clearSelection();
 
 ## Contract
 
+> [!NOTE]
+> **Differs in the published 0.16.0.** In `0.16.0`, Enter or Space on a nested node also reaches the ancestor row, and a control inside a custom node template also selects the row. In the `0.17.0` candidate only the focused node handles its keys, a control keeps its own click, and `select()` is explicit.
+
 **Event ownership.** Child nodes render _inside_ their parent's `treeitem`, so a node only reacts to events whose nearest `treeitem` is itself. Selecting, expanding or navigating a child never selects, toggles or moves its ancestors,
 and one key press produces one movement and one type-ahead character. Interactive controls you put in a custom template (`button`, `a[href]`, `input`, `select`, `textarea`, `[role=button]`, …) keep their own events:
 clicking them does not select or toggle the row, and typing, Space or arrows inside an input are not tree commands. To make a control act on the row, call `select()`/`toggle()` from the template context.

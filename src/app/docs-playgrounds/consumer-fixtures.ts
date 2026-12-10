@@ -59,6 +59,67 @@ export const CONSUMER_COMPILE_VARIANTS: Readonly<Record<string, DoqPlaygroundVal
   },
 };
 
+/**
+ * Which package version each playground's copyable code is verified against (0.33).
+ *
+ * - `published`: the Component example compiles with strict AOT against the PUBLISHED npm packages
+ *   (`pnpm verify:adoption -- --artifact published`) and against the candidate tarballs (consumer
+ *   matrix). Compatibility is decided by compiling the generated source, not by its symbol names.
+ * - `candidate`: compiled only against the candidate (it uses unreleased API or behaviour).
+ * - `partial`: no complete Component example; Doqs shows input usage only. Not advertised as copyable.
+ * - `unverified`: a complete example exists but is not compiled yet; `reason` says why.
+ */
+export type PlaygroundCompatibility = 'published' | 'candidate' | 'partial' | 'unverified';
+
+export interface PlaygroundDisposition {
+  readonly compatibility: PlaygroundCompatibility;
+  readonly reason: string;
+}
+
+const COMPILED_BOTH =
+  'Component example compiled (strict AOT, SSR) against the published npm packages and the candidate tarballs.';
+const usageOnly = (complete?: string): string =>
+  `Playground usage is a partial snippet (inputs only).${complete ? ` The complete, compiled example is ${complete}.` : ''}`;
+
+export const PLAYGROUND_COMPATIBILITY: Readonly<Record<string, PlaygroundDisposition>> = {
+  'quartz-toolbar': { compatibility: 'published', reason: COMPILED_BOTH },
+  'quartz-toggle-group': { compatibility: 'published', reason: COMPILED_BOTH },
+  'quartz-toggle': { compatibility: 'published', reason: COMPILED_BOTH },
+  'quartz-slider': { compatibility: 'published', reason: COMPILED_BOTH },
+  'quartz-range-slider': { compatibility: 'published', reason: COMPILED_BOTH },
+  'quartz-select': { compatibility: 'published', reason: COMPILED_BOTH },
+  'quartz-input-otp': { compatibility: 'published', reason: COMPILED_BOTH },
+  'quartz-pagination': { compatibility: 'published', reason: COMPILED_BOTH },
+  'quartz-navigation-menu': { compatibility: 'published', reason: COMPILED_BOTH },
+  'quartz-progress': { compatibility: 'partial', reason: usageOnly() },
+  'quartz-meter': { compatibility: 'partial', reason: usageOnly() },
+  'quartz-avatar': { compatibility: 'partial', reason: usageOnly() },
+  'quartz-toast': { compatibility: 'partial', reason: usageOnly('examples/toast/save-toast.ts') },
+  'quartz-accordion': { compatibility: 'partial', reason: usageOnly() },
+  'quartz-sidebar': {
+    compatibility: 'partial',
+    reason: usageOnly('the app-shell recipe (examples/recipes/app-shell)'),
+  },
+  'quartz-listbox': { compatibility: 'partial', reason: usageOnly() },
+  'quartz-combobox': {
+    compatibility: 'partial',
+    reason: usageOnly('examples/combobox/fruit-combobox.ts'),
+  },
+  'quartz-checkbox': { compatibility: 'partial', reason: usageOnly() },
+  'quartz-switch': {
+    compatibility: 'partial',
+    reason: usageOnly('examples/forms/subscription-form.ts'),
+  },
+  'quartz-radio-group': { compatibility: 'partial', reason: usageOnly() },
+  'quartz-tabs': { compatibility: 'partial', reason: usageOnly('the SSR recipe') },
+  'quartz-date-picker': { compatibility: 'partial', reason: usageOnly() },
+  'quartz-date-range-picker': { compatibility: 'partial', reason: usageOnly() },
+  'quartz-drawer': { compatibility: 'partial', reason: usageOnly() },
+  'quartz-resizable': { compatibility: 'partial', reason: usageOnly() },
+  'quartz-tooltip-arrow': { compatibility: 'partial', reason: usageOnly() },
+  'quartz-popover-arrow': { compatibility: 'partial', reason: usageOnly() },
+};
+
 export const CONSUMER_FIXTURE_VARIANT_NAMES = ['default', 'representative'] as const;
 
 export interface ConsumerFixtureVariant {
@@ -67,6 +128,7 @@ export interface ConsumerFixtureVariant {
   readonly file: string;
   readonly className: string;
   readonly selector: string;
+  readonly compatibility: PlaygroundCompatibility;
 }
 
 export interface ConsumerFixtureSet {
@@ -131,7 +193,12 @@ export function buildConsumerFixtures(registry: Registry): ConsumerFixtureSet {
       const index = variants.length;
       const file = `${family.replace('quartz-', '')}-${variant}`;
       files[`${file}.ts`] = `// ${family} / ${variant}\n${source}\n`;
-      variants.push({ family, variant, file: `${file}.ts`, className, selector });
+      const compatibility = PLAYGROUND_COMPATIBILITY[family]?.compatibility;
+      if (compatibility !== 'published' && compatibility !== 'candidate')
+        throw new Error(
+          `${family}: a Component example needs a 'published' or 'candidate' disposition, not ${compatibility}`,
+        );
+      variants.push({ family, variant, file: `${file}.ts`, className, selector, compatibility });
       const hostSelector = `qz-example-host-${index}`;
       hosts.push(
         `import { ${className} as ExampleComponent${index} } from './${file}';\n` +

@@ -19,12 +19,12 @@ need to act on. Public signatures are guarded by `docs/api/snapshots/`; the curr
 
 ## Packaging (0.2.0)
 
-|                   | Before                                  | After                                                                                    |
-| ----------------- | --------------------------------------- | ---------------------------------------------------------------------------------------- |
-| npm package       | one unscoped package, `quartz-headless` | `@quartz-headless/core` and `@quartz-headless/primitives`                                |
-| Status of the old | —                                       | **frozen at 0.2.1**; no further releases                                                 |
-| `quartz add <ui>` | copied Core source next to a Primitive  | prints `npm install @quartz-headless/core`; Core pieces still copy                       |
-| Forms (0.9)       | not available                           | optional entry `@quartz-headless/primitives/forms`; `@angular/forms` is an optional peer |
+|                   | Before                                  | After                                                                                                                                      |
+| ----------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| npm package       | one unscoped package, `quartz-headless` | `@quartz-headless/core` and `@quartz-headless/primitives`                                                                                  |
+| Status of the old | —                                       | **frozen at 0.2.1**; no further releases                                                                                                   |
+| `quartz add <ui>` | copied Core source next to a Primitive  | needs an installed `@quartz-headless/core`, checked before writing ([CLI](/docs/guides/cli#which-source-you-copy)); Core pieces still copy |
+| Forms (0.9)       | not available                           | optional entry `@quartz-headless/primitives/forms`; `@angular/forms` is an optional peer                                                   |
 
 ```ts
 // before
@@ -79,6 +79,9 @@ Behavior to check:
 - Documentation URLs moved to `/docs/core/*` and `/docs/primitives/*`; old root URLs redirect.
 
 ## 0.17 — consumers, SSR and hydration
+
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** Everything in this section describes the `0.17.0` candidate, which is not on npm yet.
 
 - **IDs:** generated ids come from the application-scoped `QzIdGenerator` (`@quartz-headless/core`). Server renders are identical across requests and ids
   survive hydration. If you relied on module-global counters or a specific `qz-*-N` value, stop: bind your own `id` where you need a stable one.

@@ -33,6 +33,10 @@ Peers: `@angular/core` and `@angular/common` `^21.2.0 || ^22.0.0`, `@angular/for
 ## SSR and hydration notes
 
 - Generated ids are scoped to the Angular application (`QzIdGenerator`), so every request numbers from 1 and the server and client agree. Pass your own `id` to `qzFormField`.
+
+> [!NOTE]
+> **Differs in the published 0.16.0.** `0.16.0` numbers ids from module-level counters, so they differ between requests and are lost after hydration. `QzIdGenerator` is **Unreleased: 0.17.0 candidate only.** See [SSR and lifecycle](/docs/guides/ssr-and-lifecycle#ids).
+
 - The server has no viewport: responsive primitives render their desktop default and settle after hydration. A hydrated Sidebar on a phone starts closed.
 - Set the SSR host allow-list (`security.allowedHosts`, or `NG_ALLOWED_HOSTS`) or Angular silently falls back to client rendering.
 - Under zoneless change detection, read non-signal state through a signal (`toSignal(control.valueChanges)`).

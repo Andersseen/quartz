@@ -4,6 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import { HeaderComponent } from './components/header/header.component';
+import { DocsVersionBarComponent } from './components/docs-version/docs-version-bar.component';
 import { ToastContainerComponent } from '@quartz-headless/primitives';
 
 /**
@@ -13,13 +14,16 @@ import { ToastContainerComponent } from '@quartz-headless/primitives';
  */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, HeaderComponent, ToastContainerComponent],
+  imports: [RouterOutlet, HeaderComponent, DocsVersionBarComponent, ToastContainerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (isDocs()) {
       <app-header />
     }
     <div [class.qz-docs-host]="isDocs()" [attr.role]="documentRole() ? 'main' : null">
+      @if (isDocs()) {
+        <app-docs-version-bar [url]="url()" />
+      }
       <router-outlet />
     </div>
     <qz-toast-container />
@@ -28,7 +32,7 @@ import { ToastContainerComponent } from '@quartz-headless/primitives';
 export class App {
   private readonly router = inject(Router);
 
-  private readonly url = toSignal(
+  protected readonly url = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
       map((event) => event.urlAfterRedirects),

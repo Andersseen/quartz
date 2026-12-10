@@ -4,6 +4,12 @@
  * through the real `quartz add` CLI, compiles with strict AOT against the installed Core peer and
  * is driven in Chromium/Firefox/WebKit.
  *
+ * 0.33 adds the version boundary: with the PUBLISHED Core (npm 0.16.0) installed, copying this
+ * checkout's source must be refused (exit 7) before anything is written, with guidance that never
+ * names an unpublished npm version; with the candidate Core installed it must report a match; and the
+ * published path — the CLI and source of tag v0.16.0 with npm Core 0.16.0 — must compile. The target's
+ * package.json is never modified and nothing is installed by the CLI.
+ *
  * Usage: node scripts/consumer/cli.mjs [--fixture angular-21.2] [--project chromium,...] [--keep]
  * Prerequisite: `pnpm build:lib` (only the Core tarball is installed: copied Primitives import it).
  */
@@ -55,31 +61,86 @@ const fail = (m) => {
   error.printed = true;
   throw error;
 };
-const cli = (cliArgs) =>
-  spawnSync('node', [join(ROOT, 'cli/bin/quartz.js'), ...cliArgs], { cwd: app, encoding: 'utf8' });
-
-try {
-  const coreTarball = resolveTarballs(work).core;
-
-  mkdirSync(app, { recursive: true });
-  cpSync(join(ROOT, 'consumer/cli-app'), app, {
+const cli = (cliArgs, { bin = join(ROOT, 'cli/bin/quartz.js'), cwd = app } = {}) =>
+  spawnSync('node', [bin, ...cliArgs], { cwd, encoding: 'utf8' });
+const context = JSON.parse(readFileSync(join(ROOT, 'docs/api/version-context.json'), 'utf8'));
+const published = context.published;
+const scaffold = (dir) => {
+  mkdirSync(dir, { recursive: true });
+  cpSync(join(ROOT, 'consumer/cli-app'), dir, {
     recursive: true,
     filter: (s) => !/node_modules|\/dist(\/|$)/.test(s),
   });
   const fx = join(ROOT, 'consumer/fixtures', fixture);
-  cpSync(join(fx, 'package.json'), join(app, 'package.json'));
-  cpSync(join(fx, 'package-lock.json'), join(app, 'package-lock.json'));
-  console.log('→ npm ci (Angular toolchain from the fixture lockfile)');
-  run('npm', ['ci', '--no-audit', '--no-fund'], { cwd: app });
-  console.log('→ install the Core peer from its tarball');
-  run('npm', ['install', '--no-save', '--no-audit', '--no-fund', coreTarball], { cwd: app });
+  cpSync(join(fx, 'package.json'), join(dir, 'package.json'));
+  cpSync(join(fx, 'package-lock.json'), join(dir, 'package-lock.json'));
+  run('npm', ['ci', '--no-audit', '--no-fund'], { cwd: dir });
+};
+const installedCore = (dir) =>
+  JSON.parse(readFileSync(join(dir, 'node_modules/@quartz-headless/core/package.json'), 'utf8'))
+    .version;
 
+try {
+  const coreTarball = resolveTarballs(work).core;
+
+  console.log('→ npm ci (Angular toolchain from the fixture lockfile)');
+  scaffold(app);
+  const manifestBefore = readFileSync(join(app, 'package.json'), 'utf8');
   const dest = 'src/app/quartz sources';
-  console.log('→ quartz add (fresh directory, path with spaces)');
+
+  // 1. Published Core from the registry + this checkout's source: refused before writing anything.
+  console.log(
+    `→ install the PUBLISHED Core peer from npm (@quartz-headless/core@${published.version})`,
+  );
+  run(
+    'npm',
+    [
+      'install',
+      '--no-save',
+      '--no-audit',
+      '--no-fund',
+      `@quartz-headless/core@${published.version}`,
+    ],
+    { cwd: app },
+  );
+  if (installedCore(app) !== published.version)
+    fail(`expected Core ${published.version} installed`);
+  console.log('→ quartz add with the published Core: must refuse (exit 7) and write nothing');
   let r = cli(['add', 'accordion', 'dialog', 'resizable', '-o', dest]);
   process.stdout.write(r.stdout);
+  process.stdout.write(r.stderr);
+  if (r.status !== 7) fail(`mismatched add exited ${r.status}, expected 7`);
+  const guidance = r.stdout + r.stderr;
+  if (!/QzIdGenerator/.test(guidance)) fail('mismatch guidance does not name QzIdGenerator');
+  if (!guidance.includes(`git checkout ${published.tag}`))
+    fail('mismatch guidance lacks the published-tag path');
+  if (
+    new RegExp(
+      `npm install[^\\n]*@quartz-headless/(core|primitives)@\\^?${context.candidate.version.replace(/\./g, '\\.')}`,
+    ).test(guidance)
+  )
+    fail('mismatch guidance recommends an unpublished npm version');
+  if (/--force|--legacy-peer-deps/.test(guidance.replace(/Do not use --force[^\n]*/g, '')))
+    fail('mismatch guidance recommends --force or --legacy-peer-deps');
+  if (existsSync(join(app, dest))) fail('a refused add wrote files');
+  if (readFileSync(join(app, 'package.json'), 'utf8') !== manifestBefore)
+    fail('the CLI modified package.json');
+
+  // 2. Candidate Core (the verified tarball) + this checkout's source: reported as a match.
+  console.log('→ install the candidate Core peer from its tarball');
+  run('npm', ['install', '--no-save', '--no-audit', '--no-fund', coreTarball], { cwd: app });
+  console.log('→ quartz add (fresh directory, path with spaces)');
+  r = cli(['add', 'accordion', 'dialog', 'resizable', '-o', dest]);
+  process.stdout.write(r.stdout);
   if (r.status !== 0) fail(`fresh add exited ${r.status}\n${r.stderr}`);
-  if (!/npm install @quartz-headless\/core/.test(r.stdout)) fail('missing peer-dependency notice');
+  if (
+    !new RegExp(
+      `@quartz-headless/core installed ${installedCore(app).replace(/\./g, '\\.')}: matches`,
+    ).test(r.stdout)
+  )
+    fail('missing "installed Core matches" report');
+  if (readFileSync(join(app, 'package.json'), 'utf8') !== manifestBefore)
+    fail('the CLI modified package.json');
 
   console.log('→ quartz add again (existing directory): must be a clean no-op');
   r = cli(['add', 'accordion', 'dialog', 'resizable', '-o', dest]);
@@ -105,6 +166,77 @@ try {
 
   console.log('→ ng build (AOT, strictTemplates, optimized) against copied source');
   run('npx', ['ng', 'build'], { cwd: app });
+
+  // 3. The published path: the CLI and source of the release tag, with npm Core at that version.
+  console.log(`→ published path: ${published.tag} source + npm Core ${published.version}`);
+  // A shallow CI checkout has no tags: fetch exactly this one (read-only, no other refs change).
+  if (
+    spawnSync('git', ['rev-parse', '-q', '--verify', `refs/tags/${published.tag}`], { cwd: ROOT })
+      .status !== 0
+  )
+    run(
+      'git',
+      [
+        'fetch',
+        '--no-tags',
+        '--depth',
+        '1',
+        'origin',
+        `refs/tags/${published.tag}:refs/tags/${published.tag}`,
+      ],
+      { cwd: ROOT },
+    );
+  const tagCommit = execFileSync('git', ['rev-parse', `${published.tag}^{commit}`], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  }).trim();
+  if (tagCommit !== published.commit)
+    fail(`${published.tag} is ${tagCommit}, version-context.json records ${published.commit}`);
+  const tagTree = join(work, `quartz-${published.tag}`);
+  mkdirSync(tagTree);
+  const archive = join(work, 'tag.tar');
+  run(
+    'git',
+    [
+      'archive',
+      '-o',
+      archive,
+      published.commit,
+      'cli',
+      'packages/core/src',
+      'packages/primitives/src',
+    ],
+    { cwd: ROOT },
+  );
+  run('tar', ['-xf', archive, '-C', tagTree]);
+  const publishedApp = join(work, 'published app');
+  scaffold(publishedApp);
+  const publishedManifest = readFileSync(join(publishedApp, 'package.json'), 'utf8');
+  run(
+    'npm',
+    [
+      'install',
+      '--no-save',
+      '--no-audit',
+      '--no-fund',
+      `@quartz-headless/core@${published.version}`,
+    ],
+    { cwd: publishedApp },
+  );
+  r = cli(['add', 'accordion', 'dialog', 'resizable', '-o', dest], {
+    bin: join(tagTree, 'cli/bin/quartz.js'),
+    cwd: publishedApp,
+  });
+  process.stdout.write(r.stdout);
+  if (r.status !== 0) fail(`${published.tag} CLI add exited ${r.status}\n${r.stderr}`);
+  if (readFileSync(join(publishedApp, 'package.json'), 'utf8') !== publishedManifest)
+    fail(`the ${published.tag} CLI modified package.json`);
+  if (
+    /QzIdGenerator/.test(readFileSync(join(publishedApp, dest, 'dialog/dialog.service.ts'), 'utf8'))
+  )
+    fail(`${published.tag} source unexpectedly uses QzIdGenerator`);
+  console.log(`→ ng build (published path: ${published.tag} source, Core ${published.version})`);
+  run('npx', ['ng', 'build'], { cwd: publishedApp });
 
   const root = join(app, 'dist/browser');
   // Identity-verified server on an OS-assigned port (see static-server.mjs): readiness proves that the

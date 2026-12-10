@@ -36,4 +36,7 @@ Nested layers (a Select inside a Dialog) work because the top-most registered la
 
 ## Text composition
 
+> [!NOTE]
+> **Differs in the published 0.16.0.** In `0.16.0`, Escape pressed while an IME composition is active also closes the layer. The `0.17.0` candidate leaves that Escape to the IME. See the [upgrade guide](/docs/migration/upgrading-to-0-17).
+
 Escape pressed while an input method is composing (`event.isComposing`) cancels the composition and does not dismiss a layer.

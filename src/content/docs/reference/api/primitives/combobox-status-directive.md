@@ -6,7 +6,12 @@ group: "API: Primitives"
 order: 1128
 generated: doq-api
 category: directive
+# Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
+availability: candidate
 ---
+
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `ComboboxStatusDirective` is not in the published `@quartz-headless/primitives@0.16.0`; code that uses it does not compile against `0.16.0`. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 

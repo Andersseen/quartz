@@ -6,7 +6,12 @@ group: "API: Core"
 order: 1000
 generated: doq-api
 category: index
+# Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
+availability: reference
 ---
+
+> [!NOTE]
+> Generated from `main`, the unreleased **0.17.0 candidate**. npm installs `@quartz-headless/core@0.16.0`. Rows marked **Unreleased: 0.17.0 candidate only.** (or listing candidate-only members) do not exist in `0.16.0`. Behaviour differences: [Versions and availability](/docs/reference/versions).
 
 88 public symbols generated from the TypeScript declarations of the library.
 
@@ -30,7 +35,7 @@ category: index
 | [DirectionalityService](/docs/reference/api/core/directionality-service) | Root-level reactive source of truth for the document's text direction. |
 | [DragDropService](/docs/reference/api/core/drag-drop-service) |  |
 | [OverlayService](/docs/reference/api/core/overlay-service) |  |
-| [QzIdGenerator](/docs/reference/api/core/qz-id-generator) | Application-scoped generator for DOM ids. |
+| [QzIdGenerator](/docs/reference/api/core/qz-id-generator) | **Unreleased: 0.17.0 candidate only.** Application-scoped generator for DOM ids. |
 | [SplitterService](/docs/reference/api/core/splitter-service) |  |
 | [ViewportService](/docs/reference/api/core/viewport-service) | Root-level service that tracks viewport dimensions and media-query matches using reactive signals. |
 

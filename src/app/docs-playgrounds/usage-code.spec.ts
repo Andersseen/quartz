@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { DoqPlaygroundControl, DoqPlaygroundValues } from '@doqs/analog';
-import { CONSUMER_COMPILE_VARIANTS, buildConsumerFixtures } from './consumer-fixtures';
+import {
+  CONSUMER_COMPILE_VARIANTS,
+  PLAYGROUND_COMPATIBILITY,
+  buildConsumerFixtures,
+} from './consumer-fixtures';
 import { DOC_PLAYGROUNDS } from './registry';
 import { attr, bind, componentSource, el, usage } from './usage';
 
@@ -353,5 +357,30 @@ describe('registered playground code', () => {
       const text = template(id, bad);
       expect(text).not.toMatch(/NaN|undefined|null/);
     }
+  });
+});
+
+describe('playground compatibility dispositions (0.33)', () => {
+  const families = Object.keys(DOC_PLAYGROUNDS).sort();
+  const hasComponent = (id: string) =>
+    DOC_PLAYGROUNDS[id].code?.some((entry) => entry.label === 'Component') ?? false;
+
+  it('gives every playground family exactly one disposition, and no unknown family', () => {
+    expect(Object.keys(PLAYGROUND_COMPATIBILITY).sort()).toEqual(families);
+    for (const id of families)
+      expect(PLAYGROUND_COMPATIBILITY[id].reason.length).toBeGreaterThan(20);
+  });
+
+  it('claims a package version only for families with a complete Component example', () => {
+    for (const id of families) {
+      const { compatibility } = PLAYGROUND_COMPATIBILITY[id];
+      if (hasComponent(id)) expect(['published', 'candidate'], id).toContain(compatibility);
+      else expect(['partial', 'unverified'], id).toContain(compatibility);
+    }
+  });
+
+  it('carries the disposition into every generated consumer fixture', () => {
+    for (const variant of buildConsumerFixtures(DOC_PLAYGROUNDS).variants)
+      expect(variant.compatibility).toBe(PLAYGROUND_COMPATIBILITY[variant.family].compatibility);
   });
 });

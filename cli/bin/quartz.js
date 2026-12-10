@@ -27,6 +27,7 @@ Options:
 
 Exit codes:
   0 ok · 2 usage · 3 unknown component · 4 destination conflict · 5 missing source · 6 I/O error
+  7 the installed @quartz-headless/core lacks exports the copied source imports (nothing written)
 
 Examples:
   node cli/bin/quartz.js add splitter

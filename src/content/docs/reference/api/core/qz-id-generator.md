@@ -6,7 +6,12 @@ group: "API: Core"
 order: 1012
 generated: doq-api
 category: service
+# Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
+availability: candidate
 ---
+
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `QzIdGenerator` is not in the published `@quartz-headless/core@0.16.0`; code that uses it does not compile against `0.16.0`. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 

@@ -256,7 +256,8 @@ test.describe('Combobox behavior', () => {
     await input.press('Enter');
     await expect(listbox).not.toBeVisible();
     await expect(input).toHaveValue('Apricot');
-    await expect(page.locator('text=Selected:').first()).toContainText('Apricot');
+    // Scoped to the rendered demo: the page's code samples contain the same label.
+    await expect(page.locator('p', { hasText: 'Selected:' }).first()).toContainText('Apricot');
     await expect(input).toBeFocused();
   });
 

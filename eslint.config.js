@@ -19,7 +19,10 @@ module.exports = [
       "scripts/consumer-smoke/fixture/**/*",
       // 0.17 runtime consumer (consumer/): compiled by its own Angular build against the INSTALLED
       // tarballs in a throwaway directory; its specs run under playwright.consumer.config.ts.
-      "consumer/**/*"
+      "consumer/**/*",
+      // 0.33 documentation examples (examples/): compiled with strict AOT inside a fresh application
+      // against the INSTALLED packages by scripts/consumer/adoption.mjs, not by a monorepo tsconfig.
+      "examples/**/*"
     ],
   },
   {

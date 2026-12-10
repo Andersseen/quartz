@@ -64,6 +64,9 @@ Every size is a **percentage (0–100) of the container's main-axis size** taken
 
 ## Keyboard
 
+> [!NOTE]
+> **Differs in the published 0.16.0.** In `0.16.0`, Arrow, Home and End with Alt, Ctrl, Meta or Shift also move the handle and the key is consumed. The `0.17.0` candidate ignores modified keys.
+
 | Key                | Horizontal           | Vertical          |
 | ------------------ | -------------------- | ----------------- |
 | Arrow Right / Down | grow primary (LTR)   | grow primary      |

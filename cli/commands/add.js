@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { REGISTRY } = require('../registry');
+const { assessCore } = require('../core-compat');
 
 // Core and Primitives are two separate real packages (@quartz-headless/core,
 // @quartz-headless/primitives) — each registry entry's `files` are relative to its own
@@ -13,9 +14,18 @@ const LAYER_ROOTS = {
 /**
  * Exit codes (stable, documented in docs/guides/cli.md):
  *   0 success · 2 usage error · 3 unknown component · 4 destination conflict ·
- *   5 registry/source file missing · 6 filesystem error (installation rolled back)
+ *   5 registry/source file missing · 6 filesystem error (installation rolled back) ·
+ *   7 the target's installed Core lacks exports the copied Primitives import (nothing written)
  */
-const EXIT = { OK: 0, USAGE: 2, UNKNOWN_COMPONENT: 3, CONFLICT: 4, SOURCE_MISSING: 5, IO: 6 };
+const EXIT = {
+  OK: 0,
+  USAGE: 2,
+  UNKNOWN_COMPONENT: 3,
+  CONFLICT: 4,
+  SOURCE_MISSING: 5,
+  IO: 6,
+  CORE_INCOMPATIBLE: 7,
+};
 
 class CliError extends Error {
   constructor(code, exitCode, message) {
@@ -157,6 +167,7 @@ function planInstall(requested, { outputDir, force }) {
       }
       files.push({
         component: name,
+        layer: entry.layer,
         src,
         dest: path.join(outputDir, name, path.basename(relFile)),
         content: fs.readFileSync(src),
@@ -271,6 +282,10 @@ function add(
 
   const outputDir = resolveOutputDir(cwd, output);
   const plan = planInstall(components, { outputDir, force });
+  // Before writing: can the copied Primitives compile against the Core the target project has?
+  const core = assessCore(plan.files, { outputDir });
+  if (core.verdict === 'incompatible')
+    throw new CliError('E_CORE_INCOMPATIBLE', EXIT.CORE_INCOMPATIBLE, core.lines.join('\n'));
 
   console.log(
     `\nQuartz UI — ${dryRun ? 'would add' : 'adding'} ${plan.ordered.join(', ')} to ${outputDir}\n`,
@@ -297,14 +312,19 @@ function add(
       for (const f of mine)
         console.log(`  ${f.state === 'unchanged' ? '=' : '✓'}  ${path.basename(f.dest)}`);
     if (entry.docs) console.log(`   Docs: ${entry.docs}`);
-    if (entry.peerDeps?.length) console.log(`   Requires: npm install ${entry.peerDeps.join(' ')}`);
+    if (entry.peerDeps?.length && core.verdict !== 'not-needed')
+      console.log(`   Peer: ${entry.peerDeps.join(' ')}@${core.required} (see below)`);
+    console.log('');
+  }
+  if (core.verdict !== 'not-needed') {
+    for (const line of core.lines) console.log(line);
     console.log('');
   }
 
   console.log(
     'Done! Components are unstyled — add your own styles or wrap with your design system.',
   );
-  return { outputDir, plan };
+  return { outputDir, plan, core };
 }
 
 module.exports = { add, planInstall, CliError, EXIT };
