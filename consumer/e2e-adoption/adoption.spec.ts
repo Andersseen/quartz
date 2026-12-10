@@ -92,9 +92,13 @@ test.describe('Quick Start', () => {
     const listbox = page.getByRole('listbox');
     await expect(listbox).toBeVisible();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    // Both versions move focus into the list on the next animation frame; keys pressed before that
+    // still reach the trigger, where Enter only reopens. Wait for focus to be inside the list.
+    await expect(listbox.locator('[role="option"]:focus')).toHaveCount(1);
     await page.keyboard.press('ArrowDown');
     const highlighted = page.locator('[role="option"][data-qz-highlighted]');
     await expect(highlighted).toHaveCount(1);
+    await expect(highlighted).toBeFocused();
     // Consumer-owned styling: the example's own CSS colours the highlighted option.
     await expect(highlighted).toHaveCSS('background-color', 'rgb(238, 238, 255)');
     const label = (await highlighted.textContent())!.trim();
