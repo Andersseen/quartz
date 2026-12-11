@@ -49,7 +49,7 @@ availability: reference
 | [ComboboxGroupLabelDirective](/docs/reference/api/primitives/combobox-group-label-directive) | Visible label of a qzComboboxGroup. |
 | [ComboboxInputDirective](/docs/reference/api/primitives/combobox-input-directive) |  |
 | [ComboboxListboxDirective](/docs/reference/api/primitives/combobox-listbox-directive) |  |
-| [ComboboxOptionDirective](/docs/reference/api/primitives/combobox-option-directive) | _Candidate-only members: `virtualKey`._ |
+| [ComboboxOptionDirective](/docs/reference/api/primitives/combobox-option-directive) | _Candidate-only members: `qzComboboxVirtualKey`._ |
 | [ComboboxSeparatorDirective](/docs/reference/api/primitives/combobox-separator-directive) | Decorative separator between options or groups; excluded from navigation. |
 | [ComboboxStatusDirective](/docs/reference/api/primitives/combobox-status-directive) | **Unreleased: 0.17.0 candidate only.** A polite, atomic status region for the combobox's result count. |
 | [ComboboxTriggerDirective](/docs/reference/api/primitives/combobox-trigger-directive) |  |
@@ -110,7 +110,7 @@ availability: reference
 | [SelectGroupDirective](/docs/reference/api/primitives/select-group-directive) | Labelled group of options: role="group" named by a qzSelectGroupLabel child. |
 | [SelectGroupLabelDirective](/docs/reference/api/primitives/select-group-label-directive) | Visible label of a qzSelectGroup. |
 | [SelectListboxDirective](/docs/reference/api/primitives/select-listbox-directive) |  |
-| [SelectOptionDirective](/docs/reference/api/primitives/select-option-directive) | _Candidate-only members: `virtualKey`._ |
+| [SelectOptionDirective](/docs/reference/api/primitives/select-option-directive) | _Candidate-only members: `qzSelectVirtualKey`._ |
 | [SelectSeparatorDirective](/docs/reference/api/primitives/select-separator-directive) | Decorative separator between options or groups; excluded from navigation. |
 | [SelectTriggerDirective](/docs/reference/api/primitives/select-trigger-directive) |  |
 | [SidebarContentDirective](/docs/reference/api/primitives/sidebar-content-directive) |  |

@@ -11,7 +11,7 @@ availability: partial
 ---
 
 > [!IMPORTANT]
-> **Unreleased: 0.17.0 candidate only.** `virtualKey` is not in the published `@quartz-headless/primitives@0.16.0`. The rest of `ComboboxOptionDirective` is published. See [Versions and availability](/docs/reference/versions).
+> **Unreleased: 0.17.0 candidate only.** `qzComboboxVirtualKey` is not in the published `@quartz-headless/primitives@0.16.0`. The rest of `ComboboxOptionDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
@@ -32,7 +32,7 @@ availability: partial
 | `qzComboboxOption` | `T` |  | Yes |  |
 | `qzComboboxOptionDisabled` | `unknown` | `false` |  | Transform `booleanAttribute`; reads as `boolean`. |
 | `qzComboboxOptionLabel` | `string \| null` | `null` |  |  |
-| `qzComboboxVirtualKey` (property `virtualKey`) | `string \| null` | `null` |  |  |
+| `qzComboboxVirtualKey` | `string \| null` | `null` |  |  |
 
 ## Properties
 

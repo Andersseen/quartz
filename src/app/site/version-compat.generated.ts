@@ -201,7 +201,7 @@ export const VERSION_COMPAT: VersionCompat = {
     {
       "entry": "@quartz-headless/primitives",
       "export": "ComboboxOptionDirective",
-      "member": "virtualKey",
+      "member": "qzComboboxVirtualKey",
       "apiPath": "/docs/reference/api/primitives/combobox-option-directive"
     },
     {
@@ -292,7 +292,7 @@ export const VERSION_COMPAT: VersionCompat = {
     {
       "entry": "@quartz-headless/primitives",
       "export": "SelectOptionDirective",
-      "member": "virtualKey",
+      "member": "qzSelectVirtualKey",
       "apiPath": "/docs/reference/api/primitives/select-option-directive"
     },
     {
@@ -575,6 +575,7 @@ export const VERSION_COMPAT: VersionCompat = {
         "ComboboxDirective.optionCount",
         "ComboboxDirective.virtualItems",
         "ComboboxDirective.virtualSelection",
+        "ComboboxOptionDirective.qzComboboxVirtualKey",
         "ComboboxStatusDirective",
         "SelectDirective.virtualItems",
         "SelectDirective.virtualSelection"
@@ -606,7 +607,8 @@ export const VERSION_COMPAT: VersionCompat = {
         "ComboboxDirective.virtualItems",
         "ComboboxDirective.virtualSelection",
         "SelectDirective.virtualItems",
-        "SelectDirective.virtualSelection"
+        "SelectDirective.virtualSelection",
+        "SelectOptionDirective.qzSelectVirtualKey"
       ],
       "behaviour": []
     },
@@ -734,7 +736,7 @@ export const VERSION_COMPAT: VersionCompat = {
     },
     "reference/api/primitives/combobox-option-directive": {
       "candidateOnly": [
-        "ComboboxOptionDirective.virtualKey"
+        "ComboboxOptionDirective.qzComboboxVirtualKey"
       ],
       "behaviour": []
     },
@@ -794,7 +796,7 @@ export const VERSION_COMPAT: VersionCompat = {
     },
     "reference/api/primitives/select-option-directive": {
       "candidateOnly": [
-        "SelectOptionDirective.virtualKey"
+        "SelectOptionDirective.qzSelectVirtualKey"
       ],
       "behaviour": []
     },

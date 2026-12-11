@@ -17,9 +17,9 @@ import { ComboboxDirective } from './combobox.directive';
   standalone: true,
   host: {
     '[attr.id]': 'id',
-    '[attr.aria-posinset]': 'combobox.virtualPosition(virtualKey())',
+    '[attr.aria-posinset]': 'combobox.virtualPosition(qzComboboxVirtualKey())',
     '[attr.aria-setsize]':
-      'combobox.virtualPosition(virtualKey()) === null ? null : combobox.virtualItems().length',
+      'combobox.virtualPosition(qzComboboxVirtualKey()) === null ? null : combobox.virtualItems().length',
     '[attr.role]': '"option"',
     '[attr.aria-selected]': 'ariaSelected()',
     '[attr.aria-disabled]': 'disabled() || null',
@@ -38,7 +38,7 @@ export class ComboboxOptionDirective<T> implements OnInit, OnDestroy, Collection
   readonly qzComboboxOption = input.required<T>();
   readonly qzComboboxOptionDisabled = input(false, { transform: booleanAttribute });
   readonly qzComboboxOptionLabel = input<string | null>(null);
-  readonly virtualKey = input<string | null>(null, { alias: 'qzComboboxVirtualKey' });
+  readonly qzComboboxVirtualKey = input<string | null>(null);
   readonly id = this.ids.next('qz-combobox-option');
   readonly value = this.qzComboboxOption;
   readonly optionDisabled = this.qzComboboxOptionDisabled;
@@ -56,7 +56,7 @@ export class ComboboxOptionDirective<T> implements OnInit, OnDestroy, Collection
   );
   readonly element = () => this.elementRef.nativeElement;
   readonly disabled = () =>
-    this.optionDisabled() || this.combobox.virtualDisabled(this.virtualKey());
+    this.optionDisabled() || this.combobox.virtualDisabled(this.qzComboboxVirtualKey());
 
   ngOnInit(): void {
     this.combobox.register(this);

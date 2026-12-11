@@ -17,9 +17,9 @@ import { SelectDirective } from './select.directive';
   standalone: true,
   host: {
     '[attr.id]': 'id',
-    '[attr.aria-posinset]': 'select.virtualPosition(virtualKey())',
+    '[attr.aria-posinset]': 'select.virtualPosition(qzSelectVirtualKey())',
     '[attr.aria-setsize]':
-      'select.virtualPosition(virtualKey()) === null ? null : select.virtualItems().length',
+      'select.virtualPosition(qzSelectVirtualKey()) === null ? null : select.virtualItems().length',
     '[attr.role]': '"option"',
     '[attr.tabindex]': 'tabIndex()',
     '[attr.aria-selected]': 'selected()',
@@ -45,13 +45,13 @@ export class SelectOptionDirective<T> implements OnInit, OnDestroy {
   /** Explicit typeahead label; defaults to the option's text content. */
   readonly qzSelectOptionLabel = input<string | null>(null);
 
-  readonly virtualKey = input<string | null>(null, { alias: 'qzSelectVirtualKey' });
+  readonly qzSelectVirtualKey = input<string | null>(null);
   readonly id = this.ids.next('qz-select-option');
   readonly element = () => this.elementRef.nativeElement;
   readonly label = () =>
     this.qzSelectOptionLabel() ?? this.elementRef.nativeElement.textContent?.trim() ?? '';
   readonly optionDisabled = computed(
-    () => this.disabled() || this.select.virtualDisabled(this.virtualKey()),
+    () => this.disabled() || this.select.virtualDisabled(this.qzSelectVirtualKey()),
   );
   readonly selected = computed(() => this.select.isSelected(this));
   readonly highlighted = computed(() => this.select.activeId() === this.id);

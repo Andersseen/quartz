@@ -11,7 +11,7 @@ availability: partial
 ---
 
 > [!IMPORTANT]
-> **Unreleased: 0.17.0 candidate only.** `virtualKey` is not in the published `@quartz-headless/primitives@0.16.0`. The rest of `SelectOptionDirective` is published. See [Versions and availability](/docs/reference/versions).
+> **Unreleased: 0.17.0 candidate only.** `qzSelectVirtualKey` is not in the published `@quartz-headless/primitives@0.16.0`. The rest of `SelectOptionDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
@@ -32,7 +32,7 @@ availability: partial
 | `qzSelectOption` (property `value`) | `T` |  | Yes |  |
 | `qzSelectOptionDisabled` (property `disabled`) | `unknown` | `false` |  | Transform `booleanAttribute`; reads as `boolean`. |
 | `qzSelectOptionLabel` | `string \| null` | `null` |  | Explicit typeahead label; defaults to the option's text content. |
-| `qzSelectVirtualKey` (property `virtualKey`) | `string \| null` | `null` |  |  |
+| `qzSelectVirtualKey` | `string \| null` | `null` |  |  |
 
 ## Properties
 

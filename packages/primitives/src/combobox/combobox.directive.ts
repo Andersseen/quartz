@@ -178,6 +178,7 @@ export class ComboboxDirective<T> implements OnDestroy {
   private readonly logical = new VirtualSelection<T, ComboboxOptionDirective<T>>(
     this.virtualItems,
     this.collection.items,
+    (option) => option.qzComboboxVirtualKey(),
     (index) => this.virtualSelection()?.scrollToIndex(index),
   );
 
@@ -315,7 +316,7 @@ export class ComboboxDirective<T> implements OnDestroy {
       const key = this.collection
         .items()
         .find((option) => option.id === id)
-        ?.virtualKey();
+        ?.qzComboboxVirtualKey();
       if (key != null) this.logical.activate(key, false);
       else if (id === null) this.logical.clear();
     } else this.collection.setActive(id);

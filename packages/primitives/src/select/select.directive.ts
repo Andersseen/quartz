@@ -139,6 +139,7 @@ export class SelectDirective<T> implements OnDestroy {
   private readonly logical = new VirtualSelection<T, SelectOptionDirective<T>>(
     this.virtualItems,
     this.collection.items,
+    (option) => option.qzSelectVirtualKey(),
     (index) => this.virtualSelection()?.scrollToIndex(index),
   );
 
@@ -264,7 +265,7 @@ export class SelectDirective<T> implements OnDestroy {
 
   setActive(option: SelectOptionDirective<T>, options: { focus?: boolean } = {}): void {
     if (this.virtualSelection()) {
-      const key = option.virtualKey();
+      const key = option.qzSelectVirtualKey();
       if (key !== null) this.logical.activate(key, false);
     } else this.collection.setActive(option.id, options);
   }

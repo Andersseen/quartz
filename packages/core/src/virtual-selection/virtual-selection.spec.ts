@@ -15,7 +15,12 @@ describe('logical selection', () => {
     const key = signal<string | null>('0');
     const row = { id: 'mounted-row', virtualKey: key, optionDisabled: () => false };
     const reveal = vi.fn();
-    const selection = new VirtualSelection(items, () => [row], reveal);
+    const selection = new VirtualSelection(
+      items,
+      () => [row],
+      (option) => option.virtualKey(),
+      reveal,
+    );
     selection.open(null, false);
     expect(selection.active()).toBe(row);
 

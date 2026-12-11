@@ -18,7 +18,7 @@ availability: candidate
 Logical navigation shares CollectionStore's keyboard and typeahead behavior.
 
 - **Kind:** Class
-- **Source:** [packages/core/src/virtual-selection/virtual-selection.ts:24](https://github.com/Andersseen/quartz/blob/main/packages/core/src/virtual-selection/virtual-selection.ts#L24)
+- **Source:** [packages/core/src/virtual-selection/virtual-selection.ts:23](https://github.com/Andersseen/quartz/blob/main/packages/core/src/virtual-selection/virtual-selection.ts#L23)
 
 ## Declaration
 

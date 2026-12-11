@@ -576,7 +576,7 @@
           "qzComboboxOption": "{ \"alias\": \"qzComboboxOption\"; \"required\": true; \"isSignal\": true; }",
           "qzComboboxOptionDisabled": "{ \"alias\": \"qzComboboxOptionDisabled\"; \"required\": false; \"isSignal\": true; }",
           "qzComboboxOptionLabel": "{ \"alias\": \"qzComboboxOptionLabel\"; \"required\": false; \"isSignal\": true; }",
-          "virtualKey": "{ \"alias\": \"qzComboboxVirtualKey\"; \"required\": false; \"isSignal\": true; }"
+          "qzComboboxVirtualKey": "{ \"alias\": \"qzComboboxVirtualKey\"; \"required\": false; \"isSignal\": true; }"
         },
         "outputs": {}
       },
@@ -595,9 +595,9 @@
         "qzComboboxOption": "readonly _angular_core.InputSignal<T>",
         "qzComboboxOptionDisabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "qzComboboxOptionLabel": "readonly _angular_core.InputSignal<string>",
+        "qzComboboxVirtualKey": "readonly _angular_core.InputSignal<string>",
         "selected": "readonly _angular_core.Signal<boolean>",
-        "value": "readonly _angular_core.InputSignal<T>",
-        "virtualKey": "readonly _angular_core.InputSignal<string>"
+        "value": "readonly _angular_core.InputSignal<T>"
       }
     },
     "ComboboxSeparatorDirective": {
@@ -2546,8 +2546,8 @@
         "inputs": {
           "disabled": "{ \"alias\": \"qzSelectOptionDisabled\"; \"required\": false; \"isSignal\": true; }",
           "qzSelectOptionLabel": "{ \"alias\": \"qzSelectOptionLabel\"; \"required\": false; \"isSignal\": true; }",
-          "value": "{ \"alias\": \"qzSelectOption\"; \"required\": true; \"isSignal\": true; }",
-          "virtualKey": "{ \"alias\": \"qzSelectVirtualKey\"; \"required\": false; \"isSignal\": true; }"
+          "qzSelectVirtualKey": "{ \"alias\": \"qzSelectVirtualKey\"; \"required\": false; \"isSignal\": true; }",
+          "value": "{ \"alias\": \"qzSelectOption\"; \"required\": true; \"isSignal\": true; }"
         },
         "outputs": {}
       },
@@ -2564,10 +2564,10 @@
         "onPointerEnter": "() => void",
         "optionDisabled": "readonly _angular_core.Signal<boolean>",
         "qzSelectOptionLabel": "readonly _angular_core.InputSignal<string>",
+        "qzSelectVirtualKey": "readonly _angular_core.InputSignal<string>",
         "selected": "readonly _angular_core.Signal<boolean>",
         "tabIndex": "readonly _angular_core.Signal<-1 | 0>",
-        "value": "readonly _angular_core.InputSignal<T>",
-        "virtualKey": "readonly _angular_core.InputSignal<string>"
+        "value": "readonly _angular_core.InputSignal<T>"
       }
     },
     "SelectSeparatorDirective": {

@@ -354,7 +354,18 @@ test('virtual combobox filters the logical set and never commits an unmounted pr
   await input.fill('Item 99');
   const listbox = page.getByRole('listbox', { name: 'Virtual combobox results' });
   await expect(listbox).toBeVisible();
-  await input.press('Control+End');
+  const first = listbox.getByRole('option', { name: 'Item 99', exact: true });
+  await expect(input).toHaveAttribute('aria-activedescendant', (await first.getAttribute('id'))!);
+  await input.evaluate((element) => {
+    // Both events run before Angular can mount the requested row. A stale DOM selection
+    // implementation would close the listbox and commit the original option.
+    element.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'End', ctrlKey: true, bubbles: true }),
+    );
+    element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  });
+  await expect(page.getByTestId('virtual-choice')).toBeEmpty();
+  await expect(listbox).toBeVisible();
   const last = listbox.getByRole('option', { name: 'Item 9998', exact: true });
   await expect(input).toHaveAttribute('aria-activedescendant', (await last.getAttribute('id'))!);
   await input.press('Enter');

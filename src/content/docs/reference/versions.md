@@ -44,7 +44,7 @@ Everything else in the API reference exists in the published `0.16.0`. These dec
 | `@quartz-headless/primitives` | `ComboboxDirective.virtualItems` | [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) |
 | `@quartz-headless/primitives` | `ComboboxDirective.virtualPosition` | [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) |
 | `@quartz-headless/primitives` | `ComboboxDirective.virtualSelection` | [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) |
-| `@quartz-headless/primitives` | `ComboboxOptionDirective.virtualKey` | [ComboboxOptionDirective](/docs/reference/api/primitives/combobox-option-directive) |
+| `@quartz-headless/primitives` | `ComboboxOptionDirective.qzComboboxVirtualKey` | [ComboboxOptionDirective](/docs/reference/api/primitives/combobox-option-directive) |
 | `@quartz-headless/primitives` | `ComboboxStatusDirective` (`[qzComboboxStatus]`) | [ComboboxStatusDirective](/docs/reference/api/primitives/combobox-status-directive) |
 | `@quartz-headless/primitives` | `DEFAULT_TOAST_OPTIONS.closeLabel` | [DEFAULT_TOAST_OPTIONS](/docs/reference/api/primitives/default-toast-options) |
 | `@quartz-headless/primitives` | `FormFieldDirective.showInvalid` | [FormFieldDirective](/docs/reference/api/primitives/form-field-directive) |
@@ -59,7 +59,7 @@ Everything else in the API reference exists in the published `0.16.0`. These dec
 | `@quartz-headless/primitives` | `SelectDirective.virtualItems` | [SelectDirective](/docs/reference/api/primitives/select-directive) |
 | `@quartz-headless/primitives` | `SelectDirective.virtualPosition` | [SelectDirective](/docs/reference/api/primitives/select-directive) |
 | `@quartz-headless/primitives` | `SelectDirective.virtualSelection` | [SelectDirective](/docs/reference/api/primitives/select-directive) |
-| `@quartz-headless/primitives` | `SelectOptionDirective.virtualKey` | [SelectOptionDirective](/docs/reference/api/primitives/select-option-directive) |
+| `@quartz-headless/primitives` | `SelectOptionDirective.qzSelectVirtualKey` | [SelectOptionDirective](/docs/reference/api/primitives/select-option-directive) |
 | `@quartz-headless/primitives` | `Toast.closeLabel` | [Toast](/docs/reference/api/primitives/toast) |
 | `@quartz-headless/primitives` | `ToastCapacity` | [ToastCapacity](/docs/reference/api/primitives/toast-capacity) |
 | `@quartz-headless/primitives` | `ToastOptions.closeLabel` | [ToastOptions](/docs/reference/api/primitives/toast-options) |
@@ -105,9 +105,9 @@ Each of these pages marks the relevant section; the rest of the page applies to 
 - [guides/recipes](/docs/guides/recipes): `QzIdGenerator`
 - [guides/ssr-and-lifecycle](/docs/guides/ssr-and-lifecycle): `QzIdGenerator`
 - [migration/upgrading-to-1-0](/docs/migration/upgrading-to-1-0): `QzIdGenerator`
-- [primitives/combobox](/docs/primitives/combobox): `ComboboxDirective.optionCount`, `ComboboxDirective.virtualItems`, `ComboboxDirective.virtualSelection`, `ComboboxStatusDirective`, `SelectDirective.virtualItems`, `SelectDirective.virtualSelection`
+- [primitives/combobox](/docs/primitives/combobox): `ComboboxDirective.optionCount`, `ComboboxDirective.virtualItems`, `ComboboxDirective.virtualSelection`, `ComboboxOptionDirective.qzComboboxVirtualKey`, `ComboboxStatusDirective`, `SelectDirective.virtualItems`, `SelectDirective.virtualSelection`
 - [primitives/form-field](/docs/primitives/form-field): `FormFieldDirective.showInvalid`
-- [primitives/select](/docs/primitives/select): `ComboboxDirective.virtualItems`, `ComboboxDirective.virtualSelection`, `SelectDirective.virtualItems`, `SelectDirective.virtualSelection`
+- [primitives/select](/docs/primitives/select): `ComboboxDirective.virtualItems`, `ComboboxDirective.virtualSelection`, `SelectDirective.virtualItems`, `SelectDirective.virtualSelection`, `SelectOptionDirective.qzSelectVirtualKey`
 - [primitives/toast](/docs/primitives/toast): `DEFAULT_TOAST_OPTIONS.closeLabel`, `Toast.closeLabel`, `ToastOptions.closeLabel`, `ToastService.queue`, `ToastService.setCapacity`
 - [primitives/tooltip](/docs/primitives/tooltip): `ComboboxDirective.overlayOptions`, `MenuTriggerDirective.overlayOptions`, `OverlayTriggerDirective.overlayOptions`, `PopoverTriggerDirective.overlayOptions`, `SelectDirective.overlayOptions`, `TooltipDirective.overlayOptions`
 

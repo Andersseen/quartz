@@ -16,7 +16,6 @@ export interface VirtualSelectionConfig<T> {
 
 interface MountedOption {
   readonly id: string;
-  readonly virtualKey: () => string | null;
   readonly optionDisabled: () => boolean;
 }
 
@@ -37,12 +36,13 @@ export class VirtualSelection<T, M extends MountedOption> {
     if (key === null || !this.#index().has(key)) return null;
     const item = this.items()[this.#index().get(key)!];
     if (item.disabled) return null;
-    return this.mounted().find((row) => row.virtualKey() === key && !row.optionDisabled()) ?? null;
+    return this.mounted().find((row) => this.keyOf(row) === key && !row.optionDisabled()) ?? null;
   });
 
   constructor(
     private readonly items: () => readonly VirtualSelectionOption<T>[],
     private readonly mounted: () => readonly M[],
+    private readonly keyOf: (option: M) => string | null,
     private readonly reveal: (index: number) => void,
   ) {}
 

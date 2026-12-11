@@ -96,7 +96,7 @@
     "virtual-scroll-row.md": "248a165b00a96130a58e4fe7f63ee87d70d0dc23870868c202352f108f3089ce",
     "virtual-selection-config.md": "e3a7ecb9e9a1bb425598c8f755c70f65b48317212637aaab4bb320176398a3a1",
     "virtual-selection-option.md": "ddff3bb547869e6c568ad80f7dd9bc37189c2e2e561034caee371173c4d258ce",
-    "virtual-selection.md": "1097ba9e8d93beb9e9b9cf650067901d804ad7bdf7603108bb07dd1f7854352c"
+    "virtual-selection.md": "0cdd612eef7decdfad8ce37d85a1ae6975bda0200402c8751e5e93e45536030e"
   },
   "symbols": {
     "CollectionConfig": "/docs/reference/api/core/collection-config",
