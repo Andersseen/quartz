@@ -68,5 +68,8 @@ Import from the package root; the bundler removes what you do not use.
 | `Parser Error: Unexpected token )` inside `quartz-headless-primitives.mjs` | Angular older than 21.2; upgrade to `^21.2.0 \|\| ^22.0.0`                                                |
 | `ERESOLVE … peer @angular/common`                                          | Angular outside `^21.2.0 \|\| ^22.0.0`                                                                    |
 | SSR output is the empty `<app-root></app-root>` shell                      | Host not in `security.allowedHosts` — Angular fell back to client rendering                               |
-| Ids differ between requests (older Quartz)                                 | Module-level id counters; upgrade to a version with `QzIdGenerator`                                       |
+| Ids differ between requests (`0.16.0` and older)                           | Module-level id counters; `QzIdGenerator` fixes this (see the note below the table)                       |
 | "JIT compiler unavailable" in a Vite/Analog app                            | A component skipped AOT; build client and SSR environments sequentially (see the Quartz `vite.config.ts`) |
+
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `QzIdGenerator` (application-scoped ids) is in the `0.17.0` candidate, not in the published `0.16.0`. On `0.16.0`, give every element you reference in a test an explicit `id`.

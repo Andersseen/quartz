@@ -1,5 +1,12 @@
 # STATE — Current Project Status
 
+# 0.33 Developer experience, version-aware docs, adoption readiness — engineering milestone, NOT an npm release (2026-12-10)
+
+Branch `feat/quartz-0.33-developer-experience-adoption-readiness` from `main` `bd68484` (PRs #72 (0.32), #73 (OIDC verification), #74 (WebKit menu race) integrated). Main runs: `47307509172` (#72) green; `47328806143` (#73) **failed**, the WebKit backdrop race fixed by #74; `47347042510` (#74) green; scheduled `47844718083` green, with Trusted Publishing verification skipped (not verified). Record: [spec](specs/0.33-developer-experience-adoption-readiness.md), [roadmap](../roadmap/0.33-developer-experience-adoption-readiness.md), [acceptance](../releases/0.33-acceptance.md).
+
+- The docs mark what `0.16.0` lacks and what behaves differently in it, from one record (`docs/api/version-context.json`) checked by `pnpm docs:versions:check`. Examples are files in `examples/`, compiled and driven against npm `0.16.0` and the candidate (`pnpm verify:adoption`). The CLI refuses candidate source next to a published Core (exit 7).
+- Package bytes unchanged (candidate tarballs identical at start and end). Latest published `0.16.0`; candidate `0.17.0`; API **not frozen**; manual gates, publication and adopters pending (maintainer-owned).
+
 # 0.32 Release evidence integrity — engineering milestone, NOT an npm release (2026-12-04)
 
 Branch `feat/quartz-0.32-release-evidence-integrity` from `main` `31c9380` (PRs #70, #71 integrated; run `47292706690` green). Record: [acceptance](../releases/0.32-acceptance.md).

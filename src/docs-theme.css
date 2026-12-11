@@ -39,3 +39,80 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/*
+ * Documentation version bar (0.33): which version these pages describe and, per page, what is not in
+ * the published release. Uses the Doqs host tokens; chips carry text, never color alone.
+ */
+.qz-version-bar {
+  max-width: 80rem;
+  margin: 0 auto 0.75rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--host-docs-border);
+  border-radius: 0.6rem;
+  background: var(--host-docs-surface);
+  color: var(--host-docs-secondary);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+@media (min-width: 48rem) {
+  .qz-version-bar {
+    margin-inline: 1.5rem;
+  }
+}
+@media (min-width: 83rem) {
+  .qz-version-bar {
+    margin-inline: auto;
+  }
+}
+.qz-version-bar__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.6rem;
+  margin: 0;
+}
+.qz-version-bar__line + .qz-version-bar__line {
+  margin-top: 0.35rem;
+}
+.qz-version-bar strong {
+  color: var(--host-docs-foreground);
+}
+.qz-version-bar code {
+  padding: 0 0.25rem;
+  border-radius: 0.25rem;
+  background: var(--host-docs-code-background);
+  color: var(--host-docs-code-foreground);
+  font-size: 0.78rem;
+}
+.qz-version-bar__chip {
+  flex: none;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.qz-version-bar__chip[data-kind='candidate'],
+.qz-version-bar__chip[data-kind='unreleased'] {
+  color: #c4b5fd;
+}
+.qz-version-bar__chip[data-kind='published'] {
+  color: var(--host-docs-primary);
+}
+.qz-version-bar__chip[data-kind='differs'] {
+  color: #fbbf24;
+}
+.qz-version-bar__link {
+  margin-left: auto;
+  color: var(--host-docs-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.qz-version-bar__link:focus-visible {
+  outline: 2px solid var(--host-docs-focus);
+  outline-offset: 2px;
+  border-radius: 0.2rem;
+}

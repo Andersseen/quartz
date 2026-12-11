@@ -2,7 +2,11 @@
 
 For the operators of the two independent consumer integrations required by `docs/roadmap/1.0-validation.md` (V1-REL-02). **Nothing in this
 kit has been executed by a real consumer.** No beta version exists yet (`1.0.0-beta.N` is not published); until it does, use the exact version the
-beta announcement names. The Quartz demo and the in-repo `consumer/` fixture do **not** count as adopters.
+beta announcement names. The Quartz demo, the in-repo `consumer/` fixture and the 0.33 first-install harness (`pnpm verify:adoption`) do **not** count as adopters.
+
+> **Status (0.33, 2026-12-10).** Latest published: `0.16.0`. Candidate: `0.17.0`, **not on npm**. No beta, no adopter, no accepted
+> integration. The documentation site is built from `main` and marks what `0.16.0` lacks ("Unreleased: 0.17.0 candidate only.") and what
+> behaves differently in it ("Differs in the published 0.16.0."); the full list is `/docs/reference/versions`.
 
 ## Ground rules
 
@@ -26,12 +30,16 @@ Compatibility evidence and its limits: `docs/compatibility.md`.
 ## Install
 
 ```bash
-npm install @quartz-headless/core@<beta> @quartz-headless/primitives@<beta>
+npm install --save-exact @quartz-headless/core@<beta> @quartz-headless/primitives@<beta>
 # Forms adapters are in the secondary entry point; @angular/forms must already be installed
 ```
 
+Until a beta exists, an early integration can only use the published `0.16.0` (Angular 21.2 only) or the verified `0.17.0` candidate
+tarballs (`pnpm release:candidate`, then install **both** files). Never mix a candidate with `0.16.0`, and never use `--force` or
+`--legacy-peer-deps`. Start from the examples on the website: each is the file the first-install check compiles and drives against both.
+
 ```ts
-import { DialogService, SelectComponent } from '@quartz-headless/primitives';
+import { DialogService, SelectDirective } from '@quartz-headless/primitives';
 import { SelectControlDirective } from '@quartz-headless/primitives/forms'; // optional
 ```
 
@@ -42,7 +50,7 @@ on a Quartz control; guide: `src/content/docs/guides/angular-forms.md`.
 
 ## SSR and hydration guidance
 
-- Primitives are SSR-safe: no DOM access at import or construction time; ids are application-scoped (`QzIdGenerator`), so concurrent requests render identical HTML.
+- Primitives are SSR-safe: no DOM access at import or construction time. In the `0.17.0` candidate ids are application-scoped (`QzIdGenerator`), so concurrent requests render identical HTML; `0.16.0` uses module counters (ids differ between requests and after hydration).
 - Overlays, toasts and similar surfaces appear only after hydration. Do not rely on them in the server HTML.
 - Do not add `ngSkipHydration` to work around a Quartz mismatch: report it.
 - Guide: `src/content/docs/guides/ssr-and-lifecycle.md`. Reference app: `consumer/app` (read it, do not depend on it).
@@ -83,13 +91,46 @@ Workflow 2 — client behaviour after hydration
 1. Use Tabs and Accordion by keyboard; open/close responsive navigation at desktop and phone width (hydrate at phone width too).
 2. Open overlays after hydration; navigate client-side between routes and back.
 
-## Known limitations (as of 0.19)
+## Known limitations (as of 0.33)
 
-- Manual screen-reader verification is **not done**; automated axe and keyboard checks are not a substitute (`docs/releases/0.17-manual-a11y.md`).
+- Manual screen-reader verification is **pending** (maintainer gate; `docs/releases/0.17-manual-a11y.md` and the 0.31/0.32 review records). Automated axe, keyboard and DOM checks are not a substitute.
 - Genuine autofill is verified in Chrome only (`docs/releases/0.19-autofill-verification.md`); Firefox/Safari unverified.
 - Touch input, physical IME and OS-clipboard paste in Firefox/WebKit are not exercised.
-- Angular 21.0/21.1 unsupported. See `docs/compatibility.md` for the full list.
-- Combobox result-count and Toast live-region announcements are review targets, not confirmed defects.
+- `0.16.0`: Angular 21.2 only (21.0 does not build, 22 does not install). `0.17.0` candidate: Angular 21.2 and 22, unpublished. See `docs/compatibility.md`.
+- CLI source copied from `main` needs the candidate Core; with `0.16.0` installed the CLI refuses with exit code 7. Copy from tag `v0.16.0` to stay on the published version.
+- The API is a freeze candidate, **not frozen**.
+
+## Volt integration handoff checklist
+
+Volt UI is the first intended consumer. This checklist is for whoever integrates Quartz **in the Volt repository**; nothing here has been run
+there, and this repository does not modify Volt. Scope it to one bounded change: one Volt branch, one PR.
+
+1. **Pick the version.** `0.16.0` from npm if Volt is on Angular 21.2 and needs none of the items on `/docs/reference/versions`;
+   otherwise wait for `0.17.0` on npm, or evaluate the candidate tarballs on a throwaway branch only (never merge a tarball dependency).
+2. **Install, do not link.** `npm install --save-exact` both packages; no `paths` alias to a Quartz checkout, no `file:`/`workspace:`, no patches.
+   `npm ls @quartz-headless/core @quartz-headless/primitives` must be clean.
+3. **Map components.** Use the Volt rows in `docs/api/volt-parity.md` (V = covered, N = not planned). Port one component family at a time,
+   starting with a leaf (Switch or Checkbox), then Select, Dialog, Toast.
+4. **Keep Volt's styling.** Quartz renders no CSS: map Volt classes onto the `data-qz-*` state attributes and the documented CSS hooks.
+5. **Strict build.** `ng build` with AOT and `strictTemplates`, and SSR if Volt uses it, must pass without new suppressions.
+6. **Behaviour checks per ported family.** Keyboard, focus return, Escape and outside dismissal, Forms value contract (writeValue silent,
+   one `onChange` per user action, touched on blur), and the version-specific items on `/docs/reference/versions` for the chosen version.
+7. **Record.** Fill in the Consumer integration report below, including what Volt's own code had to change. File each Quartz defect as an issue.
+8. **Stop conditions.** A needed patch to Quartz, a deep import, a peer-range override or a hydration workaround is a finding: stop and report it.
+
+Volt does not count as the second independent consumer (below), and its integration is not "accepted" until its operator says so in the report.
+
+## Second independent consumer — acceptance criteria
+
+V1-REL-02 needs two independent consumers. The second one is accepted only when **all** of these hold, as recorded by its operator:
+
+- Independent: a real application not maintained by the Quartz maintainer, not Volt, not the demo, not `consumer/`, not a harness.
+- Installed from npm, exact versions, published artifacts only; `npm ls` clean; no aliases, `file:` links, patches or `--force`/`--legacy-peer-deps`.
+- Supported configuration: Angular `^21.2.0 || ^22.0.0` (as allowed by the installed version's peers), strict AOT; SSR if the application uses it.
+- Covers at least one of the workflow sets above (Consumer A or Consumer B) end to end, with each workflow's outcome recorded.
+- At least two weeks of real use, with the dates recorded.
+- No open P0 or P1 found by that consumer (P2/P3 listed with workarounds).
+- Operator acceptance recorded as ACCEPTED in the integration report, with the operator's name or handle. The maintainer cannot record it on their behalf.
 
 ## Reproduction instructions (for every report)
 

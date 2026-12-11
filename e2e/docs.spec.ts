@@ -116,7 +116,8 @@ test.describe('navigation', () => {
     if (browserName === 'chromium')
       await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await go(page, '/docs/getting-started/quick-start');
-    const copy = page.locator('.doq-code-copy').first();
+    // The first block is the install command; copy the usage sample to check its contents.
+    const copy = page.locator('pre', { hasText: 'qzSelect' }).first().locator('.doq-code-copy');
     await copy.click();
     await expect(copy).toHaveText(/Copied/i);
     if (browserName === 'chromium') {

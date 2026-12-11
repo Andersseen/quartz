@@ -173,7 +173,10 @@ describe('CLI safety — quartz add', () => {
           folder,
         ).toBe(true);
       }
-      expect(r.stdout).toContain('npm install @quartz-headless/core');
+      // 0.33: the Core requirement is version-aware (see cli.compat.spec.js); with no project above
+      // the output directory it says what is required instead of a bare `npm install`.
+      expect(r.stdout).toContain('@quartz-headless/core');
+      expect(r.stdout).not.toMatch(/npm install @quartz-headless\/core\s*$/m);
     });
 
     it('plans without writing and is a pure function of the registry', () => {

@@ -4,7 +4,7 @@
       "name": "latest",
       "authoring": "src/authoring/docs",
       "out": "src/content/docs",
-      "sourceRoots": ["src/app/docs-playgrounds", "packages/primitives/src/combobox"],
+      "sourceRoots": ["src/app/docs-playgrounds", "packages/primitives/src/combobox", "examples"],
       "api": [
         "src/content/docs/reference/api/core",
         "src/content/docs/reference/api/primitives",

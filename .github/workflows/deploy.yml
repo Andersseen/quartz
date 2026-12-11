@@ -106,9 +106,12 @@ jobs:
         run: pnpm format:check
 
       # Generated documentation must match the sources: doq-api reference pages and
-      # doq content (source-backed pages), plus the Doqs integration diagnostics.
+      # doq content (source-backed pages), plus the Doqs integration diagnostics. The version
+      # record (0.33) must match the published baseline, and every page that shows candidate-only
+      # API or a behaviour difference must carry its label.
       - name: Documentation Generated Files Check
         run: |
+          pnpm docs:versions:check
           pnpm docs:api:check
           pnpm docs:content:check
           pnpm docs:doctor
@@ -429,6 +432,65 @@ jobs:
 
       - name: CLI source-copy consumer
         run: pnpm verify:consumer:cli
+
+  # First install outside the workspace (0.33): the documented examples, the recipes and the
+  # playground Component examples are compiled with strict AOT and SSR and driven in three engines
+  # against the PUBLISHED packages from npm (full and Core-only) and against this run's candidate
+  # tarballs. Evidence for the documentation's version labels; deliberately not a publish gate.
+  adoption:
+    name: First-install adoption (published + candidate, 3 engines)
+    runs-on: ubuntu-24.04
+    # Browsers and their system libraries come preinstalled in Playwright's image: no apt downloads
+    # at run time. The tag must match the locked @playwright/test version (workflow-gate.spec.mjs).
+    container:
+      image: mcr.microsoft.com/playwright:v1.59.0-noble@sha256:11707c5282fec52f0705aad3a23f46b3409b3de4aed378b3dbe118d8b8c87b67
+      options: --ipc=host
+    env:
+      HOME: /root # Firefox refuses to run as root with a HOME owned by another user
+    needs: [source, package]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ needs.source.outputs.sha }}
+
+      - name: Trust the checkout inside the container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Setup Pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Download release artifacts
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: release-artifacts
+          path: release-artifacts
+
+      - name: Verify downloaded artifacts against the packed manifest
+        env:
+          EXPECTED_MANIFEST_SHA256: ${{ needs.package.outputs.manifest-sha256 }}
+        run: |
+          test "$(sha256sum release-artifacts/release-manifest.json | cut -d' ' -f1)" = "$EXPECTED_MANIFEST_SHA256"
+          node scripts/release/release.mjs verify --dir release-artifacts --commit "$(git rev-parse HEAD)"
+          echo "QUARTZ_RELEASE_ARTIFACTS=$PWD/release-artifacts" >> "$GITHUB_ENV"
+
+      - name: Published packages from npm (Core + Primitives + Forms)
+        run: pnpm verify:adoption -- --artifact published --scenario full --project chromium,firefox,webkit
+
+      - name: Published Core only (no Primitives, no @angular/forms)
+        run: pnpm verify:adoption -- --artifact published --scenario core-only --project chromium,firefox,webkit
+
+      - name: Candidate tarballs from this run
+        run: pnpm verify:adoption -- --artifact candidate --scenario full --project chromium,firefox,webkit
 
   # One job per engine, run in parallel (wall time = slowest engine instead of the sum of three).
   # Each shard builds the demo itself (~35 s) so it needs no artifact hand-off.

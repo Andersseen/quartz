@@ -6,7 +6,12 @@ group: "API: Forms"
 order: 1500
 generated: doq-api
 category: index
+# Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
+availability: reference
 ---
+
+> [!NOTE]
+> Generated from `main`, the unreleased **0.17.0 candidate**. npm installs `@quartz-headless/primitives/forms@0.16.0`. Every symbol listed here also exists in `0.16.0`. Behaviour differences: [Versions and availability](/docs/reference/versions).
 
 15 public symbols generated from the TypeScript declarations of the library.
 

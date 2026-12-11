@@ -73,6 +73,9 @@ overlayRef.open();
 
 ## Accessibility of the trigger
 
+> [!NOTE]
+> **Differs in the published 0.16.0.** In `0.16.0`, `OverlayTriggerDirective` always sets `aria-haspopup="true"` (announced as a menu) and overwrites a value you set. The `0.17.0` candidate sets none and keeps yours. The installed-package check asserts both.
+
 `qzOverlayTrigger` is a generic positioning and interaction primitive. It sets `aria-expanded` to the open state and handles activation (a native `<button>` or `<a href>` through its click; any other focusable host through Enter and Space). It does **not** know what your template contains, so it sets no `aria-haspopup`, no `aria-controls` and no role on the content.
 
 Supply the semantics that match what you render:

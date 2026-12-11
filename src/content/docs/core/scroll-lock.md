@@ -37,6 +37,9 @@ lock(): void {
 
 ## Contract and limits
 
+> [!NOTE]
+> **Differs in the published 0.16.0.** In `0.16.0`, releasing the lock (for example when a dialog closes) could erase an inline `overflow-x`/`overflow-y` style. The `0.17.0` candidate restores inline overflow exactly. See the [upgrade guide](/docs/migration/upgrading-to-0-17).
+
 - The last release restores the body's inline `overflow`, `overflow-x`, `overflow-y` and `!important` priority exactly, and removes a `style` attribute the lock created.
 - Only `body` overflow is locked. If your CSS makes `<html>` the scroll container, lock it yourself.
 - No scrollbar-width compensation is applied; do not change body overflow while a lock is held.

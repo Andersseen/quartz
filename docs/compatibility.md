@@ -165,8 +165,23 @@ budgets live in `consumer/bundle/budgets.json` and are enforced by `pnpm verify:
 package). Core pieces are self-contained; Primitives import `@quartz-headless/core` as a bare package,
 so install it as a peer. Behaviour: preflight (nothing is written when anything is wrong), never
 overwrites modified files without `--force`, repeatable (a second run is a no-op), rolls back on write
-failure, exit codes `0/2/3/4/5/6`. Verified by `pnpm verify:consumer:cli` — a fresh Angular app outside the
-workspace, a destination path containing a space, strict AOT, and a browser interaction in three engines.
+failure, exit codes `0/2/3/4/5/6/7`. Before writing it checks the project's Core (0.33): source copied from
+`main` imports `QzIdGenerator`, which the published `0.16.0` Core lacks, so with `0.16.0` installed it refuses
+with exit 7, writes nothing and points to the `v0.16.0` tag or the candidate tarballs; it never edits
+`package.json` or installs anything. Verified by `pnpm verify:consumer:cli` — a fresh Angular app outside the
+workspace: the refusal with npm Core `0.16.0`, the copy with the candidate Core, the published path (the
+`v0.16.0` CLI and source with npm Core `0.16.0`, built), a destination path containing a space, strict AOT, and
+a browser interaction in three engines.
+
+## First install from the real artifacts (0.33)
+
+`pnpm verify:adoption` installs the website's examples (`examples/manifest.json`), the three recipes and the
+playground Component examples into a fresh application outside the workspace, from either the **published
+packages on npm** (`--artifact published`, full or `--scenario core-only`) or the **candidate tarballs**
+(`--artifact candidate`). It checks the lockfile integrity and the installed bytes, compiles with strict AOT and
+SSR, asserts that candidate-only examples are rejected by `0.16.0`, and drives each flow in Chromium, Firefox and
+WebKit, with per-version assertions for the documented behaviour differences. Run in CI by the `adoption` job;
+it is evidence for the documentation, not a publish gate and not an adopter.
 
 ## Known limitations
 
@@ -200,7 +215,10 @@ pnpm verify:consumer:runtime -- --fixture angular-21.2-min
 pnpm verify:consumer:runtime -- --fixture angular-21.2
 pnpm verify:consumer:runtime -- --fixture angular-22
 
-pnpm verify:consumer:cli        # CLI source-copy consumer
+pnpm verify:consumer:cli        # CLI source-copy consumer (published-Core refusal, candidate, v0.16.0 path)
+pnpm verify:adoption -- --artifact published --scenario full       # website examples on npm 0.16.0
+pnpm verify:adoption -- --artifact published --scenario core-only  # Core alone
+pnpm verify:adoption -- --artifact candidate --scenario full       # candidate tarballs
 pnpm verify:bundle              # bundle budgets (add --report --write-budgets via node to regenerate)
 pnpm verify:evidence            # parity rows <-> consumer tests
 ```

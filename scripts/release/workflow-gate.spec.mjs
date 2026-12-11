@@ -264,7 +264,8 @@ describe('browser toolchain', () => {
 
   it('every browser job uses the digest-pinned image of the locked Playwright version', () => {
     const images = sources.flatMap((source) => source.match(/^      image: .+$/gm) ?? []);
-    expect(images).toHaveLength(5);
+    // consumer-smoke, consumer-matrix, cli-consumer, adoption (0.33), e2e-shard, release-stability.
+    expect(images).toHaveLength(6);
     expect(new Set(images).size).toBe(1);
     expect(images[0]).toMatch(
       new RegExp(

@@ -1,0 +1,85 @@
+{
+  "$comment": "The one hand-maintained version record (0.33). `pnpm docs:versions` derives candidate-only API from docs/api/baselines/<published>/ and docs/api/snapshots/, and writes src/app/site/version-compat.generated.ts and src/content/docs/reference/versions.md. After a real publication: set published to the new version (with its baseline), set candidate to null or the next version, and empty behaviourChanges that no longer differ. See docs/roadmap/0.33-developer-experience-adoption-readiness.md.",
+  "schema": 1,
+  "published": {
+    "version": "0.16.0",
+    "tag": "v0.16.0",
+    "commit": "07783eea5f93d17dac90a9bf04f923d8edcd8cb9",
+    "angular": "Angular 21.2 (21.2.0 and 21.2.25 tested); Angular 22 does not install"
+  },
+  "candidate": {
+    "version": "0.17.0",
+    "status": "unpublished",
+    "angular": "Angular 21.2 and 22 (21.2.0, 21.2.25 and 22.2.4 tested from tarballs)",
+    "evaluation": "/docs/reference/versions#evaluating-the-candidate"
+  },
+  "labels": {
+    "candidateOnly": "Unreleased: 0.17.0 candidate only.",
+    "behaviourDiffers": "Differs in the published 0.16.0."
+  },
+  "behaviourChanges": [
+    {
+      "id": "form-field-aria-invalid",
+      "area": "FormField `aria-invalid` timing",
+      "published": "Reflects raw validity: an untouched required control is already `aria-invalid=\"true\"`.",
+      "candidate": "Follows `showInvalid()`: invalid and touched, dirty or submitted.",
+      "pages": ["primitives/form-field", "guides/angular-forms", "guides/recipe-crud-form"]
+    },
+    {
+      "id": "toast-live-region",
+      "area": "Toast live region and DOM",
+      "published": "`role` is on the `.qz-toast` root; there is no `closeLabel`.",
+      "candidate": "The live region is `.qz-toast__body` (message only); the root has no role; `closeLabel` names the close button.",
+      "pages": ["primitives/toast"]
+    },
+    {
+      "id": "toast-focus-return",
+      "area": "Toast dismissal and focus",
+      "published": "Removing a toast that holds focus leaves focus on `body`.",
+      "candidate": "Focus returns to where the user came from when it can still take focus.",
+      "pages": ["primitives/toast"]
+    },
+    {
+      "id": "navbar-disclosure",
+      "area": "Navbar trigger semantics",
+      "published": "The trigger carries `aria-haspopup=\"menu\"`.",
+      "candidate": "No `aria-haspopup`: a disclosure with `aria-expanded` and `aria-controls`.",
+      "pages": ["primitives/navbar", "guides/recipe-app-shell"]
+    },
+    {
+      "id": "overlay-trigger-haspopup",
+      "area": "`qzOverlayTrigger` ARIA",
+      "published": "Always sets `aria-haspopup=\"true\"` (read as \"menu\").",
+      "candidate": "Sets no `aria-haspopup`; a value you set is kept.",
+      "pages": ["core/overlay"]
+    },
+    {
+      "id": "splitter-modifier-keys",
+      "area": "Splitter modified keys",
+      "published": "Arrow/Home/End with Alt, Ctrl, Meta or Shift move the separator and are consumed.",
+      "candidate": "Modified keys are ignored and not consumed.",
+      "pages": ["core/splitter", "primitives/resizable"]
+    },
+    {
+      "id": "tree-keyboard",
+      "area": "Tree nested keyboard and custom templates",
+      "published": "Enter/Space on a nested node also reach the ancestor row; a control in a custom node template also selects the row.",
+      "candidate": "Only the focused node handles its keys; a control keeps its own click and `select()` is explicit.",
+      "pages": ["primitives/tree"]
+    },
+    {
+      "id": "ssr-ids",
+      "area": "Generated ids with SSR",
+      "published": "`qz-*-N` ids come from a module counter: they differ between requests and are lost after hydration.",
+      "candidate": "Application-scoped (`QzIdGenerator`): identical per request; server ids survive hydration.",
+      "pages": ["guides/ssr-and-lifecycle", "guides/compatibility", "guides/recipe-ssr"]
+    },
+    {
+      "id": "core-focus-lifecycle",
+      "area": "Core focus and lifecycle corrections",
+      "published": "Radio groups count every radio as a Tab stop, closed `<details>` content counts as focusable, scroll lock can erase inline overflow, Escape during IME closes the layer.",
+      "candidate": "Fixed (see the upgrade guide, Core corrections).",
+      "pages": ["core/focus", "core/scroll-lock", "core/dismiss"]
+    }
+  ]
+}

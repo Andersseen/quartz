@@ -6,7 +6,12 @@ group: "API: Primitives"
 order: 1255
 generated: doq-api
 category: interface
+# Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
+availability: partial
 ---
+
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `closeLabel` is not in the published `@quartz-headless/primitives@0.16.0`. The rest of `ToastOptions` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 

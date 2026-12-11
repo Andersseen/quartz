@@ -6,7 +6,12 @@ group: "API: Primitives"
 order: 1100
 generated: doq-api
 category: index
+# Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
+availability: reference
 ---
+
+> [!NOTE]
+> Generated from `main`, the unreleased **0.17.0 candidate**. npm installs `@quartz-headless/primitives@0.16.0`. Rows marked **Unreleased: 0.17.0 candidate only.** (or listing candidate-only members) do not exist in `0.16.0`. Behaviour differences: [Versions and availability](/docs/reference/versions).
 
 229 public symbols generated from the TypeScript declarations of the library.
 
@@ -39,14 +44,14 @@ category: index
 | [CalendarRowDirective](/docs/reference/api/primitives/calendar-row-directive) |  |
 | [CheckboxDirective](/docs/reference/api/primitives/checkbox-directive) |  |
 | [ComboboxContentDirective](/docs/reference/api/primitives/combobox-content-directive) |  |
-| [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) |  |
+| [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) | _Candidate-only members: `optionCount`._ |
 | [ComboboxGroupDirective](/docs/reference/api/primitives/combobox-group-directive) | Labelled group of options: role="group" named by a qzComboboxGroupLabel child. |
 | [ComboboxGroupLabelDirective](/docs/reference/api/primitives/combobox-group-label-directive) | Visible label of a qzComboboxGroup. |
 | [ComboboxInputDirective](/docs/reference/api/primitives/combobox-input-directive) |  |
 | [ComboboxListboxDirective](/docs/reference/api/primitives/combobox-listbox-directive) |  |
 | [ComboboxOptionDirective](/docs/reference/api/primitives/combobox-option-directive) |  |
 | [ComboboxSeparatorDirective](/docs/reference/api/primitives/combobox-separator-directive) | Decorative separator between options or groups; excluded from navigation. |
-| [ComboboxStatusDirective](/docs/reference/api/primitives/combobox-status-directive) | A polite, atomic status region for the combobox's result count. |
+| [ComboboxStatusDirective](/docs/reference/api/primitives/combobox-status-directive) | **Unreleased: 0.17.0 candidate only.** A polite, atomic status region for the combobox's result count. |
 | [ComboboxTriggerDirective](/docs/reference/api/primitives/combobox-trigger-directive) |  |
 | [DatePickerDirective](/docs/reference/api/primitives/date-picker-directive) | Inline single-date calendar behavior. |
 | [DateRangePickerDirective](/docs/reference/api/primitives/date-range-picker-directive) | Inline range calendar. |
@@ -54,7 +59,7 @@ category: index
 | [FileUploadDirective](/docs/reference/api/primitives/file-upload-directive) | Adds filtering and drag/drop selection events to a native file input. |
 | [FormFieldControlDirective](/docs/reference/api/primitives/form-field-control-directive) | Apply to a native input/textarea/select or a compatible Quartz control host. |
 | [FormFieldDescriptionDirective](/docs/reference/api/primitives/form-field-description-directive) |  |
-| [FormFieldDirective](/docs/reference/api/primitives/form-field-directive) | Accessible relationships for one field. |
+| [FormFieldDirective](/docs/reference/api/primitives/form-field-directive) | Accessible relationships for one field. _Candidate-only members: `showInvalid`._ |
 | [FormFieldErrorDirective](/docs/reference/api/primitives/form-field-error-directive) |  |
 | [FormFieldLabelDirective](/docs/reference/api/primitives/form-field-label-directive) | Use a native label for native controls; use this on a span for button-like controls. |
 | [ListboxDirective](/docs/reference/api/primitives/listbox-directive) |  |
@@ -189,11 +194,11 @@ category: index
 | [SliderConfig](/docs/reference/api/primitives/slider-config) |  |
 | [StepperConfig](/docs/reference/api/primitives/stepper-config) |  |
 | [TabsConfig](/docs/reference/api/primitives/tabs-config) |  |
-| [Toast](/docs/reference/api/primitives/toast) |  |
+| [Toast](/docs/reference/api/primitives/toast) | _Candidate-only members: `closeLabel`._ |
 | [ToastAction](/docs/reference/api/primitives/toast-action) |  |
 | [ToastContentComponent](/docs/reference/api/primitives/toast-content-component) |  |
 | [ToastContentContext](/docs/reference/api/primitives/toast-content-context) |  |
-| [ToastOptions](/docs/reference/api/primitives/toast-options) |  |
+| [ToastOptions](/docs/reference/api/primitives/toast-options) | _Candidate-only members: `closeLabel`._ |
 | [ToastTemplateContext](/docs/reference/api/primitives/toast-template-context) |  |
 | [ToggleGroupConfig](/docs/reference/api/primitives/toggle-group-config) |  |
 | [ToolbarConfig](/docs/reference/api/primitives/toolbar-config) |  |
@@ -273,7 +278,7 @@ category: index
 | [DEFAULT_SLIDER_CONFIG](/docs/reference/api/primitives/default-slider-config) |  |
 | [DEFAULT_STEPPER_CONFIG](/docs/reference/api/primitives/default-stepper-config) |  |
 | [DEFAULT_TABS_CONFIG](/docs/reference/api/primitives/default-tabs-config) |  |
-| [DEFAULT_TOAST_OPTIONS](/docs/reference/api/primitives/default-toast-options) |  |
+| [DEFAULT_TOAST_OPTIONS](/docs/reference/api/primitives/default-toast-options) | _Candidate-only members: `closeLabel`._ |
 | [DEFAULT_TOGGLE_GROUP_CONFIG](/docs/reference/api/primitives/default-toggle-group-config) |  |
 | [DEFAULT_TOOLBAR_CONFIG](/docs/reference/api/primitives/default-toolbar-config) |  |
 | [DEFAULT_TOOLTIP_CONFIG](/docs/reference/api/primitives/default-tooltip-config) |  |

@@ -8,7 +8,8 @@ order: 951
 `0.17.0` is the first npm release after `0.16.0`. It has **no breaking API change**: the API guard run against the published `0.16.0` tarballs reports 0 BREAKING and 7 ADDITIVE changes.
 Both packages move in lockstep, and `@quartz-headless/primitives` peers on `@quartz-headless/core@^0.17.0`.
 
-> Status: `0.17.0` is a **prepared candidate**. The latest published version is still `0.16.0`. This guide describes the candidate; the API is a freeze candidate, not frozen.
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `0.17.0` is a prepared candidate; the latest published version is still `0.16.0`. The install command below works only once `0.17.0` is on npm; until then, evaluate the candidate tarballs as described on [Versions and availability](/docs/reference/versions#evaluating-the-candidate). The API is a freeze candidate, not frozen.
 
 ## Peer dependencies
 
