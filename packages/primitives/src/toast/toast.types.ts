@@ -75,3 +75,14 @@ export const DEFAULT_TOAST_OPTIONS: Required<
   showProgress: true,
   maxVisible: 5,
 };
+
+/** Capacity belongs to the position, independently of individual toast options. */
+export interface ToastCapacity {
+  readonly maxVisible: number;
+  readonly policy: 'evict-oldest' | 'fifo' | 'retain-newest';
+}
+
+export interface ToastQueueEntry {
+  readonly toast: Toast;
+  readonly state: 'visible' | 'pending' | 'hidden';
+}

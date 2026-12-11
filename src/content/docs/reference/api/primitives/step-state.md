@@ -3,7 +3,7 @@
 title: StepState
 description: Type alias reference for StepState.
 group: "API: Primitives"
-order: 1294
+order: 1296
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

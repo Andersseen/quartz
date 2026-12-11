@@ -3,7 +3,7 @@
 title: NavbarRevealMode
 description: Type alias reference for NavbarRevealMode.
 group: "API: Primitives"
-order: 1280
+order: 1282
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

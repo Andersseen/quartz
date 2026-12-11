@@ -1,5 +1,7 @@
 # Roadmap hacia Quartz Headless 1.0
 
+[0.36 Virtualized selection and notification lifecycle](docs/roadmap/0.36-virtualized-selection-notification-lifecycle.md)
+
 > **Current development · 0.35.** [Advanced overlay and consumer interaction contracts](docs/roadmap/0.35-advanced-overlay-consumer-contracts.md).
 
 > **Status · 2026-12-11 (0.34).** PR #75 (0.33) is integrated (`main` `5f5d07a`, post-merge run `48734196576` green). On branch: [0.34 — consumer runtime reliability and integration diagnostics](docs/roadmap/0.34-consumer-runtime-reliability.md). The recurring local WebKit `page.goto` / `browserContext.close` timeouts are explained: macOS WebKit under Playwright 1.59 stops navigating after 63 pages in one browser process (reproduced without Quartz; Linux unaffected); the test suites now give each WebKit process a page budget. Latest published `0.16.0`, candidate `0.17.0` (unpublished, bytes unchanged), API **not frozen**, manual gates pending, no adopter. Older status blocks below are history.

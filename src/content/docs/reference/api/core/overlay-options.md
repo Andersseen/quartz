@@ -3,7 +3,7 @@
 title: OverlayOptions
 description: Interface reference for OverlayOptions.
 group: "API: Core"
-order: 1059
+order: 1061
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

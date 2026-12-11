@@ -3,7 +3,7 @@
 title: ComboboxAutocomplete
 description: Type alias reference for ComboboxAutocomplete.
 group: "API: Primitives"
-order: 1267
+order: 1269
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

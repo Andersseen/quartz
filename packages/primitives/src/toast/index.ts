@@ -4,6 +4,8 @@ export { ToastContainerComponent } from './toast-container.component';
 export type {
   Toast,
   ToastOptions,
+  ToastCapacity,
+  ToastQueueEntry,
   ToastType,
   ToastPosition,
   ToastAction,

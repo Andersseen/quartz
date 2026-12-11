@@ -3,7 +3,7 @@
 title: ListboxOrientation
 description: Type alias reference for ListboxOrientation.
 group: "API: Primitives"
-order: 1278
+order: 1280
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

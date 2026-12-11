@@ -3,7 +3,7 @@
 title: ToastType
 description: Type alias reference for ToastType.
 group: "API: Primitives"
-order: 1300
+order: 1302
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

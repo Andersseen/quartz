@@ -236,3 +236,15 @@ compareUsers = (a: User, b: User) => a.id === b.id;
   </ng-template>
 </div>
 ```
+
+## Virtualized results
+
+> **Unreleased: 0.17.0 candidate only.**
+
+Use `[virtualSelection]` and pass `combobox.virtualItems()` to `qzVirtualScroll`.
+The supplied records represent the complete loaded set. The normal filter runs against their
+logical values and labels. For remote results, supply the already filtered records and set
+`[filter]="null"`. Render stable keys with `[qzComboboxVirtualKey]="row.item.key"`.
+
+Focus stays on the input. During an unresolved scroll, the active descendant is absent and Enter
+leaves selection unchanged. Ctrl/Meta+Home and Ctrl/Meta+End move to the logical endpoints.

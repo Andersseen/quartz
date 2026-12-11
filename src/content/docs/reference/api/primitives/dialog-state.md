@@ -3,7 +3,7 @@
 title: DialogState
 description: "Lifecycle of a dialog panel, mirrored on the panel as data-state for consumer CSS: opening (mounted, enter styles) → open → closing (exit transition running, o…"
 group: "API: Primitives"
-order: 1275
+order: 1277
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

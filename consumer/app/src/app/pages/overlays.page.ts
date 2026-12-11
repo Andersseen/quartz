@@ -1,5 +1,6 @@
 import { Component, TemplateRef, ViewContainerRef, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
+import { VirtualScrollDirective, type VirtualSelectionConfig } from '@quartz-headless/core';
 import {
   ComboboxDirective,
   ComboboxContentDirective,
@@ -35,6 +36,7 @@ import {
     '(document:keydown.f9)': 'leave()',
   },
   imports: [
+    VirtualScrollDirective,
     ComboboxDirective,
     ComboboxContentDirective,
     ComboboxInputDirective,
@@ -176,6 +178,79 @@ import {
       </div>
     </section>
 
+    <section aria-label="Virtual selection">
+      <div
+        qzSelect
+        #virtualSelect="qzSelect"
+        [virtualSelection]="selectDataset"
+        [(value)]="virtualSelected"
+      >
+        <button qzSelectTrigger type="button">Choose virtual item</button>
+
+        <ng-template qzSelectContent>
+          <div
+            qzSelectListbox
+            qzVirtualScroll
+            #vs="qzVirtualScroll"
+            #virtualSelectViewport="qzVirtualScroll"
+            [items]="virtualSelect.virtualItems()"
+            [itemSize]="24"
+            aria-label="Virtual select results"
+            style="height: 144px; overflow: auto; width: 240px; background: white"
+          >
+            <div [style.height.px]="vs.contentHeight()" style="position: relative">
+              @for (row of vs.visibleItems(); track row.item.key) {
+                <div
+                  [qzSelectOption]="row.item.value"
+                  [qzSelectVirtualKey]="row.item.key"
+                  [style.top.px]="row.offset"
+                  style="position: absolute; width: 100%; height: 24px"
+                >
+                  {{ row.item.label }}
+                </div>
+              }
+            </div>
+          </div>
+        </ng-template>
+      </div>
+      <output data-testid="virtual-selected">{{ virtualSelected() }}</output>
+      <div
+        qzCombobox
+        #virtualCombo="qzCombobox"
+        [virtualSelection]="comboDataset"
+        [(value)]="virtualChoice"
+      >
+        <input qzComboboxInput aria-label="Filter virtual items" />
+
+        <ng-template qzComboboxContent>
+          <div
+            qzComboboxListbox
+            qzVirtualScroll
+            #vs="qzVirtualScroll"
+            #virtualComboViewport="qzVirtualScroll"
+            [items]="virtualCombo.virtualItems()"
+            [itemSize]="24"
+            aria-label="Virtual combobox results"
+            style="height: 144px; overflow: auto; width: 240px; background: white"
+          >
+            <div [style.height.px]="vs.contentHeight()" style="position: relative">
+              @for (row of vs.visibleItems(); track row.item.key) {
+                <div
+                  [qzComboboxOption]="row.item.value"
+                  [qzComboboxVirtualKey]="row.item.key"
+                  [style.top.px]="row.offset"
+                  style="position: absolute; width: 100%; height: 24px"
+                >
+                  {{ row.item.label }}
+                </div>
+              }
+            </div>
+          </div>
+        </ng-template>
+      </div>
+      <output data-testid="virtual-choice">{{ virtualChoice() }}</output>
+    </section>
+
     <section>
       <button type="button" data-testid="toast" (click)="toast()">Show toast</button>
       <output data-testid="toast-undo">{{ undone() }}</output>
@@ -184,6 +259,10 @@ import {
           Show focusable toast
         </button>
       }
+      <button type="button" (click)="showQueuedToasts('fifo')">Show FIFO notifications</button>
+      <button type="button" (click)="showQueuedToasts('retain-newest')">
+        Show newest notifications
+      </button>
       <qz-toast-container />
     </section>
   `,
@@ -197,6 +276,26 @@ export class OverlaysPage {
   private readonly vcr = inject(ViewContainerRef);
   readonly dialogTpl = viewChild.required<TemplateRef<unknown>>('dialogTpl');
   readonly drawerTpl = viewChild.required<TemplateRef<unknown>>('drawerTpl');
+  readonly virtualSelected = signal<string | null>('Item 9998');
+  readonly virtualChoice = signal<string | null>(null);
+  private readonly selectViewport =
+    viewChild<VirtualScrollDirective<unknown>>('virtualSelectViewport');
+  private readonly comboViewport =
+    viewChild<VirtualScrollDirective<unknown>>('virtualComboViewport');
+  private readonly dataset = Array.from({ length: 10_000 }, (_, index) => ({
+    key: String(index),
+    value: `Item ${index}`,
+    label: `Item ${index}`,
+    disabled: index === 9999,
+  }));
+  readonly selectDataset: VirtualSelectionConfig<string> = {
+    items: this.dataset,
+    scrollToIndex: (index) => this.selectViewport()?.scrollToIndex(index, 'instant'),
+  };
+  readonly comboDataset: VirtualSelectionConfig<string> = {
+    items: this.dataset,
+    scrollToIndex: (index) => this.comboViewport()?.scrollToIndex(index, 'instant'),
+  };
   readonly fruits = ['Apple', 'Apricot', 'Grape', 'Pear'];
   readonly searchedFruit = signal<string | null>(null);
   readonly picked = signal<string | null>(null);
@@ -235,6 +334,19 @@ export class OverlaysPage {
 
   timedToast(): void {
     this.toasts.show({ message: 'Expiring', duration: 1000 });
+  }
+
+  showQueuedToasts(policy: 'fifo' | 'retain-newest'): void {
+    this.toasts.dismissAll();
+    const position = 'top-right';
+    this.toasts.setCapacity(position, { policy, maxVisible: 3 });
+    for (let index = 1; index <= 6; index++) {
+      this.toasts.info(`Notice ${index}`, undefined, {
+        position,
+        duration: 0,
+        closeLabel: `Dismiss notice ${index}`,
+      });
+    }
   }
 
   toast(): void {

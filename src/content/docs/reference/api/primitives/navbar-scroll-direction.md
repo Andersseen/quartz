@@ -3,7 +3,7 @@
 title: NavbarScrollDirection
 description: Type alias reference for NavbarScrollDirection.
 group: "API: Primitives"
-order: 1281
+order: 1283
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

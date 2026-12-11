@@ -3,7 +3,7 @@
 title: CollectionFocusStrategy
 description: Type alias reference for CollectionFocusStrategy.
 group: "API: Core"
-order: 1074
+order: 1078
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

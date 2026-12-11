@@ -3,7 +3,7 @@
 title: OverlaySide
 description: A physical side of a rectangle.
 group: "API: Core"
-order: 1083
+order: 1087
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

@@ -3,7 +3,7 @@
 title: DEFAULT_ACCORDION_CONFIG
 description: Constant reference for DEFAULT_ACCORDION_CONFIG.
 group: "API: Primitives"
-order: 1307
+order: 1309
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

@@ -3,7 +3,7 @@
 title: ToolbarOrientation
 description: Type alias reference for ToolbarOrientation.
 group: "API: Primitives"
-order: 1303
+order: 1305
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

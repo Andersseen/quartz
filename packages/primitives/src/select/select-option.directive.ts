@@ -17,6 +17,9 @@ import { SelectDirective } from './select.directive';
   standalone: true,
   host: {
     '[attr.id]': 'id',
+    '[attr.aria-posinset]': 'select.virtualPosition(virtualKey())',
+    '[attr.aria-setsize]':
+      'select.virtualPosition(virtualKey()) === null ? null : select.virtualItems().length',
     '[attr.role]': '"option"',
     '[attr.tabindex]': 'tabIndex()',
     '[attr.aria-selected]': 'selected()',
@@ -32,7 +35,7 @@ import { SelectDirective } from './select.directive';
 export class SelectOptionDirective<T> implements OnInit, OnDestroy {
   private readonly ids = inject(QzIdGenerator);
   private readonly elementRef = inject(ElementRef<HTMLElement>);
-  private readonly select = inject(SelectDirective<T>);
+  protected readonly select = inject(SelectDirective<T>);
 
   readonly value = input.required<T>({ alias: 'qzSelectOption' });
   readonly disabled = input(false, {
@@ -42,11 +45,14 @@ export class SelectOptionDirective<T> implements OnInit, OnDestroy {
   /** Explicit typeahead label; defaults to the option's text content. */
   readonly qzSelectOptionLabel = input<string | null>(null);
 
+  readonly virtualKey = input<string | null>(null, { alias: 'qzSelectVirtualKey' });
   readonly id = this.ids.next('qz-select-option');
   readonly element = () => this.elementRef.nativeElement;
   readonly label = () =>
     this.qzSelectOptionLabel() ?? this.elementRef.nativeElement.textContent?.trim() ?? '';
-  readonly optionDisabled = computed(() => this.disabled());
+  readonly optionDisabled = computed(
+    () => this.disabled() || this.select.virtualDisabled(this.virtualKey()),
+  );
   readonly selected = computed(() => this.select.isSelected(this));
   readonly highlighted = computed(() => this.select.activeId() === this.id);
   readonly tabIndex = computed(() =>
@@ -71,6 +77,6 @@ export class SelectOptionDirective<T> implements OnInit, OnDestroy {
   }
 
   onPointerEnter(): void {
-    if (!this.optionDisabled()) this.select.setActive(this);
+    if (!this.select.virtualSelection() && !this.optionDisabled()) this.select.setActive(this);
   }
 }

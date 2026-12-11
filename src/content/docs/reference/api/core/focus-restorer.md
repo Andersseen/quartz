@@ -3,7 +3,7 @@
 title: FocusRestorer
 description: Interface reference for FocusRestorer.
 group: "API: Core"
-order: 1054
+order: 1056
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

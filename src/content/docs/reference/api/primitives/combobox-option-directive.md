@@ -7,17 +7,17 @@ order: 1126
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/primitives@0.16.0` and in the unreleased `0.17.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `virtualKey` is not in the published `@quartz-headless/primitives@0.16.0`. The rest of `ComboboxOptionDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
 - **Kind:** Directive
 - **Export as:** `qzComboboxOption`
-- **Source:** [packages/primitives/src/combobox/combobox-option.directive.ts:30](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/combobox/combobox-option.directive.ts#L30)
+- **Source:** [packages/primitives/src/combobox/combobox-option.directive.ts:33](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/combobox/combobox-option.directive.ts#L33)
 
 ## Selector
 
@@ -32,6 +32,7 @@ availability: published
 | `qzComboboxOption` | `T` |  | Yes |  |
 | `qzComboboxOptionDisabled` | `unknown` | `false` |  | Transform `booleanAttribute`; reads as `boolean`. |
 | `qzComboboxOptionLabel` | `string \| null` | `null` |  |  |
+| `qzComboboxVirtualKey` (property `virtualKey`) | `string \| null` | `null` |  |  |
 
 ## Properties
 

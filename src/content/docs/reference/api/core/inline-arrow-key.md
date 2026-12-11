@@ -3,7 +3,7 @@
 title: InlineArrowKey
 description: The two arrow keys that move along the horizontal/inline axis.
 group: "API: Core"
-order: 1078
+order: 1082
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

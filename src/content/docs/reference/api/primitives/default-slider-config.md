@@ -3,7 +3,7 @@
 title: DEFAULT_SLIDER_CONFIG
 description: Constant reference for DEFAULT_SLIDER_CONFIG.
 group: "API: Primitives"
-order: 1322
+order: 1324
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

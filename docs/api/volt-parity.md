@@ -823,3 +823,22 @@ These are candidates for **narrowing** exception entries after Volt updates its 
 the inputs through its host adapters and verifies the behaviors. No full classification entry
 is removable on the basis of Quartz source alone. See the [acceptance record](../releases/0.35-acceptance.md)
 for installed-package and adapter evidence.
+
+## 0.36 Volt handoff
+
+The Quartz 0.17.0 candidate exposes `VirtualSelectionConfig` and `virtualSelection` for the
+Select and Combobox hosts. Map Volt's loaded `allOptions` to stable keys, values, labels and
+disabled state. Pass `virtualItems()` to the viewport and wire Volt's scroll callback to the
+Quartz logical index. Bind `qzSelectVirtualKey` or `qzComboboxVirtualKey` on each rendered row.
+Use a manual Combobox filter when the input collection already consists of remote results.
+The bridge covers fixed-height loaded records; remote pagination and grouped windows require
+separate integration.
+
+The Toast service's `setCapacity(position, { policy: 'retain-newest', maxVisible: 3 })`
+replaces candidate-side duplicate queue visibility logic. Use the visible signal for render
+decisions and the queue signal when a renderer needs to distinguish retained IDs from dismissed IDs.
+Keep Volt animations, gestures and styling in Volt. FIFO starts countdown on promotion and is
+a separate policy from Volt's current retain-newest behavior.
+
+Published Volt 1.5.0 peers Quartz `^0.16.0`. The above is candidate API and requires a
+downstream peer and adapter update.

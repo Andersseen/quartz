@@ -1,5 +1,9 @@
 # STATE — Current Project Status
 
+## 0.36 Virtualized selection and notification lifecycle
+
+See the [acceptance record](../releases/0.36-acceptance.md) for evidence.
+
 ## 0.35 Advanced overlay and consumer interaction contracts
 
 Based on main `18b8f39`. Core and Primitives remain an unpublished 0.17.0 candidate.

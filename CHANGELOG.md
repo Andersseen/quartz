@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.36 engineering milestone
+
+- Added virtualized Select and Combobox contracts for fixed-height logical options.
+- Added position-owned FIFO and retain-newest policies for Toast.
+
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),

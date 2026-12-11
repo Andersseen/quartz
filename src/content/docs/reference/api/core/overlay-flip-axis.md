@@ -3,7 +3,7 @@
 title: OverlayFlipAxis
 description: Type alias reference for OverlayFlipAxis.
 group: "API: Core"
-order: 1081
+order: 1085
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

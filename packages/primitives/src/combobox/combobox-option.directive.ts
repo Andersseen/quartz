@@ -17,12 +17,15 @@ import { ComboboxDirective } from './combobox.directive';
   standalone: true,
   host: {
     '[attr.id]': 'id',
+    '[attr.aria-posinset]': 'combobox.virtualPosition(virtualKey())',
+    '[attr.aria-setsize]':
+      'combobox.virtualPosition(virtualKey()) === null ? null : combobox.virtualItems().length',
     '[attr.role]': '"option"',
     '[attr.aria-selected]': 'ariaSelected()',
-    '[attr.aria-disabled]': 'optionDisabled() || null',
+    '[attr.aria-disabled]': 'disabled() || null',
     '[attr.data-qz-active]': 'active() ? "" : null',
     '[attr.data-qz-selected]': 'selected() ? "" : null',
-    '[attr.data-qz-disabled]': 'optionDisabled() ? "" : null',
+    '[attr.data-qz-disabled]': 'disabled() ? "" : null',
     '(mousedown)': 'onPointerDown($event)',
     '(click)': 'onClick($event)',
   },
@@ -30,11 +33,12 @@ import { ComboboxDirective } from './combobox.directive';
 export class ComboboxOptionDirective<T> implements OnInit, OnDestroy, CollectionItem {
   private readonly ids = inject(QzIdGenerator);
   private readonly elementRef = inject(ElementRef<HTMLElement>);
-  private readonly combobox = inject<ComboboxDirective<T>>(ComboboxDirective);
+  protected readonly combobox = inject<ComboboxDirective<T>>(ComboboxDirective);
 
   readonly qzComboboxOption = input.required<T>();
   readonly qzComboboxOptionDisabled = input(false, { transform: booleanAttribute });
   readonly qzComboboxOptionLabel = input<string | null>(null);
+  readonly virtualKey = input<string | null>(null, { alias: 'qzComboboxVirtualKey' });
   readonly id = this.ids.next('qz-combobox-option');
   readonly value = this.qzComboboxOption;
   readonly optionDisabled = this.qzComboboxOptionDisabled;
@@ -51,7 +55,8 @@ export class ComboboxOptionDirective<T> implements OnInit, OnDestroy, Collection
       this.combobox.displayOption(this.value()),
   );
   readonly element = () => this.elementRef.nativeElement;
-  readonly disabled = () => this.optionDisabled();
+  readonly disabled = () =>
+    this.optionDisabled() || this.combobox.virtualDisabled(this.virtualKey());
 
   ngOnInit(): void {
     this.combobox.register(this);

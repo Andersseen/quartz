@@ -3,7 +3,7 @@
 title: TreeNodeContext
 description: Interface reference for TreeNodeContext.
 group: "API: Primitives"
-order: 1263
+order: 1265
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

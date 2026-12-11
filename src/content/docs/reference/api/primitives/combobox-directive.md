@@ -11,13 +11,13 @@ availability: partial
 ---
 
 > [!IMPORTANT]
-> **Unreleased: 0.17.0 candidate only.** `optionCount`, `overlayOptions` are not in the published `@quartz-headless/primitives@0.16.0`. The rest of `ComboboxDirective` is published. See [Versions and availability](/docs/reference/versions).
+> **Unreleased: 0.17.0 candidate only.** `activateVirtualOption`, `optionCount`, `overlayOptions`, `virtualDisabled`, `virtualItems`, `virtualPosition`, `virtualSelection` are not in the published `@quartz-headless/primitives@0.16.0`. The rest of `ComboboxDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
 - **Kind:** Directive
 - **Export as:** `qzCombobox`
-- **Source:** [packages/primitives/src/combobox/combobox.directive.ts:56](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/combobox/combobox.directive.ts#L56)
+- **Source:** [packages/primitives/src/combobox/combobox.directive.ts:63](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/combobox/combobox.directive.ts#L63)
 
 ## Selector
 
@@ -55,6 +55,7 @@ availability: partial
 | `displayWith` | `ComboboxDisplayWith<T>` | `defaultComboboxDisplayWith` |  |  |
 | `compareWith` | `ComboboxCompareWith<T>` | `Object.is` |  |  |
 | `config` | `Partial<ComboboxConfig<T>>` | `{}` |  |  |
+| `virtualSelection` | `VirtualSelectionConfig<T> \| null` | `null` |  |  |
 
 ## Models
 
@@ -84,8 +85,9 @@ Two-way bindings: each model is an input and emits the matching change output.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `readonly activeId` | `Signal<string>` |  |
+| `readonly virtualItems` | `Signal<VirtualSelectionOption<T>[]>` |  |
 | `readonly activeOption` | `Signal<ComboboxOptionDirective<T> & CollectionItem>` |  |
+| `readonly activeId` | `Signal<string>` |  |
 | `readonly isDisabled` | `Signal<boolean>` | Effective disabled state: the `disabled` input OR a disabled Angular Forms control. |
 | `readonly selectedValues` | `Signal<readonly T[]>` |  |
 | `readonly isOpen` | `Signal<boolean>` |  |
@@ -97,6 +99,36 @@ Two-way bindings: each model is an input and emits the matching change output.
 | `readonly status` | `Signal<"loading" \| "empty" \| "results">` | `loading` while the consumer fetches, `empty` with no options to show, otherwise `results`. |
 
 ## Public methods
+
+### virtualPosition
+
+```ts
+virtualPosition(key: string | null): number | null
+```
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `key` | `string \| null` |  |  |
+
+### virtualDisabled
+
+```ts
+virtualDisabled(key: string | null): boolean
+```
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `key` | `string \| null` |  |  |
+
+### activateVirtualOption
+
+```ts
+activateVirtualOption(key: string): void
+```
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `key` | `string` |  |  |
 
 ### writeFormValue
 

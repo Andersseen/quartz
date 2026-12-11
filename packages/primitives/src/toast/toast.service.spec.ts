@@ -18,6 +18,39 @@ describe('ToastService', () => {
     vi.useRealTimers();
   });
 
+  it('starts FIFO duration on promotion and stops ticking while only a pending timer exists', () => {
+    const position = 'top-right';
+    service.setCapacity(position, { policy: 'fifo', maxVisible: 1 });
+    const first = service.show({ message: 'Sticky', position, duration: 0 });
+    const second = service.show({ message: 'Queued', position, duration: 500 });
+    expect(service.queue().map((entry) => entry.state)).toEqual(['visible', 'pending']);
+    expect(vi.getTimerCount()).toBe(0);
+    vi.advanceTimersByTime(5000);
+    expect(service.queue()[1].toast.remainingTime).toBe(500);
+    service.dismiss(first);
+    expect(service.toasts().map((toast) => toast.id)).toEqual([second]);
+    vi.advanceTimersByTime(499);
+    expect(service.toasts()).toHaveLength(1);
+    vi.advanceTimersByTime(1);
+    expect(service.queue()).toHaveLength(0);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('retains the older entries and promotes the newest surviving one', () => {
+    const position = 'top-right';
+    service.setCapacity(position, { policy: 'retain-newest', maxVisible: 3 });
+    const ids = Array.from({ length: 6 }, (_, index) =>
+      service.show({ message: String(index + 1), position, duration: index === 0 ? 200 : 0 }),
+    );
+    expect(service.toasts().map((toast) => toast.id)).toEqual(ids.slice(3));
+    service.dismiss(ids[3]);
+    expect(service.toasts().map((toast) => toast.id)).toEqual([ids[2], ids[4], ids[5]]);
+    service.dismiss(ids[1]);
+    vi.advanceTimersByTime(200);
+    expect(service.queue().map((entry) => entry.toast.id)).toEqual([ids[2], ids[4], ids[5]]);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
   it('defaults the close label and keeps a localized one', () => {
     service.info('One');
     service.info('Dos', undefined, { closeLabel: 'Cerrar' });

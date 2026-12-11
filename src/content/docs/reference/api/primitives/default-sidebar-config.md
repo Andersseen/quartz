@@ -3,7 +3,7 @@
 title: DEFAULT_SIDEBAR_CONFIG
 description: Constant reference for DEFAULT_SIDEBAR_CONFIG.
 group: "API: Primitives"
-order: 1321
+order: 1323
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

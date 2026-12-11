@@ -321,3 +321,58 @@ test('keyboard commits the active filtered option inside a dialog-local combobox
   await search.press('Escape');
   await expect(dialog).toHaveCount(0);
 });
+
+test('virtual select restores an offscreen value and navigates to the first logical row', async ({
+  page,
+}) => {
+  await boot(page, '/overlays');
+  const trigger = page.getByRole('button', { name: 'Choose virtual item' });
+  await trigger.focus();
+  await trigger.press('Enter');
+  const listbox = page.getByRole('listbox', { name: 'Virtual select results' });
+  await expect(listbox).toBeFocused();
+  const offscreen = listbox.getByRole('option', { name: 'Item 9998', exact: true });
+  await expect(offscreen).toHaveAttribute('aria-posinset', '9999');
+  await expect(listbox).toHaveAttribute(
+    'aria-activedescendant',
+    (await offscreen.getAttribute('id'))!,
+  );
+  expect(await listbox.getByRole('option').count()).toBeLessThan(20);
+  await listbox.press('Home');
+  const first = listbox.getByRole('option', { name: 'Item 0', exact: true });
+  await expect(listbox).toHaveAttribute('aria-activedescendant', (await first.getAttribute('id'))!);
+  await listbox.press('Enter');
+  await expect(page.getByTestId('virtual-selected')).toHaveText('Item 0');
+  await expect(trigger).toBeFocused();
+});
+
+test('virtual combobox filters the logical set and never commits an unmounted previous row', async ({
+  page,
+}) => {
+  await boot(page, '/overlays');
+  const input = page.getByRole('combobox', { name: 'Filter virtual items' });
+  await input.fill('Item 99');
+  const listbox = page.getByRole('listbox', { name: 'Virtual combobox results' });
+  await expect(listbox).toBeVisible();
+  await input.press('Control+End');
+  const last = listbox.getByRole('option', { name: 'Item 9998', exact: true });
+  await expect(input).toHaveAttribute('aria-activedescendant', (await last.getAttribute('id'))!);
+  await input.press('Enter');
+  await expect(page.getByTestId('virtual-choice')).toHaveText('Item 9998');
+});
+
+test('Toast keeps retained notifications outside live regions and promotes according to policy', async ({
+  page,
+}) => {
+  await boot(page, '/overlays');
+  await page.getByRole('button', { name: 'Show newest notifications' }).click();
+  const live = page.locator('qz-toast').getByRole('status');
+  await expect(live).toHaveText(['Notice 4', 'Notice 5', 'Notice 6']);
+  await page.getByRole('button', { name: 'Dismiss notice 4' }).click();
+  await expect(live).toHaveText(['Notice 3', 'Notice 5', 'Notice 6']);
+  await page.getByRole('button', { name: 'Show FIFO notifications' }).click();
+  await expect(live).toHaveText(['Notice 1', 'Notice 2', 'Notice 3']);
+  await page.getByRole('button', { name: 'Dismiss notice 1' }).click();
+  await expect(live).toHaveText(['Notice 2', 'Notice 3', 'Notice 4']);
+  await axe(page, 'qz-toast-container');
+});

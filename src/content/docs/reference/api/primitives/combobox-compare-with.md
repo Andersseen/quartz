@@ -3,7 +3,7 @@
 title: ComboboxCompareWith
 description: Type alias reference for ComboboxCompareWith.
 group: "API: Primitives"
-order: 1269
+order: 1271
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

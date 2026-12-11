@@ -3,7 +3,7 @@
 title: CollectionOrientation
 description: Type alias reference for CollectionOrientation.
 group: "API: Core"
-order: 1075
+order: 1079
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

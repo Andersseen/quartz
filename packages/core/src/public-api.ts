@@ -114,3 +114,10 @@ export type { ViewportBreakpoint, ViewportBreakpoints, ViewportMatchResult } fro
 
 // Ids (application-scoped, SSR-safe)
 export { QzIdGenerator } from './id';
+
+export {
+  VirtualSelection,
+  uniqueVirtualOptions,
+  type VirtualSelectionConfig,
+  type VirtualSelectionOption,
+} from './virtual-selection/virtual-selection';

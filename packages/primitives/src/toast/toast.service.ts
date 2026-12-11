@@ -4,6 +4,8 @@ import { DOCUMENT } from '@angular/common';
 import {
   Toast,
   ToastOptions,
+  ToastCapacity,
+  ToastQueueEntry,
   ToastPosition,
   ALL_TOAST_POSITIONS,
   DEFAULT_TOAST_OPTIONS,
@@ -16,13 +18,19 @@ export class ToastService implements OnDestroy {
 
   #toasts = signal<Toast[]>([]);
 
-  readonly toasts = computed(() => this.#toasts());
+  readonly #capacities = signal(new Map<ToastPosition, ToastCapacity>());
+  readonly queue = computed<readonly ToastQueueEntry[]>(() => this.#classify(this.#toasts()));
+  readonly toasts = computed(() =>
+    this.queue()
+      .filter((entry) => entry.state === 'visible')
+      .map((entry) => entry.toast),
+  );
 
   readonly toastsByPosition = computed(() => {
     const grouped = new Map<ToastPosition, Toast[]>();
 
     ALL_TOAST_POSITIONS.forEach((pos) => grouped.set(pos, []));
-    this.#toasts().forEach((toast) => {
+    this.toasts().forEach((toast) => {
       const list = grouped.get(toast.position) || [];
       list.push(toast);
       grouped.set(toast.position, list);
@@ -32,6 +40,85 @@ export class ToastService implements OnDestroy {
   });
 
   private timerId: number | null = null;
+
+  /** Configure one position. Pass null to restore the most recent toast's legacy limit. */
+  setCapacity(position: ToastPosition, capacity: ToastCapacity | null): void {
+    const previous = this.queue();
+    this.#capacities.update((current) => {
+      const next = new Map(current);
+      if (capacity)
+        next.set(position, {
+          policy: capacity.policy,
+          maxVisible: this.#limit(capacity.maxVisible),
+        });
+      else next.delete(position);
+      return next;
+    });
+    this.#reconcile(previous, this.#evict(this.#toasts(), position));
+    this.#ensureTimer();
+    this.#stopTimerIfNoWork();
+  }
+
+  #limit(value: number): number {
+    return Number.isFinite(value)
+      ? Math.max(1, Math.floor(value))
+      : DEFAULT_TOAST_OPTIONS.maxVisible;
+  }
+
+  #classify(toasts: readonly Toast[]): ToastQueueEntry[] {
+    const visible = new Set<string>();
+    for (const [position, capacity] of this.#capacities()) {
+      if (capacity.policy === 'evict-oldest') continue;
+      const atPosition = toasts.filter((toast) => toast.position === position);
+      const slice =
+        capacity.policy === 'fifo'
+          ? atPosition.slice(0, capacity.maxVisible)
+          : atPosition.slice(-capacity.maxVisible);
+      for (const toast of slice) visible.add(toast.id);
+    }
+    return toasts.map((toast) => {
+      const policy = this.#capacities().get(toast.position)?.policy;
+      const state =
+        !policy || policy === 'evict-oldest' || visible.has(toast.id)
+          ? 'visible'
+          : policy === 'fifo'
+            ? 'pending'
+            : 'hidden';
+      return { toast, state };
+    });
+  }
+
+  #evict(toasts: Toast[], position: ToastPosition): Toast[] {
+    const capacity = this.#capacities().get(position);
+    if (capacity && capacity.policy !== 'evict-oldest') return toasts;
+    const atPosition = toasts.filter((toast) => toast.position === position);
+    const limit =
+      capacity?.maxVisible ?? atPosition.at(-1)?.maxVisible ?? DEFAULT_TOAST_OPTIONS.maxVisible;
+    const evicted = new Set(
+      atPosition.slice(0, Math.max(0, atPosition.length - limit)).map((toast) => toast.id),
+    );
+    return evicted.size ? toasts.filter((toast) => !evicted.has(toast.id)) : toasts;
+  }
+
+  #reconcile(previous: readonly ToastQueueEntry[], next: Toast[], now = Date.now()): void {
+    const states = new Map(previous.map(({ toast, state }) => [toast.id, state]));
+    this.#toasts.set(
+      this.#classify(next).map(({ toast, state }) => {
+        const old = states.get(toast.id);
+        if (!old || old === state || toast.duration <= 0 || toast.isPaused) return toast;
+        if (old === 'pending') {
+          return { ...toast, createdAt: new Date(now - (toast.duration - toast.remainingTime)) };
+        }
+        if (state === 'pending') {
+          return {
+            ...toast,
+            remainingTime: Math.max(0, toast.duration - (now - toast.createdAt.getTime())),
+          };
+        }
+        return toast;
+      }),
+    );
+  }
 
   show(options: ToastOptions): string {
     const id = this.ids.next('qz-toast');
@@ -59,17 +146,7 @@ export class ToastService implements OnDestroy {
       isPaused: false,
     };
 
-    this.#toasts.update((toasts) => {
-      const next = [...toasts, toast];
-      const samePosition = next.filter((item) => item.position === toast.position);
-      if (samePosition.length > toast.maxVisible) {
-        const remove = new Set(
-          samePosition.slice(0, samePosition.length - toast.maxVisible).map((item) => item.id),
-        );
-        return next.filter((item) => !remove.has(item.id));
-      }
-      return next;
-    });
+    this.#reconcile(this.queue(), this.#evict([...this.#toasts(), toast], toast.position));
     this.#ensureTimer();
     return id;
   }
@@ -107,7 +184,11 @@ export class ToastService implements OnDestroy {
   }
 
   dismiss(id: string): void {
-    this.#toasts.update((toasts) => toasts.filter((t) => t.id !== id));
+    this.#reconcile(
+      this.queue(),
+      this.#toasts().filter((toast) => toast.id !== id),
+    );
+    this.#ensureTimer();
     this.#stopTimerIfNoWork();
   }
 
@@ -118,12 +199,15 @@ export class ToastService implements OnDestroy {
 
   pause(id: string): void {
     const now = Date.now();
+    const pending = this.queue().some(
+      (entry) => entry.toast.id === id && entry.state === 'pending',
+    );
     this.#toasts.update((toasts) =>
       toasts.map((t) => {
         if (t.id !== id || t.isPaused) return t;
         // Freeze the exact remaining time: the last tick can be up to one interval stale.
         const remainingTime =
-          t.duration > 0
+          t.duration > 0 && !pending
             ? Math.max(0, t.duration - (now - t.createdAt.getTime()))
             : t.remainingTime;
         return { ...t, isPaused: true, remainingTime };
@@ -156,8 +240,10 @@ export class ToastService implements OnDestroy {
   /** Is there at least one toast whose countdown actually needs ticking? A persistent
    * (`duration: 0`) toast never does, and a paused toast doesn't while paused — so a
    * persistent-only or fully-paused toast list must never keep the interval alive. */
-  #hasActiveWork(toasts: Toast[] = this.#toasts()): boolean {
-    return toasts.some((toast) => toast.duration > 0 && !toast.isPaused);
+  #hasActiveWork(): boolean {
+    return this.queue().some(
+      ({ toast, state }) => state !== 'pending' && toast.duration > 0 && !toast.isPaused,
+    );
   }
 
   #ensureTimer(): void {
@@ -171,33 +257,25 @@ export class ToastService implements OnDestroy {
     const view = this.document.defaultView;
 
     this.timerId = view.setInterval(() => {
-      const toasts = this.#toasts();
+      const entries = this.queue();
       const now = Date.now();
       let changed = false;
-
-      const remaining = toasts
-        .map((toast) => {
-          if (toast.isPaused || toast.duration === 0) return toast;
-
-          const elapsed = now - toast.createdAt.getTime();
-          const remainingTime = Math.max(0, toast.duration - elapsed);
-          if (remainingTime === toast.remainingTime) return toast;
-
-          changed = true;
-          return { ...toast, remainingTime };
-        })
-        .filter((toast) => toast.duration === 0 || toast.remainingTime > 0);
-
-      if (remaining.length !== toasts.length) changed = true;
-      // Only write the signal when something actually changed — a tick where every
-      // toast is paused or persistent, or where nothing crossed a boundary, should not
-      // force a recompute/re-render of toasts()/toastsByPosition() for no reason.
-      if (changed) this.#toasts.set(remaining);
-
-      // Safe to clear the interval from within its own callback; and since `remaining` is
-      // already the up-to-date value (whether or not it was just written), no deferral is
-      // needed to avoid reading a stale signal.
-      if (!this.#hasActiveWork(remaining)) this.#stopTimerIfNoWork();
+      const remaining: Toast[] = [];
+      for (const { toast, state } of entries) {
+        if (state === 'pending' || toast.isPaused || toast.duration <= 0) {
+          remaining.push(toast);
+          continue;
+        }
+        const remainingTime = Math.max(0, toast.duration - (now - toast.createdAt.getTime()));
+        if (remainingTime > 0) {
+          remaining.push(
+            remainingTime === toast.remainingTime ? toast : { ...toast, remainingTime },
+          );
+        }
+        if (remainingTime !== toast.remainingTime || remainingTime === 0) changed = true;
+      }
+      if (changed) this.#reconcile(entries, remaining, now);
+      this.#stopTimerIfNoWork();
     }, TICK);
   }
 
@@ -209,6 +287,8 @@ export class ToastService implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.#toasts.set([]);
+    this.#capacities.set(new Map());
     if (this.timerId !== null) {
       this.document.defaultView?.clearInterval(this.timerId);
       this.timerId = null;

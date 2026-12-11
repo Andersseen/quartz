@@ -3,7 +3,7 @@
 title: OverlayConfig
 description: Interface reference for OverlayConfig.
 group: "API: Core"
-order: 1058
+order: 1060
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

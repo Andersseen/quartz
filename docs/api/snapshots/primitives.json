@@ -400,7 +400,8 @@
           "placement": "{ \"alias\": \"placement\"; \"required\": false; \"isSignal\": true; }",
           "resetActiveOnClose": "{ \"alias\": \"resetActiveOnClose\"; \"required\": false; \"isSignal\": true; }",
           "value": "{ \"alias\": \"value\"; \"required\": false; \"isSignal\": true; }",
-          "values": "{ \"alias\": \"values\"; \"required\": false; \"isSignal\": true; }"
+          "values": "{ \"alias\": \"values\"; \"required\": false; \"isSignal\": true; }",
+          "virtualSelection": "{ \"alias\": \"virtualSelection\"; \"required\": false; \"isSignal\": true; }"
         },
         "outputs": {
           "closed": "\"closed\"",
@@ -418,6 +419,7 @@
         }
       },
       "members": {
+        "activateVirtualOption": "(key: string) => void",
         "activeId": "readonly _angular_core.Signal<string>",
         "activeOption": "readonly _angular_core.Signal<ComboboxOptionDirective<T> & _quartz_headless_core.CollectionItem>",
         "allowDeselect": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
@@ -489,6 +491,10 @@
         "valueChangeCommitted": "readonly _angular_core.OutputEmitterRef<T>",
         "values": "readonly _angular_core.ModelSignal<readonly T[]>",
         "valuesChangeCommitted": "readonly _angular_core.OutputEmitterRef<readonly T[]>",
+        "virtualDisabled": "(key: null | string) => boolean",
+        "virtualItems": "readonly _angular_core.Signal<_quartz_headless_core.VirtualSelectionOption<T>[]>",
+        "virtualPosition": "(key: null | string) => null | number",
+        "virtualSelection": "readonly _angular_core.InputSignal<_quartz_headless_core.VirtualSelectionConfig<T>>",
         "writeFormValue": "(value: unknown) => void"
       }
     },
@@ -569,7 +575,8 @@
         "inputs": {
           "qzComboboxOption": "{ \"alias\": \"qzComboboxOption\"; \"required\": true; \"isSignal\": true; }",
           "qzComboboxOptionDisabled": "{ \"alias\": \"qzComboboxOptionDisabled\"; \"required\": false; \"isSignal\": true; }",
-          "qzComboboxOptionLabel": "{ \"alias\": \"qzComboboxOptionLabel\"; \"required\": false; \"isSignal\": true; }"
+          "qzComboboxOptionLabel": "{ \"alias\": \"qzComboboxOptionLabel\"; \"required\": false; \"isSignal\": true; }",
+          "virtualKey": "{ \"alias\": \"qzComboboxVirtualKey\"; \"required\": false; \"isSignal\": true; }"
         },
         "outputs": {}
       },
@@ -589,7 +596,8 @@
         "qzComboboxOptionDisabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "qzComboboxOptionLabel": "readonly _angular_core.InputSignal<string>",
         "selected": "readonly _angular_core.Signal<boolean>",
-        "value": "readonly _angular_core.InputSignal<T>"
+        "value": "readonly _angular_core.InputSignal<T>",
+        "virtualKey": "readonly _angular_core.InputSignal<string>"
       }
     },
     "ComboboxSeparatorDirective": {
@@ -2412,7 +2420,8 @@
           "overlayOptions": "{ \"alias\": \"overlayOptions\"; \"required\": false; \"isSignal\": true; }",
           "placement": "{ \"alias\": \"placement\"; \"required\": false; \"isSignal\": true; }",
           "value": "{ \"alias\": \"value\"; \"required\": false; \"isSignal\": true; }",
-          "values": "{ \"alias\": \"values\"; \"required\": false; \"isSignal\": true; }"
+          "values": "{ \"alias\": \"values\"; \"required\": false; \"isSignal\": true; }",
+          "virtualSelection": "{ \"alias\": \"virtualSelection\"; \"required\": false; \"isSignal\": true; }"
         },
         "outputs": {
           "closed": "\"closed\"",
@@ -2427,6 +2436,7 @@
         }
       },
       "members": {
+        "activateVirtualOption": "(key: string) => void",
         "activeId": "readonly _angular_core.Signal<string>",
         "activeOption": "readonly _angular_core.Signal<SelectOptionDirective<T> & _quartz_headless_core.CollectionItem>",
         "activeTabIndex": "(id: string) => -1 | 0",
@@ -2479,6 +2489,10 @@
         "valueChangeCommitted": "readonly _angular_core.OutputEmitterRef<T>",
         "values": "readonly _angular_core.ModelSignal<readonly T[]>",
         "valuesChangeCommitted": "readonly _angular_core.OutputEmitterRef<readonly T[]>",
+        "virtualDisabled": "(key: null | string) => boolean",
+        "virtualItems": "readonly _angular_core.Signal<_quartz_headless_core.VirtualSelectionOption<T>[]>",
+        "virtualPosition": "(key: null | string) => null | number",
+        "virtualSelection": "readonly _angular_core.InputSignal<_quartz_headless_core.VirtualSelectionConfig<T>>",
         "writeFormValue": "(value: unknown) => void"
       }
     },
@@ -2532,7 +2546,8 @@
         "inputs": {
           "disabled": "{ \"alias\": \"qzSelectOptionDisabled\"; \"required\": false; \"isSignal\": true; }",
           "qzSelectOptionLabel": "{ \"alias\": \"qzSelectOptionLabel\"; \"required\": false; \"isSignal\": true; }",
-          "value": "{ \"alias\": \"qzSelectOption\"; \"required\": true; \"isSignal\": true; }"
+          "value": "{ \"alias\": \"qzSelectOption\"; \"required\": true; \"isSignal\": true; }",
+          "virtualKey": "{ \"alias\": \"qzSelectVirtualKey\"; \"required\": false; \"isSignal\": true; }"
         },
         "outputs": {}
       },
@@ -2551,7 +2566,8 @@
         "qzSelectOptionLabel": "readonly _angular_core.InputSignal<string>",
         "selected": "readonly _angular_core.Signal<boolean>",
         "tabIndex": "readonly _angular_core.Signal<-1 | 0>",
-        "value": "readonly _angular_core.InputSignal<T>"
+        "value": "readonly _angular_core.InputSignal<T>",
+        "virtualKey": "readonly _angular_core.InputSignal<string>"
       }
     },
     "SelectSeparatorDirective": {
@@ -3157,6 +3173,13 @@
         "run": "() => void"
       }
     },
+    "ToastCapacity": {
+      "kind": "interface",
+      "members": {
+        "maxVisible": "readonly number",
+        "policy": "readonly \"evict-oldest\" | \"fifo\" | \"retain-newest\""
+      }
+    },
     "ToastComponent": {
       "kind": "class",
       "angular": {
@@ -3242,6 +3265,13 @@
       "kind": "type",
       "type": "ToastPosition"
     },
+    "ToastQueueEntry": {
+      "kind": "interface",
+      "members": {
+        "state": "readonly \"hidden\" | \"pending\" | \"visible\"",
+        "toast": "readonly Toast"
+      }
+    },
     "ToastService": {
       "kind": "class",
       "members": {
@@ -3251,7 +3281,9 @@
         "info": "(message: string, title?: string, options?: Omit<ToastOptions, \"message\" | \"title\" | \"type\">) => string",
         "ngOnDestroy": "() => void",
         "pause": "(id: string) => void",
+        "queue": "readonly _angular_core.Signal<readonly ToastQueueEntry[]>",
         "resume": "(id: string) => void",
+        "setCapacity": "(position: ToastPosition, capacity: ToastCapacity | null) => void",
         "show": "(options: ToastOptions) => string",
         "success": "(message: string, title?: string, options?: Omit<ToastOptions, \"message\" | \"title\" | \"type\">) => string",
         "toasts": "readonly _angular_core.Signal<Toast[]>",

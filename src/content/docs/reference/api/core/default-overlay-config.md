@@ -3,7 +3,7 @@
 title: DEFAULT_OVERLAY_CONFIG
 description: Constant reference for DEFAULT_OVERLAY_CONFIG.
 group: "API: Core"
-order: 1089
+order: 1093
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

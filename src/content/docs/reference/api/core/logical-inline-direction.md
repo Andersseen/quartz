@@ -3,7 +3,7 @@
 title: LogicalInlineDirection
 description: A logical position along the inline (reading) axis.
 group: "API: Core"
-order: 1079
+order: 1083
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

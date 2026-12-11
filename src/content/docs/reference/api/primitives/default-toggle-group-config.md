@@ -3,7 +3,7 @@
 title: DEFAULT_TOGGLE_GROUP_CONFIG
 description: Constant reference for DEFAULT_TOGGLE_GROUP_CONFIG.
 group: "API: Primitives"
-order: 1326
+order: 1328
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

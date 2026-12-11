@@ -3,7 +3,7 @@
 title: DrawerSide
 description: Edge a drawer is anchored to.
 group: "API: Primitives"
-order: 1277
+order: 1279
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

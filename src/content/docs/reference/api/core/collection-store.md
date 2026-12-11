@@ -3,15 +3,15 @@
 title: CollectionStore
 description: Class reference for CollectionStore.
 group: "API: Core"
-order: 1045
+order: 1046
 generated: doq-api
 category: class
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/core@0.16.0` and in the unreleased `0.17.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `replaceItems` is not in the published `@quartz-headless/core@0.16.0`. The rest of `CollectionStore` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
@@ -44,6 +44,18 @@ configure(config: Partial<CollectionConfig>): void
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
 | `config` | `Partial<CollectionConfig>` |  |  |
+
+### replaceItems
+
+```ts
+replaceItems(items: readonly T[]): void
+```
+
+Replace the logical collection in supplied order. IDs must be unique.
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `items` | `readonly T[]` |  |  |
 
 ### register
 
