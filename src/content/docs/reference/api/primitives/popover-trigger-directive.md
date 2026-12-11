@@ -7,17 +7,17 @@ order: 1172
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/primitives@0.16.0` and in the unreleased `0.17.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `overlayAnchor`, `overlayOptions` are not in the published `@quartz-headless/primitives@0.16.0`. The rest of `PopoverTriggerDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
 - **Kind:** Directive
 - **Export as:** `qzPopoverTrigger`
-- **Source:** [packages/primitives/src/popover/popover-trigger.directive.ts:47](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/popover/popover-trigger.directive.ts#L47)
+- **Source:** [packages/primitives/src/popover/popover-trigger.directive.ts:49](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/popover/popover-trigger.directive.ts#L49)
 
 ## Selector
 
@@ -30,6 +30,8 @@ availability: published
 | Input | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `popover` | `TemplateRef<unknown>` |  | Yes |  |
+| `overlayAnchor` | `OverlayAnchor \| null` | `null` |  | Geometry and portal options applied on the next open. |
+| `overlayOptions` | `OverlayOptions` | `{}` |  |  |
 | `placement` | `OverlayPlacement` | `DEFAULT_POPOVER_CONFIG.placement` |  |  |
 | `offset` | `number` | `DEFAULT_POPOVER_CONFIG.offset` |  |  |
 | `flip` | `unknown` | `DEFAULT_POPOVER_CONFIG.flip` |  | Transform `booleanAttribute`; reads as `boolean`. |

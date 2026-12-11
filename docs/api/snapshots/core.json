@@ -303,6 +303,12 @@
       "kind": "function",
       "signatures": ["(item: CollectionItem | null): string"]
     },
+    "getOverlayScrollTargets": {
+      "kind": "function",
+      "signatures": [
+        "(anchor: OverlayAnchor, document: Document, portal?: HTMLElement | null): (Element | Document)[]"
+      ]
+    },
     "getScrollParents": {
       "kind": "function",
       "signatures": ["(anchor: OverlayAnchor, document: Document): (Element | Document)[]"]
@@ -374,20 +380,38 @@
       "members": {
         "arrowPadding": "number | undefined",
         "arrowSize": "number | undefined",
+        "axisOffset": "undefined | { mainAxis?: number; crossAxis?: number; }",
         "closeOnClickOutside": "boolean",
         "closeOnEscape": "boolean",
         "closeOnScroll": "boolean",
+        "collisionPadding": "number | undefined",
         "context": "object | undefined",
+        "dismissExclusions": "readonly HTMLElement[] | undefined",
+        "fallbackPlacements": "readonly OverlayPlacement[] | undefined",
         "flip": "boolean",
         "flipAxis": "OverlayFlipAxis",
         "matchAnchorWidth": "boolean",
         "offset": "number",
-        "placement": "OverlayPlacement"
+        "placement": "OverlayPlacement",
+        "portalContainer": "HTMLElement | null | undefined",
+        "scrollPolicy": "\"close\" | \"ignore\" | \"reposition\" | undefined",
+        "shift": "boolean | undefined"
       }
     },
     "OverlayFlipAxis": {
       "kind": "type",
       "type": "OverlayFlipAxis"
+    },
+    "OverlayOptions": {
+      "kind": "interface",
+      "members": {
+        "axisOffset": "undefined | { mainAxis?: number; crossAxis?: number; }",
+        "collisionPadding": "number | undefined",
+        "fallbackPlacements": "readonly OverlayPlacement[] | undefined",
+        "portalContainer": "HTMLElement | null | undefined",
+        "scrollPolicy": "\"close\" | \"ignore\" | \"reposition\" | undefined",
+        "shift": "boolean | undefined"
+      }
     },
     "OverlayPlacement": {
       "kind": "type",
@@ -400,6 +424,15 @@
         "left": "number",
         "placement": "OverlayPlacement",
         "top": "number"
+      }
+    },
+    "OverlayPositionOptions": {
+      "kind": "interface",
+      "members": {
+        "axisOffset": "undefined | { mainAxis?: number; crossAxis?: number; }",
+        "collisionPadding": "number | undefined",
+        "fallbackPlacements": "readonly OverlayPlacement[] | undefined",
+        "shift": "boolean | undefined"
       }
     },
     "OverlayRef": {
@@ -423,7 +456,8 @@
       "kind": "class",
       "members": {
         "create": "(templateRef: TemplateRef<unknown>, viewContainerRef: ViewContainerRef, anchor: OverlayAnchor, config?: Partial<OverlayConfig>) => OverlayRef",
-        "createAt": "(templateRef: TemplateRef<unknown>, viewContainerRef: ViewContainerRef, anchor: OverlayVirtualAnchor, config?: Partial<OverlayConfig>) => OverlayRef"
+        "createAt": "(templateRef: TemplateRef<unknown>, viewContainerRef: ViewContainerRef, anchor: OverlayVirtualAnchor, config?: Partial<OverlayConfig>) => OverlayRef",
+        "createWithElement": "(element: HTMLElement, viewContainerRef: ViewContainerRef, anchor: OverlayAnchor, config?: Partial<OverlayConfig>) => OverlayRef"
       }
     },
     "OverlaySide": {
@@ -444,6 +478,7 @@
           "flipAxis": "{ \"alias\": \"flipAxis\"; \"required\": false; \"isSignal\": true; }",
           "matchAnchorWidth": "{ \"alias\": \"matchAnchorWidth\"; \"required\": false; \"isSignal\": true; }",
           "offset": "{ \"alias\": \"offset\"; \"required\": false; \"isSignal\": true; }",
+          "overlayOptions": "{ \"alias\": \"overlayOptions\"; \"required\": false; \"isSignal\": true; }",
           "overlayTemplate": "{ \"alias\": \"overlayTemplate\"; \"required\": false; \"isSignal\": true; }",
           "placement": "{ \"alias\": \"placement\"; \"required\": false; \"isSignal\": true; }"
         },
@@ -467,6 +502,7 @@
         "onKeydown": "(event: KeyboardEvent) => void",
         "open": "() => void",
         "opened": "readonly _angular_core.OutputEmitterRef<void>",
+        "overlayOptions": "readonly _angular_core.InputSignal<OverlayOptions>",
         "overlayTemplate": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<unknown>>",
         "placement": "readonly _angular_core.InputSignal<OverlayPlacement>",
         "toggle": "() => void",

@@ -19,6 +19,8 @@ import {
 } from '@angular/core';
 import { Subscription } from 'rxjs';
 import {
+  type OverlayOptions,
+  type OverlayAnchor,
   OverlayRef,
   OverlayService,
   createFocusRestorer,
@@ -59,6 +61,9 @@ export class PopoverTriggerDirective implements OnDestroy {
 
   readonly popover = input.required<TemplateRef<unknown>>();
   readonly openState = model(false, { alias: 'open' });
+  /** Geometry and portal options applied on the next open. */
+  readonly overlayAnchor = input<OverlayAnchor | null>(null);
+  readonly overlayOptions = input<OverlayOptions>({});
   readonly placement = input<OverlayPlacement>(DEFAULT_POPOVER_CONFIG.placement);
   readonly offset = input(DEFAULT_POPOVER_CONFIG.offset);
   readonly flip = input(DEFAULT_POPOVER_CONFIG.flip, { transform: booleanAttribute });
@@ -131,13 +136,15 @@ export class PopoverTriggerDirective implements OnDestroy {
     this.overlayRef = this.overlayService.create(
       this.popover(),
       this.viewContainerRef,
-      this.elementRef.nativeElement,
+      this.overlayAnchor() ?? this.elementRef.nativeElement,
       {
         placement: this.placement(),
         offset: this.offset(),
         flip: this.flip(),
         flipAxis: this.flipAxis(),
+        ...this.overlayOptions(),
         matchAnchorWidth: this.matchAnchorWidth(),
+        dismissExclusions: [this.elementRef.nativeElement],
         closeOnEscape: this.closeOnEscape(),
         closeOnClickOutside: this.closeOnClickOutside(),
         closeOnScroll: true,
@@ -165,6 +172,10 @@ export class PopoverTriggerDirective implements OnDestroy {
     });
     this.closedSubscription = this.overlayRef.closed$.subscribe(() => this.finishClose(true));
     this.overlayRef.open();
+    if (!this.overlayRef?.isOpen) {
+      if (this.overlayRef) this.finishClose(false);
+      return;
+    }
     this.#isOpen.set(true);
     this.syncOpenState(true);
     this.opened.emit();

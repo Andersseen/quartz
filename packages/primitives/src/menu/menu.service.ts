@@ -149,6 +149,16 @@ export class MenuService implements OnDestroy {
   }
 
   registerRootClose(fn: (restoreFocus: boolean) => void): void {
+    this.registerRootCloseWithScrollPolicy(fn, true);
+  }
+
+  registerRootCloseWithScrollPolicy(
+    fn: (restoreFocus: boolean) => void,
+    closeOnScroll = true,
+    scrollTargets?: () => readonly EventTarget[],
+  ): void {
+    this.root.#closeOnScroll = closeOnScroll;
+    this.root.#scrollTargets = scrollTargets;
     this.root.#rootClose = fn;
     this.root.#ensureDismissController();
   }
@@ -183,10 +193,13 @@ export class MenuService implements OnDestroy {
     this.destroy();
   }
 
+  #closeOnScroll = true;
+  #scrollTargets?: () => readonly EventTarget[];
+
   #ensureDismissController(): void {
     if (!this.isRoot || !this.#rootClose) return;
     if (!this.#dismissController) this.#attachDismissController(false);
-    if (this.#dismissTracksScroll || this.#dismissTimer !== null) return;
+    if (!this.#closeOnScroll || this.#dismissTracksScroll || this.#dismissTimer !== null) return;
     const view = this.#document.defaultView;
     if (!view) return;
     this.#dismissTimer = view.setTimeout(() => {
@@ -202,6 +215,7 @@ export class MenuService implements OnDestroy {
       document: this.#document,
       outsidePointer: true,
       scroll,
+      scrollTargets: this.#scrollTargets,
       rootElements: () => this.#panels(),
       onDismiss: () => this.closeAll(true),
     });

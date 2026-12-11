@@ -3,7 +3,7 @@
 title: isFocusable
 description: Whether element can receive programmatic focus (element.focus()) right now.
 group: "API: Core"
-order: 1036
+order: 1037
 generated: doq-api
 category: function
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

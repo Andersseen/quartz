@@ -3,7 +3,7 @@
 title: isDisabled
 description: Function reference for isDisabled.
 group: "API: Core"
-order: 1035
+order: 1036
 generated: doq-api
 category: function
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

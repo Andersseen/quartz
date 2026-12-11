@@ -3,7 +3,7 @@
 title: OverlayArrowOptions
 description: Interface reference for OverlayArrowOptions.
 group: "API: Core"
-order: 1056
+order: 1057
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

@@ -3,7 +3,7 @@
 title: DEFAULT_OVERLAY_CONFIG
 description: Constant reference for DEFAULT_OVERLAY_CONFIG.
 group: "API: Core"
-order: 1086
+order: 1089
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
@@ -16,7 +16,7 @@ availability: published
 ## Overview
 
 - **Kind:** Constant
-- **Source:** [packages/core/src/overlay/overlay.types.ts:69](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay.types.ts#L69)
+- **Source:** [packages/core/src/overlay/overlay.types.ts:89](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay.types.ts#L89)
 
 ## Type
 

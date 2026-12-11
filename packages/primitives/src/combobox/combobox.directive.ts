@@ -19,6 +19,8 @@ import {
   untracked,
 } from '@angular/core';
 import {
+  type OverlayOptions,
+  getOverlayScrollTargets,
   CollectionStore,
   OverlayRef,
   OverlayService,
@@ -100,6 +102,8 @@ export class ComboboxDirective<T> implements OnDestroy {
   readonly multiple = input(false, { transform: booleanAttribute });
   /** Single mode: choosing the selected option again clears the selection. */
   readonly allowDeselect = input(false, { transform: booleanAttribute });
+  /** Geometry and portal options applied on the next open. */
+  readonly overlayOptions = input<OverlayOptions>({});
   readonly placement = input<OverlayPlacement>(DEFAULT_COMBOBOX_CONFIG.placement);
   readonly offset = input(DEFAULT_COMBOBOX_CONFIG.offset);
   readonly flip = input(DEFAULT_COMBOBOX_CONFIG.flip, { transform: booleanAttribute });
@@ -288,7 +292,8 @@ export class ComboboxDirective<T> implements OnDestroy {
     const epoch = ++this.#activationEpoch;
     afterNextRender(
       () => {
-        if (epoch === this.#activationEpoch) this.collection.first();
+        if (epoch !== this.#activationEpoch) return;
+        this.collection.first();
         this.overlayRef?.updatePosition();
       },
       { injector: this.injector },
@@ -369,24 +374,30 @@ export class ComboboxDirective<T> implements OnDestroy {
         offset: this.resolvedOffset(),
         flip: this.resolvedFlip(),
         flipAxis: this.resolvedFlipAxis(),
+        ...this.overlayOptions(),
         matchAnchorWidth: this.resolvedMatchAnchorWidth(),
         closeOnClickOutside: false,
         closeOnEscape: false,
         closeOnScroll: false,
+        scrollPolicy: this.overlayOptions().scrollPolicy === 'ignore' ? 'ignore' : 'reposition',
       },
     );
+    this.#activationEpoch++;
     this.mountedSubscription = this.overlayRef.mounted$.subscribe((panel) => {
       panel.id ||= this.generatedPanelId;
       this.panelElement.set(panel);
       this.attachDismissController();
       if (options.activate === 'last') this.collection.last();
       else if (options.activate === 'first') this.collection.first();
-      this.queueFrame(() => this.overlayRef?.updatePosition());
     });
     this.closedSubscription = this.overlayRef.closed$.subscribe(() =>
       this.finishClose('programmatic'),
     );
     this.overlayRef.open();
+    if (!this.overlayRef?.isOpen) {
+      if (this.overlayRef) this.finishClose('programmatic');
+      return;
+    }
     this.setOpenState(true);
     this.opened.emit();
   }
@@ -409,7 +420,7 @@ export class ComboboxDirective<T> implements OnDestroy {
 
   selectOption(option: ComboboxOptionDirective<T>): void {
     if (this.isDisabled() || option.optionDisabled()) return;
-    this.collection.setActive(option.id);
+    this.setActive(option.id);
     const value = option.value();
     if (this.multiple()) {
       const compare = this.compareWith();
@@ -435,7 +446,13 @@ export class ComboboxDirective<T> implements OnDestroy {
       if (!same || committed === null) this.valueChangeCommitted.emit(committed);
     }
     if (this.resolvedCloseOnSelect()) this.closePopup('selection');
-    this.queueFrame(() => focusSafely(this.inputElement));
+    const epoch = this.#activationEpoch;
+    const activeElement = this.document.activeElement;
+    this.queueFrame(() => {
+      if (epoch === this.#activationEpoch && this.document.activeElement === activeElement) {
+        focusSafely(this.inputElement);
+      }
+    });
   }
 
   commitFreeformValue(): void {
@@ -457,10 +474,12 @@ export class ComboboxDirective<T> implements OnDestroy {
     // combobox destroyed while never opened (or already closed) must not emit a spurious
     // `closed` event for a transition that never happened.
     this.closePopup('programmatic');
+    this.#activationEpoch++;
     this.collection.destroy();
   }
 
   private finishClose(reason: ComboboxCloseReason): void {
+    this.#activationEpoch++;
     this.clearDismissTimer();
     this.dismissController?.destroy();
     this.dismissController = null;
@@ -495,7 +514,17 @@ export class ComboboxDirective<T> implements OnDestroy {
         document: this.document,
         outsidePointer: this.resolvedCloseOnOutsidePointer(),
         focusOutside: this.resolvedCloseOnFocusOutside(),
-        scroll: this.resolvedCloseOnScroll(),
+        scroll:
+          (this.overlayOptions().scrollPolicy ??
+            (this.resolvedCloseOnScroll() ? 'close' : 'reposition')) === 'close',
+        scrollTargets: () =>
+          this.overlayOptions().scrollPolicy === 'close' && this.inputElement
+            ? getOverlayScrollTargets(
+                this.inputElement,
+                this.document,
+                this.overlayOptions().portalContainer,
+              )
+            : [this.document],
         rootElements: () => [this.inputElement, this.triggerElement, this.panelElement()],
         onDismiss: (reason) => {
           if (reason === 'outside-pointer') this.closePopup('outside-pointer');

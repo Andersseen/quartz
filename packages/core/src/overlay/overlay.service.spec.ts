@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { DOCUMENT } from '@angular/common';
 import { OverlayService } from './overlay.service';
+import { calculateOverlayPosition } from './overlay-position';
 import { TemplateRef, ViewContainerRef } from '@angular/core';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
@@ -191,3 +192,73 @@ function createTemplateMocks(content: HTMLElement): {
 function waitForOverlayFrame(): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, 20));
 }
+
+describe('advanced overlay options', () => {
+  it('resolves ordered fallback, shifts oversized content and supports disabling shift', () => {
+    const panel = document.createElement('div');
+    Object.defineProperties(panel, {
+      offsetWidth: { value: 40 },
+      offsetHeight: { value: 30 },
+    });
+    const viewport = { width: 180, height: 100 };
+    const anchor = new DOMRect(80, 85, 10, 5);
+    expect(
+      calculateOverlayPosition(anchor, panel, 'bottom-start', 4, true, 'main', viewport, 'ltr', {
+        axisOffset: { mainAxis: 6, crossAxis: 3 },
+        fallbackPlacements: ['right', 'top-start'],
+        collisionPadding: 10,
+      }),
+    ).toEqual({ placement: 'top-start', left: 83, top: 49 });
+    const oversizedViewport = { width: 30, height: 20 };
+    expect(
+      calculateOverlayPosition(
+        anchor,
+        panel,
+        'bottom-start',
+        4,
+        false,
+        'main',
+        oversizedViewport,
+        'ltr',
+        {
+          collisionPadding: 5,
+        },
+      ),
+    ).toEqual({ placement: 'bottom-start', left: 5, top: 5 });
+    expect(
+      calculateOverlayPosition(anchor, panel, 'bottom-start', 4, false, 'main', viewport, 'ltr', {
+        shift: false,
+      }),
+    ).toEqual({ placement: 'bottom-start', left: 80, top: 94 });
+  });
+
+  it('cleans up when a consumer portal is removed without deleting the consumer element', async () => {
+    const portal = document.createElement('section');
+    document.body.appendChild(portal);
+    const panel = document.createElement('div');
+    const { templateRef, viewContainerRef } = createTemplateMocks(panel);
+    const ref = TestBed.inject(OverlayService).createAt(
+      templateRef,
+      viewContainerRef,
+      { x: 100, y: 120 },
+      { portalContainer: portal },
+    );
+
+    ref.open();
+    expect(portal.contains(panel)).toBe(true);
+    expect(panel.parentElement?.style.opacity).toBe('0');
+    await waitForOverlayFrame();
+    expect(panel.parentElement?.style.opacity).toBe('');
+
+    ref.close();
+    expect(portal.isConnected).toBe(true);
+    expect(portal.childElementCount).toBe(0);
+    ref.open();
+    await waitForOverlayFrame();
+    portal.remove();
+    await Promise.resolve();
+    expect(ref.isOpen).toBe(false);
+    expect(portal.childElementCount).toBe(0);
+    ref.destroy();
+  });
+});

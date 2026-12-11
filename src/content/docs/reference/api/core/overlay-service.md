@@ -7,17 +7,17 @@ order: 1011
 generated: doq-api
 category: service
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/core@0.16.0` and in the unreleased `0.17.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `createWithElement` is not in the published `@quartz-headless/core@0.16.0`. The rest of `OverlayService` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
 - **Kind:** Service
 - **Provided in:** `root`
-- **Source:** [packages/core/src/overlay/overlay.service.ts:18](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay.service.ts#L18)
+- **Source:** [packages/core/src/overlay/overlay.service.ts:20](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay.service.ts#L20)
 
 ## Public methods
 
@@ -36,6 +36,21 @@ is available.
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
 | `templateRef` | `TemplateRef<unknown>` |  |  |
+| `viewContainerRef` | `ViewContainerRef` |  |  |
+| `anchor` | [`OverlayAnchor`](/docs/reference/api/core/overlay-anchor) |  |  |
+| `config` | `Partial<OverlayConfig>` | Yes |  |
+
+### createWithElement
+
+```ts
+createWithElement(element: HTMLElement, viewContainerRef: ViewContainerRef, anchor: OverlayAnchor, config?: Partial<OverlayConfig>): OverlayRef
+```
+
+Mounts a DOM element for the lifetime of the overlay. Supply a detached element.
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `element` | `HTMLElement` |  |  |
 | `viewContainerRef` | `ViewContainerRef` |  |  |
 | `anchor` | [`OverlayAnchor`](/docs/reference/api/core/overlay-anchor) |  |  |
 | `config` | `Partial<OverlayConfig>` | Yes |  |

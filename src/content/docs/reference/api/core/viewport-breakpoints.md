@@ -3,7 +3,7 @@
 title: ViewportBreakpoints
 description: Map of breakpoint names to pixel widths.
 group: "API: Core"
-order: 1067
+order: 1070
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

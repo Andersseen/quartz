@@ -3,7 +3,7 @@
 title: PhysicalHorizontal
 description: A physical horizontal side.
 group: "API: Core"
-order: 1081
+order: 1084
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

@@ -3,7 +3,7 @@
 title: DEFAULT_SPLITTER_CONFIG
 description: Constant reference for DEFAULT_SPLITTER_CONFIG.
 group: "API: Core"
-order: 1087
+order: 1090
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

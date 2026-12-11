@@ -16,7 +16,7 @@ availability: published
 ## Overview
 
 - **Kind:** Constant
-- **Source:** [packages/primitives/src/tooltip/tooltip.types.ts:37](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tooltip/tooltip.types.ts#L37)
+- **Source:** [packages/primitives/src/tooltip/tooltip.types.ts:43](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tooltip/tooltip.types.ts#L43)
 
 ## Type
 

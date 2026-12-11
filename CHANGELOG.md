@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Overlay and selection (0.35 engineering milestone)
+
+- Added consumer-owned portals, configurable offsets, collision padding, shift, fallback placements and scroll policies.
+- Shared first-position handling for template and string tooltips and guarded deferred selection work across open sessions.
+
 Engineering milestone 0.32 (not an npm version; no package change). Record: `docs/releases/0.32-acceptance.md`.
 
 ### Release tooling (0.32)

@@ -7,11 +7,11 @@ order: 1218
 generated: doq-api
 category: service
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/primitives@0.16.0` and in the unreleased `0.17.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `registerRootCloseWithScrollPolicy` is not in the published `@quartz-headless/primitives@0.16.0`. The rest of `MenuService` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
@@ -159,6 +159,18 @@ registerRootClose(fn: (restoreFocus: boolean) => void): void
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
 | `fn` | `(restoreFocus: boolean) => void` |  |  |
+
+### registerRootCloseWithScrollPolicy
+
+```ts
+registerRootCloseWithScrollPolicy(fn: (restoreFocus: boolean) => void, closeOnScroll?: boolean, scrollTargets?: () => readonly EventTarget[]): void
+```
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `fn` | `(restoreFocus: boolean) => void` |  |  |
+| `closeOnScroll` | `boolean` | Yes |  |
+| `scrollTargets` | `() => readonly EventTarget[]` | Yes |  |
 
 ### unregisterRootClose
 

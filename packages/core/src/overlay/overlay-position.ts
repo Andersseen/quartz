@@ -1,5 +1,10 @@
 import type { Direction } from '../directionality';
-import { OverlayFlipAxis, OverlayPlacement, OverlayPosition } from './overlay.types';
+import {
+  OverlayFlipAxis,
+  OverlayPlacement,
+  OverlayPosition,
+  OverlayPositionOptions,
+} from './overlay.types';
 
 // Only the cross-axis start/end pair on top/bottom placements has a real logical
 // reading (aligned to where the anchor's inline axis starts/ends). `left`/`right`
@@ -96,7 +101,7 @@ function fitsInViewport(
   pos: { top: number; left: number },
   overlay: { width: number; height: number },
   viewport: { width: number; height: number },
-  margin = 8,
+  margin: number,
 ): boolean {
   return (
     pos.top >= margin &&
@@ -116,17 +121,49 @@ export function calculatePosition(
   viewport?: { width: number; height: number },
   direction: Direction = 'ltr',
 ): OverlayPosition {
+  return calculateOverlayPosition(
+    anchorRect,
+    overlayEl,
+    placement,
+    offset,
+    flip,
+    flipAxis,
+    viewport,
+    direction,
+  );
+}
+
+export function calculateOverlayPosition(
+  anchorRect: DOMRect,
+  overlayEl: HTMLElement,
+  placement: OverlayPlacement,
+  offset: number,
+  flip: boolean,
+  flipAxis: OverlayFlipAxis = 'main',
+  viewport?: { width: number; height: number },
+  direction: Direction = 'ltr',
+  options: OverlayPositionOptions = {},
+  scale: { x: number; y: number } = { x: 1, y: 1 },
+): OverlayPosition {
   const resolvedViewport = viewport ?? {
     width: globalThis.window?.innerWidth ?? 0,
     height: globalThis.window?.innerHeight ?? 0,
   };
-  const ow = overlayEl.offsetWidth;
-  const oh = overlayEl.offsetHeight;
+  const ow = overlayEl.offsetWidth * scale.x;
+  const oh = overlayEl.offsetHeight * scale.y;
   const overlay = { width: ow, height: oh };
 
   const physicalPlacement = toPhysicalPlacement(placement, direction);
   let resolvedPlacement = physicalPlacement;
-  let pos = computeRaw(anchorRect, overlay, physicalPlacement, offset);
+  const margin = Math.max(0, options.collisionPadding ?? 8);
+  const positionFor = (candidate: OverlayPlacement) => {
+    const pos = computeRaw(anchorRect, overlay, candidate, options.axisOffset?.mainAxis ?? offset);
+    const crossOffset = options.axisOffset?.crossAxis ?? 0;
+    if (candidate.startsWith('top') || candidate.startsWith('bottom')) pos.left += crossOffset;
+    else pos.top += crossOffset;
+    return pos;
+  };
+  let pos = positionFor(physicalPlacement);
 
   // `flipAxis` selects which alternatives are tried when the preferred placement overflows
   // the viewport; the first candidate that fits wins, otherwise the preferred one is kept
@@ -135,7 +172,7 @@ export function calculatePosition(
   //   cross → opposite alignment on the same side
   //   both  → opposite side, opposite alignment, then both together
   //   none  → never flip (same as `flip: false`)
-  if (flip && flipAxis !== 'none' && !fitsInViewport(pos, overlay, resolvedViewport)) {
+  if (flip && !fitsInViewport(pos, overlay, resolvedViewport, margin)) {
     const main = FLIP_MAP[physicalPlacement];
     const cross = CROSS_MAP[physicalPlacement];
     const candidates: OverlayPlacement[] = [];
@@ -143,9 +180,12 @@ export function calculatePosition(
     if ((flipAxis === 'cross' || flipAxis === 'both') && cross) candidates.push(cross);
     if (flipAxis === 'both' && cross) candidates.push(FLIP_MAP[cross]);
 
-    for (const candidate of candidates) {
-      const candidatePos = computeRaw(anchorRect, overlay, candidate, offset);
-      if (fitsInViewport(candidatePos, overlay, resolvedViewport)) {
+    const alternatives =
+      options.fallbackPlacements?.map((value) => toPhysicalPlacement(value, direction)) ??
+      candidates;
+    for (const candidate of alternatives) {
+      const candidatePos = positionFor(candidate);
+      if (fitsInViewport(candidatePos, overlay, resolvedViewport, margin)) {
         pos = candidatePos;
         resolvedPlacement = candidate;
         break;
@@ -153,10 +193,10 @@ export function calculatePosition(
     }
   }
 
-  // Clamp to viewport with margin
-  const margin = 8;
-  pos.left = Math.max(margin, Math.min(pos.left, resolvedViewport.width - ow - margin));
-  pos.top = Math.max(margin, Math.min(pos.top, resolvedViewport.height - oh - margin));
+  if (options.shift !== false) {
+    pos.left = Math.max(margin, Math.min(pos.left, resolvedViewport.width - ow - margin));
+    pos.top = Math.max(margin, Math.min(pos.top, resolvedViewport.height - oh - margin));
+  }
 
   return { top: pos.top, left: pos.left, placement: resolvedPlacement };
 }

@@ -3,7 +3,7 @@
 title: ViewportBreakpoint
 description: Predefined breakpoint names used by the ViewportService.
 group: "API: Core"
-order: 1083
+order: 1086
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

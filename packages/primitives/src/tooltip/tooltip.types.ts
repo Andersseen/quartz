@@ -1,9 +1,15 @@
 import type { Signal } from '@angular/core';
-import type { OverlayArrowGeometry, OverlayPlacement } from '@quartz-headless/core';
+import type {
+  OverlayArrowGeometry,
+  OverlayPlacement,
+  OverlayConfig,
+  OverlayOptions,
+} from '@quartz-headless/core';
 
 export type TooltipPlacement = OverlayPlacement;
 
-export interface TooltipConfig {
+export interface TooltipConfig
+  extends OverlayOptions, Partial<Pick<OverlayConfig, 'flip' | 'flipAxis'>> {
   /** Placement relative to the anchor element. Default: 'top' */
   placement: TooltipPlacement;
   /** Gap in px between anchor and tooltip. Default: 8 */

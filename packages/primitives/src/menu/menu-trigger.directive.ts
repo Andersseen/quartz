@@ -14,6 +14,8 @@ import {
 } from '@angular/core';
 import { Subscription } from 'rxjs';
 import {
+  type OverlayOptions,
+  getOverlayScrollTargets,
   OverlayRef,
   OverlayService,
   createFocusRestorer,
@@ -53,6 +55,8 @@ export class MenuTriggerDirective implements OnDestroy {
   private cancelFocusFrame: (() => void) | null = null;
 
   readonly menu = input.required<TemplateRef<unknown>>();
+  /** Geometry and portal options applied on the next open. */
+  readonly overlayOptions = input<OverlayOptions>({});
   readonly placement = input<OverlayPlacement>('bottom-start');
   readonly offset = input(4);
   readonly flip = input(true, { transform: booleanAttribute });
@@ -82,10 +86,12 @@ export class MenuTriggerDirective implements OnDestroy {
         offset: this.offset(),
         flip: this.flip(),
         flipAxis: this.flipAxis(),
+        ...this.overlayOptions(),
         matchAnchorWidth: this.matchAnchorWidth(),
         closeOnClickOutside: false,
         closeOnEscape: false,
         closeOnScroll: false,
+        scrollPolicy: this.overlayOptions().scrollPolicy === 'ignore' ? 'ignore' : 'reposition',
       },
     );
     this.mountedSubscription = this.overlayRef.mounted$.subscribe((panel) => {
@@ -94,7 +100,15 @@ export class MenuTriggerDirective implements OnDestroy {
       this.#panelId.set(id);
       this.menuService = getMenuService(panel);
       this.menuService?.registerPanel(panel);
-      this.menuService?.registerRootClose(this.closeFromService);
+      const { portalContainer, scrollPolicy } = this.overlayOptions();
+      this.menuService?.registerRootCloseWithScrollPolicy(
+        this.closeFromService,
+        (scrollPolicy ?? 'close') === 'close',
+        scrollPolicy === 'close'
+          ? () =>
+              getOverlayScrollTargets(this.elementRef.nativeElement, this.document, portalContainer)
+          : undefined,
+      );
       if (options.focus === 'last') this.menuService?.focusLast();
       else this.menuService?.focusFirst();
       // Re-focus after layout: the panel may not be focusable on the first synchronous attempt.
@@ -110,6 +124,10 @@ export class MenuTriggerDirective implements OnDestroy {
     });
     this.closedSubscription = this.overlayRef.closed$.subscribe(() => this.finishClose(true));
     this.overlayRef.open();
+    if (!this.overlayRef?.isOpen) {
+      if (this.overlayRef) this.finishClose(false);
+      return;
+    }
     this.#isOpen.set(true);
     this.opened.emit();
   }

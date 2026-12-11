@@ -15,15 +15,16 @@ import {
 import { DOCUMENT } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { TooltipService } from './tooltip.service';
-import { TooltipPlacement, DEFAULT_TOOLTIP_CONFIG, type TooltipContext } from './tooltip.types';
+import {
+  TooltipPlacement,
+  DEFAULT_TOOLTIP_CONFIG,
+  type TooltipContext,
+  type TooltipConfig,
+} from './tooltip.types';
 import {
   OverlayRef,
-  applyArrowAttributes,
-  calculateArrowGeometry,
-  calculatePosition,
   createDismissController,
-  getScrollParents,
-  resolveDirection,
+  getOverlayScrollTargets,
   type DismissController,
   type OverlayArrowGeometry,
   QzIdGenerator,
@@ -69,6 +70,21 @@ export class TooltipDirective implements OnDestroy {
   /** Tooltip content — plain string or TemplateRef for rich HTML */
   readonly qzTooltip = input<string | TemplateRef<unknown>>('');
 
+  readonly overlayOptions = input<
+    Partial<
+      Pick<
+        TooltipConfig,
+        | 'portalContainer'
+        | 'scrollPolicy'
+        | 'axisOffset'
+        | 'collisionPadding'
+        | 'shift'
+        | 'fallbackPlacements'
+        | 'flip'
+        | 'flipAxis'
+      >
+    >
+  >({});
   readonly tooltipPlacement = input<TooltipPlacement>('top');
   readonly tooltipDelay = input<number>(DEFAULT_TOOLTIP_CONFIG.showDelay);
   readonly tooltipHideDelay = input<number>(DEFAULT_TOOLTIP_CONFIG.hideDelay);
@@ -85,13 +101,12 @@ export class TooltipDirective implements OnDestroy {
   // ── State ────────────────────────────────────────────────────────────────
 
   private overlayRef: OverlayRef | null = null;
-  private textTooltipEl: HTMLElement | null = null;
   private templateTooltipChild: HTMLElement | null = null;
   private showTimer: number | null = null;
   private hideTimer: number | null = null;
+  private overlayClosedSubscription: Subscription | null = null;
   private overlayMountedSubscription: Subscription | null = null;
   private dismissController: DismissController | null = null;
-  private cancelFrame: (() => void) | null = null;
   // Interaction sources are tracked separately so one ending (pointer leaves, focus leaves)
   // cannot hide a tooltip the other source still asks for.
   private hovered = false;
@@ -120,7 +135,6 @@ export class TooltipDirective implements OnDestroy {
   /** Template context for `TemplateRef` content: `let-arrow="arrow" let-placement="placement"`. */
   readonly context: TooltipContext = { arrow: this.arrow, placement: this.resolvedPlacement };
   private positionSubscription: Subscription | null = null;
-  private stopTracking: (() => void) | null = null;
 
   // ── Host bindings ────────────────────────────────────────────────────────
 
@@ -192,110 +206,28 @@ export class TooltipDirective implements OnDestroy {
   // ── Private ──────────────────────────────────────────────────────────────
 
   private isVisible(): boolean {
-    return this.overlayRef?.isOpen === true || this.textTooltipEl !== null;
+    return this.overlayRef?.isOpen === true;
   }
 
   private render(): void {
     const content = this.qzTooltip();
     if (!content) return;
 
-    if (typeof content === 'string') {
-      this.renderText(content);
-    } else {
-      this.renderTemplate(content);
-    }
-  }
-
-  private renderText(text: string): void {
     this.destroyTooltip();
-    const el = this.tooltipService.createTextElement(text);
-    this.textTooltipEl = el;
-    el.id = el.id || this.generateId();
-    this.tooltipId.set(el.id);
-    this.addDescription(el.id);
-
-    // Hidden until measured, otherwise it flashes at the viewport origin for a frame.
-    el.style.visibility = 'hidden';
-    this.cancelFrame = this.queueFrame(() => {
-      this.cancelFrame = null;
-      if (this.textTooltipEl !== el) return;
-      this.positionText(el);
-      el.style.visibility = 'visible';
-      this.trackText(el);
-    });
-
-    // Close on scroll / Escape
-    this.attachDismissListeners();
-  }
-
-  private positionText(el: HTMLElement): void {
-    const view = this.document.defaultView;
-    const anchorRect: DOMRect = this.elementRef.nativeElement.getBoundingClientRect();
-    const pos = calculatePosition(
-      anchorRect,
-      el,
-      this.tooltipPlacement(),
-      this.tooltipOffset(),
-      true,
-      'main',
-      view ? { width: view.innerWidth, height: view.innerHeight } : undefined,
-      resolveDirection(this.elementRef.nativeElement),
-    );
-    el.style.transform = `translate(${pos.left}px, ${pos.top}px)`;
-    this.#resolvedPlacement.set(pos.placement);
-    const size = this.tooltipArrowSize();
-    if (size === undefined) {
-      this.#arrow.set(null);
-      return;
-    }
-    const arrow = calculateArrowGeometry(
-      anchorRect,
-      { left: pos.left, top: pos.top, width: el.offsetWidth, height: el.offsetHeight },
-      pos.placement,
-      { size, padding: this.tooltipArrowPadding() },
-    );
-    applyArrowAttributes(el, arrow);
-    this.#arrow.set(arrow);
-  }
-
-  /** Re-measures the text tooltip on viewport and size changes (Overlay does this for templates). */
-  private trackText(el: HTMLElement): void {
-    const view = this.document.defaultView;
-    if (!view) return;
-    let cancel: (() => void) | null = null;
-    const schedule = () => {
-      if (cancel) return;
-      cancel = this.queueFrame(() => {
-        cancel = null;
-        if (this.textTooltipEl === el) this.positionText(el);
-      });
+    const config: Partial<TooltipConfig> = {
+      ...this.overlayOptions(),
+      // Keep scroll dismissal in the tooltip layer that also owns Escape.
+      scrollPolicy: this.overlayOptions().scrollPolicy === 'ignore' ? 'ignore' : 'reposition',
+      placement: this.tooltipPlacement(),
+      offset: this.tooltipOffset(),
+      arrowSize: this.tooltipArrowSize(),
+      arrowPadding: this.tooltipArrowPadding(),
     };
-    view.addEventListener('resize', schedule);
-    const observer = view.ResizeObserver ? new view.ResizeObserver(schedule) : null;
-    observer?.observe(el);
-    observer?.observe(this.elementRef.nativeElement);
-    this.stopTracking = () => {
-      view.removeEventListener('resize', schedule);
-      observer?.disconnect();
-      cancel?.();
-    };
-  }
-
-  private renderTemplate(templateRef: TemplateRef<unknown>): void {
-    this.destroyTooltip();
-
-    this.overlayRef = this.tooltipService.create(
-      templateRef,
-      this.viewContainerRef,
-      this.elementRef.nativeElement,
-      {
-        placement: this.tooltipPlacement(),
-        offset: this.tooltipOffset(),
-        arrowSize: this.tooltipArrowSize(),
-        arrowPadding: this.tooltipArrowPadding(),
-      },
-      this.context,
-    );
+    const anchor = this.elementRef.nativeElement;
+    this.overlayRef =
+      typeof content === 'string'
+        ? this.tooltipService.createTextOverlay(content, this.viewContainerRef, anchor, config)
+        : this.tooltipService.create(content, this.viewContainerRef, anchor, config, this.context);
     this.positionSubscription = this.overlayRef.position$.subscribe((pos) => {
       this.#resolvedPlacement.set(pos.placement);
       this.#arrow.set(pos.arrow ?? null);
@@ -309,32 +241,26 @@ export class TooltipDirective implements OnDestroy {
       this.templateTooltipChild = child;
     });
 
+    this.overlayClosedSubscription = this.overlayRef.closed$.subscribe(() => this.destroyTooltip());
     this.overlayRef.open();
-    this.attachDismissListeners();
+    if (this.overlayRef?.isOpen) this.attachDismissListeners();
   }
 
   private destroyTooltip(): void {
-    this.cancelFrame?.();
-    this.cancelFrame = null;
     this.removeDescription();
+    this.overlayClosedSubscription?.unsubscribe();
+    this.overlayClosedSubscription = null;
     this.overlayMountedSubscription?.unsubscribe();
     this.overlayMountedSubscription = null;
     this.positionSubscription?.unsubscribe();
     this.positionSubscription = null;
-    this.stopTracking?.();
-    this.stopTracking = null;
     this.#arrow.set(null);
     this.#resolvedPlacement.set(null);
-
-    if (this.textTooltipEl) {
-      this.textTooltipEl.remove();
-      this.textTooltipEl = null;
-    }
 
     this.templateTooltipChild = null;
 
     if (this.overlayRef) {
-      this.overlayRef.close();
+      this.overlayRef.destroy();
       this.overlayRef = null;
     }
 
@@ -347,9 +273,14 @@ export class TooltipDirective implements OnDestroy {
     this.dismissController = createDismissController({
       document: this.document,
       escape: true,
-      scroll: true,
-      scrollTargets: () => getScrollParents(this.elementRef.nativeElement, this.document),
-      rootElements: () => [this.textTooltipEl, this.templateTooltipChild],
+      scroll: (this.overlayOptions().scrollPolicy ?? 'close') === 'close',
+      scrollTargets: () =>
+        getOverlayScrollTargets(
+          this.elementRef.nativeElement,
+          this.document,
+          this.overlayOptions().portalContainer,
+        ),
+      rootElements: () => [this.templateTooltipChild],
       excludeElements: () => [this.elementRef.nativeElement],
       onDismiss: () => this.hideImmediately(),
     });
@@ -386,17 +317,6 @@ export class TooltipDirective implements OnDestroy {
 
   private generateId(): string {
     return this.ids.next('qz-tooltip');
-  }
-
-  /** Schedules `callback` for the next frame and returns a function that cancels it. */
-  private queueFrame(callback: () => void): () => void {
-    const view = this.document.defaultView;
-    if (view?.requestAnimationFrame) {
-      const id = view.requestAnimationFrame(callback);
-      return () => view.cancelAnimationFrame(id);
-    }
-    callback();
-    return () => undefined;
   }
 
   /** Appends `id` to the host's `aria-describedby`, keeping any descriptions it already has. */

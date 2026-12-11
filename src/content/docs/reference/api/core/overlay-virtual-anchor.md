@@ -3,7 +3,7 @@
 title: OverlayVirtualAnchor
 description: Interface reference for OverlayVirtualAnchor.
 group: "API: Core"
-order: 1059
+order: 1062
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
@@ -16,7 +16,7 @@ availability: published
 ## Overview
 
 - **Kind:** Interface
-- **Source:** [packages/core/src/overlay/overlay.types.ts:56](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay.types.ts#L56)
+- **Source:** [packages/core/src/overlay/overlay.types.ts:76](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay.types.ts#L76)
 
 ## Declaration
 

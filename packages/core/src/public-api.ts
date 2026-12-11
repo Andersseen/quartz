@@ -64,12 +64,15 @@ export {
   applyArrowAttributes,
   placementSide,
   getScrollParents,
+  getOverlayScrollTargets,
   DEFAULT_OVERLAY_CONFIG,
 } from './overlay';
 export type {
   OverlayAnchor,
   OverlayPlacement,
   OverlayConfig,
+  OverlayOptions,
+  OverlayPositionOptions,
   OverlayPosition,
   OverlayVirtualAnchor,
   OverlayFlipAxis,

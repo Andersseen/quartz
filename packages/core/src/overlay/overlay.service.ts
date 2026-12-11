@@ -5,7 +5,9 @@ import {
   ViewContainerRef,
   inject,
   DOCUMENT,
+  PLATFORM_ID,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { OverlayRef } from './overlay-ref';
 import {
   OverlayAnchor,
@@ -17,6 +19,7 @@ import {
 @Injectable({ providedIn: 'root' })
 export class OverlayService {
   private document = inject(DOCUMENT);
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   #containerEl: HTMLElement | null = null;
   // The portal container belongs to this application: destroying the application removes it.
   readonly #releaseContainer = inject(DestroyRef).onDestroy(() => {
@@ -26,7 +29,7 @@ export class OverlayService {
 
   private get containerEl(): HTMLElement | null {
     // SSR guard: do not create DOM elements when there is no browser window.
-    if (!this.document.defaultView) {
+    if (!this.browser || !this.document.defaultView) {
       return null;
     }
 
@@ -61,12 +64,34 @@ export class OverlayService {
     anchor: OverlayAnchor,
     config: Partial<OverlayConfig> = {},
   ): OverlayRef {
+    return this.createRef(templateRef, viewContainerRef, anchor, config);
+  }
+
+  /** Mounts a DOM element for the lifetime of the overlay. Supply a detached element. */
+  createWithElement(
+    element: HTMLElement,
+    viewContainerRef: ViewContainerRef,
+    anchor: OverlayAnchor,
+    config: Partial<OverlayConfig> = {},
+  ): OverlayRef {
+    return this.createRef(element, viewContainerRef, anchor, config);
+  }
+
+  private createRef(
+    content: TemplateRef<unknown> | HTMLElement,
+    viewContainerRef: ViewContainerRef,
+    anchor: OverlayAnchor,
+    config: Partial<OverlayConfig>,
+  ): OverlayRef {
     const resolvedConfig: OverlayConfig = { ...DEFAULT_OVERLAY_CONFIG, ...config };
+    const portal = config.portalContainer;
+    const customPortal =
+      this.browser && portal?.isConnected && portal.ownerDocument === this.document;
     return new OverlayRef(
-      templateRef,
+      content,
       viewContainerRef,
       anchor,
-      this.containerEl,
+      customPortal ? portal : this.containerEl,
       resolvedConfig,
       this.document,
     );

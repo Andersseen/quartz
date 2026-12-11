@@ -134,7 +134,9 @@ describe('Tooltip arrow geometry', () => {
     window.dispatchEvent(new Event('resize'));
     vi.advanceTimersByTime(50);
     expect(directive.arrow()!.offset).toBe(46); // surface re-centers on the moved anchor
-    expect(document.querySelector<HTMLElement>('.qz-tooltip')!.style.transform).toContain('200px');
+    expect(
+      document.querySelector<HTMLElement>('.qz-tooltip')!.parentElement!.style.transform,
+    ).toContain('200px');
   });
 
   it('hides the arrow when it cannot fit the tooltip edge', async () => {

@@ -16,7 +16,25 @@ export type OverlayPlacement =
 
 export type OverlayFlipAxis = 'main' | 'cross' | 'both' | 'none';
 
-export interface OverlayConfig {
+export interface OverlayPositionOptions {
+  /** Overrides the numeric gap when mainAxis is supplied. Cross-axis values move right or down. */
+  axisOffset?: { mainAxis?: number; crossAxis?: number };
+  /** Minimum distance from viewport edges, in CSS px. Default: 8. */
+  collisionPadding?: number;
+  /** Clamp both coordinates to the padded viewport. Default: true. */
+  shift?: boolean;
+  /** Ordered alternatives used when flip is enabled, overriding flipAxis. */
+  fallbackPlacements?: readonly OverlayPlacement[];
+}
+
+export interface OverlayOptions extends OverlayPositionOptions {
+  /** A connected container in the same document. Sampled when the overlay ref is created. */
+  portalContainer?: HTMLElement | null;
+  /** Scroll policy for the open overlay. Takes precedence over closeOnScroll. */
+  scrollPolicy?: 'close' | 'reposition' | 'ignore';
+}
+
+export interface OverlayConfig extends OverlayOptions {
   /** Placement relative to the anchor element. Default: 'bottom-start' */
   placement: OverlayPlacement;
   /** Gap in px between anchor and overlay. Default: 4 */
@@ -30,6 +48,8 @@ export interface OverlayConfig {
    * Default: 'main'
    */
   flipAxis: OverlayFlipAxis;
+  /** Elements treated as inside for outside-pointer dismissal. */
+  dismissExclusions?: readonly HTMLElement[];
   /** Close when user clicks outside the overlay. Default: true */
   closeOnClickOutside: boolean;
   /** Close on Escape key. Default: true */

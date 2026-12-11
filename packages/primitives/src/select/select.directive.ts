@@ -16,6 +16,8 @@ import {
   untracked,
 } from '@angular/core';
 import {
+  type OverlayOptions,
+  getOverlayScrollTargets,
   CollectionStore,
   OverlayRef,
   OverlayService,
@@ -84,6 +86,8 @@ export class SelectDirective<T> implements OnDestroy {
 
   readonly content = input<TemplateRef<unknown> | null>(null);
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Geometry and portal options applied on the next open. */
+  readonly overlayOptions = input<OverlayOptions>({});
   readonly placement = input<OverlayPlacement>(DEFAULT_SELECT_CONFIG.placement);
   readonly offset = input(DEFAULT_SELECT_CONFIG.offset);
   readonly flip = input(DEFAULT_SELECT_CONFIG.flip, { transform: booleanAttribute });
@@ -246,21 +250,34 @@ export class SelectDirective<T> implements OnDestroy {
         offset: this.offset(),
         flip: this.flip(),
         flipAxis: this.flipAxis(),
+        ...this.overlayOptions(),
         matchAnchorWidth: this.matchAnchorWidth(),
         closeOnClickOutside: false,
         closeOnEscape: false,
         closeOnScroll: false,
+        scrollPolicy: this.overlayOptions().scrollPolicy === 'ignore' ? 'ignore' : 'reposition',
       },
     );
-    this.mountedSubscription = this.overlayRef.mounted$.subscribe((panel) => {
+    const overlay = this.overlayRef;
+    this.mountedSubscription = overlay.mounted$.subscribe((panel) => {
       panel.id = this.generatedPanelId;
       this.installDismiss(panel);
-      this.queueFrame(() => this.activatePreferredOption());
+      this.queueFrame(() => {
+        if (this.overlayRef === overlay) this.activatePreferredOption();
+      });
     });
     this.closedSubscription = this.overlayRef.closed$.subscribe(() => {
       if (this.isOpen()) this.closePopup('programmatic', false);
     });
     this.overlayRef.open();
+    if (!this.overlayRef.isOpen) {
+      this.mountedSubscription.unsubscribe();
+      this.closedSubscription.unsubscribe();
+      this.mountedSubscription = this.closedSubscription = null;
+      this.overlayRef.destroy();
+      this.overlayRef = null;
+      return;
+    }
     this.syncOpen(true);
     this.opened.emit();
   }
@@ -360,13 +377,28 @@ export class SelectDirective<T> implements OnDestroy {
   private installDismiss(panel: HTMLElement): void {
     this.dismissController?.destroy();
     this.scrollArmed = false;
-    this.queueFrame(() => this.queueFrame(() => (this.scrollArmed = true)));
+    const overlay = this.overlayRef;
+    this.queueFrame(() =>
+      this.queueFrame(() => {
+        if (this.overlayRef === overlay) this.scrollArmed = true;
+      }),
+    );
     this.dismissController = createDismissController({
       document: this.document,
       escape: this.closeOnEscape(),
       outsidePointer: this.closeOnOutsidePointer(),
       focusOutside: this.closeOnFocusOutside(),
-      scroll: this.closeOnScroll(),
+      scroll:
+        (this.overlayOptions().scrollPolicy ?? (this.closeOnScroll() ? 'close' : 'reposition')) ===
+        'close',
+      scrollTargets: () =>
+        this.overlayOptions().scrollPolicy === 'close' && this.triggerElement
+          ? getOverlayScrollTargets(
+              this.triggerElement,
+              this.document,
+              this.overlayOptions().portalContainer,
+            )
+          : [this.document],
       rootElements: () => [panel],
       excludeElements: () => (this.triggerElement ? [this.triggerElement] : []),
       onDismiss: (reason) => {

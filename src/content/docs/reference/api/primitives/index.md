@@ -44,7 +44,7 @@ availability: reference
 | [CalendarRowDirective](/docs/reference/api/primitives/calendar-row-directive) |  |
 | [CheckboxDirective](/docs/reference/api/primitives/checkbox-directive) |  |
 | [ComboboxContentDirective](/docs/reference/api/primitives/combobox-content-directive) |  |
-| [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) | _Candidate-only members: `optionCount`._ |
+| [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) | _Candidate-only members: `optionCount`, `overlayOptions`._ |
 | [ComboboxGroupDirective](/docs/reference/api/primitives/combobox-group-directive) | Labelled group of options: role="group" named by a qzComboboxGroupLabel child. |
 | [ComboboxGroupLabelDirective](/docs/reference/api/primitives/combobox-group-label-directive) | Visible label of a qzComboboxGroup. |
 | [ComboboxInputDirective](/docs/reference/api/primitives/combobox-input-directive) |  |
@@ -70,12 +70,12 @@ availability: reference
 | [MenuCheckboxItemDirective](/docs/reference/api/primitives/menu-checkbox-item-directive) |  |
 | [MenuDirective](/docs/reference/api/primitives/menu-directive) |  |
 | [MenuGroupDirective](/docs/reference/api/primitives/menu-group-directive) | A named group of menu items: role="group" labelled by its MenuLabelDirective. |
-| [MenuItemDirective](/docs/reference/api/primitives/menu-item-directive) |  |
+| [MenuItemDirective](/docs/reference/api/primitives/menu-item-directive) | _Candidate-only members: `submenuOverlayOptions`._ |
 | [MenuLabelDirective](/docs/reference/api/primitives/menu-label-directive) | Visible heading of a MenuGroupDirective or qzMenuRadioGroup. |
 | [MenuRadioGroupDirective](/docs/reference/api/primitives/menu-radio-group-directive) |  |
 | [MenuRadioItemDirective](/docs/reference/api/primitives/menu-radio-item-directive) |  |
 | [MenuSeparatorDirective](/docs/reference/api/primitives/menu-separator-directive) |  |
-| [MenuTriggerDirective](/docs/reference/api/primitives/menu-trigger-directive) |  |
+| [MenuTriggerDirective](/docs/reference/api/primitives/menu-trigger-directive) | _Candidate-only members: `overlayOptions`._ |
 | [MeterDirective](/docs/reference/api/primitives/meter-directive) | Accessible meter for a scalar measurement with a known meaningful range. |
 | [MeterIndicatorDirective](/docs/reference/api/primitives/meter-indicator-directive) |  |
 | [MeterTrackDirective](/docs/reference/api/primitives/meter-track-directive) |  |
@@ -95,7 +95,7 @@ availability: reference
 | [PaginationPageDirective](/docs/reference/api/primitives/pagination-page-directive) |  |
 | [PaginationPreviousDirective](/docs/reference/api/primitives/pagination-previous-directive) |  |
 | [PopoverDirective](/docs/reference/api/primitives/popover-directive) |  |
-| [PopoverTriggerDirective](/docs/reference/api/primitives/popover-trigger-directive) |  |
+| [PopoverTriggerDirective](/docs/reference/api/primitives/popover-trigger-directive) | _Candidate-only members: `overlayAnchor`, `overlayOptions`._ |
 | [ProgressDirective](/docs/reference/api/primitives/progress-directive) | Accessible progress root. |
 | [ProgressIndicatorDirective](/docs/reference/api/primitives/progress-indicator-directive) |  |
 | [ProgressTrackDirective](/docs/reference/api/primitives/progress-track-directive) |  |
@@ -106,7 +106,7 @@ availability: reference
 | [RangeSliderThumbDirective](/docs/reference/api/primitives/range-slider-thumb-directive) | One thumb of a qzRangeSlider: qzRangeSliderThumb="low" or qzRangeSliderThumb="high". |
 | [RangeSliderTrackDirective](/docs/reference/api/primitives/range-slider-track-directive) |  |
 | [SelectContentDirective](/docs/reference/api/primitives/select-content-directive) |  |
-| [SelectDirective](/docs/reference/api/primitives/select-directive) |  |
+| [SelectDirective](/docs/reference/api/primitives/select-directive) | _Candidate-only members: `overlayOptions`._ |
 | [SelectGroupDirective](/docs/reference/api/primitives/select-group-directive) | Labelled group of options: role="group" named by a qzSelectGroupLabel child. |
 | [SelectGroupLabelDirective](/docs/reference/api/primitives/select-group-label-directive) | Visible label of a qzSelectGroup. |
 | [SelectListboxDirective](/docs/reference/api/primitives/select-listbox-directive) |  |
@@ -137,7 +137,7 @@ availability: reference
 | [ToggleItemDirective](/docs/reference/api/primitives/toggle-item-directive) |  |
 | [ToolbarDirective](/docs/reference/api/primitives/toolbar-directive) |  |
 | [ToolbarItemDirective](/docs/reference/api/primitives/toolbar-item-directive) |  |
-| [TooltipDirective](/docs/reference/api/primitives/tooltip-directive) | Headless tooltip directive. |
+| [TooltipDirective](/docs/reference/api/primitives/tooltip-directive) | Headless tooltip directive. _Candidate-only members: `overlayOptions`._ |
 
 ## Services
 
@@ -146,9 +146,9 @@ availability: reference
 | [DialogService](/docs/reference/api/primitives/dialog-service) |  |
 | [DrawerService](/docs/reference/api/primitives/drawer-service) | A side-anchored modal. |
 | [ListboxService](/docs/reference/api/primitives/listbox-service) | Container-scoped registry and active-descendant state for qzListbox. |
-| [MenuService](/docs/reference/api/primitives/menu-service) |  |
+| [MenuService](/docs/reference/api/primitives/menu-service) | _Candidate-only members: `registerRootCloseWithScrollPolicy`._ |
 | [ToastService](/docs/reference/api/primitives/toast-service) |  |
-| [TooltipService](/docs/reference/api/primitives/tooltip-service) |  |
+| [TooltipService](/docs/reference/api/primitives/tooltip-service) | _Candidate-only members: `createTextOverlay`._ |
 | [TreeService](/docs/reference/api/primitives/tree-service) |  |
 
 ## Functions
@@ -202,7 +202,7 @@ availability: reference
 | [ToastTemplateContext](/docs/reference/api/primitives/toast-template-context) |  |
 | [ToggleGroupConfig](/docs/reference/api/primitives/toggle-group-config) |  |
 | [ToolbarConfig](/docs/reference/api/primitives/toolbar-config) |  |
-| [TooltipConfig](/docs/reference/api/primitives/tooltip-config) |  |
+| [TooltipConfig](/docs/reference/api/primitives/tooltip-config) | _Candidate-only members: `axisOffset`, `collisionPadding`, `fallbackPlacements`, `flip`, `flipAxis`, `portalContainer`, `scrollPolicy`, `shift`._ |
 | [TooltipContext](/docs/reference/api/primitives/tooltip-context) | Template context of a TemplateRef tooltip (let-arrow="arrow" let-placement="placement"). |
 | [TreeConfig](/docs/reference/api/primitives/tree-config) |  |
 | [TreeNode](/docs/reference/api/primitives/tree-node) |  |

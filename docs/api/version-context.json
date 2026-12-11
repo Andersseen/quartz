@@ -80,6 +80,19 @@
       "published": "Radio groups count every radio as a Tab stop, closed `<details>` content counts as focusable, scroll lock can erase inline overflow, Escape during IME closes the layer.",
       "candidate": "Fixed (see the upgrade guide, Core corrections).",
       "pages": ["core/focus", "core/scroll-lock", "core/dismiss"]
+    },
+    {
+      "id": "overlay-portal-positioning",
+      "area": "Overlay mount and placement",
+      "published": "Templates and text tooltips use the body with built-in collision rules.",
+      "candidate": "Consumer portals and collision options are available. Text tooltips now share the OverlayRef wrapper and first placement lifecycle with templates.",
+      "pages": ["core/overlay", "primitives/tooltip"]
     }
+  ],
+  "qualifiedMembers": [
+    "OverlayConfig.shift",
+    "TooltipConfig.flip",
+    "TooltipConfig.flipAxis",
+    "TooltipConfig.shift"
   ]
 }

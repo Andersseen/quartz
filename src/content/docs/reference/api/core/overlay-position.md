@@ -3,7 +3,7 @@
 title: OverlayPosition
 description: Interface reference for OverlayPosition.
 group: "API: Core"
-order: 1058
+order: 1060
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
@@ -16,7 +16,7 @@ availability: published
 ## Overview
 
 - **Kind:** Interface
-- **Source:** [packages/core/src/overlay/overlay.types.ts:80](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay.types.ts#L80)
+- **Source:** [packages/core/src/overlay/overlay.types.ts:100](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay.types.ts#L100)
 
 ## Declaration
 

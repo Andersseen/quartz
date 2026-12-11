@@ -3,7 +3,7 @@
 title: SplitterConfig
 description: Interface reference for SplitterConfig.
 group: "API: Core"
-order: 1065
+order: 1068
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

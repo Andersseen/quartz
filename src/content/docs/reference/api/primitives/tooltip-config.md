@@ -7,21 +7,21 @@ order: 1259
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/primitives@0.16.0` and in the unreleased `0.17.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `axisOffset`, `collisionPadding`, `fallbackPlacements`, `flip`, `flipAxis`, `portalContainer`, `scrollPolicy`, `shift` are not in the published `@quartz-headless/primitives@0.16.0`. The rest of `TooltipConfig` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
 - **Kind:** Interface
-- **Source:** [packages/primitives/src/tooltip/tooltip.types.ts:6](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tooltip/tooltip.types.ts#L6)
+- **Source:** [packages/primitives/src/tooltip/tooltip.types.ts:11](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tooltip/tooltip.types.ts#L11)
 
 ## Declaration
 
 ```ts
-interface TooltipConfig
+interface TooltipConfig extends OverlayOptions, Partial<Pick<OverlayConfig, 'flip' | 'flipAxis'>>
 ```
 
 ## Properties

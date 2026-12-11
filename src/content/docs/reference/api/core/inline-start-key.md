@@ -3,7 +3,7 @@
 title: inlineStartKey
 description: "The arrow key that moves toward inline-start (the reading direction's beginning) for direction."
 group: "API: Core"
-order: 1033
+order: 1034
 generated: doq-api
 category: function
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

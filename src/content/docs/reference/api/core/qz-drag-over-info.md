@@ -3,7 +3,7 @@
 title: QzDragOverInfo
 description: Interface reference for QzDragOverInfo.
 group: "API: Core"
-order: 1062
+order: 1065
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

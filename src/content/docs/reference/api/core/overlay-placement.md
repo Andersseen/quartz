@@ -3,7 +3,7 @@
 title: OverlayPlacement
 description: Type alias reference for OverlayPlacement.
 group: "API: Core"
-order: 1079
+order: 1082
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

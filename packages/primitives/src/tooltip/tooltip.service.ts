@@ -1,5 +1,5 @@
 import { Injectable, TemplateRef, ViewContainerRef, inject, DOCUMENT } from '@angular/core';
-import { OverlayService, OverlayRef } from '@quartz-headless/core';
+import { OverlayService, OverlayRef, type OverlayConfig } from '@quartz-headless/core';
 import { TooltipConfig, DEFAULT_TOOLTIP_CONFIG } from './tooltip.types';
 
 @Injectable({ providedIn: 'root' })
@@ -17,23 +17,51 @@ export class TooltipService {
     config: Partial<TooltipConfig> = {},
     context?: object,
   ): OverlayRef {
+    return this.overlayService.create(
+      templateRef,
+      viewContainerRef,
+      anchorEl,
+      this.overlayConfig(config, context),
+    );
+  }
+
+  createTextOverlay(
+    text: string,
+    viewContainerRef: ViewContainerRef,
+    anchorEl: HTMLElement,
+    config: Partial<TooltipConfig> = {},
+  ): OverlayRef {
+    const element = this.buildTextElement(text);
+    element.style.pointerEvents = 'none';
+    return this.overlayService.createWithElement(
+      element,
+      viewContainerRef,
+      anchorEl,
+      this.overlayConfig(config),
+    );
+  }
+
+  private overlayConfig(config: Partial<TooltipConfig>, context?: object): Partial<OverlayConfig> {
     const resolved: TooltipConfig = { ...DEFAULT_TOOLTIP_CONFIG, ...config };
-    return this.overlayService.create(templateRef, viewContainerRef, anchorEl, {
+    return {
       placement: resolved.placement,
       offset: resolved.offset,
+      axisOffset: resolved.axisOffset,
+      collisionPadding: resolved.collisionPadding,
+      shift: resolved.shift,
+      fallbackPlacements: resolved.fallbackPlacements,
+      portalContainer: resolved.portalContainer,
+      scrollPolicy: resolved.scrollPolicy,
       closeOnClickOutside: false,
       closeOnEscape: false,
-      // TooltipDirective's own single dismiss controller already handles scroll (and
-      // Escape) — letting Overlay's internal dismiss also fire on scroll would run two
-      // independent scroll-close paths for the same tooltip.
       closeOnScroll: false,
-      flip: true,
-      flipAxis: 'main',
+      flip: resolved.flip ?? true,
+      flipAxis: resolved.flipAxis ?? 'main',
       matchAnchorWidth: false,
       arrowSize: resolved.arrowSize,
       arrowPadding: resolved.arrowPadding,
       context,
-    });
+    };
   }
 
   /**
@@ -44,11 +72,7 @@ export class TooltipService {
    * positioned later in the browser without throwing on the server.
    */
   createTextElement(text: string): HTMLElement {
-    const el = this.document.createElement('div');
-    el.textContent = text;
-    el.className = 'qz-tooltip';
-    el.setAttribute('role', 'tooltip');
-    el.setAttribute('data-qz-tooltip', '');
+    const el = this.buildTextElement(text);
     el.style.cssText = `
       position: fixed;
       top: 0;
@@ -61,6 +85,15 @@ export class TooltipService {
       this.document.body.appendChild(el);
     }
 
+    return el;
+  }
+
+  private buildTextElement(text: string): HTMLElement {
+    const el = this.document.createElement('div');
+    el.textContent = text;
+    el.className = 'qz-tooltip';
+    el.setAttribute('role', 'tooltip');
+    el.setAttribute('data-qz-tooltip', '');
     return el;
   }
 }

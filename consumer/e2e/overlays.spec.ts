@@ -23,6 +23,7 @@ test.describe('overlays (hydrated)', () => {
     await page.getByRole('button', { name: /^Dialog fruit/ }).focus();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('listbox')).toBeVisible();
+    await expect(dialog.getByTestId('dialog-portal').getByRole('listbox')).toBeVisible();
     // Escape ownership: the innermost surface (select) closes first, the dialog stays.
     await page.keyboard.press('Escape');
     await expect(page.getByRole('listbox')).toHaveCount(0);
@@ -262,4 +263,61 @@ test.describe('toast focus return (hydrated)', () => {
     await expect(elsewhere).toBeFocused();
     expect(health).toEqual([]);
   });
+});
+
+test('a transformed scrolling portal inherits theme and keeps viewport offsets', async ({
+  page,
+}) => {
+  const health = await boot(page, '/overlays');
+  const workspace = page.getByTestId('portal-workspace');
+  const trigger = workspace.getByTestId('workspace-trigger');
+  const panel = workspace.getByTestId('workspace-popover');
+  await trigger.click();
+  await expect(panel).toBeVisible();
+  await expect(panel).toHaveCSS('color', 'rgb(20, 40, 60)');
+
+  const offsets = async () => {
+    const [anchor, surface] = await Promise.all([trigger.boundingBox(), panel.boundingBox()]);
+    if (!anchor || !surface) return null;
+    return [Math.round(surface.x - anchor.x), Math.round(surface.y - (anchor.y + anchor.height))];
+  };
+  await expect.poll(offsets).toEqual([6, 12]);
+  const initialY = (await trigger.boundingBox())!.y;
+  await workspace.evaluate((element) => {
+    element.scrollTop = 24;
+  });
+  await expect.poll(async () => (await trigger.boundingBox())!.y).toBeLessThan(initialY - 15);
+  await expect.poll(offsets).toEqual([6, 12]);
+
+  await page.keyboard.press('Escape');
+  await expect(panel).toHaveCount(0);
+  await expect(workspace).toBeAttached();
+  await expect(trigger).toBeFocused();
+  await expectHealthy(page, health);
+});
+
+test('keyboard commits the active filtered option inside a dialog-local combobox', async ({
+  page,
+}) => {
+  await boot(page, '/overlays');
+  await activate(page, 'open-dialog');
+  const dialog = page.getByRole('dialog');
+  const search = dialog.getByRole('combobox', { name: 'Search fruit in dialog' });
+  await search.fill('ap');
+  const listbox = dialog.getByTestId('dialog-portal').getByRole('listbox');
+  await expect(listbox.getByRole('option')).toHaveCount(3);
+  const apricot = listbox.getByRole('option', { name: 'Apricot' });
+  const appleId = await listbox.getByRole('option', { name: 'Apple' }).getAttribute('id');
+  await expect(search).toHaveAttribute('aria-activedescendant', appleId!);
+  await search.press('ArrowDown');
+  await expect(search).toHaveAttribute(
+    'aria-activedescendant',
+    (await apricot.getAttribute('id'))!,
+  );
+  await search.press('Enter');
+  await expect(dialog.getByTestId('searched-fruit')).toHaveText('Apricot');
+  await expect(listbox).toHaveCount(0);
+  await expect(search).toBeFocused();
+  await search.press('Escape');
+  await expect(dialog).toHaveCount(0);
 });

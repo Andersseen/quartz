@@ -5,6 +5,10 @@ group: Primitives
 order: 102
 ---
 
+> **Differs in the published 0.16.0.** String tooltips in the candidate use the same portal wrapper as template tooltips. Use the tooltip role or class to target the element.
+>
+> **Unreleased: 0.17.0 candidate only.** Bind `overlayOptions` to configure the portal, collision handling and scroll policy.
+
 ## At a glance
 
 - **Hover & Focus** — Opens on mouseenter or focus

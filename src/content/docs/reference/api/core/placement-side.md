@@ -3,7 +3,7 @@
 title: placementSide
 description: Function reference for placementSide.
 group: "API: Core"
-order: 1040
+order: 1041
 generated: doq-api
 category: function
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

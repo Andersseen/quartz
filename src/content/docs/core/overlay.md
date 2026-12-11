@@ -100,3 +100,52 @@ Releases up to 0.16.0 set `aria-haspopup="true"`, which assistive technology rea
 - Hiding an anchor without removing it does not close the overlay. An anchor with no box (`display: none`) is measured as a zero rectangle at the viewport origin, so the overlay moves to the corner; a `visibility: hidden` anchor keeps its box and the overlay stays put. Close the overlay yourself when you hide its anchor.
 - One Angular application per document is the verified setup: generated ids are unique per application, not per page.
 - The scroll containers that dismiss an overlay are the ones found when it opened.
+
+## Local portals and collision handling
+
+> **Unreleased: 0.17.0 candidate only.** These options are absent from npm latest (0.16.0).
+
+Use a connected container in the same document to inherit a theme or keep an overlay inside a modal.
+The configuration is read when the overlay ref is created. Close and reopen a primitive to apply a
+new container.
+
+```html
+<section #workspace class="theme-workspace">
+  <button
+    qzOverlayTrigger
+    [overlayTemplate]="details"
+    [overlayOptions]="{
+      portalContainer: workspace,
+      axisOffset: { mainAxis: 12, crossAxis: 6 },
+      fallbackPlacements: ['top-start', 'right'],
+      collisionPadding: 12,
+      scrollPolicy: 'reposition'
+    }"
+  >
+    Open details
+  </button>
+  <ng-template #details>
+    <div>Details stay inside the theme scope.</div>
+  </ng-template>
+</section>
+```
+
+Quartz owns the wrapper and its resources. Your application owns the container, including its
+stacking context and clipping. The default container is still the application-owned body portal.
+A connected local portal supports fixed positioning within a regular ancestor or within a
+containing block with translation or positive axis-aligned scale. Rotation, skew and perspective
+are outside this contract. The collision boundary is the viewport. A local containing block may
+clip the result before the viewport edge. Use local CSS to limit content dimensions.
+
+`axisOffset.mainAxis` overrides the numeric gap. Positive `crossAxis` moves right or down.
+An ordered fallback list supersedes `flipAxis` when `flip` is enabled. `shift: false` disables the
+final clamp. By default an oversized surface starts at the padded edge on the overflowing axis.
+
+`scrollPolicy` accepts `close`, `reposition` and `ignore`. Ignore suppresses scroll tracking and
+keeps resize tracking. When omitted, each primitive keeps its existing policy. Tooltip, Popover,
+Menu, Select and Combobox accept `overlayOptions`. Set submenu geometry on
+`submenuOverlayOptions`. Set Popover's geometry anchor with `overlayAnchor` (an element or a
+viewport-relative virtual point). Popover excludes its trigger and element anchor from outside-pointer dismissal.
+
+A disconnected portal closes its active overlay. A connected CSS-hidden anchor still belongs to
+its consumer (close when hiding it). Zero-sized virtual anchors remain valid.

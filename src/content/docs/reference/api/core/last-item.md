@@ -3,7 +3,7 @@
 title: lastItem
 description: Function reference for lastItem.
 group: "API: Core"
-order: 1037
+order: 1038
 generated: doq-api
 category: function
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

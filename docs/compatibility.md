@@ -28,6 +28,8 @@ The upgrade scenario exercises one application, not every primitive: it is not a
 
 ## Candidate `0.17.0` (not published)
 
+Overlay additions are tracked in the [0.35 candidate acceptance](releases/0.35-acceptance.md).
+
 Everything from here on describes the candidate. It cannot be installed from the public registry.
 
 ### Supported versions

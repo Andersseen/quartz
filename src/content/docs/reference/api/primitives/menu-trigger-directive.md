@@ -7,17 +7,17 @@ order: 1152
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/primitives@0.16.0` and in the unreleased `0.17.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `overlayOptions` is not in the published `@quartz-headless/primitives@0.16.0`. The rest of `MenuTriggerDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
 - **Kind:** Directive
 - **Export as:** `qzMenuTrigger`
-- **Source:** [packages/primitives/src/menu/menu-trigger.directive.ts:42](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/menu/menu-trigger.directive.ts#L42)
+- **Source:** [packages/primitives/src/menu/menu-trigger.directive.ts:44](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/menu/menu-trigger.directive.ts#L44)
 
 ## Selector
 
@@ -30,6 +30,7 @@ availability: published
 | Input | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `menu` | `TemplateRef<unknown>` |  | Yes |  |
+| `overlayOptions` | `OverlayOptions` | `{}` |  | Geometry and portal options applied on the next open. |
 | `placement` | `OverlayPlacement` | `'bottom-start'` |  |  |
 | `offset` | `number` | `4` |  |  |
 | `flip` | `unknown` | `true` |  | Transform `booleanAttribute`; reads as `boolean`. |

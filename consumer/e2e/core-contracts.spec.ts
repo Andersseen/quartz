@@ -205,6 +205,8 @@ test.describe('overlay geometry and independent instances', () => {
   test('setAnchor moves size tracking to the new anchor; removing an anchor closes', async ({
     page,
   }) => {
+    // This case isolates resize tracking from viewport collision and scrolling into view.
+    await page.setViewportSize({ width: 1280, height: 1100 });
     await boot(page, '/core-contracts');
     await page.getByTestId('open-anchored').click();
     const surface = page.getByTestId('anchored');

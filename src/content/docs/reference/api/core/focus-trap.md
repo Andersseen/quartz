@@ -3,7 +3,7 @@
 title: FocusTrap
 description: Interface reference for FocusTrap.
 group: "API: Core"
-order: 1054
+order: 1055
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

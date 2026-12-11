@@ -3,7 +3,7 @@
 title: QzDragInfo
 description: Interface reference for QzDragInfo.
 group: "API: Core"
-order: 1061
+order: 1064
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

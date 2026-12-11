@@ -3,7 +3,7 @@
 title: VirtualScrollRow
 description: Represents a single visible row in the virtual viewport.
 group: "API: Core"
-order: 1070
+order: 1073
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

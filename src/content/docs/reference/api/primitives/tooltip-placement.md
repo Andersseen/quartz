@@ -16,7 +16,7 @@ availability: published
 ## Overview
 
 - **Kind:** Type alias
-- **Source:** [packages/primitives/src/tooltip/tooltip.types.ts:4](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tooltip/tooltip.types.ts#L4)
+- **Source:** [packages/primitives/src/tooltip/tooltip.types.ts:9](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tooltip/tooltip.types.ts#L9)
 
 ## Definition
 
