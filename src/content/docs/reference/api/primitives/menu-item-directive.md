@@ -7,17 +7,17 @@ order: 1147
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/primitives@0.16.0` and in the unreleased `0.17.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `submenuOverlayOptions` is not in the published `@quartz-headless/primitives@0.16.0`. The rest of `MenuItemDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
 - **Kind:** Directive
 - **Export as:** `qzMenuItem`
-- **Source:** [packages/primitives/src/menu/menu-item.directive.ts:52](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/menu/menu-item.directive.ts#L52)
+- **Source:** [packages/primitives/src/menu/menu-item.directive.ts:54](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/menu/menu-item.directive.ts#L54)
 
 ## Selector
 
@@ -29,6 +29,7 @@ availability: published
 
 | Input | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
+| `submenuOverlayOptions` | `OverlayOptions & Partial<Pick<OverlayConfig, "flip" \| "flipAxis" \| "placement" \| "offset">>` | `{}` |  |  |
 | `disabled` | `unknown` | `false` |  | Transform `booleanAttribute`; reads as `boolean`. |
 | `submenu` | `TemplateRef<unknown> \| null` | `null` |  |  |
 | `closeOnSelect` | `unknown` | `true` |  | Transform `booleanAttribute`; reads as `boolean`. |

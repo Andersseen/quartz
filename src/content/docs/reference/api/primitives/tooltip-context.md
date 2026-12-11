@@ -19,7 +19,7 @@ Template context of a `TemplateRef` tooltip (`let-arrow="arrow" let-placement="p
 signals so an `OnPush`/zoneless template stays in sync after flips and repositioning.
 
 - **Kind:** Interface
-- **Source:** [packages/primitives/src/tooltip/tooltip.types.ts:30](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tooltip/tooltip.types.ts#L30)
+- **Source:** [packages/primitives/src/tooltip/tooltip.types.ts:36](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tooltip/tooltip.types.ts#L36)
 
 ## Declaration
 

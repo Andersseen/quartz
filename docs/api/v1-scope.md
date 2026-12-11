@@ -155,6 +155,8 @@ One entry per open or recently closed decision. Statuses: **Resolved by implemen
 
 **QZ-CORE-01 — Hidden overlay anchors.**
 
+0.35 retains this boundary and tracks disconnection of the anchor and consumer portal while open.
+
 - _Current behaviour:_ a removed anchor closes the overlay; a hidden, still connected one does not. In every case below it stays open with `aria-expanded="true"`.
 - _Evidence (0.30 probe of the demo build, identical in Chromium, Firefox and WebKit; one-off, not a committed test, so it does not pin the behaviour):_ `display: none` and `display: contents` anchors have no box and the overlay moves to the viewport corner (8,8); a `visibility: hidden` anchor keeps its box and the overlay does not move; a zero-size but laid-out anchor is still positioned from its location. Virtual anchors are coordinates and cannot be hidden.
 - _Consumer impact:_ an overlay can be left at the viewport corner after a CSS-driven hide (responsive layouts, tabs that hide instead of removing).

@@ -3,7 +3,7 @@
 title: getScrollParents
 description: Function reference for getScrollParents.
 group: "API: Core"
-order: 1031
+order: 1032
 generated: doq-api
 category: function
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
@@ -16,7 +16,7 @@ availability: published
 ## Overview
 
 - **Kind:** Function
-- **Source:** [packages/core/src/overlay/overlay-ref.ts:422](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay-ref.ts#L422)
+- **Source:** [packages/core/src/overlay/overlay-ref.ts:498](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay-ref.ts#L498)
 
 ## Signature
 

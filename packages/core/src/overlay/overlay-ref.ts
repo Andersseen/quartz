@@ -1,4 +1,4 @@
-import { TemplateRef, ViewContainerRef, EmbeddedViewRef } from '@angular/core';
+import { DestroyRef, TemplateRef, ViewContainerRef, EmbeddedViewRef } from '@angular/core';
 import { Subject } from 'rxjs';
 import {
   OverlayAnchor,
@@ -6,7 +6,7 @@ import {
   OverlayPosition,
   OverlayVirtualAnchor,
 } from './overlay.types';
-import { calculatePosition } from './overlay-position';
+import { calculateOverlayPosition } from './overlay-position';
 import { calculateArrowGeometry } from './overlay-arrow';
 import { createDismissController, type DismissController } from '../dismiss';
 import { resolveDirection } from '../directionality';
@@ -26,6 +26,7 @@ export class OverlayRef {
   #outsideArmed = false;
   #scrollArmed = false;
   #destroyed = false;
+  #unregisterElementOwner: (() => void) | null = null;
   #untrack: (() => void) | null = null;
 
   /**
@@ -49,7 +50,7 @@ export class OverlayRef {
   }
 
   constructor(
-    private templateRef: TemplateRef<unknown>,
+    private templateRef: TemplateRef<unknown> | HTMLElement,
     private viewContainerRef: ViewContainerRef,
     anchor: OverlayAnchor,
     private containerEl: HTMLElement | null,
@@ -66,8 +67,9 @@ export class OverlayRef {
   open(): void {
     if (this.#destroyed || this.isOpen) return;
 
+    // A disconnected anchor is closed on the initial measurement, allowing synchronous mounting.
     // SSR guard: do not attach to the DOM when there is no browser window.
-    if (!this.document.defaultView || !this.containerEl) {
+    if (!this.document.defaultView || !this.containerEl?.isConnected) {
       return;
     }
 
@@ -76,12 +78,15 @@ export class OverlayRef {
     // without this, a container created before a given Dialog opens would stay earlier in
     // DOM order than the Dialog's own backdrop/wrapper (same z-index), so an overlay nested
     // inside that Dialog would render behind it. appendChild on an attached node moves it.
-    this.document.body.appendChild(this.containerEl);
+    if (this.containerEl !== this.config.portalContainer) {
+      this.document.body.appendChild(this.containerEl);
+    }
 
     // Create wrapper and append to container (body portal)
     this.wrapperEl = this.document.createElement('div');
     this.wrapperEl.style.cssText = `
       position: fixed;
+      opacity: 0;
       top: 0;
       left: 0;
       z-index: var(--qz-overlay-z-index, 9999);
@@ -91,20 +96,30 @@ export class OverlayRef {
 
     // Render template into the wrapper
     const session = ++this.#session;
-    this.viewRef = this.viewContainerRef.createEmbeddedView(this.templateRef, this.config.context);
-    this.viewRef.detectChanges();
-    // If the host view container is destroyed while open (e.g. route change), Angular tears
-    // down our view without calling close(); release the wrapper and listeners here.
-    this.viewRef.onDestroy(() => {
-      if (this.#session === session) this.#close(true);
-    });
+    if (!('nodeType' in this.templateRef)) {
+      this.viewRef = this.viewContainerRef.createEmbeddedView(
+        this.templateRef,
+        this.config.context,
+      );
+      this.viewRef.detectChanges();
+      // Angular can tear down the consumer view without calling close (e.g. route change).
+      this.viewRef.onDestroy(() => {
+        if (this.#session === session) this.#close(true);
+      });
 
-    for (const node of this.viewRef.rootNodes) {
-      if (isElementNode(node)) {
-        const element = node as HTMLElement;
-        element.style.pointerEvents = 'auto';
-        this.wrapperEl.appendChild(element);
+      for (const node of this.viewRef.rootNodes) {
+        if (isElementNode(node)) {
+          const element = node as HTMLElement;
+          element.style.pointerEvents = 'auto';
+          this.wrapperEl.appendChild(element);
+        }
       }
+    } else {
+      this.wrapperEl.appendChild(this.templateRef);
+      this.#unregisterElementOwner =
+        this.viewContainerRef.injector.get(DestroyRef, null)?.onDestroy(() => {
+          if (this.#session === session) this.close();
+        }) ?? null;
     }
 
     // Register the dismiss layer synchronously so layer order matches open order even when
@@ -124,6 +139,7 @@ export class OverlayRef {
       if (!this.isOpen || this.#session !== session) return;
       this.#scrollArmed = true;
       this.updatePosition();
+      if (this.#session === session) this.wrapperEl?.style.removeProperty('opacity');
       this.#startTracking(session);
     });
   }
@@ -146,6 +162,8 @@ export class OverlayRef {
     this.#untrack?.();
     this.#untrack = null;
     this.detachListeners();
+    this.#unregisterElementOwner?.();
+    this.#unregisterElementOwner = null;
 
     // Clear state before destroying the view: viewRef.destroy() re-enters close() through
     // the onDestroy hook above, which must see an already-closed overlay.
@@ -186,7 +204,10 @@ export class OverlayRef {
     if (!this.wrapperEl) return;
 
     // An element anchor that left the document has no geometry to follow: close.
-    if (!isVirtualAnchor(this.anchor) && !this.anchor.isConnected) {
+    if (
+      !this.wrapperEl.isConnected ||
+      (!isVirtualAnchor(this.anchor) && !this.anchor.isConnected)
+    ) {
       this.close();
       return;
     }
@@ -195,12 +216,13 @@ export class OverlayRef {
     if (!firstChild) return;
 
     const anchorRect = this.getAnchorRect();
+    const portal = this.getPortalCoordinates();
 
     if (this.config.matchAnchorWidth) {
-      firstChild.style.width = `${anchorRect.width}px`;
+      firstChild.style.width = `${anchorRect.width / portal.x}px`;
     }
 
-    const pos = calculatePosition(
+    const pos = calculateOverlayPosition(
       anchorRect,
       firstChild,
       this.config.placement,
@@ -209,16 +231,25 @@ export class OverlayRef {
       this.config.flipAxis,
       this.getViewport(),
       resolveDirection(this.getAnchorElement() ?? this.document.documentElement),
+      this.config,
+      portal,
     );
 
-    this.wrapperEl.style.transform = `translate(${pos.left}px, ${pos.top}px)`;
+    const left = (pos.left - portal.left) / portal.x;
+    const top = (pos.top - portal.top) / portal.y;
+    this.wrapperEl.style.transform = `translate(${left}px, ${top}px)`;
 
     if (this.config.arrowSize !== undefined) {
       const arrow = calculateArrowGeometry(
-        anchorRect,
         {
-          left: pos.left,
-          top: pos.top,
+          left: (anchorRect.left - portal.left) / portal.x,
+          width: anchorRect.width / portal.x,
+          top: (anchorRect.top - portal.top) / portal.y,
+          height: anchorRect.height / portal.y,
+        },
+        {
+          left,
+          top,
           width: firstChild.offsetWidth,
           height: firstChild.offsetHeight,
         },
@@ -235,7 +266,8 @@ export class OverlayRef {
   // ── Listeners ──────────────────────────────────────────────────────────────
 
   private attachListeners(): void {
-    const { closeOnEscape, closeOnClickOutside, closeOnScroll } = this.config;
+    const { closeOnEscape, closeOnClickOutside } = this.config;
+    const closeOnScroll = this.scrollPolicy === 'close';
     if (!closeOnEscape && !closeOnClickOutside && !closeOnScroll) return;
 
     // One controller for the whole open session, so the overlay keeps a single stable slot
@@ -248,8 +280,9 @@ export class OverlayRef {
       outsidePointer: closeOnClickOutside,
       scroll: closeOnScroll,
       rootElements: () => [this.wrapperEl],
-      excludeElements: () => [this.getAnchorElement()],
-      scrollTargets: () => getScrollParents(this.anchor, this.document),
+      excludeElements: () => [this.getAnchorElement(), ...(this.config.dismissExclusions ?? [])],
+      scrollTargets: () =>
+        getOverlayScrollTargets(this.anchor, this.document, this.config.portalContainer),
       onDismiss: (reason, event) => {
         if (reason === 'outside-pointer' && !this.#outsideArmed) return;
         // Scrolls caused by opening itself (autofocus scrolling the panel into view) happen
@@ -305,7 +338,7 @@ export class OverlayRef {
     view.addEventListener('resize', schedule);
     cleanups.push(() => view.removeEventListener('resize', schedule));
 
-    if (!this.config.closeOnScroll) {
+    if (this.scrollPolicy === 'reposition') {
       this.document.addEventListener('scroll', schedule, { capture: true, passive: true });
       cleanups.push(() =>
         this.document.removeEventListener('scroll', schedule, {
@@ -323,10 +356,53 @@ export class OverlayRef {
       if (content) observer.observe(content, { box: 'border-box' });
       const anchorEl = this.getAnchorElement();
       if (anchorEl) observer.observe(anchorEl, { box: 'border-box' });
+      if (this.config.portalContainer && this.containerEl === this.config.portalContainer) {
+        observer.observe(this.config.portalContainer, { box: 'border-box' });
+      }
+      cleanups.push(() => observer.disconnect());
+    }
+
+    const ViewMutationObserver = view.MutationObserver;
+    if (ViewMutationObserver) {
+      const anchor = this.getAnchorElement();
+      const container = this.containerEl;
+      const observer = new ViewMutationObserver(() => {
+        if (this.#session !== session) return;
+        if (!container?.isConnected || (anchor && !anchor.isConnected)) this.close();
+      });
+      // Watch the ancestry for removal without observing unrelated subtree mutations.
+      for (const element of [anchor, container]) {
+        for (let node: Node | null = element?.parentNode ?? null; node; node = node.parentNode) {
+          observer.observe(node, { childList: true });
+        }
+      }
       cleanups.push(() => observer.disconnect());
     }
 
     this.#untrack = () => cleanups.forEach((cleanup) => cleanup());
+  }
+
+  private get scrollPolicy(): NonNullable<OverlayConfig['scrollPolicy']> {
+    return this.config.scrollPolicy ?? (this.config.closeOnScroll ? 'close' : 'reposition');
+  }
+
+  private getPortalCoordinates(): { left: number; top: number; x: number; y: number } {
+    const wrapper = this.wrapperEl;
+    if (!wrapper || this.containerEl !== this.config.portalContainer) {
+      return { top: 0, left: 0, x: 1, y: 1 };
+    }
+    // A fixed descendant can be relative to a transformed ancestor instead of the viewport.
+    // Measure its local origin and the size of one local unit along each viewport axis.
+    wrapper.style.transform = 'none';
+    const origin = wrapper.getBoundingClientRect();
+    wrapper.style.transform = 'translate(100px, 100px)';
+    const translated = wrapper.getBoundingClientRect();
+    return {
+      top: origin.top,
+      left: origin.left,
+      x: (translated.left - origin.left) / 100 || 1,
+      y: (translated.top - origin.top) / 100 || 1,
+    };
   }
 
   private getAnchorElement(): HTMLElement | null {
@@ -380,8 +456,8 @@ export class OverlayRef {
 
   destroy(): void {
     if (this.#destroyed) return;
-    this.close();
     this.#destroyed = true;
+    this.close();
     this.#closed$.complete();
     this.#mounted$.complete();
     this.#position$.complete();
@@ -412,7 +488,7 @@ export function applyArrowAttributes(el: HTMLElement, arrow: OverlayArrowGeometr
 }
 
 function isVirtualAnchor(anchor: OverlayAnchor): anchor is OverlayVirtualAnchor {
-  return 'x' in anchor && 'y' in anchor;
+  return !('getBoundingClientRect' in anchor);
 }
 
 function isElementNode(node: unknown): node is Element {
@@ -423,20 +499,31 @@ export function getScrollParents(
   anchor: OverlayAnchor,
   document: Document,
 ): (Element | Document)[] {
-  const parents: (Element | Document)[] = [];
-  let current: Element | null = isVirtualAnchor(anchor) ? null : anchor.parentElement;
+  return getOverlayScrollTargets(anchor, document);
+}
 
-  while (current && current !== document.body) {
-    const style = document.defaultView?.getComputedStyle(current);
-    if (!style) break;
+export function getOverlayScrollTargets(
+  anchor: OverlayAnchor,
+  document: Document,
+  portal?: HTMLElement | null,
+): (Element | Document)[] {
+  const targets = new Set<Element | Document>();
+  const anchorParent = isVirtualAnchor(anchor) ? null : anchor.parentElement;
 
-    const { overflow, overflowX, overflowY } = style;
-    if (/auto|scroll|overlay/.test(overflow + overflowX + overflowY)) {
-      parents.push(current);
+  for (const element of [anchorParent, portal]) {
+    let current = element;
+    while (current && current !== document.body) {
+      const style = document.defaultView?.getComputedStyle(current);
+      if (!style) break;
+
+      const { overflow, overflowX, overflowY } = style;
+      if (/auto|scroll|overlay/.test(overflow + overflowX + overflowY)) {
+        targets.add(current);
+      }
+      current = current.parentElement;
     }
-    current = current.parentElement;
   }
 
-  parents.push(document);
-  return parents;
+  targets.add(document);
+  return [...targets];
 }

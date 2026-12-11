@@ -396,6 +396,7 @@
           "openOnFocus": "{ \"alias\": \"openOnFocus\"; \"required\": false; \"isSignal\": true; }",
           "openOnTyping": "{ \"alias\": \"openOnTyping\"; \"required\": false; \"isSignal\": true; }",
           "options": "{ \"alias\": \"options\"; \"required\": false; \"isSignal\": true; }",
+          "overlayOptions": "{ \"alias\": \"overlayOptions\"; \"required\": false; \"isSignal\": true; }",
           "placement": "{ \"alias\": \"placement\"; \"required\": false; \"isSignal\": true; }",
           "resetActiveOnClose": "{ \"alias\": \"resetActiveOnClose\"; \"required\": false; \"isSignal\": true; }",
           "value": "{ \"alias\": \"value\"; \"required\": false; \"isSignal\": true; }",
@@ -464,6 +465,7 @@
         "openPopup": "(_reason?: ComboboxOpenReason, options?: { activate?: \"first\" | \"last\"; }) => void",
         "optionCount": "readonly _angular_core.Signal<number>",
         "options": "readonly _angular_core.InputSignal<readonly T[]>",
+        "overlayOptions": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayOptions>",
         "panelId": "readonly _angular_core.Signal<string>",
         "placement": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayPlacement>",
         "queryChanged": "readonly _angular_core.OutputEmitterRef<string>",
@@ -1402,7 +1404,8 @@
         "inputs": {
           "closeOnSelect": "{ \"alias\": \"closeOnSelect\"; \"required\": false; \"isSignal\": true; }",
           "disabled": "{ \"alias\": \"disabled\"; \"required\": false; \"isSignal\": true; }",
-          "submenu": "{ \"alias\": \"submenu\"; \"required\": false; \"isSignal\": true; }"
+          "submenu": "{ \"alias\": \"submenu\"; \"required\": false; \"isSignal\": true; }",
+          "submenuOverlayOptions": "{ \"alias\": \"submenuOverlayOptions\"; \"required\": false; \"isSignal\": true; }"
         },
         "outputs": {
           "selected": "\"selected\""
@@ -1428,6 +1431,7 @@
         "openSubmenu": "(options?: { focusFirst?: boolean; }) => void",
         "selected": "readonly _angular_core.OutputEmitterRef<void>",
         "submenu": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<unknown>>",
+        "submenuOverlayOptions": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayOptions & Partial<Pick<_quartz_headless_core.OverlayConfig, \"flip\" | \"flipAxis\" | \"offset\" | \"placement\">>>",
         "submenuPanelId": "readonly _angular_core.Signal<string>",
         "tabIndex": "readonly _angular_core.Signal<-1 | 0>"
       }
@@ -1535,6 +1539,7 @@
         "registerLevelClose": "(fn: (restoreFocus: boolean) => void) => void",
         "registerPanel": "(el: HTMLElement) => void",
         "registerRootClose": "(fn: (restoreFocus: boolean) => void) => void",
+        "registerRootCloseWithScrollPolicy": "(fn: (restoreFocus: boolean) => void, closeOnScroll?: boolean, scrollTargets?: () => readonly EventTarget[]) => void",
         "requestOpenSubmenu": "(ownerId: string, open: () => void, close: () => void) => void",
         "root": "readonly MenuService",
         "setActive": "(id: null | string, options?: { focus?: boolean; }) => void",
@@ -1557,6 +1562,7 @@
           "matchAnchorWidth": "{ \"alias\": \"matchAnchorWidth\"; \"required\": false; \"isSignal\": true; }",
           "menu": "{ \"alias\": \"menu\"; \"required\": true; \"isSignal\": true; }",
           "offset": "{ \"alias\": \"offset\"; \"required\": false; \"isSignal\": true; }",
+          "overlayOptions": "{ \"alias\": \"overlayOptions\"; \"required\": false; \"isSignal\": true; }",
           "placement": "{ \"alias\": \"placement\"; \"required\": false; \"isSignal\": true; }"
         },
         "outputs": {
@@ -1578,6 +1584,7 @@
         "onKeydown": "(event: KeyboardEvent) => void",
         "open": "(options?: { focus?: \"first\" | \"last\"; }) => void",
         "opened": "readonly _angular_core.OutputEmitterRef<void>",
+        "overlayOptions": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayOptions>",
         "panelId": "readonly _angular_core.Signal<string>",
         "placement": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayPlacement>",
         "toggle": "() => void"
@@ -2049,6 +2056,8 @@
           "matchAnchorWidth": "{ \"alias\": \"matchAnchorWidth\"; \"required\": false; \"isSignal\": true; }",
           "offset": "{ \"alias\": \"offset\"; \"required\": false; \"isSignal\": true; }",
           "openState": "{ \"alias\": \"open\"; \"required\": false; \"isSignal\": true; }",
+          "overlayAnchor": "{ \"alias\": \"overlayAnchor\"; \"required\": false; \"isSignal\": true; }",
+          "overlayOptions": "{ \"alias\": \"overlayOptions\"; \"required\": false; \"isSignal\": true; }",
           "placement": "{ \"alias\": \"placement\"; \"required\": false; \"isSignal\": true; }",
           "popover": "{ \"alias\": \"popover\"; \"required\": true; \"isSignal\": true; }"
         },
@@ -2079,6 +2088,8 @@
         "open": "() => void",
         "opened": "readonly _angular_core.OutputEmitterRef<void>",
         "openState": "readonly _angular_core.ModelSignal<boolean>",
+        "overlayAnchor": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayAnchor>",
+        "overlayOptions": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayOptions>",
         "panelId": "readonly _angular_core.Signal<string>",
         "placement": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayPlacement>",
         "popover": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<unknown>>",
@@ -2398,6 +2409,7 @@
           "multiple": "{ \"alias\": \"multiple\"; \"required\": false; \"isSignal\": true; }",
           "offset": "{ \"alias\": \"offset\"; \"required\": false; \"isSignal\": true; }",
           "open": "{ \"alias\": \"open\"; \"required\": false; \"isSignal\": true; }",
+          "overlayOptions": "{ \"alias\": \"overlayOptions\"; \"required\": false; \"isSignal\": true; }",
           "placement": "{ \"alias\": \"placement\"; \"required\": false; \"isSignal\": true; }",
           "value": "{ \"alias\": \"value\"; \"required\": false; \"isSignal\": true; }",
           "values": "{ \"alias\": \"values\"; \"required\": false; \"isSignal\": true; }"
@@ -2447,6 +2459,7 @@
         "open": "readonly _angular_core.ModelSignal<boolean>",
         "opened": "readonly _angular_core.OutputEmitterRef<void>",
         "openPopup": "(reason: SelectOpenReason, options?: { activate?: \"first\" | \"last\" | \"selected\"; }) => void",
+        "overlayOptions": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayOptions>",
         "panelId": "readonly _angular_core.Signal<string>",
         "placement": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayPlacement>",
         "register": "(option: SelectOptionDirective<T>) => void",
@@ -3435,10 +3448,18 @@
       "members": {
         "arrowPadding": "number | undefined",
         "arrowSize": "number | undefined",
+        "axisOffset": "undefined | { mainAxis?: number; crossAxis?: number; }",
+        "collisionPadding": "number | undefined",
         "disabled": "boolean",
+        "fallbackPlacements": "readonly _quartz_headless_core.OverlayPlacement[] | undefined",
+        "flip": "boolean | undefined",
+        "flipAxis": "_quartz_headless_core.OverlayFlipAxis | undefined",
         "hideDelay": "number",
         "offset": "number",
         "placement": "_quartz_headless_core.OverlayPlacement",
+        "portalContainer": "HTMLElement | null | undefined",
+        "scrollPolicy": "\"close\" | \"ignore\" | \"reposition\" | undefined",
+        "shift": "boolean | undefined",
         "showDelay": "number"
       }
     },
@@ -3456,6 +3477,7 @@
         "selector": "[qzTooltip]",
         "exportAs": "[\"qzTooltip\"]",
         "inputs": {
+          "overlayOptions": "{ \"alias\": \"overlayOptions\"; \"required\": false; \"isSignal\": true; }",
           "qzTooltip": "{ \"alias\": \"qzTooltip\"; \"required\": false; \"isSignal\": true; }",
           "tooltipArrowPadding": "{ \"alias\": \"tooltipArrowPadding\"; \"required\": false; \"isSignal\": true; }",
           "tooltipArrowSize": "{ \"alias\": \"tooltipArrowSize\"; \"required\": false; \"isSignal\": true; }",
@@ -3476,6 +3498,7 @@
         "onFocus": "() => void",
         "onMouseEnter": "() => void",
         "onMouseLeave": "() => void",
+        "overlayOptions": "readonly _angular_core.InputSignal<Partial<Pick<TooltipConfig, \"axisOffset\" | \"collisionPadding\" | \"fallbackPlacements\" | \"flip\" | \"flipAxis\" | \"portalContainer\" | \"scrollPolicy\" | \"shift\">>>",
         "qzTooltip": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<unknown> | string>",
         "resolvedPlacement": "readonly _angular_core.Signal<_quartz_headless_core.OverlayPlacement | null>",
         "show": "() => void",
@@ -3497,7 +3520,8 @@
       "kind": "class",
       "members": {
         "create": "(templateRef: TemplateRef<unknown>, viewContainerRef: ViewContainerRef, anchorEl: HTMLElement, config?: Partial<TooltipConfig>, context?: object) => OverlayRef",
-        "createTextElement": "(text: string) => HTMLElement"
+        "createTextElement": "(text: string) => HTMLElement",
+        "createTextOverlay": "(text: string, viewContainerRef: ViewContainerRef, anchorEl: HTMLElement, config?: Partial<TooltipConfig>) => OverlayRef"
       }
     },
     "TreeComponent": {

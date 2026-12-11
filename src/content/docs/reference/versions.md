@@ -19,13 +19,42 @@ Everything else in the API reference exists in the published `0.16.0`. These dec
 
 | Entry point | Declaration | Reference |
 | --- | --- | --- |
+| `@quartz-headless/core` | `getOverlayScrollTargets` | [getOverlayScrollTargets](/docs/reference/api/core/get-overlay-scroll-targets) |
+| `@quartz-headless/core` | `OverlayConfig.axisOffset` | [OverlayConfig](/docs/reference/api/core/overlay-config) |
+| `@quartz-headless/core` | `OverlayConfig.collisionPadding` | [OverlayConfig](/docs/reference/api/core/overlay-config) |
+| `@quartz-headless/core` | `OverlayConfig.dismissExclusions` | [OverlayConfig](/docs/reference/api/core/overlay-config) |
+| `@quartz-headless/core` | `OverlayConfig.fallbackPlacements` | [OverlayConfig](/docs/reference/api/core/overlay-config) |
+| `@quartz-headless/core` | `OverlayConfig.portalContainer` | [OverlayConfig](/docs/reference/api/core/overlay-config) |
+| `@quartz-headless/core` | `OverlayConfig.scrollPolicy` | [OverlayConfig](/docs/reference/api/core/overlay-config) |
+| `@quartz-headless/core` | `OverlayConfig.shift` | [OverlayConfig](/docs/reference/api/core/overlay-config) |
+| `@quartz-headless/core` | `OverlayOptions` | [OverlayOptions](/docs/reference/api/core/overlay-options) |
+| `@quartz-headless/core` | `OverlayPositionOptions` | [OverlayPositionOptions](/docs/reference/api/core/overlay-position-options) |
+| `@quartz-headless/core` | `OverlayService.createWithElement` | [OverlayService](/docs/reference/api/core/overlay-service) |
+| `@quartz-headless/core` | `OverlayTriggerDirective.overlayOptions` | [OverlayTriggerDirective](/docs/reference/api/core/overlay-trigger-directive) |
 | `@quartz-headless/core` | `QzIdGenerator` | [QzIdGenerator](/docs/reference/api/core/qz-id-generator) |
 | `@quartz-headless/primitives` | `ComboboxDirective.optionCount` | [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) |
+| `@quartz-headless/primitives` | `ComboboxDirective.overlayOptions` | [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) |
 | `@quartz-headless/primitives` | `ComboboxStatusDirective` (`[qzComboboxStatus]`) | [ComboboxStatusDirective](/docs/reference/api/primitives/combobox-status-directive) |
 | `@quartz-headless/primitives` | `DEFAULT_TOAST_OPTIONS.closeLabel` | [DEFAULT_TOAST_OPTIONS](/docs/reference/api/primitives/default-toast-options) |
 | `@quartz-headless/primitives` | `FormFieldDirective.showInvalid` | [FormFieldDirective](/docs/reference/api/primitives/form-field-directive) |
+| `@quartz-headless/primitives` | `MenuItemDirective.submenuOverlayOptions` | [MenuItemDirective](/docs/reference/api/primitives/menu-item-directive) |
+| `@quartz-headless/primitives` | `MenuService.registerRootCloseWithScrollPolicy` | [MenuService](/docs/reference/api/primitives/menu-service) |
+| `@quartz-headless/primitives` | `MenuTriggerDirective.overlayOptions` | [MenuTriggerDirective](/docs/reference/api/primitives/menu-trigger-directive) |
+| `@quartz-headless/primitives` | `PopoverTriggerDirective.overlayAnchor` | [PopoverTriggerDirective](/docs/reference/api/primitives/popover-trigger-directive) |
+| `@quartz-headless/primitives` | `PopoverTriggerDirective.overlayOptions` | [PopoverTriggerDirective](/docs/reference/api/primitives/popover-trigger-directive) |
+| `@quartz-headless/primitives` | `SelectDirective.overlayOptions` | [SelectDirective](/docs/reference/api/primitives/select-directive) |
 | `@quartz-headless/primitives` | `Toast.closeLabel` | [Toast](/docs/reference/api/primitives/toast) |
 | `@quartz-headless/primitives` | `ToastOptions.closeLabel` | [ToastOptions](/docs/reference/api/primitives/toast-options) |
+| `@quartz-headless/primitives` | `TooltipConfig.axisOffset` | [TooltipConfig](/docs/reference/api/primitives/tooltip-config) |
+| `@quartz-headless/primitives` | `TooltipConfig.collisionPadding` | [TooltipConfig](/docs/reference/api/primitives/tooltip-config) |
+| `@quartz-headless/primitives` | `TooltipConfig.fallbackPlacements` | [TooltipConfig](/docs/reference/api/primitives/tooltip-config) |
+| `@quartz-headless/primitives` | `TooltipConfig.flip` | [TooltipConfig](/docs/reference/api/primitives/tooltip-config) |
+| `@quartz-headless/primitives` | `TooltipConfig.flipAxis` | [TooltipConfig](/docs/reference/api/primitives/tooltip-config) |
+| `@quartz-headless/primitives` | `TooltipConfig.portalContainer` | [TooltipConfig](/docs/reference/api/primitives/tooltip-config) |
+| `@quartz-headless/primitives` | `TooltipConfig.scrollPolicy` | [TooltipConfig](/docs/reference/api/primitives/tooltip-config) |
+| `@quartz-headless/primitives` | `TooltipConfig.shift` | [TooltipConfig](/docs/reference/api/primitives/tooltip-config) |
+| `@quartz-headless/primitives` | `TooltipDirective.overlayOptions` | [TooltipDirective](/docs/reference/api/primitives/tooltip-directive) |
+| `@quartz-headless/primitives` | `TooltipService.createTextOverlay` | [TooltipService](/docs/reference/api/primitives/tooltip-service) |
 
 ## Behaviour that differs
 
@@ -42,11 +71,13 @@ Declarations can be identical while behaviour differs. Pages describe the candid
 | Tree nested keyboard and custom templates | Enter/Space on a nested node also reach the ancestor row; a control in a custom node template also selects the row. | Only the focused node handles its keys; a control keeps its own click and `select()` is explicit. | [tree](/docs/primitives/tree) |
 | Generated ids with SSR | `qz-*-N` ids come from a module counter: they differ between requests and are lost after hydration. | Application-scoped (`QzIdGenerator`): identical per request; server ids survive hydration. | [compatibility](/docs/guides/compatibility), [recipe-ssr](/docs/guides/recipe-ssr), [ssr-and-lifecycle](/docs/guides/ssr-and-lifecycle) |
 | Core focus and lifecycle corrections | Radio groups count every radio as a Tab stop, closed `<details>` content counts as focusable, scroll lock can erase inline overflow, Escape during IME closes the layer. | Fixed (see the upgrade guide, Core corrections). | [dismiss](/docs/core/dismiss), [focus](/docs/core/focus), [scroll-lock](/docs/core/scroll-lock) |
+| Overlay mount and placement | Templates and text tooltips use the body with built-in collision rules. | Consumer portals and collision options are available. Text tooltips now share the OverlayRef wrapper and first placement lifecycle with templates. | [overlay](/docs/core/overlay), [tooltip](/docs/primitives/tooltip) |
 
 ## Pages that show candidate-only API
 
 Each of these pages marks the relevant section; the rest of the page applies to both versions.
 
+- [core/overlay](/docs/core/overlay): `ComboboxDirective.overlayOptions`, `MenuItemDirective.submenuOverlayOptions`, `MenuTriggerDirective.overlayOptions`, `OverlayConfig.axisOffset`, `OverlayConfig.collisionPadding`, `OverlayConfig.fallbackPlacements`, `OverlayConfig.portalContainer`, `OverlayConfig.scrollPolicy`, `OverlayTriggerDirective.overlayOptions`, `PopoverTriggerDirective.overlayAnchor`, `PopoverTriggerDirective.overlayOptions`, `SelectDirective.overlayOptions`, `TooltipConfig.axisOffset`, `TooltipConfig.collisionPadding`, `TooltipConfig.fallbackPlacements`, `TooltipConfig.portalContainer`, `TooltipConfig.scrollPolicy`, `TooltipDirective.overlayOptions`
 - [guides/cli](/docs/guides/cli): `QzIdGenerator`
 - [guides/compatibility](/docs/guides/compatibility): `QzIdGenerator`
 - [guides/consumer-testing](/docs/guides/consumer-testing): `QzIdGenerator`
@@ -56,6 +87,7 @@ Each of these pages marks the relevant section; the rest of the page applies to 
 - [primitives/combobox](/docs/primitives/combobox): `ComboboxDirective.optionCount`, `ComboboxStatusDirective`
 - [primitives/form-field](/docs/primitives/form-field): `FormFieldDirective.showInvalid`
 - [primitives/toast](/docs/primitives/toast): `DEFAULT_TOAST_OPTIONS.closeLabel`, `Toast.closeLabel`, `ToastOptions.closeLabel`
+- [primitives/tooltip](/docs/primitives/tooltip): `ComboboxDirective.overlayOptions`, `MenuTriggerDirective.overlayOptions`, `OverlayTriggerDirective.overlayOptions`, `PopoverTriggerDirective.overlayOptions`, `SelectDirective.overlayOptions`, `TooltipDirective.overlayOptions`
 
 ## Evaluating the candidate
 

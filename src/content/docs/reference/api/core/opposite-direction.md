@@ -3,7 +3,7 @@
 title: oppositeDirection
 description: The other direction.
 group: "API: Core"
-order: 1038
+order: 1039
 generated: doq-api
 category: function
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

@@ -382,12 +382,14 @@ test.describe('tooltip arrow', () => {
     await page.locator('#tip-anchor').hover();
     const tip = page.locator('.qz-tooltip');
     await expect(tip).toBeVisible();
-    const before = await tip.evaluate((el) => (el as HTMLElement).style.transform);
-    await page.locator('#tip-wide').click({ force: true });
-    await page.locator('#tip-anchor').hover();
+    await expect(tip).toHaveAttribute('data-placement', 'top');
+    const before = (await tip.boundingBox())!.x;
+    await page.locator('#tip-anchor').evaluate((el) => {
+      el.style.paddingInlineEnd = '95px';
+    });
     await expect
-      .poll(() => tip.evaluate((el) => (el as HTMLElement).style.transform))
-      .not.toBe(before);
+      .poll(async () => (await tip.boundingBox())?.x ?? before)
+      .toBeGreaterThan(before + 5);
   });
 
   test('keyboard focus shows it, Escape hides it, aria-describedby is wired and removed', async ({

@@ -12,7 +12,7 @@ import {
 import { Subscription } from 'rxjs';
 import { OverlayService } from './overlay.service';
 import { OverlayRef } from './overlay-ref';
-import { OverlayConfig, OverlayFlipAxis, OverlayPlacement } from './overlay.types';
+import { OverlayConfig, OverlayFlipAxis, OverlayOptions, OverlayPlacement } from './overlay.types';
 
 /**
  * Mark a <ng-template> inside your component as the overlay content.
@@ -56,6 +56,7 @@ export class OverlayTriggerDirective implements OnDestroy {
   /** The template to render inside the overlay */
   readonly overlayTemplate = input<TemplateRef<unknown> | null>(null);
 
+  readonly overlayOptions = input<OverlayOptions>({});
   readonly placement = input<OverlayPlacement>('bottom-start');
   readonly offset = input<number>(4);
   readonly flip = input<boolean>(true);
@@ -166,6 +167,7 @@ export class OverlayTriggerDirective implements OnDestroy {
 
   private buildConfig(): Partial<OverlayConfig> {
     return {
+      ...this.overlayOptions(),
       placement: this.placement(),
       offset: this.offset(),
       flip: this.flip(),

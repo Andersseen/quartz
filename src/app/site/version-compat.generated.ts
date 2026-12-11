@@ -50,6 +50,78 @@ export const VERSION_COMPAT: VersionCompat = {
   "candidateOnly": [
     {
       "entry": "@quartz-headless/core",
+      "export": "getOverlayScrollTargets",
+      "kind": "function",
+      "apiPath": "/docs/reference/api/core/get-overlay-scroll-targets"
+    },
+    {
+      "entry": "@quartz-headless/core",
+      "export": "OverlayConfig",
+      "member": "axisOffset",
+      "apiPath": "/docs/reference/api/core/overlay-config"
+    },
+    {
+      "entry": "@quartz-headless/core",
+      "export": "OverlayConfig",
+      "member": "collisionPadding",
+      "apiPath": "/docs/reference/api/core/overlay-config"
+    },
+    {
+      "entry": "@quartz-headless/core",
+      "export": "OverlayConfig",
+      "member": "dismissExclusions",
+      "apiPath": "/docs/reference/api/core/overlay-config"
+    },
+    {
+      "entry": "@quartz-headless/core",
+      "export": "OverlayConfig",
+      "member": "fallbackPlacements",
+      "apiPath": "/docs/reference/api/core/overlay-config"
+    },
+    {
+      "entry": "@quartz-headless/core",
+      "export": "OverlayConfig",
+      "member": "portalContainer",
+      "apiPath": "/docs/reference/api/core/overlay-config"
+    },
+    {
+      "entry": "@quartz-headless/core",
+      "export": "OverlayConfig",
+      "member": "scrollPolicy",
+      "apiPath": "/docs/reference/api/core/overlay-config"
+    },
+    {
+      "entry": "@quartz-headless/core",
+      "export": "OverlayConfig",
+      "member": "shift",
+      "apiPath": "/docs/reference/api/core/overlay-config"
+    },
+    {
+      "entry": "@quartz-headless/core",
+      "export": "OverlayOptions",
+      "kind": "interface",
+      "apiPath": "/docs/reference/api/core/overlay-options"
+    },
+    {
+      "entry": "@quartz-headless/core",
+      "export": "OverlayPositionOptions",
+      "kind": "interface",
+      "apiPath": "/docs/reference/api/core/overlay-position-options"
+    },
+    {
+      "entry": "@quartz-headless/core",
+      "export": "OverlayService",
+      "member": "createWithElement",
+      "apiPath": "/docs/reference/api/core/overlay-service"
+    },
+    {
+      "entry": "@quartz-headless/core",
+      "export": "OverlayTriggerDirective",
+      "member": "overlayOptions",
+      "apiPath": "/docs/reference/api/core/overlay-trigger-directive"
+    },
+    {
+      "entry": "@quartz-headless/core",
       "export": "QzIdGenerator",
       "kind": "class",
       "apiPath": "/docs/reference/api/core/qz-id-generator"
@@ -58,6 +130,12 @@ export const VERSION_COMPAT: VersionCompat = {
       "entry": "@quartz-headless/primitives",
       "export": "ComboboxDirective",
       "member": "optionCount",
+      "apiPath": "/docs/reference/api/primitives/combobox-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "ComboboxDirective",
+      "member": "overlayOptions",
       "apiPath": "/docs/reference/api/primitives/combobox-directive"
     },
     {
@@ -81,6 +159,42 @@ export const VERSION_COMPAT: VersionCompat = {
     },
     {
       "entry": "@quartz-headless/primitives",
+      "export": "MenuItemDirective",
+      "member": "submenuOverlayOptions",
+      "apiPath": "/docs/reference/api/primitives/menu-item-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "MenuService",
+      "member": "registerRootCloseWithScrollPolicy",
+      "apiPath": "/docs/reference/api/primitives/menu-service"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "MenuTriggerDirective",
+      "member": "overlayOptions",
+      "apiPath": "/docs/reference/api/primitives/menu-trigger-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "PopoverTriggerDirective",
+      "member": "overlayAnchor",
+      "apiPath": "/docs/reference/api/primitives/popover-trigger-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "PopoverTriggerDirective",
+      "member": "overlayOptions",
+      "apiPath": "/docs/reference/api/primitives/popover-trigger-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "SelectDirective",
+      "member": "overlayOptions",
+      "apiPath": "/docs/reference/api/primitives/select-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
       "export": "Toast",
       "member": "closeLabel",
       "apiPath": "/docs/reference/api/primitives/toast"
@@ -90,6 +204,66 @@ export const VERSION_COMPAT: VersionCompat = {
       "export": "ToastOptions",
       "member": "closeLabel",
       "apiPath": "/docs/reference/api/primitives/toast-options"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "TooltipConfig",
+      "member": "axisOffset",
+      "apiPath": "/docs/reference/api/primitives/tooltip-config"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "TooltipConfig",
+      "member": "collisionPadding",
+      "apiPath": "/docs/reference/api/primitives/tooltip-config"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "TooltipConfig",
+      "member": "fallbackPlacements",
+      "apiPath": "/docs/reference/api/primitives/tooltip-config"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "TooltipConfig",
+      "member": "flip",
+      "apiPath": "/docs/reference/api/primitives/tooltip-config"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "TooltipConfig",
+      "member": "flipAxis",
+      "apiPath": "/docs/reference/api/primitives/tooltip-config"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "TooltipConfig",
+      "member": "portalContainer",
+      "apiPath": "/docs/reference/api/primitives/tooltip-config"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "TooltipConfig",
+      "member": "scrollPolicy",
+      "apiPath": "/docs/reference/api/primitives/tooltip-config"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "TooltipConfig",
+      "member": "shift",
+      "apiPath": "/docs/reference/api/primitives/tooltip-config"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "TooltipDirective",
+      "member": "overlayOptions",
+      "apiPath": "/docs/reference/api/primitives/tooltip-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "TooltipService",
+      "member": "createTextOverlay",
+      "apiPath": "/docs/reference/api/primitives/tooltip-service"
     }
   ],
   "removed": [],
@@ -147,6 +321,12 @@ export const VERSION_COMPAT: VersionCompat = {
       "area": "Core focus and lifecycle corrections",
       "published": "Radio groups count every radio as a Tab stop, closed `<details>` content counts as focusable, scroll lock can erase inline overflow, Escape during IME closes the layer.",
       "candidate": "Fixed (see the upgrade guide, Core corrections)."
+    },
+    {
+      "id": "overlay-portal-positioning",
+      "area": "Overlay mount and placement",
+      "published": "Templates and text tooltips use the body with built-in collision rules.",
+      "candidate": "Consumer portals and collision options are available. Text tooltips now share the OverlayRef wrapper and first placement lifecycle with templates."
     }
   ],
   "pages": {
@@ -163,9 +343,29 @@ export const VERSION_COMPAT: VersionCompat = {
       ]
     },
     "core/overlay": {
-      "candidateOnly": [],
+      "candidateOnly": [
+        "ComboboxDirective.overlayOptions",
+        "MenuItemDirective.submenuOverlayOptions",
+        "MenuTriggerDirective.overlayOptions",
+        "OverlayConfig.axisOffset",
+        "OverlayConfig.collisionPadding",
+        "OverlayConfig.fallbackPlacements",
+        "OverlayConfig.portalContainer",
+        "OverlayConfig.scrollPolicy",
+        "OverlayTriggerDirective.overlayOptions",
+        "PopoverTriggerDirective.overlayAnchor",
+        "PopoverTriggerDirective.overlayOptions",
+        "SelectDirective.overlayOptions",
+        "TooltipConfig.axisOffset",
+        "TooltipConfig.collisionPadding",
+        "TooltipConfig.fallbackPlacements",
+        "TooltipConfig.portalContainer",
+        "TooltipConfig.scrollPolicy",
+        "TooltipDirective.overlayOptions"
+      ],
       "behaviour": [
-        "overlay-trigger-haspopup"
+        "overlay-trigger-haspopup",
+        "overlay-portal-positioning"
       ]
     },
     "core/scroll-lock": {
@@ -282,11 +482,66 @@ export const VERSION_COMPAT: VersionCompat = {
         "toast-focus-return"
       ]
     },
+    "primitives/tooltip": {
+      "candidateOnly": [
+        "ComboboxDirective.overlayOptions",
+        "MenuTriggerDirective.overlayOptions",
+        "OverlayTriggerDirective.overlayOptions",
+        "PopoverTriggerDirective.overlayOptions",
+        "SelectDirective.overlayOptions",
+        "TooltipDirective.overlayOptions"
+      ],
+      "behaviour": [
+        "overlay-portal-positioning"
+      ]
+    },
     "primitives/tree": {
       "candidateOnly": [],
       "behaviour": [
         "tree-keyboard"
       ]
+    },
+    "reference/api/core/get-overlay-scroll-targets": {
+      "candidateOnly": [
+        "getOverlayScrollTargets"
+      ],
+      "behaviour": []
+    },
+    "reference/api/core/overlay-config": {
+      "candidateOnly": [
+        "OverlayConfig.axisOffset",
+        "OverlayConfig.collisionPadding",
+        "OverlayConfig.dismissExclusions",
+        "OverlayConfig.fallbackPlacements",
+        "OverlayConfig.portalContainer",
+        "OverlayConfig.scrollPolicy",
+        "OverlayConfig.shift"
+      ],
+      "behaviour": []
+    },
+    "reference/api/core/overlay-options": {
+      "candidateOnly": [
+        "OverlayOptions"
+      ],
+      "behaviour": []
+    },
+    "reference/api/core/overlay-position-options": {
+      "candidateOnly": [
+        "OverlayPositionOptions"
+      ],
+      "behaviour": []
+    },
+    "reference/api/core/overlay-service": {
+      "candidateOnly": [
+        "OverlayService.createWithElement"
+      ],
+      "behaviour": []
+    },
+    "reference/api/core/overlay-trigger-directive": {
+      "candidateOnly": [
+        "OverlayTriggerDirective.overlayOptions"
+      ],
+      "behaviour": []
     },
     "reference/api/core/qz-id-generator": {
       "candidateOnly": [
@@ -296,7 +551,8 @@ export const VERSION_COMPAT: VersionCompat = {
     },
     "reference/api/primitives/combobox-directive": {
       "candidateOnly": [
-        "ComboboxDirective.optionCount"
+        "ComboboxDirective.optionCount",
+        "ComboboxDirective.overlayOptions"
       ],
       "behaviour": []
     },
@@ -318,6 +574,37 @@ export const VERSION_COMPAT: VersionCompat = {
       ],
       "behaviour": []
     },
+    "reference/api/primitives/menu-item-directive": {
+      "candidateOnly": [
+        "MenuItemDirective.submenuOverlayOptions"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/menu-service": {
+      "candidateOnly": [
+        "MenuService.registerRootCloseWithScrollPolicy"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/menu-trigger-directive": {
+      "candidateOnly": [
+        "MenuTriggerDirective.overlayOptions"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/popover-trigger-directive": {
+      "candidateOnly": [
+        "PopoverTriggerDirective.overlayAnchor",
+        "PopoverTriggerDirective.overlayOptions"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/select-directive": {
+      "candidateOnly": [
+        "SelectDirective.overlayOptions"
+      ],
+      "behaviour": []
+    },
     "reference/api/primitives/toast": {
       "candidateOnly": [
         "Toast.closeLabel"
@@ -327,6 +614,31 @@ export const VERSION_COMPAT: VersionCompat = {
     "reference/api/primitives/toast-options": {
       "candidateOnly": [
         "ToastOptions.closeLabel"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/tooltip-config": {
+      "candidateOnly": [
+        "TooltipConfig.axisOffset",
+        "TooltipConfig.collisionPadding",
+        "TooltipConfig.fallbackPlacements",
+        "TooltipConfig.flip",
+        "TooltipConfig.flipAxis",
+        "TooltipConfig.portalContainer",
+        "TooltipConfig.scrollPolicy",
+        "TooltipConfig.shift"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/tooltip-directive": {
+      "candidateOnly": [
+        "TooltipDirective.overlayOptions"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/tooltip-service": {
+      "candidateOnly": [
+        "TooltipService.createTextOverlay"
       ],
       "behaviour": []
     }

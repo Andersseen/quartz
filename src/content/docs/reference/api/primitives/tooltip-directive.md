@@ -7,11 +7,11 @@ order: 1214
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/primitives@0.16.0` and in the unreleased `0.17.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `overlayOptions` is not in the published `@quartz-headless/primitives@0.16.0`. The rest of `TooltipDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
@@ -32,7 +32,7 @@ Usage with template:
 
 - **Kind:** Directive
 - **Export as:** `qzTooltip`
-- **Source:** [packages/primitives/src/tooltip/tooltip.directive.ts:60](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tooltip/tooltip.directive.ts#L60)
+- **Source:** [packages/primitives/src/tooltip/tooltip.directive.ts:61](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tooltip/tooltip.directive.ts#L61)
 
 ## Selector
 
@@ -45,6 +45,7 @@ Usage with template:
 | Input | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `qzTooltip` | `string \| TemplateRef<unknown>` | `''` |  | Tooltip content — plain string or TemplateRef for rich HTML |
+| `overlayOptions` | `Partial<Pick<TooltipConfig, "portalContainer" \| "scrollPolicy" \| "axisOffset" \| "collisionPadding" \| "shift" \| "fallbackPlacements" \| "flip" \| "flipAxis">>` | `{}` |  |  |
 | `tooltipPlacement` | `OverlayPlacement` | `'top'` |  |  |
 | `tooltipDelay` | `number` | `DEFAULT_TOOLTIP_CONFIG.showDelay` |  |  |
 | `tooltipHideDelay` | `number` | `DEFAULT_TOOLTIP_CONFIG.hideDelay` |  |  |
@@ -82,5 +83,6 @@ Programmatically hide the tooltip
 
 ## Related types
 
+- [`TooltipConfig`](/docs/reference/api/primitives/tooltip-config)
 - [`TooltipContext`](/docs/reference/api/primitives/tooltip-context)
 - [`TooltipPlacement`](/docs/reference/api/primitives/tooltip-placement)

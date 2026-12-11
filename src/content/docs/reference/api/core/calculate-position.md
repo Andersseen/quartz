@@ -16,7 +16,7 @@ availability: published
 ## Overview
 
 - **Kind:** Function
-- **Source:** [packages/core/src/overlay/overlay-position.ts:109](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay-position.ts#L109)
+- **Source:** [packages/core/src/overlay/overlay-position.ts:114](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay-position.ts#L114)
 
 ## Signature
 

@@ -3,7 +3,7 @@
 title: inlineToPhysical
 description: Converts a logical inline position to the physical side it renders on for direction.
 group: "API: Core"
-order: 1034
+order: 1035
 generated: doq-api
 category: function
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

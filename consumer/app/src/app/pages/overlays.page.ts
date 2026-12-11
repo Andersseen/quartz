@@ -1,6 +1,11 @@
 import { Component, TemplateRef, ViewContainerRef, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import {
+  ComboboxDirective,
+  ComboboxContentDirective,
+  ComboboxInputDirective,
+  ComboboxListboxDirective,
+  ComboboxOptionDirective,
   DialogRef,
   DialogService,
   DrawerService,
@@ -30,6 +35,11 @@ import {
     '(document:keydown.f9)': 'leave()',
   },
   imports: [
+    ComboboxDirective,
+    ComboboxContentDirective,
+    ComboboxInputDirective,
+    ComboboxListboxDirective,
+    ComboboxOptionDirective,
     MenuDirective,
     MenuItemDirective,
     MenuTriggerDirective,
@@ -60,7 +70,13 @@ import {
       <div class="panel" data-testid="dialog">
         <h2 [id]="labelledBy">Pick a fruit</h2>
         <p [id]="describedBy">The choice closes the dialog.</p>
-        <div qzSelect [(value)]="picked" data-testid="dialog-select">
+        <div #dialogPortal data-testid="dialog-portal"></div>
+        <div
+          qzSelect
+          [(value)]="picked"
+          [overlayOptions]="{ portalContainer: dialogPortal }"
+          data-testid="dialog-select"
+        >
           <button qzSelectTrigger [attr.aria-label]="'Dialog fruit: ' + (picked() ?? 'Choose')">
             {{ picked() ?? 'Choose' }}
           </button>
@@ -71,6 +87,23 @@ import {
             </div>
           </ng-template>
         </div>
+        <div
+          qzCombobox
+          #fruitSearch="qzCombobox"
+          [options]="fruits"
+          [overlayOptions]="{ portalContainer: dialogPortal }"
+          [(value)]="searchedFruit"
+        >
+          <input qzComboboxInput aria-label="Search fruit in dialog" />
+          <ng-template qzComboboxContent>
+            <div qzComboboxListbox class="panel" aria-label="Fruit results">
+              @for (fruit of fruitSearch.filteredOptions(); track fruit) {
+                <div [qzComboboxOption]="fruit">{{ fruit }}</div>
+              }
+            </div>
+          </ng-template>
+        </div>
+        <output data-testid="searched-fruit">{{ searchedFruit() }}</output>
         <button type="button" (click)="finish(ref)">Done</button>
         <button type="button" (click)="ref.close()">Cancel</button>
       </div>
@@ -109,6 +142,40 @@ import {
       <output data-testid="menu-choice">{{ menuChoice() }}</output>
     </section>
 
+    <section
+      #workspace
+      style="position: relative; transform: translateX(16px) scale(.9); transform-origin: top left; overflow: auto; height: 210px; --workspace-accent: rgb(20, 40, 60)"
+      data-testid="portal-workspace"
+    >
+      <div style="padding: 48px; min-height: 340px">
+        <button
+          qzPopoverTrigger
+          [popover]="workspacePopover"
+          placement="bottom-start"
+          [flip]="false"
+          [overlayOptions]="{
+            portalContainer: workspace,
+            scrollPolicy: 'reposition',
+            axisOffset: { mainAxis: 12, crossAxis: 6 },
+            shift: false,
+          }"
+          data-testid="workspace-trigger"
+        >
+          Workspace popover
+        </button>
+        <ng-template #workspacePopover>
+          <div
+            qzPopover
+            class="panel"
+            data-testid="workspace-popover"
+            style="color: var(--workspace-accent)"
+          >
+            Local panel
+          </div>
+        </ng-template>
+      </div>
+    </section>
+
     <section>
       <button type="button" data-testid="toast" (click)="toast()">Show toast</button>
       <output data-testid="toast-undo">{{ undone() }}</output>
@@ -130,6 +197,8 @@ export class OverlaysPage {
   private readonly vcr = inject(ViewContainerRef);
   readonly dialogTpl = viewChild.required<TemplateRef<unknown>>('dialogTpl');
   readonly drawerTpl = viewChild.required<TemplateRef<unknown>>('drawerTpl');
+  readonly fruits = ['Apple', 'Apricot', 'Grape', 'Pear'];
+  readonly searchedFruit = signal<string | null>(null);
   readonly picked = signal<string | null>(null);
   readonly choice = signal('none');
   readonly menuChoice = signal('none');

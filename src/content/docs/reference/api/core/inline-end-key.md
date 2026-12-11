@@ -3,7 +3,7 @@
 title: inlineEndKey
 description: "The arrow key that moves toward inline-end (the reading direction's end) for direction."
 group: "API: Core"
-order: 1032
+order: 1033
 generated: doq-api
 category: function
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

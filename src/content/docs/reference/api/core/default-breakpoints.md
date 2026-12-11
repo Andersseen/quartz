@@ -3,7 +3,7 @@
 title: DEFAULT_BREAKPOINTS
 description: Default breakpoints following Tailwind conventions.
 group: "API: Core"
-order: 1084
+order: 1087
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

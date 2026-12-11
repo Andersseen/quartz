@@ -87,11 +87,11 @@ export function diffSurface(baseline, current) {
 }
 
 /** Words that, when a page mentions them, mean the page shows candidate-only API. */
-export function identifiersOf(candidateOnly) {
+export function identifiersOf(candidateOnly, qualifiedMembers = []) {
   const map = new Map();
   for (const item of candidateOnly) {
     const label = item.member ? `${item.export}.${item.member}` : item.export;
-    const words = item.member ? [item.member] : [item.export];
+    const words = item.member && !qualifiedMembers.includes(label) ? [item.member] : [label];
     if (item.selector) words.push(...item.selector.replace(/[[\]]/g, '').split(','));
     for (const word of words) {
       if (!map.has(word)) map.set(word, new Set());
@@ -152,8 +152,9 @@ export function buildRecord(root = ROOT) {
   }
 
   // Which documentation pages show which candidate-only API (prose and code alike).
-  const words = identifiersOf(candidateOnly);
-  const pattern = words.size ? new RegExp(`\\b(${[...words.keys()].join('|')})\\b`, 'g') : null;
+  const words = identifiersOf(candidateOnly, context.qualifiedMembers);
+  const names = [...words.keys()].map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const pattern = names.length ? new RegExp(`\\b(${names.join('|')})\\b`, 'g') : null;
   const pages = {};
   const ensure = (id) => (pages[id] ??= { candidateOnly: [], behaviour: [] });
   if (pattern && context.candidate)
@@ -353,7 +354,9 @@ export function checkContent(root, record) {
       problems.push(`packages/${pkg} is ${version}; version-context expects ${expected}`);
   }
   if (record.removed.length)
-    problems.push(`published declarations missing from the candidate: ${record.removed.join(', ')}`);
+    problems.push(
+      `published declarations missing from the candidate: ${record.removed.join(', ')}`,
+    );
 
   const files = listMarkdown(root);
   const ids = new Set(files.map(pageId));
@@ -368,7 +371,8 @@ export function checkContent(root, record) {
   const newer = (a, b) => {
     const [x, y] = [semver.exec(a), semver.exec(b)];
     if (!x || !y) return false;
-    for (let i = 1; i <= 3; i++) if (Number(x[i]) !== Number(y[i])) return Number(x[i]) > Number(y[i]);
+    for (let i = 1; i <= 3; i++)
+      if (Number(x[i]) !== Number(y[i])) return Number(x[i]) > Number(y[i]);
     return false;
   };
   for (const file of files) {
@@ -389,13 +393,19 @@ export function checkContent(root, record) {
         `${file}: behaviour differs (${page.behaviour.join(', ')}) without a "${behaviourLabel}" callout`,
       );
     if (hasBehaviour && !page?.behaviour.length)
-      problems.push(`${file}: carries "${behaviourLabel}" but version-context lists no difference for ${id}`);
-    for (const match of text.matchAll(/@quartz-headless\/(?:core|primitives)@[\^~]?(\d+\.\d+\.\d+)/g))
+      problems.push(
+        `${file}: carries "${behaviourLabel}" but version-context lists no difference for ${id}`,
+      );
+    for (const match of text.matchAll(
+      /@quartz-headless\/(?:core|primitives)@[\^~]?(\d+\.\d+\.\d+)/g,
+    ))
       if (newer(match[1], record.published) && !hasCandidate)
         problems.push(
           `${file}: install command names unpublished ${match[1]} without a "${candidateLabel}" callout`,
         );
-    for (const match of text.matchAll(/from\s+['"](@quartz-headless\/(?:core|primitives)\/[^'"]+)['"]/g))
+    for (const match of text.matchAll(
+      /from\s+['"](@quartz-headless\/(?:core|primitives)\/[^'"]+)['"]/g,
+    ))
       if (match[1] !== '@quartz-headless/primitives/forms')
         problems.push(`${file}: unsupported deep import ${match[1]}`);
   }
@@ -427,7 +437,8 @@ function main(mode) {
     console.error(`✗ version compat:\n  - ${problems.join('\n  - ')}`);
     process.exit(1);
   }
-  if (mode === 'check') console.log('✓ version compat: generated files and documentation content agree');
+  if (mode === 'check')
+    console.log('✓ version compat: generated files and documentation content agree');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

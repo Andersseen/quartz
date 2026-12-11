@@ -3,25 +3,25 @@
 title: OverlayConfig
 description: Interface reference for OverlayConfig.
 group: "API: Core"
-order: 1057
+order: 1058
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/core@0.16.0` and in the unreleased `0.17.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `axisOffset`, `collisionPadding`, `dismissExclusions`, `fallbackPlacements`, `portalContainer`, `scrollPolicy`, `shift` are not in the published `@quartz-headless/core@0.16.0`. The rest of `OverlayConfig` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
 - **Kind:** Interface
-- **Source:** [packages/core/src/overlay/overlay.types.ts:19](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay.types.ts#L19)
+- **Source:** [packages/core/src/overlay/overlay.types.ts:37](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay.types.ts#L37)
 
 ## Declaration
 
 ```ts
-interface OverlayConfig
+interface OverlayConfig extends OverlayOptions
 ```
 
 ## Properties
@@ -32,6 +32,7 @@ interface OverlayConfig
 | `offset` | `number` | Gap in px between anchor and overlay. Default: 4 |
 | `flip` | `boolean` | Whether to flip placement when there's not enough space. Default: true |
 | `flipAxis` | [`OverlayFlipAxis`](/docs/reference/api/core/overlay-flip-axis) | Which alternatives `flip` may try when the placement overflows the viewport. `main`: opposite side. `cross`: opposite alignment on the same side (`-start` ↔ `-end`). `both`: opposite side, then opposite alignment, then both. `none`: never flip. Default: 'main' |
+| `dismissExclusions?` | `readonly HTMLElement[]` | Elements treated as inside for outside-pointer dismissal. |
 | `closeOnClickOutside` | `boolean` | Close when user clicks outside the overlay. Default: true |
 | `closeOnEscape` | `boolean` | Close on Escape key. Default: true |
 | `closeOnScroll` | `boolean` | Close when the trigger's scroll parent scrolls. Default: true |
@@ -39,8 +40,15 @@ interface OverlayConfig
 | `arrowSize?` | `number` | Opts the overlay into arrow geometry: the rendered arrow's length in px along the surface edge. When set (even to `0`), every position update carries `arrow` and the surface gets `data-side`, `data-placement`, `--qz-arrow-x` and `--qz-arrow-y`. Default: unset (no arrow). |
 | `arrowPadding?` | `number` | Minimum px between the arrow and either end of the surface edge. Default: 0. |
 | `context?` | `object` | Template context passed to `createEmbeddedView` (available as `let-` variables). Default: no context. |
+| `portalContainer?` | `HTMLElement \| null` | A connected container in the same document. Sampled when the overlay ref is created. |
+| `scrollPolicy?` | `'close' \| 'reposition' \| 'ignore'` | Scroll policy for the open overlay. Takes precedence over closeOnScroll. |
+| `axisOffset?` | `{ mainAxis?: number; crossAxis?: number }` | Overrides the numeric gap when mainAxis is supplied. Cross-axis values move right or down. |
+| `collisionPadding?` | `number` | Minimum distance from viewport edges, in CSS px. Default: 8. |
+| `shift?` | `boolean` | Clamp both coordinates to the padded viewport. Default: true. |
+| `fallbackPlacements?` | [`OverlayPlacement[]`](/docs/reference/api/core/overlay-placement) | Ordered alternatives used when flip is enabled, overriding flipAxis. |
 
 ## Related types
 
 - [`OverlayFlipAxis`](/docs/reference/api/core/overlay-flip-axis)
+- [`OverlayOptions`](/docs/reference/api/core/overlay-options)
 - [`OverlayPlacement`](/docs/reference/api/core/overlay-placement)

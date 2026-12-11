@@ -3,7 +3,7 @@
 title: sortByDomOrder
 description: Function reference for sortByDomOrder.
 group: "API: Core"
-order: 1043
+order: 1044
 generated: doq-api
 category: function
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

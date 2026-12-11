@@ -31,15 +31,13 @@ describe('docs-api: availability annotations come from the version record', () =
   });
 
   it('labels candidate-only rows of an index page and leaves the others alone', () => {
-    const index = `---\ntitle: Core API reference\ncategory: index\n---\n\n| Symbol | Summary |\n| --- | --- |\n| [QzIdGenerator](/docs/reference/api/core/qz-id-generator) | Ids. |\n| [OverlayService](/docs/reference/api/core/overlay-service) | Overlays. |\n`;
+    const index = `---\ntitle: Core API reference\ncategory: index\n---\n\n| Symbol | Summary |\n| --- | --- |\n| [QzIdGenerator](/docs/reference/api/core/qz-id-generator) | Ids. |\n| [FocusTrap](/docs/reference/api/core/focus-trap) | Focus traps. |\n`;
     const text = annotatePage(index, core, record);
     expect(frontmatterOf(text)).toMatch(/^availability: reference$/m);
     expect(text).toContain(
       `| [QzIdGenerator](/docs/reference/api/core/qz-id-generator) | **${record.labels.candidateOnly}** Ids. |`,
     );
-    expect(text).toContain(
-      '| [OverlayService](/docs/reference/api/core/overlay-service) | Overlays. |',
-    );
+    expect(text).toContain('| [FocusTrap](/docs/reference/api/core/focus-trap) | Focus traps. |');
   });
 
   it('is what the committed reference pages contain', () => {

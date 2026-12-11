@@ -11,13 +11,13 @@ availability: partial
 ---
 
 > [!IMPORTANT]
-> **Unreleased: 0.17.0 candidate only.** `optionCount` is not in the published `@quartz-headless/primitives@0.16.0`. The rest of `ComboboxDirective` is published. See [Versions and availability](/docs/reference/versions).
+> **Unreleased: 0.17.0 candidate only.** `optionCount`, `overlayOptions` are not in the published `@quartz-headless/primitives@0.16.0`. The rest of `ComboboxDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
 - **Kind:** Directive
 - **Export as:** `qzCombobox`
-- **Source:** [packages/primitives/src/combobox/combobox.directive.ts:54](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/combobox/combobox.directive.ts#L54)
+- **Source:** [packages/primitives/src/combobox/combobox.directive.ts:56](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/combobox/combobox.directive.ts#L56)
 
 ## Selector
 
@@ -35,6 +35,7 @@ availability: partial
 | `loading` | `unknown` | `false` |  | Transform `booleanAttribute`; reads as `boolean`. |
 | `multiple` | `unknown` | `false` |  | Multiple selection: toggles options into `values`; the input stays a pure query. Transform `booleanAttribute`; reads as `boolean`. |
 | `allowDeselect` | `unknown` | `false` |  | Single mode: choosing the selected option again clears the selection. Transform `booleanAttribute`; reads as `boolean`. |
+| `overlayOptions` | `OverlayOptions` | `{}` |  | Geometry and portal options applied on the next open. |
 | `placement` | `OverlayPlacement` | `DEFAULT_COMBOBOX_CONFIG.placement` |  |  |
 | `offset` | `number` | `DEFAULT_COMBOBOX_CONFIG.offset` |  |  |
 | `flip` | `unknown` | `DEFAULT_COMBOBOX_CONFIG.flip` |  | Transform `booleanAttribute`; reads as `boolean`. |

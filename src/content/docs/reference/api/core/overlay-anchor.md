@@ -3,7 +3,7 @@
 title: OverlayAnchor
 description: Type alias reference for OverlayAnchor.
 group: "API: Core"
-order: 1077
+order: 1080
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
@@ -16,7 +16,7 @@ availability: published
 ## Overview
 
 - **Kind:** Type alias
-- **Source:** [packages/core/src/overlay/overlay.types.ts:67](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay.types.ts#L67)
+- **Source:** [packages/core/src/overlay/overlay.types.ts:87](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay.types.ts#L87)
 
 ## Definition
 

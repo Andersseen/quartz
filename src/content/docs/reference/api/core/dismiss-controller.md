@@ -3,7 +3,7 @@
 title: DismissController
 description: Interface reference for DismissController.
 group: "API: Core"
-order: 1050
+order: 1051
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

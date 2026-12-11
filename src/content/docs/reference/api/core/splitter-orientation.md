@@ -3,7 +3,7 @@
 title: SplitterOrientation
 description: Type alias reference for SplitterOrientation.
 group: "API: Core"
-order: 1082
+order: 1085
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

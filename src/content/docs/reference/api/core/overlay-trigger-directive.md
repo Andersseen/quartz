@@ -7,11 +7,11 @@ order: 1003
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/core@0.16.0` and in the unreleased `0.17.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `overlayOptions` is not in the published `@quartz-headless/core@0.16.0`. The rest of `OverlayTriggerDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
@@ -49,6 +49,7 @@ yours, so are its role, its name and the matching `aria-haspopup` / `aria-contro
 | Input | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `overlayTemplate` | `TemplateRef<unknown> \| null` | `null` |  | The template to render inside the overlay |
+| `overlayOptions` | [`OverlayOptions`](/docs/reference/api/core/overlay-options) | `{}` |  |  |
 | `placement` | [`OverlayPlacement`](/docs/reference/api/core/overlay-placement) | `'bottom-start'` |  |  |
 | `offset` | `number` | `4` |  |  |
 | `flip` | `boolean` | `true` |  |  |
@@ -102,4 +103,5 @@ Recompute position (e.g. after content changes size)
 ## Related types
 
 - [`OverlayFlipAxis`](/docs/reference/api/core/overlay-flip-axis)
+- [`OverlayOptions`](/docs/reference/api/core/overlay-options)
 - [`OverlayPlacement`](/docs/reference/api/core/overlay-placement)

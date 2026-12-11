@@ -3,7 +3,7 @@
 title: CollectionStore
 description: Class reference for CollectionStore.
 group: "API: Core"
-order: 1044
+order: 1045
 generated: doq-api
 category: class
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

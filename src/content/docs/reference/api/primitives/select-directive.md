@@ -7,17 +7,17 @@ order: 1183
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/primitives@0.16.0` and in the unreleased `0.17.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `overlayOptions` is not in the published `@quartz-headless/primitives@0.16.0`. The rest of `SelectDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
 - **Kind:** Directive
 - **Export as:** `qzSelect`
-- **Source:** [packages/primitives/src/select/select.directive.ts:45](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/select/select.directive.ts#L45)
+- **Source:** [packages/primitives/src/select/select.directive.ts:47](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/select/select.directive.ts#L47)
 
 ## Selector
 
@@ -33,6 +33,7 @@ availability: published
 | `closeOnSelect` | `boolean \| undefined` | `undefined` |  | Whether a user selection closes the popup. Defaults to `true` in single mode and `false` when `multiple` is set. |
 | `content` | `TemplateRef<unknown> \| null` | `null` |  |  |
 | `disabled` | `unknown` | `false` |  | Transform `booleanAttribute`; reads as `boolean`. |
+| `overlayOptions` | `OverlayOptions` | `{}` |  | Geometry and portal options applied on the next open. |
 | `placement` | `OverlayPlacement` | `DEFAULT_SELECT_CONFIG.placement` |  |  |
 | `offset` | `number` | `DEFAULT_SELECT_CONFIG.offset` |  |  |
 | `flip` | `unknown` | `DEFAULT_SELECT_CONFIG.flip` |  | Transform `booleanAttribute`; reads as `boolean`. |

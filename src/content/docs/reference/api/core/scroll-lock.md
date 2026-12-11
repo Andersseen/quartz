@@ -3,7 +3,7 @@
 title: ScrollLock
 description: Interface reference for ScrollLock.
 group: "API: Core"
-order: 1064
+order: 1067
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

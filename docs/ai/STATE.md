@@ -1,5 +1,11 @@
 # STATE — Current Project Status
 
+## 0.35 Advanced overlay and consumer interaction contracts
+
+Based on main `18b8f39`. Core and Primitives remain an unpublished 0.17.0 candidate.
+The overlay options, maintained boundaries and verification status are in the
+[0.35 acceptance record](../releases/0.35-acceptance.md).
+
 # 0.34 Consumer runtime reliability and integration diagnostics — engineering milestone, NOT an npm release (2026-12-11)
 
 Branch `feat/quartz-0.34-consumer-runtime-reliability` from `main` `5f5d07a` (PR #75 merged; post-merge run `48734196576` green). Record: [spec](specs/0.34-consumer-runtime-reliability.md), [roadmap](../roadmap/0.34-consumer-runtime-reliability.md), [acceptance](../releases/0.34-acceptance.md).

@@ -175,13 +175,14 @@ describe('TooltipDirective', () => {
     const button = screen.getByText('Hover me');
 
     button.dispatchEvent(new MouseEvent('mouseenter'));
-    vi.advanceTimersByTime(400);
+    vi.advanceTimersByTime(300);
 
-    // It starts hidden to avoid a flash at the viewport origin; by the time the
-    // positioning frame has run it must be both placed and visible again.
-    const tooltip = document.querySelector<HTMLElement>('.qz-tooltip');
-    expect(tooltip?.style.transform).toMatch(/^translate\(/);
-    expect(tooltip?.style.visibility).toBe('visible');
+    const wrapper = document.querySelector<HTMLElement>('.qz-tooltip')?.parentElement;
+    expect(wrapper?.style.opacity).toBe('0');
+    expect(wrapper?.style.transform).toBe('');
+    vi.advanceTimersByTime(100);
+    expect(wrapper?.style.transform).toMatch(/^translate\(/);
+    expect(wrapper?.style.opacity).toBe('');
   });
 
   it('dismisses a string tooltip on scroll, through a single dismiss controller', async () => {

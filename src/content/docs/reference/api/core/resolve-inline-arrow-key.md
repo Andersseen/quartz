@@ -3,7 +3,7 @@
 title: resolveInlineArrowKey
 description: "Classifies a keyboard event's key as an inline-start/inline-end move for direction, or null when it's not a horizontal arrow key at all."
 group: "API: Core"
-order: 1042
+order: 1043
 generated: doq-api
 category: function
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

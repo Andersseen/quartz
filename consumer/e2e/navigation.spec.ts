@@ -107,3 +107,19 @@ test.describe('navigation (hydrated)', () => {
     await axe(page);
   });
 });
+
+test('tabs commit the click after a pointer press and cancel an outside release', async ({
+  page,
+}) => {
+  await boot(page, '/navigation');
+  const first = page.getByRole('tab', { name: 'One' });
+  const second = page.getByRole('tab', { name: 'Two' });
+  await second.hover();
+  await page.mouse.down();
+  await expect(first).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('heading', { name: 'Navigation' }).hover();
+  await page.mouse.up();
+  await expect(first).toHaveAttribute('aria-selected', 'true');
+  await second.click();
+  await expect(second).toHaveAttribute('aria-selected', 'true');
+});

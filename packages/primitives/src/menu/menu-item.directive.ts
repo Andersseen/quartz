@@ -15,6 +15,8 @@ import {
 } from '@angular/core';
 import { Subscription } from 'rxjs';
 import {
+  type OverlayOptions,
+  type OverlayConfig,
   OverlayRef,
   OverlayService,
   createFocusRestorer,
@@ -53,6 +55,9 @@ export class MenuItemDirective implements OnInit, OnDestroy, MenuCollectionEntry
   private readonly ids = inject(QzIdGenerator);
   protected readonly elementRef = inject(ElementRef<HTMLElement>);
   protected readonly menuService = inject(MenuService);
+  readonly submenuOverlayOptions = input<
+    OverlayOptions & Partial<Pick<OverlayConfig, 'placement' | 'offset' | 'flip' | 'flipAxis'>>
+  >({});
   protected readonly overlayService = inject(OverlayService);
   protected readonly viewContainerRef = inject(ViewContainerRef);
   protected readonly document = inject(DOCUMENT);
@@ -206,6 +211,7 @@ export class MenuItemDirective implements OnInit, OnDestroy, MenuCollectionEntry
         offset: 4,
         flip: true,
         flipAxis: 'main',
+        ...this.submenuOverlayOptions(),
         closeOnClickOutside: false,
         closeOnEscape: false,
         closeOnScroll: false,
@@ -229,6 +235,10 @@ export class MenuItemDirective implements OnInit, OnDestroy, MenuCollectionEntry
     });
     this.closedSubscription = this.overlayRef.closed$.subscribe(() => this.closeSubmenu(false));
     this.overlayRef.open();
+    if (!this.overlayRef?.isOpen) {
+      this.closeSubmenu(false);
+      return;
+    }
     this.#isSubmenuOpen.set(true);
   }
 
