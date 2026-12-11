@@ -76,10 +76,34 @@ describe('consumer harness keeps tooling off the consumer Node', () => {
     // npm via the consumer Node's own npm, ng via the consumer install, the SSR server explicitly.
     expect(harness).not.toMatch(/['"]npx['"]/);
     expect(harness).not.toMatch(/spawn\(\s*'node'/);
-    expect(harness).toMatch(/spawn\(consumerNode, \['serve\.mjs', 'dist'\]/);
+    expect(harness).toMatch(/command: consumerNode,\s*args: \['serve\.mjs', 'dist'\]/);
     expect(harness).toMatch(/execFileSync\(consumerNode, ngArgs\(app\)/);
     expect(harness).toMatch(/npm ran on Node v\$\{npmVersions\.node\}/);
     expect(harness).toMatch(/consumer Node is \$\{consumerNodeVersion\}, the matrix cell requires/);
+  });
+});
+
+describe('consumer harness server identity (0.34)', () => {
+  it('starts the SSR server through the identity-verified server, never a bare spawn', () => {
+    expect(harness).toMatch(
+      /server = await startVerifiedServer\(\{\s*root: join\(app, 'dist\/browser'\)/,
+    );
+    expect(harness).not.toMatch(/spawn\(consumerNode/);
+    expect(harness).not.toMatch(/freePort/);
+  });
+
+  it('hands the browsers the verified address, not an unverified localhost URL', () => {
+    expect(harness).toMatch(/CONSUMER_BASE_URL: server\.url/);
+    expect(harness).not.toMatch(/http:\/\/localhost:\$\{port\}/);
+    expect(harness).toMatch(/aliases: \['localhost'\]/);
+  });
+
+  it('records the run before any work and settles it on every outcome', () => {
+    expect(harness.indexOf('record();')).toBeLessThan(harness.indexOf("enter('tarballs')"));
+    expect(harness).toMatch(/await settle\('failed'/);
+    expect(harness).toMatch(/await settle\('interrupted'/);
+    expect(harness).toMatch(/await settle\('passed'\)/);
+    expect(harness).not.toMatch(/\n\s*} finally \{\n\s*server\?\.kill\(\)/);
   });
 });
 

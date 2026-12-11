@@ -8,6 +8,13 @@ body:
       label: Package versions
       description: Output of `npm ls @quartz-headless/core @quartz-headless/primitives @angular/core`
     validations: { required: true }
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Installed environment (`quartz doctor`)
+      description: Output of `node <quartz-checkout>/cli/bin/quartz.js doctor --project <your-app>` (read-only; see BETA_ADOPTION_KIT.md §Troubleshooting).
+      render: json
+    validations: { required: false }
   - type: input
     id: env
     attributes:

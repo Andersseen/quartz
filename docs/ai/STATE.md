@@ -1,5 +1,13 @@
 # STATE — Current Project Status
 
+# 0.34 Consumer runtime reliability and integration diagnostics — engineering milestone, NOT an npm release (2026-12-11)
+
+Branch `feat/quartz-0.34-consumer-runtime-reliability` from `main` `5f5d07a` (PR #75 merged; post-merge run `48734196576` green). Record: [spec](specs/0.34-consumer-runtime-reliability.md), [roadmap](../roadmap/0.34-consumer-runtime-reliability.md), [acceptance](../releases/0.34-acceptance.md).
+
+- Root cause of the local WebKit timeouts since 0.25/0.31 (reproduced, Quartz-free probe): macOS WebKit (Playwright 1.59, `webkit-2272`) stops starting navigations after 63 pages in one browser process; the 64th `page.goto` sends no request and a following `browserContext.close` can hang. Linux WebKit (pinned image) is unaffected. Both suites now use a page-budgeted worker browser (`e2e/support/browser-lease.ts`, WebKit 40 pages per process). No retry or timeout change.
+- Runtime consumer: identity-verified SSR server (`127.0.0.1` for browsers, `localhost` verified alias), readiness = real hydration (no `[ngh]`/`[jsaction]` left, no `networkidle`), evidence `quartz-consumer-run/1` written for passed, failed and interrupted runs and checked in CI (`run-evidence.mjs verify`). `quartz doctor` reports a consumer's installed environment.
+- Package bytes unchanged; no public API change. Latest published `0.16.0`; candidate `0.17.0`; API **not frozen**; manual gates, Trusted Publishing verification, `main` protection, publication and adopters pending (maintainer-owned).
+
 # 0.33 Developer experience, version-aware docs, adoption readiness — engineering milestone, NOT an npm release (2026-12-10)
 
 Branch `feat/quartz-0.33-developer-experience-adoption-readiness` from `main` `bd68484` (PRs #72 (0.32), #73 (OIDC verification), #74 (WebKit menu race) integrated). Main runs: `47307509172` (#72) green; `47328806143` (#73) **failed**, the WebKit backdrop race fixed by #74; `47347042510` (#74) green; scheduled `47844718083` green, with Trusted Publishing verification skipped (not verified). Record: [spec](specs/0.33-developer-experience-adoption-readiness.md), [roadmap](../roadmap/0.33-developer-experience-adoption-readiness.md), [acceptance](../releases/0.33-acceptance.md).
