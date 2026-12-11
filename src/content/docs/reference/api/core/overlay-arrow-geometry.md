@@ -3,7 +3,7 @@
 title: OverlayArrowGeometry
 description: Geometry for a consumer-rendered arrow.
 group: "API: Core"
-order: 1056
+order: 1058
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

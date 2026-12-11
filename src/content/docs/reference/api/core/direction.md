@@ -3,7 +3,7 @@
 title: Direction
 description: Text/layout direction.
 group: "API: Core"
-order: 1076
+order: 1080
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

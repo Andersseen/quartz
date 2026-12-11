@@ -3,7 +3,7 @@
 title: OverlayRef
 description: Class reference for OverlayRef.
 group: "API: Core"
-order: 1046
+order: 1047
 generated: doq-api
 category: class
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

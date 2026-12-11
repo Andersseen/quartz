@@ -8,7 +8,7 @@ import { expectRoute, gotoReady } from './support/readiness';
  */
 test.describe('Documentation versions', () => {
   test('every docs page names the published version and the candidate', async ({ page }) => {
-    await gotoReady(page, '/docs/primitives/select', { heading: 'Select' });
+    await gotoReady(page, '/docs/primitives/checkbox', { heading: 'Checkbox' });
     const bar = page.getByRole('region', { name: 'Documentation version' });
     await expect(bar).toBeVisible();
     await expect(bar).toContainText('npm installs 0.16.0');

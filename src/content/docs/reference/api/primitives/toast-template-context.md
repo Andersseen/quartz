@@ -3,7 +3,7 @@
 title: ToastTemplateContext
 description: Interface reference for ToastTemplateContext.
 group: "API: Primitives"
-order: 1256
+order: 1258
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

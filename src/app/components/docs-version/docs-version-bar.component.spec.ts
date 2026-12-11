@@ -34,7 +34,7 @@ describe('docs version bar helpers', () => {
     expect(toast?.behaviour.map((b) => b.id)).toEqual(
       expect.arrayContaining(['toast-live-region', 'toast-focus-return']),
     );
-    expect(pageAvailability(VERSION_COMPAT, 'primitives/select')).toBeNull();
+    expect(pageAvailability(VERSION_COMPAT, 'primitives/checkbox')).toBeNull();
     expect(pageAvailability(VERSION_COMPAT, null)).toBeNull();
   });
 });
@@ -51,7 +51,7 @@ describe('DocsVersionBarComponent', () => {
   }
 
   it('names the published version and the candidate on every page', () => {
-    const bar = render('/docs/primitives/select').querySelector(
+    const bar = render('/docs/primitives/checkbox').querySelector(
       '[data-testid="docs-version-bar"]',
     )!;
     expect(bar.getAttribute('aria-label')).toBe('Documentation version');

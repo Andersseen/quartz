@@ -19,6 +19,7 @@ Everything else in the API reference exists in the published `0.16.0`. These dec
 
 | Entry point | Declaration | Reference |
 | --- | --- | --- |
+| `@quartz-headless/core` | `CollectionStore.replaceItems` | [CollectionStore](/docs/reference/api/core/collection-store) |
 | `@quartz-headless/core` | `getOverlayScrollTargets` | [getOverlayScrollTargets](/docs/reference/api/core/get-overlay-scroll-targets) |
 | `@quartz-headless/core` | `OverlayConfig.axisOffset` | [OverlayConfig](/docs/reference/api/core/overlay-config) |
 | `@quartz-headless/core` | `OverlayConfig.collisionPadding` | [OverlayConfig](/docs/reference/api/core/overlay-config) |
@@ -32,8 +33,18 @@ Everything else in the API reference exists in the published `0.16.0`. These dec
 | `@quartz-headless/core` | `OverlayService.createWithElement` | [OverlayService](/docs/reference/api/core/overlay-service) |
 | `@quartz-headless/core` | `OverlayTriggerDirective.overlayOptions` | [OverlayTriggerDirective](/docs/reference/api/core/overlay-trigger-directive) |
 | `@quartz-headless/core` | `QzIdGenerator` | [QzIdGenerator](/docs/reference/api/core/qz-id-generator) |
+| `@quartz-headless/core` | `uniqueVirtualOptions` | [uniqueVirtualOptions](/docs/reference/api/core/unique-virtual-options) |
+| `@quartz-headless/core` | `VirtualSelection` | [VirtualSelection](/docs/reference/api/core/virtual-selection) |
+| `@quartz-headless/core` | `VirtualSelectionConfig` | [VirtualSelectionConfig](/docs/reference/api/core/virtual-selection-config) |
+| `@quartz-headless/core` | `VirtualSelectionOption` | [VirtualSelectionOption](/docs/reference/api/core/virtual-selection-option) |
+| `@quartz-headless/primitives` | `ComboboxDirective.activateVirtualOption` | [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) |
 | `@quartz-headless/primitives` | `ComboboxDirective.optionCount` | [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) |
 | `@quartz-headless/primitives` | `ComboboxDirective.overlayOptions` | [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) |
+| `@quartz-headless/primitives` | `ComboboxDirective.virtualDisabled` | [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) |
+| `@quartz-headless/primitives` | `ComboboxDirective.virtualItems` | [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) |
+| `@quartz-headless/primitives` | `ComboboxDirective.virtualPosition` | [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) |
+| `@quartz-headless/primitives` | `ComboboxDirective.virtualSelection` | [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) |
+| `@quartz-headless/primitives` | `ComboboxOptionDirective.qzComboboxVirtualKey` | [ComboboxOptionDirective](/docs/reference/api/primitives/combobox-option-directive) |
 | `@quartz-headless/primitives` | `ComboboxStatusDirective` (`[qzComboboxStatus]`) | [ComboboxStatusDirective](/docs/reference/api/primitives/combobox-status-directive) |
 | `@quartz-headless/primitives` | `DEFAULT_TOAST_OPTIONS.closeLabel` | [DEFAULT_TOAST_OPTIONS](/docs/reference/api/primitives/default-toast-options) |
 | `@quartz-headless/primitives` | `FormFieldDirective.showInvalid` | [FormFieldDirective](/docs/reference/api/primitives/form-field-directive) |
@@ -42,9 +53,19 @@ Everything else in the API reference exists in the published `0.16.0`. These dec
 | `@quartz-headless/primitives` | `MenuTriggerDirective.overlayOptions` | [MenuTriggerDirective](/docs/reference/api/primitives/menu-trigger-directive) |
 | `@quartz-headless/primitives` | `PopoverTriggerDirective.overlayAnchor` | [PopoverTriggerDirective](/docs/reference/api/primitives/popover-trigger-directive) |
 | `@quartz-headless/primitives` | `PopoverTriggerDirective.overlayOptions` | [PopoverTriggerDirective](/docs/reference/api/primitives/popover-trigger-directive) |
+| `@quartz-headless/primitives` | `SelectDirective.activateVirtualOption` | [SelectDirective](/docs/reference/api/primitives/select-directive) |
 | `@quartz-headless/primitives` | `SelectDirective.overlayOptions` | [SelectDirective](/docs/reference/api/primitives/select-directive) |
+| `@quartz-headless/primitives` | `SelectDirective.virtualDisabled` | [SelectDirective](/docs/reference/api/primitives/select-directive) |
+| `@quartz-headless/primitives` | `SelectDirective.virtualItems` | [SelectDirective](/docs/reference/api/primitives/select-directive) |
+| `@quartz-headless/primitives` | `SelectDirective.virtualPosition` | [SelectDirective](/docs/reference/api/primitives/select-directive) |
+| `@quartz-headless/primitives` | `SelectDirective.virtualSelection` | [SelectDirective](/docs/reference/api/primitives/select-directive) |
+| `@quartz-headless/primitives` | `SelectOptionDirective.qzSelectVirtualKey` | [SelectOptionDirective](/docs/reference/api/primitives/select-option-directive) |
 | `@quartz-headless/primitives` | `Toast.closeLabel` | [Toast](/docs/reference/api/primitives/toast) |
+| `@quartz-headless/primitives` | `ToastCapacity` | [ToastCapacity](/docs/reference/api/primitives/toast-capacity) |
 | `@quartz-headless/primitives` | `ToastOptions.closeLabel` | [ToastOptions](/docs/reference/api/primitives/toast-options) |
+| `@quartz-headless/primitives` | `ToastQueueEntry` | [ToastQueueEntry](/docs/reference/api/primitives/toast-queue-entry) |
+| `@quartz-headless/primitives` | `ToastService.queue` | [ToastService](/docs/reference/api/primitives/toast-service) |
+| `@quartz-headless/primitives` | `ToastService.setCapacity` | [ToastService](/docs/reference/api/primitives/toast-service) |
 | `@quartz-headless/primitives` | `TooltipConfig.axisOffset` | [TooltipConfig](/docs/reference/api/primitives/tooltip-config) |
 | `@quartz-headless/primitives` | `TooltipConfig.collisionPadding` | [TooltipConfig](/docs/reference/api/primitives/tooltip-config) |
 | `@quartz-headless/primitives` | `TooltipConfig.fallbackPlacements` | [TooltipConfig](/docs/reference/api/primitives/tooltip-config) |
@@ -84,9 +105,10 @@ Each of these pages marks the relevant section; the rest of the page applies to 
 - [guides/recipes](/docs/guides/recipes): `QzIdGenerator`
 - [guides/ssr-and-lifecycle](/docs/guides/ssr-and-lifecycle): `QzIdGenerator`
 - [migration/upgrading-to-1-0](/docs/migration/upgrading-to-1-0): `QzIdGenerator`
-- [primitives/combobox](/docs/primitives/combobox): `ComboboxDirective.optionCount`, `ComboboxStatusDirective`
+- [primitives/combobox](/docs/primitives/combobox): `ComboboxDirective.optionCount`, `ComboboxDirective.virtualItems`, `ComboboxDirective.virtualSelection`, `ComboboxOptionDirective.qzComboboxVirtualKey`, `ComboboxStatusDirective`, `SelectDirective.virtualItems`, `SelectDirective.virtualSelection`
 - [primitives/form-field](/docs/primitives/form-field): `FormFieldDirective.showInvalid`
-- [primitives/toast](/docs/primitives/toast): `DEFAULT_TOAST_OPTIONS.closeLabel`, `Toast.closeLabel`, `ToastOptions.closeLabel`
+- [primitives/select](/docs/primitives/select): `ComboboxDirective.virtualItems`, `ComboboxDirective.virtualSelection`, `SelectDirective.virtualItems`, `SelectDirective.virtualSelection`, `SelectOptionDirective.qzSelectVirtualKey`
+- [primitives/toast](/docs/primitives/toast): `DEFAULT_TOAST_OPTIONS.closeLabel`, `Toast.closeLabel`, `ToastOptions.closeLabel`, `ToastService.queue`, `ToastService.setCapacity`
 - [primitives/tooltip](/docs/primitives/tooltip): `ComboboxDirective.overlayOptions`, `MenuTriggerDirective.overlayOptions`, `OverlayTriggerDirective.overlayOptions`, `PopoverTriggerDirective.overlayOptions`, `SelectDirective.overlayOptions`, `TooltipDirective.overlayOptions`
 
 ## Evaluating the candidate

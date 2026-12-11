@@ -3,7 +3,7 @@
 title: NavbarBreakpoint
 description: Type alias reference for NavbarBreakpoint.
 group: "API: Primitives"
-order: 1279
+order: 1281
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

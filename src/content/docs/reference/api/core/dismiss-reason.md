@@ -3,7 +3,7 @@
 title: DismissReason
 description: Type alias reference for DismissReason.
 group: "API: Core"
-order: 1077
+order: 1081
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

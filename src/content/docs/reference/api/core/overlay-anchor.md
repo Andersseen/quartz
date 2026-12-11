@@ -3,7 +3,7 @@
 title: OverlayAnchor
 description: Type alias reference for OverlayAnchor.
 group: "API: Core"
-order: 1080
+order: 1084
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

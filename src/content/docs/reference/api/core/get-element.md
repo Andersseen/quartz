@@ -16,7 +16,7 @@ availability: published
 ## Overview
 
 - **Kind:** Function
-- **Source:** [packages/core/src/collection/collection.ts:353](https://github.com/Andersseen/quartz/blob/main/packages/core/src/collection/collection.ts#L353)
+- **Source:** [packages/core/src/collection/collection.ts:359](https://github.com/Andersseen/quartz/blob/main/packages/core/src/collection/collection.ts#L359)
 
 ## Signature
 

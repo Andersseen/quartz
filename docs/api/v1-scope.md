@@ -214,3 +214,11 @@ One entry per open or recently closed decision. Statuses: **Resolved by implemen
   of the stable 1.0 package root without meeting the same tests as included areas.
 - Core and Primitives stay lockstep versioned. Primitives must peer on the matching compatible Core
   range for every release candidate.
+
+### 0.36 contract decisions
+
+Virtual Select uses listbox focus and a mounted active descendant. Virtual Combobox retains
+input focus and commits only through the current mounted logical record. The virtual contracts
+cover fixed-height, supplied option sets. Grouped windows and unloaded remote pages require
+separate decisions. Toast retention is opt-in per position. Accept these contracts for V1 only
+after review of the installed fixture and the outstanding manual evidence.

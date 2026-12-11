@@ -3,7 +3,7 @@
 title: DEFAULT_TOOLTIP_CONFIG
 description: Constant reference for DEFAULT_TOOLTIP_CONFIG.
 group: "API: Primitives"
-order: 1328
+order: 1330
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

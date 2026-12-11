@@ -3,7 +3,7 @@
 title: QzDropInfo
 description: Interface reference for QzDropInfo.
 group: "API: Core"
-order: 1066
+order: 1068
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

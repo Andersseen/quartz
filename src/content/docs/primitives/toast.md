@@ -138,3 +138,20 @@ What you provide:
 Whether a specific screen reader speaks each toast once is recorded only by the manual matrix (row 10).
 
 CSS hooks include `data-qz-type`, `data-qz-announced`, `.qz-toast__body`, `.qz-toast__action`, position classes, and `--qz-toast-z-index`, `--qz-toast-gap`, `--qz-toast-inset`, and `--qz-toast-max-width`. Quartz supplies only structural placement. Toast has no special keyboard handling; action controls use native keyboard activation. The service does not start timers without a browser window, and timers/embedded content are tied to the rendered container lifecycle. Avoid server-global state in SSR. CLI source-copy usage is `pnpm quartz add toast`; consult the API reference for options and types.
+
+## Retention policies
+
+> **Unreleased: 0.17.0 candidate only.**
+
+Configure one position at a time through the service. Custom renderers can use
+`ToastService.queue` to distinguish `pending`, `hidden` and `visible` notifications.
+
+```ts
+toastService.setCapacity('top-right', { policy: 'fifo', maxVisible: 3 });
+toastService.setCapacity('bottom-right', { policy: 'retain-newest', maxVisible: 3 });
+```
+
+FIFO starts a queued notification's countdown when a slot opens. Retain-newest shows the newest
+records and allows hidden countdowns to continue. Only visible records enter the default
+container's live regions. Call `dismiss(id)` for a visible, pending or hidden notification.
+Passing null to `setCapacity` restores the legacy policy for that position.

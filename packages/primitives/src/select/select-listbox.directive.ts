@@ -6,6 +6,7 @@ import { SelectDirective } from './select.directive';
   exportAs: 'qzSelectListbox',
   standalone: true,
   host: {
+    '[attr.aria-activedescendant]': 'select.virtualSelection() ? select.activeId() : null',
     '[attr.role]': '"listbox"',
     '[attr.id]': 'select.panelId()',
     '[attr.aria-multiselectable]': 'select.multiple() ? true : null',

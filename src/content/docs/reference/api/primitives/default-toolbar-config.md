@@ -3,7 +3,7 @@
 title: DEFAULT_TOOLBAR_CONFIG
 description: Constant reference for DEFAULT_TOOLBAR_CONFIG.
 group: "API: Primitives"
-order: 1327
+order: 1329
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

@@ -3,7 +3,7 @@
 title: OverlayPositionOptions
 description: Interface reference for OverlayPositionOptions.
 group: "API: Core"
-order: 1061
+order: 1063
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

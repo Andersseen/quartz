@@ -3,7 +3,7 @@
 title: ToolbarConfig
 description: Interface reference for ToolbarConfig.
 group: "API: Primitives"
-order: 1258
+order: 1260
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

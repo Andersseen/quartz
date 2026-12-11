@@ -3,7 +3,7 @@
 title: DEFAULT_STEPPER_CONFIG
 description: Constant reference for DEFAULT_STEPPER_CONFIG.
 group: "API: Primitives"
-order: 1323
+order: 1325
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

@@ -3,7 +3,7 @@
 title: RangeSliderThumbName
 description: Type alias reference for RangeSliderThumbName.
 group: "API: Primitives"
-order: 1285
+order: 1287
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

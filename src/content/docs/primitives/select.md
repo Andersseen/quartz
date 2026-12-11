@@ -161,3 +161,17 @@ import { SelectControlDirective } from '@quartz-headless/primitives/forms';
 //   </ng-template>
 // </div>
 ```
+
+## Virtualized options
+
+> **Unreleased: 0.17.0 candidate only.**
+
+Provide `[virtualSelection]` with `{ items, scrollToIndex }` on the Select host. Each item
+has a stable string key, a value, a label and an optional disabled flag. Pass `select.virtualItems()`
+to `qzVirtualScroll`. For each row, use `[qzSelectOption]="row.item.value"` and
+`[qzSelectVirtualKey]="row.item.key"`. The callback can call
+`viewport.scrollToIndex(index, 'instant')`. Give the viewport a fixed height and render
+rows at the offsets from `visibleItems()`.
+
+The listbox retains focus in this mode. Its active descendant is available as soon as the
+matching row mounts. Enter while the row is pending leaves selection unchanged.

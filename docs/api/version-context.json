@@ -93,6 +93,8 @@
     "OverlayConfig.shift",
     "TooltipConfig.flip",
     "TooltipConfig.flipAxis",
-    "TooltipConfig.shift"
+    "TooltipConfig.shift",
+    "ToastService.queue",
+    "CollectionStore.replaceItems"
   ]
 }

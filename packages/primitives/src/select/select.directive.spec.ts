@@ -1,3 +1,4 @@
+import type { VirtualSelectionConfig } from '@quartz-headless/core';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { fireEvent, render, screen, waitFor } from '@testing-library/angular';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -20,12 +21,22 @@ const SELECT_IMPORTS = [
   imports: SELECT_IMPORTS,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div qzSelect #select="qzSelect" [(value)]="value">
+    <div qzSelect #select="qzSelect" [(value)]="value" [virtualSelection]="virtual()">
       <button qzSelectTrigger>{{ select.selectedLabel() || 'Choose' }}</button>
+      <button
+        type="button"
+        (click)="select.openPopup('programmatic'); select.activateVirtualOption('Germany')"
+      >
+        Reveal Germany
+      </button>
       <ng-template qzSelectContent>
         <div qzSelectListbox>
           @for (item of items(); track item) {
-            <button [qzSelectOption]="item" [qzSelectOptionDisabled]="item === disabledItem()">
+            <button
+              [qzSelectOption]="item"
+              [qzSelectVirtualKey]="item"
+              [qzSelectOptionDisabled]="item === disabledItem()"
+            >
               {{ item }}
             </button>
           }
@@ -36,6 +47,7 @@ const SELECT_IMPORTS = [
   `,
 })
 class StringSelectHost {
+  readonly virtual = signal<VirtualSelectionConfig<string> | null>(null);
   readonly value = signal<string | null>(null);
   readonly items = signal(['Spain', 'France', 'Germany']);
   readonly disabledItem = signal('France');
@@ -84,6 +96,40 @@ class ObjectSelectHost {
 describe('Select', () => {
   afterEach(() => {
     document.querySelectorAll('[data-qz-overlay-container]').forEach((el) => el.remove());
+  });
+
+  it('reveals a logical key requested during open and holds focus on the listbox', async () => {
+    const { fixture } = await render(StringSelectHost);
+    const host = fixture.componentInstance;
+    const revealed: number[] = [];
+    host.items.set(['Spain']);
+    host.virtual.set({
+      items: ['Spain', 'France', 'Germany'].map((value) => ({
+        key: value,
+        value,
+        label: value,
+        disabled: value === 'France',
+      })),
+      scrollToIndex: (index) => {
+        revealed.push(index);
+      },
+    });
+    fixture.detectChanges();
+    fireEvent.click(screen.getByRole('button', { name: 'Reveal Germany' }));
+    const listbox = await screen.findByRole('listbox');
+    await waitFor(() => expect(listbox).toHaveFocus());
+    expect(revealed).toEqual([2, 2]);
+    expect(listbox).not.toHaveAttribute('aria-activedescendant');
+    fireEvent.keyDown(listbox, { key: 'Enter' });
+    expect(host.value()).toBeNull();
+
+    host.items.set(['Germany']);
+    fixture.detectChanges();
+    const row = screen.getByRole('option', { name: 'Germany' });
+    expect(listbox).toHaveAttribute('aria-activedescendant', row.id);
+    expect(row).toHaveAttribute('aria-posinset', '3');
+    fireEvent.keyDown(listbox, { key: 'Enter' });
+    expect(host.value()).toBe('Germany');
   });
 
   it('opens a listbox from the trigger and exposes ARIA state', async () => {

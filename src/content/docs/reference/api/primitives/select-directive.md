@@ -11,13 +11,13 @@ availability: partial
 ---
 
 > [!IMPORTANT]
-> **Unreleased: 0.17.0 candidate only.** `overlayOptions` is not in the published `@quartz-headless/primitives@0.16.0`. The rest of `SelectDirective` is published. See [Versions and availability](/docs/reference/versions).
+> **Unreleased: 0.17.0 candidate only.** `activateVirtualOption`, `overlayOptions`, `virtualDisabled`, `virtualItems`, `virtualPosition`, `virtualSelection` are not in the published `@quartz-headless/primitives@0.16.0`. The rest of `SelectDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
 - **Kind:** Directive
 - **Export as:** `qzSelect`
-- **Source:** [packages/primitives/src/select/select.directive.ts:47](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/select/select.directive.ts#L47)
+- **Source:** [packages/primitives/src/select/select.directive.ts:54](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/select/select.directive.ts#L54)
 
 ## Selector
 
@@ -46,6 +46,7 @@ availability: partial
 | `displayWith` | `(value: T) => string` | `DEFAULT_SELECT_CONFIG.displayWith` |  |  |
 | `compareWith` | `(a: T, b: T) => boolean` | `DEFAULT_SELECT_CONFIG.compareWith` |  |  |
 | `config` | `Partial<SelectConfig<T>>` | `{}` |  |  |
+| `virtualSelection` | `VirtualSelectionConfig<T> \| null` | `null` |  |  |
 
 ## Models
 
@@ -73,8 +74,9 @@ Two-way bindings: each model is an input and emits the matching change output.
 | Name | Type | Description |
 | --- | --- | --- |
 | `readonly isDisabled` | `Signal<boolean>` | Effective disabled state: the `disabled` input OR a disabled Angular Forms control. |
-| `readonly activeId` | `Signal<string>` |  |
+| `readonly virtualItems` | `Signal<VirtualSelectionOption<T>[]>` |  |
 | `readonly activeOption` | `Signal<SelectOptionDirective<T> & CollectionItem>` |  |
+| `readonly activeId` | `Signal<string>` |  |
 | `readonly isOpen` | `Signal<boolean>` |  |
 | `readonly panelId` | `Signal<string \| null>` |  |
 | `readonly selectedValues` | `Signal<readonly T[]>` | Currently selected values as an array in both modes (derived from `value` / `values`). |
@@ -84,6 +86,36 @@ Two-way bindings: each model is an input and emits the matching change output.
 | `readonly selectedLabel` | `Signal<string>` | `selectedLabels` joined with `, ` (empty string when nothing is selected). |
 
 ## Public methods
+
+### virtualPosition
+
+```ts
+virtualPosition(key: string | null): number | null
+```
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `key` | `string \| null` |  |  |
+
+### virtualDisabled
+
+```ts
+virtualDisabled(key: string | null): boolean
+```
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `key` | `string \| null` |  |  |
+
+### activateVirtualOption
+
+```ts
+activateVirtualOption(key: string): void
+```
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `key` | `string` |  |  |
 
 ### writeFormValue
 

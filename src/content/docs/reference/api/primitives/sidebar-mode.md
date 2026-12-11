@@ -3,7 +3,7 @@
 title: SidebarMode
 description: Type alias reference for SidebarMode.
 group: "API: Primitives"
-order: 1290
+order: 1292
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

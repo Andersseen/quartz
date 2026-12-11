@@ -37,6 +37,12 @@ export class CollectionStore<T extends CollectionItem> {
     this.#config = { ...this.#config, ...config };
   }
 
+  /** Replace the logical collection in supplied order. IDs must be unique. */
+  replaceItems(items: readonly T[]): void {
+    this.#items.set([...items]);
+    if (this.#activeId() !== null && !this.activeItem()) this.#activeId.set(null);
+  }
+
   /**
    * Registers `item` in DOM order. Registering the same object (or another object with the
    * same `id`) again replaces the earlier entry instead of duplicating it.

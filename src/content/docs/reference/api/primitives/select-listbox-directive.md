@@ -17,7 +17,7 @@ availability: published
 
 - **Kind:** Directive
 - **Export as:** `qzSelectListbox`
-- **Source:** [packages/primitives/src/select/select-listbox.directive.ts:16](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/select/select-listbox.directive.ts#L16)
+- **Source:** [packages/primitives/src/select/select-listbox.directive.ts:17](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/select/select-listbox.directive.ts#L17)
 
 ## Selector
 

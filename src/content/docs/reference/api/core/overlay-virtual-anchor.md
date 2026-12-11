@@ -3,7 +3,7 @@
 title: OverlayVirtualAnchor
 description: Interface reference for OverlayVirtualAnchor.
 group: "API: Core"
-order: 1062
+order: 1064
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

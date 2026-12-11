@@ -3,7 +3,7 @@
 title: CollectionItem
 description: Interface reference for CollectionItem.
 group: "API: Core"
-order: 1048
+order: 1050
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

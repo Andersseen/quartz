@@ -143,11 +143,11 @@ describe('version-compat: content guards fail closed', () => {
     const root = sandbox();
     edit(
       root,
-      'src/content/docs/primitives/select.md',
+      'src/content/docs/primitives/checkbox.md',
       (t) => `${t}\n\`\`\`bash\nnpm install @quartz-headless/primitives@0.17.0\n\`\`\`\n`,
     );
     expect(checkContent(root, record).join('\n')).toMatch(
-      /primitives\/select\.md: install command names unpublished 0\.17\.0/,
+      /primitives\/checkbox\.md: install command names unpublished 0\.17\.0/,
     );
   });
 

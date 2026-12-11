@@ -68,6 +68,7 @@
         "previous": "(options?: { focus?: boolean; wrap?: boolean; }) => T | null",
         "refreshOrder": "() => void",
         "register": "(item: T) => void",
+        "replaceItems": "(items: readonly T[]) => void",
         "setActive": "(id: null | string, options?: { focus?: boolean; }) => void",
         "typeahead": "(character: string, options?: { focus?: boolean; }) => T | null",
         "unregister": "(item: T) => void"
@@ -709,6 +710,12 @@
         "position": "number"
       }
     },
+    "uniqueVirtualOptions": {
+      "kind": "function",
+      "signatures": [
+        "<T>(items: readonly VirtualSelectionOption<T>[]): VirtualSelectionOption<T>[]"
+      ]
+    },
     "ViewportBreakpoint": {
       "kind": "type",
       "type": "ViewportBreakpoint"
@@ -817,6 +824,34 @@
         "index": "number",
         "item": "T",
         "offset": "number"
+      }
+    },
+    "VirtualSelection": {
+      "kind": "class",
+      "members": {
+        "activate": "(key: string, reveal?: boolean) => void",
+        "active": "readonly _angular_core.Signal<M>",
+        "clear": "() => void",
+        "destroy": "() => void",
+        "keydown": "(event: KeyboardEvent) => void",
+        "open": "(preferred: ((value: T) => boolean) | null, last: boolean) => void",
+        "position": "(key: null | string) => null | number"
+      }
+    },
+    "VirtualSelectionConfig": {
+      "kind": "interface",
+      "members": {
+        "items": "readonly readonly VirtualSelectionOption<T>[]",
+        "scrollToIndex": "readonly (index: number) => void"
+      }
+    },
+    "VirtualSelectionOption": {
+      "kind": "interface",
+      "members": {
+        "disabled": "readonly boolean | undefined",
+        "key": "readonly string",
+        "label": "readonly string",
+        "value": "readonly T"
       }
     }
   },

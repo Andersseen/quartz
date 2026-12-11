@@ -3,7 +3,7 @@
 title: VirtualScrollConfig
 description: Configuration object for virtual scroll.
 group: "API: Core"
-order: 1072
+order: 1074
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

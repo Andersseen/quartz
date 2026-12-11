@@ -7,17 +7,17 @@ order: 1187
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/primitives@0.16.0` and in the unreleased `0.17.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `qzSelectVirtualKey` is not in the published `@quartz-headless/primitives@0.16.0`. The rest of `SelectOptionDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
 - **Kind:** Directive
 - **Export as:** `qzSelectOption`
-- **Source:** [packages/primitives/src/select/select-option.directive.ts:32](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/select/select-option.directive.ts#L32)
+- **Source:** [packages/primitives/src/select/select-option.directive.ts:35](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/select/select-option.directive.ts#L35)
 
 ## Selector
 
@@ -32,6 +32,7 @@ availability: published
 | `qzSelectOption` (property `value`) | `T` |  | Yes |  |
 | `qzSelectOptionDisabled` (property `disabled`) | `unknown` | `false` |  | Transform `booleanAttribute`; reads as `boolean`. |
 | `qzSelectOptionLabel` | `string \| null` | `null` |  | Explicit typeahead label; defaults to the option's text content. |
+| `qzSelectVirtualKey` | `string \| null` | `null` |  |  |
 
 ## Properties
 

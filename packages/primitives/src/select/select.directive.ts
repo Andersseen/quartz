@@ -13,6 +13,7 @@ import {
   model,
   output,
   signal,
+  type Signal,
   untracked,
 } from '@angular/core';
 import {
@@ -38,6 +39,12 @@ import {
   type SelectConfig,
   type SelectOpenReason,
 } from './select.types';
+
+import {
+  VirtualSelection,
+  uniqueVirtualOptions,
+  type VirtualSelectionConfig,
+} from '@quartz-headless/core';
 
 @Directive({
   selector: '[qzSelect]',
@@ -125,8 +132,46 @@ export class SelectDirective<T> implements OnDestroy {
   /** Effective disabled state: the `disabled` input OR a disabled Angular Forms control. */
   readonly isDisabled = computed(() => this.disabled() || this.#formDisabled());
 
-  readonly activeId = this.collection.activeId;
-  readonly activeOption = computed(() => this.collection.activeItem());
+  readonly virtualSelection = input<VirtualSelectionConfig<T> | null>(null);
+  readonly virtualItems = computed(() =>
+    uniqueVirtualOptions(this.virtualSelection()?.items ?? []),
+  );
+  private readonly logical = new VirtualSelection<T, SelectOptionDirective<T>>(
+    this.virtualItems,
+    this.collection.items,
+    (option) => option.qzSelectVirtualKey(),
+    (index) => this.virtualSelection()?.scrollToIndex(index),
+  );
+
+  virtualPosition(key: string | null): number | null {
+    return this.virtualSelection() ? this.logical.position(key) : null;
+  }
+
+  virtualDisabled(key: string | null): boolean {
+    if (!this.virtualSelection()) return false;
+    const position = this.logical.position(key);
+    return position === null || !!this.virtualItems()[position - 1]?.disabled;
+  }
+
+  #requestedVirtualKey: string | null = null;
+
+  activateVirtualOption(key: string): void {
+    if (!this.isOpen() || !this.virtualSelection() || this.virtualDisabled(key)) return;
+    this.#requestedVirtualKey = key;
+    this.logical.activate(key);
+  }
+
+  // Keep the published signal declaration. At runtime an inactive or pending option is null.
+  readonly activeOption: Signal<SelectOptionDirective<T> & CollectionItem> = computed(() =>
+    this.virtualSelection()
+      ? this.isOpen()
+        ? this.logical.active()
+        : null
+      : this.collection.activeItem(),
+  ) as Signal<SelectOptionDirective<T> & CollectionItem>;
+  readonly activeId: Signal<string> = computed(
+    () => this.activeOption()?.id ?? null,
+  ) as Signal<string>;
   readonly isOpen = this.openState.asReadonly();
   readonly panelId = computed(() => (this.isOpen() ? this.generatedPanelId : null));
   /** Currently selected values as an array in both modes (derived from `value` / `values`). */
@@ -219,11 +264,14 @@ export class SelectDirective<T> implements OnDestroy {
   }
 
   activeTabIndex(id: string): 0 | -1 {
-    return this.collection.activeTabIndex(id);
+    return this.virtualSelection() ? -1 : this.collection.activeTabIndex(id);
   }
 
   setActive(option: SelectOptionDirective<T>, options: { focus?: boolean } = {}): void {
-    this.collection.setActive(option.id, options);
+    if (this.virtualSelection()) {
+      const key = option.qzSelectVirtualKey();
+      if (key !== null) this.logical.activate(key, false);
+    } else this.collection.setActive(option.id, options);
   }
 
   isSelected(option: SelectOptionDirective<T>): boolean {
@@ -241,6 +289,7 @@ export class SelectDirective<T> implements OnDestroy {
     if (!template || !this.triggerElement || !this.document.defaultView) return;
 
     this.preferredActivation = options.activate ?? 'selected';
+    this.#requestedVirtualKey = null;
     this.overlayRef = this.overlayService.create(
       template,
       this.viewContainerRef,
@@ -294,6 +343,7 @@ export class SelectDirective<T> implements OnDestroy {
     this.overlayRef = null;
     this.listboxElement = null;
     overlay?.destroy();
+    this.logical.clear();
     this.syncOpen(false);
     this.closed.emit();
     if (restoreFocus) focusSafely(this.triggerElement);
@@ -360,6 +410,10 @@ export class SelectDirective<T> implements OnDestroy {
       this.closePopup('tab');
       return;
     }
+    if (this.virtualSelection()) {
+      this.logical.keydown(event);
+      return;
+    }
     this.collection.configure({
       orientation: 'vertical',
       typeaheadTimeoutMs:
@@ -371,6 +425,7 @@ export class SelectDirective<T> implements OnDestroy {
   ngOnDestroy(): void {
     this.destroyed = true;
     this.closePopup('programmatic', false);
+    this.logical.destroy();
     this.collection.destroy();
   }
 
@@ -418,6 +473,21 @@ export class SelectDirective<T> implements OnDestroy {
 
   private activatePreferredOption(): void {
     if (!this.isOpen()) return;
+    if (this.virtualSelection()) {
+      focusSafely(this.listboxElement);
+      if (this.#requestedVirtualKey !== null) {
+        this.logical.activate(this.#requestedVirtualKey);
+        return;
+      }
+      const values = this.selectedValues();
+      this.logical.open(
+        this.preferredActivation === 'first'
+          ? null
+          : (option) => values.some((value) => this.compareWith()(value, option)),
+        this.preferredActivation === 'last',
+      );
+      return;
+    }
     const selected = this.selectedOption();
     if (this.preferredActivation === 'last') {
       this.collection.last({ focus: true });

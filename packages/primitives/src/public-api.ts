@@ -25,6 +25,8 @@ export {
   ToastContainerComponent,
   type Toast,
   type ToastOptions,
+  type ToastCapacity,
+  type ToastQueueEntry,
   type ToastType,
   type ToastPosition,
   type ToastAction,

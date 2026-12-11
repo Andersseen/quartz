@@ -3,7 +3,7 @@
 title: DEFAULT_COLLECTION_CONFIG
 description: Constant reference for DEFAULT_COLLECTION_CONFIG.
 group: "API: Core"
-order: 1088
+order: 1092
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

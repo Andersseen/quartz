@@ -3,7 +3,7 @@
 title: ComboboxCloseReason
 description: Type alias reference for ComboboxCloseReason.
 group: "API: Primitives"
-order: 1268
+order: 1270
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

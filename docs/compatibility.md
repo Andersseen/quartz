@@ -228,3 +228,6 @@ pnpm verify:evidence            # parity rows <-> consumer tests
 Fixtures live in `consumer/fixtures/<name>/package.json` (exact versions) with their own
 `package-lock.json`; to move a fixture to another Angular patch, edit the versions and run the runner with
 `--update-lock`.
+
+The [0.36 acceptance record](releases/0.36-acceptance.md) tracks the candidate-only virtual
+selection and Toast retention contracts, the installed-package verification and the artifact hashes.

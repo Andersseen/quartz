@@ -50,6 +50,12 @@ export const VERSION_COMPAT: VersionCompat = {
   "candidateOnly": [
     {
       "entry": "@quartz-headless/core",
+      "export": "CollectionStore",
+      "member": "replaceItems",
+      "apiPath": "/docs/reference/api/core/collection-store"
+    },
+    {
+      "entry": "@quartz-headless/core",
       "export": "getOverlayScrollTargets",
       "kind": "function",
       "apiPath": "/docs/reference/api/core/get-overlay-scroll-targets"
@@ -127,6 +133,36 @@ export const VERSION_COMPAT: VersionCompat = {
       "apiPath": "/docs/reference/api/core/qz-id-generator"
     },
     {
+      "entry": "@quartz-headless/core",
+      "export": "uniqueVirtualOptions",
+      "kind": "function",
+      "apiPath": "/docs/reference/api/core/unique-virtual-options"
+    },
+    {
+      "entry": "@quartz-headless/core",
+      "export": "VirtualSelection",
+      "kind": "class",
+      "apiPath": "/docs/reference/api/core/virtual-selection"
+    },
+    {
+      "entry": "@quartz-headless/core",
+      "export": "VirtualSelectionConfig",
+      "kind": "interface",
+      "apiPath": "/docs/reference/api/core/virtual-selection-config"
+    },
+    {
+      "entry": "@quartz-headless/core",
+      "export": "VirtualSelectionOption",
+      "kind": "interface",
+      "apiPath": "/docs/reference/api/core/virtual-selection-option"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "ComboboxDirective",
+      "member": "activateVirtualOption",
+      "apiPath": "/docs/reference/api/primitives/combobox-directive"
+    },
+    {
       "entry": "@quartz-headless/primitives",
       "export": "ComboboxDirective",
       "member": "optionCount",
@@ -137,6 +173,36 @@ export const VERSION_COMPAT: VersionCompat = {
       "export": "ComboboxDirective",
       "member": "overlayOptions",
       "apiPath": "/docs/reference/api/primitives/combobox-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "ComboboxDirective",
+      "member": "virtualDisabled",
+      "apiPath": "/docs/reference/api/primitives/combobox-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "ComboboxDirective",
+      "member": "virtualItems",
+      "apiPath": "/docs/reference/api/primitives/combobox-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "ComboboxDirective",
+      "member": "virtualPosition",
+      "apiPath": "/docs/reference/api/primitives/combobox-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "ComboboxDirective",
+      "member": "virtualSelection",
+      "apiPath": "/docs/reference/api/primitives/combobox-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "ComboboxOptionDirective",
+      "member": "qzComboboxVirtualKey",
+      "apiPath": "/docs/reference/api/primitives/combobox-option-directive"
     },
     {
       "entry": "@quartz-headless/primitives",
@@ -190,8 +256,44 @@ export const VERSION_COMPAT: VersionCompat = {
     {
       "entry": "@quartz-headless/primitives",
       "export": "SelectDirective",
+      "member": "activateVirtualOption",
+      "apiPath": "/docs/reference/api/primitives/select-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "SelectDirective",
       "member": "overlayOptions",
       "apiPath": "/docs/reference/api/primitives/select-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "SelectDirective",
+      "member": "virtualDisabled",
+      "apiPath": "/docs/reference/api/primitives/select-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "SelectDirective",
+      "member": "virtualItems",
+      "apiPath": "/docs/reference/api/primitives/select-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "SelectDirective",
+      "member": "virtualPosition",
+      "apiPath": "/docs/reference/api/primitives/select-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "SelectDirective",
+      "member": "virtualSelection",
+      "apiPath": "/docs/reference/api/primitives/select-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "SelectOptionDirective",
+      "member": "qzSelectVirtualKey",
+      "apiPath": "/docs/reference/api/primitives/select-option-directive"
     },
     {
       "entry": "@quartz-headless/primitives",
@@ -201,9 +303,33 @@ export const VERSION_COMPAT: VersionCompat = {
     },
     {
       "entry": "@quartz-headless/primitives",
+      "export": "ToastCapacity",
+      "kind": "interface",
+      "apiPath": "/docs/reference/api/primitives/toast-capacity"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
       "export": "ToastOptions",
       "member": "closeLabel",
       "apiPath": "/docs/reference/api/primitives/toast-options"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "ToastQueueEntry",
+      "kind": "interface",
+      "apiPath": "/docs/reference/api/primitives/toast-queue-entry"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "ToastService",
+      "member": "queue",
+      "apiPath": "/docs/reference/api/primitives/toast-service"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "ToastService",
+      "member": "setCapacity",
+      "apiPath": "/docs/reference/api/primitives/toast-service"
     },
     {
       "entry": "@quartz-headless/primitives",
@@ -447,7 +573,12 @@ export const VERSION_COMPAT: VersionCompat = {
     "primitives/combobox": {
       "candidateOnly": [
         "ComboboxDirective.optionCount",
-        "ComboboxStatusDirective"
+        "ComboboxDirective.virtualItems",
+        "ComboboxDirective.virtualSelection",
+        "ComboboxOptionDirective.qzComboboxVirtualKey",
+        "ComboboxStatusDirective",
+        "SelectDirective.virtualItems",
+        "SelectDirective.virtualSelection"
       ],
       "behaviour": []
     },
@@ -471,11 +602,23 @@ export const VERSION_COMPAT: VersionCompat = {
         "splitter-modifier-keys"
       ]
     },
+    "primitives/select": {
+      "candidateOnly": [
+        "ComboboxDirective.virtualItems",
+        "ComboboxDirective.virtualSelection",
+        "SelectDirective.virtualItems",
+        "SelectDirective.virtualSelection",
+        "SelectOptionDirective.qzSelectVirtualKey"
+      ],
+      "behaviour": []
+    },
     "primitives/toast": {
       "candidateOnly": [
         "DEFAULT_TOAST_OPTIONS.closeLabel",
         "Toast.closeLabel",
-        "ToastOptions.closeLabel"
+        "ToastOptions.closeLabel",
+        "ToastService.queue",
+        "ToastService.setCapacity"
       ],
       "behaviour": [
         "toast-live-region",
@@ -500,6 +643,12 @@ export const VERSION_COMPAT: VersionCompat = {
       "behaviour": [
         "tree-keyboard"
       ]
+    },
+    "reference/api/core/collection-store": {
+      "candidateOnly": [
+        "CollectionStore.replaceItems"
+      ],
+      "behaviour": []
     },
     "reference/api/core/get-overlay-scroll-targets": {
       "candidateOnly": [
@@ -549,10 +698,45 @@ export const VERSION_COMPAT: VersionCompat = {
       ],
       "behaviour": []
     },
+    "reference/api/core/unique-virtual-options": {
+      "candidateOnly": [
+        "uniqueVirtualOptions"
+      ],
+      "behaviour": []
+    },
+    "reference/api/core/virtual-selection": {
+      "candidateOnly": [
+        "VirtualSelection"
+      ],
+      "behaviour": []
+    },
+    "reference/api/core/virtual-selection-config": {
+      "candidateOnly": [
+        "VirtualSelectionConfig"
+      ],
+      "behaviour": []
+    },
+    "reference/api/core/virtual-selection-option": {
+      "candidateOnly": [
+        "VirtualSelectionOption"
+      ],
+      "behaviour": []
+    },
     "reference/api/primitives/combobox-directive": {
       "candidateOnly": [
+        "ComboboxDirective.activateVirtualOption",
         "ComboboxDirective.optionCount",
-        "ComboboxDirective.overlayOptions"
+        "ComboboxDirective.overlayOptions",
+        "ComboboxDirective.virtualDisabled",
+        "ComboboxDirective.virtualItems",
+        "ComboboxDirective.virtualPosition",
+        "ComboboxDirective.virtualSelection"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/combobox-option-directive": {
+      "candidateOnly": [
+        "ComboboxOptionDirective.qzComboboxVirtualKey"
       ],
       "behaviour": []
     },
@@ -601,7 +785,18 @@ export const VERSION_COMPAT: VersionCompat = {
     },
     "reference/api/primitives/select-directive": {
       "candidateOnly": [
-        "SelectDirective.overlayOptions"
+        "SelectDirective.activateVirtualOption",
+        "SelectDirective.overlayOptions",
+        "SelectDirective.virtualDisabled",
+        "SelectDirective.virtualItems",
+        "SelectDirective.virtualPosition",
+        "SelectDirective.virtualSelection"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/select-option-directive": {
+      "candidateOnly": [
+        "SelectOptionDirective.qzSelectVirtualKey"
       ],
       "behaviour": []
     },
@@ -611,9 +806,28 @@ export const VERSION_COMPAT: VersionCompat = {
       ],
       "behaviour": []
     },
+    "reference/api/primitives/toast-capacity": {
+      "candidateOnly": [
+        "ToastCapacity"
+      ],
+      "behaviour": []
+    },
     "reference/api/primitives/toast-options": {
       "candidateOnly": [
         "ToastOptions.closeLabel"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/toast-queue-entry": {
+      "candidateOnly": [
+        "ToastQueueEntry"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/toast-service": {
+      "candidateOnly": [
+        "ToastService.queue",
+        "ToastService.setCapacity"
       ],
       "behaviour": []
     },

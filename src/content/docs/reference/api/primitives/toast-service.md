@@ -7,26 +7,40 @@ order: 1219
 generated: doq-api
 category: service
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/primitives@0.16.0` and in the unreleased `0.17.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.17.0 candidate only.** `queue`, `setCapacity` are not in the published `@quartz-headless/primitives@0.16.0`. The rest of `ToastService` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
 - **Kind:** Service
 - **Provided in:** `root`
-- **Source:** [packages/primitives/src/toast/toast.service.ts:13](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/toast/toast.service.ts#L13)
+- **Source:** [packages/primitives/src/toast/toast.service.ts:15](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/toast/toast.service.ts#L15)
 
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
+| `readonly queue` | `Signal<readonly ToastQueueEntry[]>` |  |
 | `readonly toasts` | `Signal<Toast[]>` |  |
 | `readonly toastsByPosition` | `Signal<Map<ToastPosition, Toast[]>>` |  |
 
 ## Public methods
+
+### setCapacity
+
+```ts
+setCapacity(position: ToastPosition, capacity: ToastCapacity | null): void
+```
+
+Configure one position. Pass null to restore the most recent toast's legacy limit.
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `position` | [`ToastPosition`](/docs/reference/api/primitives/toast-position) |  |  |
+| `capacity` | `ToastCapacity \| null` |  |  |
 
 ### show
 
@@ -125,5 +139,7 @@ resume(id: string): void
 ## Related types
 
 - [`Toast`](/docs/reference/api/primitives/toast)
+- [`ToastCapacity`](/docs/reference/api/primitives/toast-capacity)
 - [`ToastOptions`](/docs/reference/api/primitives/toast-options)
 - [`ToastPosition`](/docs/reference/api/primitives/toast-position)
+- [`ToastQueueEntry`](/docs/reference/api/primitives/toast-queue-entry)

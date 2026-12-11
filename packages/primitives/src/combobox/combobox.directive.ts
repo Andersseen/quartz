@@ -16,6 +16,7 @@ import {
   model,
   output,
   signal,
+  type Signal,
   untracked,
 } from '@angular/core';
 import {
@@ -47,6 +48,12 @@ import {
   type ComboboxFilter,
   type ComboboxOpenReason,
 } from './combobox.types';
+
+import {
+  VirtualSelection,
+  uniqueVirtualOptions,
+  type VirtualSelectionConfig,
+} from '@quartz-headless/core';
 
 @Directive({
   selector: '[qzCombobox]',
@@ -160,8 +167,56 @@ export class ComboboxDirective<T> implements OnDestroy {
   /** Fires when focus leaves the control. */
   readonly touched = output<void>();
 
-  readonly activeId = this.collection.activeId;
-  readonly activeOption = computed(() => this.collection.activeItem());
+  readonly virtualSelection = input<VirtualSelectionConfig<T> | null>(null);
+  readonly virtualItems = computed(() => {
+    const items = uniqueVirtualOptions(this.virtualSelection()?.items ?? []);
+    const filter = this.resolvedFilter();
+    return filter
+      ? items.filter((item) => filter(item.value, this.inputValue(), item.label))
+      : items;
+  });
+  private readonly logical = new VirtualSelection<T, ComboboxOptionDirective<T>>(
+    this.virtualItems,
+    this.collection.items,
+    (option) => option.qzComboboxVirtualKey(),
+    (index) => this.virtualSelection()?.scrollToIndex(index),
+  );
+
+  virtualPosition(key: string | null): number | null {
+    return this.virtualSelection() ? this.logical.position(key) : null;
+  }
+
+  virtualDisabled(key: string | null): boolean {
+    if (!this.virtualSelection()) return false;
+    const position = this.logical.position(key);
+    return position === null || !!this.virtualItems()[position - 1]?.disabled;
+  }
+
+  activateVirtualOption(key: string): void {
+    if (!this.isOpen() || !this.virtualSelection() || this.virtualDisabled(key)) return;
+    const epoch = ++this.#activationEpoch;
+    const overlay = this.overlayRef;
+    this.logical.activate(key);
+    if (!this.logical.active()) {
+      this.queueFrame(() => {
+        if (epoch === this.#activationEpoch && overlay === this.overlayRef && this.isOpen()) {
+          this.logical.activate(key);
+        }
+      });
+    }
+  }
+
+  // Keep the published signal declaration. At runtime an inactive or pending option is null.
+  readonly activeOption: Signal<ComboboxOptionDirective<T> & CollectionItem> = computed(() =>
+    this.virtualSelection()
+      ? this.isOpen()
+        ? this.logical.active()
+        : null
+      : this.collection.activeItem(),
+  ) as Signal<ComboboxOptionDirective<T> & CollectionItem>;
+  readonly activeId: Signal<string> = computed(
+    () => this.activeOption()?.id ?? null,
+  ) as Signal<string>;
   /** Effective disabled state: the `disabled` input OR a disabled Angular Forms control. */
   readonly isDisabled = computed(() => this.disabled() || this.#formDisabled());
   readonly selectedValues = computed<readonly T[]>(() => {
@@ -179,15 +234,22 @@ export class ComboboxDirective<T> implements OnDestroy {
     return options.filter((option) => filter(option, query, this.displayOption(option)));
   });
   readonly empty = computed(() => {
+    if (this.virtualSelection()) return this.virtualItems().length === 0;
     if (this.options()) return this.filteredOptions().length === 0;
-    return this.collection.items().length === 0;
+    return this.optionCount() === 0;
   });
   /**
    * Number of `qzComboboxOption`s currently rendered in the open popup (0 while closed). Unlike
    * `filteredOptions().length` it also counts template-driven options and reflects any slicing
    * the consumer applies, so it matches what the user can navigate.
    */
-  readonly optionCount = computed(() => this.collection.items().length);
+  readonly optionCount = computed(() =>
+    this.virtualSelection()
+      ? this.isOpen()
+        ? this.virtualItems().length
+        : 0
+      : this.collection.items().length,
+  );
   readonly isComposing = this.composing.asReadonly();
   /** `loading` while the consumer fetches, `empty` with no options to show, otherwise `results`. */
   readonly status = computed<'loading' | 'empty' | 'results'>(() =>
@@ -260,7 +322,14 @@ export class ComboboxDirective<T> implements OnDestroy {
 
   setActive(id: string | null): void {
     this.#activationEpoch++;
-    this.collection.setActive(id);
+    if (this.virtualSelection()) {
+      const key = this.collection
+        .items()
+        .find((option) => option.id === id)
+        ?.qzComboboxVirtualKey();
+      if (key != null) this.logical.activate(key, false);
+      else if (id === null) this.logical.clear();
+    } else this.collection.setActive(id);
   }
 
   isSelected(option: ComboboxOptionDirective<T>): boolean {
@@ -293,7 +362,8 @@ export class ComboboxDirective<T> implements OnDestroy {
     afterNextRender(
       () => {
         if (epoch !== this.#activationEpoch) return;
-        this.collection.first();
+        if (this.virtualSelection() && this.isOpen()) this.logical.open(null, false);
+        else this.collection.first();
         this.overlayRef?.updatePosition();
       },
       { injector: this.injector },
@@ -314,6 +384,7 @@ export class ComboboxDirective<T> implements OnDestroy {
       event.preventDefault();
       this.#activationEpoch++;
       if (!this.isOpen()) this.openPopup('keyboard', { activate: 'first' });
+      else if (this.virtualSelection()) this.logical.keydown(event);
       else this.collection.next();
       return;
     }
@@ -322,11 +393,24 @@ export class ComboboxDirective<T> implements OnDestroy {
       event.preventDefault();
       this.#activationEpoch++;
       if (!this.isOpen()) this.openPopup('keyboard', { activate: 'last' });
+      else if (this.virtualSelection()) this.logical.keydown(event);
       else this.collection.previous();
       return;
     }
 
+    if (
+      this.isOpen() &&
+      this.virtualSelection() &&
+      (event.ctrlKey || event.metaKey) &&
+      (event.key === 'Home' || event.key === 'End')
+    ) {
+      this.#activationEpoch++;
+      this.logical.keydown(event);
+      return;
+    }
+
     if (event.key === 'Enter') {
+      if (this.isOpen() && this.virtualSelection()) event.preventDefault();
       const active = this.activeOption();
       if (!this.isOpen() || !active) return;
       event.preventDefault();
@@ -387,7 +471,21 @@ export class ComboboxDirective<T> implements OnDestroy {
       panel.id ||= this.generatedPanelId;
       this.panelElement.set(panel);
       this.attachDismissController();
-      if (options.activate === 'last') this.collection.last();
+      if (this.virtualSelection()) {
+        const epoch = this.#activationEpoch;
+        const overlay = this.overlayRef;
+        this.queueFrame(() => {
+          if (epoch !== this.#activationEpoch || this.overlayRef !== overlay || !this.isOpen())
+            return;
+          const values = this.selectedValues();
+          this.logical.open(
+            options.activate
+              ? null
+              : (option) => values.some((value) => this.compareWith()(value, option)),
+            options.activate === 'last',
+          );
+        });
+      } else if (options.activate === 'last') this.collection.last();
       else if (options.activate === 'first') this.collection.first();
     });
     this.closedSubscription = this.overlayRef.closed$.subscribe(() =>
@@ -419,7 +517,7 @@ export class ComboboxDirective<T> implements OnDestroy {
   }
 
   selectOption(option: ComboboxOptionDirective<T>): void {
-    if (this.isDisabled() || option.optionDisabled()) return;
+    if (this.isDisabled() || option.disabled()) return;
     this.setActive(option.id);
     const value = option.value();
     if (this.multiple()) {
@@ -475,6 +573,7 @@ export class ComboboxDirective<T> implements OnDestroy {
     // `closed` event for a transition that never happened.
     this.closePopup('programmatic');
     this.#activationEpoch++;
+    this.logical.destroy();
     this.collection.destroy();
   }
 
@@ -490,7 +589,10 @@ export class ComboboxDirective<T> implements OnDestroy {
     const overlay = this.overlayRef;
     this.overlayRef = null;
     this.panelElement.set(null);
-    if (this.resetActiveOnClose()) this.collection.setActive(null);
+    if (this.resetActiveOnClose()) {
+      this.collection.setActive(null);
+      this.logical.clear();
+    }
     this.setOpenState(false);
     overlay?.destroy();
     if (reason === 'focus-outside' || reason === 'tab') {
