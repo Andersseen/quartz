@@ -193,7 +193,17 @@ export class ComboboxDirective<T> implements OnDestroy {
   }
 
   activateVirtualOption(key: string): void {
-    if (this.isOpen() && this.virtualSelection()) this.logical.activate(key);
+    if (!this.isOpen() || !this.virtualSelection() || this.virtualDisabled(key)) return;
+    const epoch = ++this.#activationEpoch;
+    const overlay = this.overlayRef;
+    this.logical.activate(key);
+    if (!this.logical.active()) {
+      this.queueFrame(() => {
+        if (epoch === this.#activationEpoch && overlay === this.overlayRef && this.isOpen()) {
+          this.logical.activate(key);
+        }
+      });
+    }
   }
 
   // Keep the published signal declaration. At runtime an inactive or pending option is null.

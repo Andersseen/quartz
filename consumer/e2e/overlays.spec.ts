@@ -387,3 +387,26 @@ test('Toast keeps retained notifications outside live regions and promotes accor
   await expect(live).toHaveText(['Notice 2', 'Notice 3', 'Notice 4']);
   await axe(page, 'qz-toast-container');
 });
+
+test('programmatic virtual activation supersedes initialization in the same open session', async ({
+  page,
+}) => {
+  await boot(page, '/overlays');
+  await page.getByRole('button', { name: 'Open Select at item 25' }).click();
+  const select = page.getByRole('listbox', { name: 'Virtual select results' });
+  const selectedRow = select.getByRole('option', { name: 'Item 25', exact: true });
+  await expect(select).toHaveAttribute(
+    'aria-activedescendant',
+    (await selectedRow.getAttribute('id'))!,
+  );
+  await select.press('Escape');
+
+  await page.getByRole('button', { name: 'Open Combobox at item 25' }).click();
+  const combo = page.getByRole('listbox', { name: 'Virtual combobox results' });
+  const comboRow = combo.getByRole('option', { name: 'Item 25', exact: true });
+  const input = page.getByRole('combobox', { name: 'Filter virtual items' });
+  await expect(input).toHaveAttribute(
+    'aria-activedescendant',
+    (await comboRow.getAttribute('id'))!,
+  );
+});

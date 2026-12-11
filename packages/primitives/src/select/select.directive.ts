@@ -153,8 +153,12 @@ export class SelectDirective<T> implements OnDestroy {
     return position === null || !!this.virtualItems()[position - 1]?.disabled;
   }
 
+  #requestedVirtualKey: string | null = null;
+
   activateVirtualOption(key: string): void {
-    if (this.isOpen() && this.virtualSelection()) this.logical.activate(key);
+    if (!this.isOpen() || !this.virtualSelection() || this.virtualDisabled(key)) return;
+    this.#requestedVirtualKey = key;
+    this.logical.activate(key);
   }
 
   // Keep the published signal declaration. At runtime an inactive or pending option is null.
@@ -285,6 +289,7 @@ export class SelectDirective<T> implements OnDestroy {
     if (!template || !this.triggerElement || !this.document.defaultView) return;
 
     this.preferredActivation = options.activate ?? 'selected';
+    this.#requestedVirtualKey = null;
     this.overlayRef = this.overlayService.create(
       template,
       this.viewContainerRef,
@@ -470,6 +475,10 @@ export class SelectDirective<T> implements OnDestroy {
     if (!this.isOpen()) return;
     if (this.virtualSelection()) {
       focusSafely(this.listboxElement);
+      if (this.#requestedVirtualKey !== null) {
+        this.logical.activate(this.#requestedVirtualKey);
+        return;
+      }
       const values = this.selectedValues();
       this.logical.open(
         this.preferredActivation === 'first'

@@ -186,6 +186,14 @@ import {
         [(value)]="virtualSelected"
       >
         <button qzSelectTrigger type="button">Choose virtual item</button>
+        <button
+          type="button"
+          (click)="
+            virtualSelect.openPopup('programmatic'); virtualSelect.activateVirtualOption('25')
+          "
+        >
+          Open Select at item 25
+        </button>
 
         <ng-template qzSelectContent>
           <div
@@ -221,6 +229,12 @@ import {
         [(value)]="virtualChoice"
       >
         <input qzComboboxInput aria-label="Filter virtual items" />
+        <button
+          type="button"
+          (click)="virtualCombo.openPopup(); virtualCombo.activateVirtualOption('25')"
+        >
+          Open Combobox at item 25
+        </button>
 
         <ng-template qzComboboxContent>
           <div
@@ -254,15 +268,15 @@ import {
     <section>
       <button type="button" data-testid="toast" (click)="toast()">Show toast</button>
       <output data-testid="toast-undo">{{ undone() }}</output>
+      <button type="button" (click)="showQueuedToasts('fifo')">Show FIFO notifications</button>
+      <button type="button" (click)="showQueuedToasts('retain-newest')">
+        Show newest notifications
+      </button>
       @if (focusOpener()) {
         <button type="button" data-testid="toast-focus" (click)="focusToast()">
           Show focusable toast
         </button>
       }
-      <button type="button" (click)="showQueuedToasts('fifo')">Show FIFO notifications</button>
-      <button type="button" (click)="showQueuedToasts('retain-newest')">
-        Show newest notifications
-      </button>
       <qz-toast-container />
     </section>
   `,
