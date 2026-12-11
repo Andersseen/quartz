@@ -39,6 +39,9 @@ test.describe('Documentation versions', () => {
     await gotoReady(page, '/docs/reference/api/core/qz-id-generator');
     await expect(page.getByText('Unreleased: 0.17.0 candidate only.').first()).toBeVisible();
     await gotoReady(page, '/docs/reference/api/core/overlay-service');
+    await expect(page.getByText('Unreleased: 0.17.0 candidate only.').first()).toBeVisible();
+    await expect(page.getByRole('main')).toContainText('createWithElement');
+    await gotoReady(page, '/docs/reference/api/core/focus-trap');
     await expect(page.getByText('Available in the published').first()).toBeVisible();
   });
 
