@@ -22,6 +22,16 @@
  * screen-reader matrix (docs/releases/0.17-manual-a11y.md); it runs no automated tests.
  * Set QUARTZ_RELEASE_ARTIFACTS=<dir> to install pre-packed, manifest-verified tarballs.
  * Prerequisite: `pnpm build:lib`.
+ *
+ * 0.34 (docs/roadmap/0.34-consumer-runtime-reliability.md):
+ *  - the SSR server is started through `startVerifiedServer` like every other harness server: OS-assigned
+ *    port, per-run nonce served from this build's `dist/browser`, an SSR check that the server renders this
+ *    build (its own main bundle), `localhost` verified as an alias of the same process, and the browsers
+ *    use the verified `127.0.0.1` URL. Its output goes to `consumer/results/<fixture>.server.log`;
+ *  - the evidence (`consumer/results/<fixture>.json`, see run-evidence.mjs) is written as `running` before
+ *    any work and completed as `passed`, `failed` or `interrupted` — a failed or interrupted run never
+ *    leaves an earlier success behind, and keeps its Playwright report (`<fixture>.playwright.json`);
+ *  - cleanup waits for the server process to exit and removes the work directory on every outcome.
  */
 import { execFileSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -40,7 +50,14 @@ import { fileURLToPath } from 'node:url';
 import { resolveTarballs } from './tarballs.mjs';
 import { loadScenarios, startReviewServer } from './manual-review.mjs';
 import { reviewBuildIdentity } from '../release/review-identity.mjs';
-import { freePort } from './static-server.mjs';
+import { startVerifiedServer } from './static-server.mjs';
+import {
+  RUN_SCHEMA,
+  classifyFailure,
+  newRunId,
+  summarizePlaywright,
+  writeEvidence,
+} from './run-evidence.mjs';
 import { FIXTURES_MANIFEST, verifyFixtures } from './playground-fixtures.mjs';
 import { assertRepositoryToolchain, nodeMatchesSpec } from '../toolchain.mjs';
 
@@ -56,26 +73,32 @@ const fixture = flag('fixture');
 const stage = flag('stage', 'all');
 const keep = flag('keep', false) || process.env['KEEP_CONSUMER_WORKDIR'];
 const projects = String(flag('project', 'chromium,firefox,webkit')).split(',');
-if (!fixture || typeof fixture !== 'string') fail('--fixture is required');
+if (!fixture || typeof fixture !== 'string') abort('--fixture is required');
 
 const fixtureDir = join(ROOT, 'consumer/fixtures', fixture);
-if (!existsSync(join(fixtureDir, 'package.json'))) fail(`unknown fixture ${fixture}`);
+if (!existsSync(join(fixtureDir, 'package.json'))) abort(`unknown fixture ${fixture}`);
 
-function fail(message) {
+/** Before the run starts (arguments, toolchain): nothing to record yet, exit at once. */
+function abort(message) {
   console.error(`\n✗ consumer(${fixture}): ${message}\n`);
   process.exit(1);
+}
+class HarnessFailure extends Error {}
+/** During the run: throw, so the evidence, the server and the work directory are always settled. */
+function fail(message) {
+  throw new HarnessFailure(message);
 }
 try {
   assertRepositoryToolchain('The consumer harness (scripts/consumer/run.mjs)');
 } catch (error) {
-  fail(error.message);
+  abort(error.message);
 }
 
 // Consumer runtime: an explicit Node binary, first on PATH for npm/npx shebangs and ng workers.
 const consumerNode = resolve(
   String(flag('consumer-node', process.env['QUARTZ_CONSUMER_NODE'] || process.execPath)),
 );
-if (!existsSync(consumerNode)) fail(`--consumer-node ${consumerNode} does not exist`);
+if (!existsSync(consumerNode)) abort(`--consumer-node ${consumerNode} does not exist`);
 const consumerNodeVersion = execFileSync(consumerNode, ['-p', 'process.version'], {
   encoding: 'utf8',
 }).trim();
@@ -84,7 +107,9 @@ if (
   typeof expectedConsumerNode === 'string' &&
   !nodeMatchesSpec(expectedConsumerNode, consumerNodeVersion)
 )
-  fail(`consumer Node is ${consumerNodeVersion}, the matrix cell requires ${expectedConsumerNode}`);
+  abort(
+    `consumer Node is ${consumerNodeVersion}, the matrix cell requires ${expectedConsumerNode}`,
+  );
 const consumerEnv = {
   ...process.env,
   PATH: `${dirname(consumerNode)}${delimiter}${process.env['PATH'] ?? ''}`,
@@ -115,28 +140,94 @@ const sha = (file) => createHash('sha256').update(readFileSync(file)).digest('he
 
 const work = mkdtempSync(join(tmpdir(), `quartz-consumer-${fixture}-`));
 const app = join(work, 'app');
+// QUARTZ_CONSUMER_RESULTS: test seam (run-evidence.spec.mjs) so harness regressions never touch real results.
+const RESULTS = resolve(process.env['QUARTZ_CONSUMER_RESULTS'] ?? join(ROOT, 'consumer/results'));
+const evidenceFile = join(RESULTS, `${fixture}.json`);
+const serverLog = join(RESULTS, `${fixture}.server.log`);
+const playwrightReport = join(RESULTS, `${fixture}.playwright.json`);
+// Only test runs produce evidence: `install` stops before building, `serve` is the manual-review server.
+const recordsEvidence = stage === 'all' || stage === 'build' || stage === 'e2e';
+const git = (...a) => {
+  try {
+    return execFileSync('git', a, { cwd: ROOT, encoding: 'utf8' }).trim();
+  } catch {
+    return null;
+  }
+};
 const evidence = {
+  schema: RUN_SCHEMA,
+  runId: newRunId(fixture),
+  status: 'running',
+  phase: 'setup',
   fixture,
+  stage,
+  startedAt: new Date().toISOString(),
+  completedAt: null,
+  sourceCommit: git('rev-parse', 'HEAD'),
+  sourceDirty: git('status', '--porcelain') === null ? null : git('status', '--porcelain') !== '',
+  packageVersion: JSON.parse(readFileSync(join(ROOT, 'packages/core/package.json'), 'utf8'))
+    .version,
+  projects,
+  browsersExecuted: false,
   tarballs: {},
   versions: {},
   // `node` is the CONSUMER runtime (the matrix cell); `toolchainNode` ran the harness/generator.
   node: consumerNodeVersion,
   toolchainNode: process.version,
+  platform: `${process.platform}-${process.arch}`,
+  workDir: work,
+  failure: null,
+  failedTests: [],
+  artifacts: {},
+};
+const record = () => recordsEvidence && writeEvidence(evidenceFile, evidence);
+const enter = (phase) => {
+  evidence.phase = phase;
+  record();
 };
 console.log(
-  `→ toolchain Node ${process.version}; consumer Node ${consumerNodeVersion} (${consumerNode})`,
+  `→ toolchain Node ${process.version}; consumer Node ${consumerNodeVersion} (${consumerNode}); run ${evidence.runId}`,
 );
+if (recordsEvidence) {
+  mkdirSync(RESULTS, { recursive: true });
+  // A previous run's artifacts must never be read as this run's.
+  for (const file of [serverLog, playwrightReport]) rmSync(file, { force: true });
+}
+record();
+
 let server;
-process.on('exit', () => server?.kill());
+let playwright;
+let settled = false;
+/** Final bookkeeping, exactly once: stop the server (and wait), write the evidence, remove the work dir. */
+async function settle(status, failure) {
+  if (settled) return;
+  settled = true;
+  playwright?.kill('SIGTERM');
+  if (server) {
+    const exit = server.exit();
+    const stopped = await server.stop();
+    evidence.server = { ...evidence.server, exit: exit ?? stopped, stoppedByHarness: !exit };
+  }
+  evidence.status = status;
+  evidence.failure = failure ?? null;
+  evidence.completedAt = new Date().toISOString();
+  record();
+  if (keep) console.log(`(work dir kept: ${work})`);
+  else rmSync(work, { recursive: true, force: true });
+}
 // An interrupted run must not leave its server behind: an orphan holding a port makes a later harness
 // run talk to the wrong application (0.28 investigation of the unexplained 0.27 CLI-consumer failure).
+// It must not leave a stale success either: its evidence says `interrupted`, with the phase it reached.
+process.on('exit', () => server?.child.kill('SIGKILL'));
 for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'])
-  process.on(signal, () => {
-    server?.kill();
+  process.on(signal, async () => {
+    console.error(`\n✗ consumer(${fixture}): interrupted by ${signal} during ${evidence.phase}`);
+    await settle('interrupted', { phase: evidence.phase, message: `interrupted by ${signal}` });
     process.exit(130);
   });
 
 try {
+  enter('tarballs');
   const tarballs = resolveTarballs(work);
   console.log(`→ tarballs from ${tarballs.source}`);
   evidence.tarballSource = tarballs.source;
@@ -144,6 +235,7 @@ try {
   for (const [k, f] of Object.entries(tarballs))
     evidence.tarballs[k] = { file: f.split('/').pop(), sha256: sha(f) };
 
+  enter('assemble');
   console.log(`→ assembling ${fixture} in ${app}`);
   cpSync(join(ROOT, 'consumer/app'), app, {
     recursive: true,
@@ -210,6 +302,7 @@ try {
   const hasLock = existsSync(lock);
   if (hasLock) cpSync(lock, join(app, 'package-lock.json'));
 
+  enter('install');
   console.log(
     `→ installing Angular toolchain (npm ${hasLock ? 'ci' : 'install'}) on Node ${consumerNodeVersion}`,
   );
@@ -249,7 +342,10 @@ try {
     evidence.versions[n] = installed(n);
   console.log('  versions', evidence.versions);
 
-  if (stage === 'install') process.exit(0);
+  if (stage === 'install') {
+    await settle('passed');
+    process.exit(0);
+  }
 
   // Negative proof in one isolated fixture: strict AOT must reject each category of bad public
   // example. All edits live only in this disposable consumer and are restored before the real
@@ -258,6 +354,7 @@ try {
     const generated = (file) => join(generatedDir, file);
     const rejectBuild = (label, expected) => {
       let output = '';
+      let compiled = false;
       try {
         execFileSync(consumerNode, ngArgs(app), {
           cwd: app,
@@ -265,10 +362,11 @@ try {
           stdio: 'pipe',
           env: consumerEnv,
         });
-        fail(`${label}: negative example compiled; strict AOT did not reject it`);
+        compiled = true;
       } catch (error) {
         output = String(error.stdout ?? '') + String(error.stderr ?? '');
       }
+      if (compiled) fail(`${label}: negative example compiled; strict AOT did not reject it`);
       for (const { family, diagnostic } of expected)
         if (!diagnostic.test(output))
           fail(
@@ -319,6 +417,7 @@ try {
         if (mutated === current) fail(`negative example mutation did not apply: ${item.family}`);
         writeFileSync(path, mutated);
       };
+      enter('negative-aot');
       console.log(`→ negative generated-example AOT checks (${fixture})`);
       rememberAndApply(missingExport);
       rejectBuild('nonexistent Quartz public export', [missingExport]);
@@ -334,52 +433,61 @@ try {
     }
   }
 
+  enter('build');
   console.log(`→ ng build (production, AOT, strictTemplates, SSR) on Node ${consumerNodeVersion}`);
   runConsumer(consumerNode, ngArgs(app), { cwd: app });
 
   if (stage === 'build') {
     console.log(`\n✓ consumer(${fixture}) build passed`);
   } else {
-    // OS-assigned port (free on every interface) instead of a random one in a fixed range, plus one for
-    // the review page, so a stale server can never be mistaken for this build.
-    const port = await freePort();
-    console.log(`→ serving on :${port}`);
-    server = spawn(consumerNode, ['serve.mjs', 'dist'], {
-      cwd: app,
-      env: { ...consumerEnv, PORT: String(port) },
-      stdio: 'inherit',
+    enter('serve');
+    // Identity-verified like every other harness server (static-server.mjs): the nonce is served from THIS
+    // build's browser output by the process we started, on an OS-assigned port, at 127.0.0.1; `localhost`
+    // is only used where it is proven to reach the same process (manual review keeps its familiar host).
+    server = await startVerifiedServer({
+      root: join(app, 'dist/browser'),
+      launch: (port) => ({
+        command: consumerNode,
+        args: ['serve.mjs', 'dist'],
+        cwd: app,
+        // Angular's SSRF guard rejects Host headers that are not allow-listed; the build allows only
+        // `localhost` (reviewed app, unchanged), the harness addresses the server as 127.0.0.1.
+        env: { ...consumerEnv, PORT: String(port), NG_ALLOWED_HOSTS: '127.0.0.1,localhost' },
+      }),
+      aliases: ['localhost'],
+      logFile: recordsEvidence ? serverLog : undefined,
+      deadlineMs: 30_000,
     });
-    let serverExit = null;
-    server.once('exit', (code, signal) => (serverExit = { code, signal }));
-    await new Promise((res, rej) => {
-      const t = setTimeout(() => rej(new Error('server start timeout')), 30000);
-      (async function poll() {
-        if (serverExit) {
-          clearTimeout(t);
-          rej(
-            new Error(`consumer server exited before it was ready (${JSON.stringify(serverExit)})`),
-          );
-          return;
-        }
-        try {
-          const r = await fetch(`http://localhost:${port}/forms`, { redirect: 'manual' });
-          if (r.ok) {
-            clearTimeout(t);
-            res();
-            return;
-          }
-        } catch {
-          /* not up yet */
-        }
-        setTimeout(poll, 250);
-      })();
-    });
+    // Production SSR of THIS build: the server-rendered document references this build's own main bundle.
+    const ssr = await fetch(`${server.url}/forms`, { redirect: 'manual' });
+    const html = await ssr.text();
+    const bundle = /<script src="(main-[A-Za-z0-9]+\.js)"/.exec(html)?.[1];
+    if (
+      ssr.status !== 200 ||
+      !html.includes('ng-server-context="ssr"') ||
+      !bundle ||
+      !existsSync(join(app, 'dist/browser', bundle))
+    )
+      fail(
+        `the verified server did not render this build with SSR (status ${ssr.status}, bundle ${bundle ?? 'none'})`,
+      );
+    evidence.server = {
+      url: server.url,
+      aliases: server.aliases,
+      port: server.port,
+      pid: server.pid,
+      verified: true,
+      ssr: { route: '/forms', status: ssr.status, mainBundle: bundle },
+      log: recordsEvidence ? serverLog : undefined,
+      exit: null,
+    };
+    record();
+    console.log(`→ serving the SSR build at ${server.url} (identity verified, pid ${server.pid})`);
 
     if (stage === 'serve') {
-      const appUrl = `http://localhost:${port}`;
-      const reviewPort = await freePort();
+      const appUrl = server.aliases.localhost;
       const review = startReviewServer({
-        port: reviewPort,
+        port: 0,
         scenarios: loadScenarios(),
         baseUrl: appUrl,
         run: {
@@ -396,6 +504,8 @@ try {
         },
       });
       process.on('exit', () => review.close());
+      await new Promise((ready) => (review.listening ? ready() : review.once('listening', ready)));
+      const reviewPort = review.address().port;
       console.log(
         `\n✓ consumer(${fixture}) is being served for MANUAL assistive-technology testing`,
       );
@@ -410,52 +520,90 @@ try {
       await new Promise(() => {});
     }
 
+    enter('browsers');
     console.log('→ Playwright consumer suite');
     const resultsFile = join(work, 'e2e.json');
-    try {
-      runTooling(
+    const configuration = {
+      config: 'playwright.consumer.config.ts',
+      baseURL: server.url,
+      workers: 2, // CI=1 in playwright.consumer.config.ts
+      retries: 0,
+      playwright: JSON.parse(
+        readFileSync(join(ROOT, 'node_modules/@playwright/test/package.json'), 'utf8'),
+      ).version,
+    };
+    evidence.configuration = configuration;
+    evidence.browsersExecuted = true;
+    record();
+    // Asynchronous, so an interrupt is handled while the browsers run (execFileSync deferred it).
+    const outcome = await new Promise((done) => {
+      playwright = spawn(
         'pnpm',
         [
           'exec',
           'playwright',
           'test',
           '-c',
-          'playwright.consumer.config.ts',
+          configuration.config,
           ...projects.flatMap((p) => ['--project', p]),
         ],
         {
           cwd: ROOT,
+          stdio: 'inherit',
           env: {
             ...process.env,
             CI: '1',
-            CONSUMER_BASE_URL: `http://localhost:${port}`,
+            NO_COLOR: '1',
+            CONSUMER_BASE_URL: server.url,
             CONSUMER_FIXTURE: fixture,
             PLAYWRIGHT_JSON_OUTPUT_NAME: resultsFile,
           },
         },
       );
-    } finally {
-      if (existsSync(resultsFile)) {
-        const j = JSON.parse(readFileSync(resultsFile, 'utf8'));
-        evidence.e2e = {
-          expected: j.stats.expected,
-          unexpected: j.stats.unexpected,
-          flaky: j.stats.flaky,
-          skipped: j.stats.skipped,
-        };
-      }
+      playwright.once('exit', (code, signal) => done({ code, signal }));
+      playwright.once('error', (error) => done({ code: null, signal: null, error: error.message }));
+    });
+    playwright = undefined;
+    evidence.playwrightExit = outcome;
+    if (existsSync(resultsFile)) {
+      cpSync(resultsFile, playwrightReport);
+      evidence.artifacts.playwrightReport = playwrightReport;
+      const summary = summarizePlaywright(JSON.parse(readFileSync(resultsFile, 'utf8')));
+      Object.assign(evidence, summary);
     }
+    evidence.artifacts.testResults = 'test-results-consumer/';
+    if (evidence.server.log) evidence.artifacts.serverLog = evidence.server.log;
+    const serverExit = server.exit();
+    if (serverExit)
+      fail(
+        `the consumer server exited while the browsers were running (${JSON.stringify(serverExit)}); see ${evidence.server.log ?? 'its output'}`,
+      );
+    if (!evidence.e2e) fail(`Playwright produced no report (exit ${JSON.stringify(outcome)})`);
+    if (outcome.code !== 0 || evidence.e2e.unexpected !== 0 || evidence.e2e.flaky !== 0)
+      fail(
+        `browser suite failed: ${evidence.e2e.unexpected} unexpected, ${evidence.e2e.flaky} flaky (${Object.entries(
+          evidence.classification ?? {},
+        )
+          .map(([k, v]) => `${k} ${v}`)
+          .join(', ')})`,
+      );
   }
-  mkdirSync(join(ROOT, 'consumer/results'), { recursive: true });
-  writeFileSync(
-    join(ROOT, 'consumer/results', `${fixture}.json`),
-    JSON.stringify(evidence, null, 2) + '\n',
-  );
+  await settle('passed');
   console.log(`\n✓ consumer(${fixture}) passed`, JSON.stringify(evidence.e2e ?? {}));
 } catch (error) {
-  fail(error.message ?? String(error));
-} finally {
-  server?.kill();
-  if (keep) console.log(`(work dir kept: ${work})`);
-  else rmSync(work, { recursive: true, force: true });
+  const message = error instanceof HarnessFailure ? error.message : (error.stack ?? String(error));
+  console.error(`\n✗ consumer(${fixture}): ${message}\n`);
+  await settle('failed', {
+    phase: evidence.phase,
+    message: message.slice(0, 2000),
+    classification:
+      evidence.phase === 'browsers'
+        ? 'browser-suite'
+        : classifyFailure(message) === 'unclassified'
+          ? evidence.phase
+          : classifyFailure(message),
+  });
+  if (recordsEvidence)
+    console.error(`  evidence: consumer/results/${fixture}.json (status failed)`);
+  process.exitCode = 1;
 }

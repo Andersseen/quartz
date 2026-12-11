@@ -17,6 +17,8 @@ Usage:
 Commands:
   add <component...>   Copy component source files into your project
   list                 List all available components
+  doctor               Report the installed Node/Angular/Quartz environment (read-only, JSON;
+                       --human for a summary, --project <dir>); exit 1 when a check fails
 
 Options:
   --output, -o <dir>   Output directory (default: auto-detected)
@@ -75,6 +77,11 @@ function main() {
       console.log(`  ${name.padEnd(14)} ${entry.description}`);
     }
     console.log('');
+    return;
+  }
+
+  if (command === 'doctor') {
+    process.exitCode = require('../commands/doctor').doctor(args.slice(1));
     return;
   }
 

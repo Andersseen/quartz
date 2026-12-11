@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixture';
 import { axe, boot, expectHealthy } from './helpers';
 
 /** Remaining interactive Volt-parity rows: toggle, slider, range-slider, toggle-group, pagination, date pickers, listbox, toolbar. */

@@ -75,6 +75,7 @@ export async function describeFailure(
   record: PageDiagnostics,
   testInfo: TestInfo,
   browserVersion: string,
+  extra: Record<string, unknown> = {},
 ): Promise<string> {
   let navigation: unknown = null;
   let url = 'unavailable';
@@ -122,6 +123,7 @@ export async function describeFailure(
       pageErrors: record.pageErrors,
       failedRequests: record.failedRequests,
       badResponses: record.badResponses,
+      ...extra,
     },
     null,
     2,

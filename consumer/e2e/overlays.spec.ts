@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from './fixture';
+import type { Page } from '@playwright/test';
 import { axe, boot, expectHealthy } from './helpers';
 
 // WebKit does not focus buttons on mouse click; activate from the keyboard so focus-restoration

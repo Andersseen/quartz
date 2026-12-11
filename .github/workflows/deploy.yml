@@ -268,6 +268,21 @@ jobs:
       - name: Installed-tarball consumer (AOT, SSR, hydration, interaction, axe)
         run: pnpm verify:consumer:runtime -- --fixture angular-21.2 --project chromium
 
+      # Reports successful / failed / interrupted / not-executed / missing evidence; a passed run whose
+      # record cannot prove success fails here (scripts/consumer/run-evidence.mjs, 0.34).
+      - name: Classify consumer evidence
+        if: always()
+        run: node scripts/consumer/run-evidence.mjs verify consumer/results/angular-21.2.json --require passed
+
+      - name: Upload consumer evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: failure()
+        with:
+          name: consumer-smoke-evidence
+          path: |
+            consumer/results/
+            test-results-consumer/
+
       - name: CLI source-copy consumer
         run: pnpm verify:consumer:cli -- --project chromium
 
@@ -372,6 +387,10 @@ jobs:
             --consumer-node "$QUARTZ_CONSUMER_NODE" \
             --expect-consumer-node ${{ matrix.node }} \
             --playground-fixtures "$QUARTZ_PLAYGROUND_FIXTURES"
+
+      - name: Classify consumer evidence
+        if: always()
+        run: node scripts/consumer/run-evidence.mjs verify consumer/results/${{ matrix.fixture }}.json --require passed
 
       - name: Upload consumer evidence
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
