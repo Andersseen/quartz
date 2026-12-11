@@ -1,3 +1,4 @@
+import type { VirtualSelectionConfig } from '@quartz-headless/core';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { fireEvent, render, screen, waitFor } from '@testing-library/angular';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -26,6 +27,7 @@ const COMBOBOX_IMPORTS = [
       qzCombobox
       #combo="qzCombobox"
       [options]="items()"
+      [virtualSelection]="virtual()"
       [(value)]="selected"
       [(inputValue)]="query"
       [(open)]="open"
@@ -36,11 +38,18 @@ const COMBOBOX_IMPORTS = [
     >
       <input aria-label="Fruit" qzComboboxInput />
       <button qzComboboxTrigger>Toggle</button>
+      <button type="button" (click)="combo.openPopup(); combo.activateVirtualOption('Apricot')">
+        Reveal Apricot
+      </button>
 
       <ng-template qzComboboxContent>
         <ul qzComboboxListbox>
           @for (item of combo.filteredOptions(); track item) {
-            <li [qzComboboxOption]="item" [qzComboboxOptionDisabled]="item === disabledItem()">
+            <li
+              [qzComboboxOption]="item"
+              [qzComboboxVirtualKey]="item"
+              [qzComboboxOptionDisabled]="item === disabledItem()"
+            >
               {{ item }}
             </li>
           }
@@ -57,6 +66,7 @@ const COMBOBOX_IMPORTS = [
   `,
 })
 class StringHost {
+  readonly virtual = signal<VirtualSelectionConfig<string> | null>(null);
   readonly items = signal(['Apple', 'Banana', 'Apricot']);
   readonly selected = signal<string | null>(null);
   readonly query = signal('');
@@ -115,6 +125,31 @@ class ObjectHost {
 describe('Combobox', () => {
   afterEach(() => {
     document.querySelectorAll('[data-qz-overlay-container]').forEach((el) => el.remove());
+  });
+
+  it('ignores a stale rendered row after a virtual request until the requested option mounts', async () => {
+    const { fixture } = await render(StringHost);
+    const host = fixture.componentInstance;
+    const reveal = vi.fn();
+    host.items.set(['Apple']);
+    host.virtual.set({
+      items: ['Apple', 'Banana', 'Apricot'].map((value) => ({ key: value, label: value, value })),
+      scrollToIndex: reveal,
+    });
+    fixture.detectChanges();
+    const input = screen.getByRole('combobox', { name: 'Fruit' });
+    fireEvent.click(screen.getByRole('button', { name: 'Reveal Apricot' }));
+    await waitFor(() => expect(reveal).toHaveBeenLastCalledWith(2));
+    expect(input).not.toHaveAttribute('aria-activedescendant');
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(host.selected()).toBeNull();
+    host.items.set(['Apricot']);
+    fixture.detectChanges();
+    const row = screen.getByRole('option', { name: 'Apricot' });
+    expect(row).toHaveAttribute('aria-posinset', '3');
+    expect(input).toHaveAttribute('aria-activedescendant', row.id);
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(host.selected()).toBe('Apricot');
   });
 
   it('applies combobox ARIA to the input and opens from typing', async () => {
