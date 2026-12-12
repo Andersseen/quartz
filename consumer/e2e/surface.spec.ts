@@ -55,7 +55,12 @@ test.describe('virtual scroll (installed package)', () => {
     await expect(page.getByTestId('vs-row').first()).not.toHaveText(/Row 0\b/);
     expect(await num(page, 'vs-rendered')).toBeLessThan(40);
     // DOM rows are exactly the window — no unbounded growth.
-    expect(await page.getByTestId('vs-row').count()).toBe(await num(page, 'vs-rendered'));
+    const windowCounts = await page.evaluate(() => ({
+      mounted: document.querySelectorAll('[data-testid="vs-row"]').length,
+      reported: Number(document.querySelector('[data-testid="vs-rendered"]')?.textContent),
+    }));
+    expect(windowCounts.mounted).toBe(windowCounts.reported);
+    expect(windowCounts.mounted).toBeLessThan(40);
     await expectHealthy(page, health);
   });
 

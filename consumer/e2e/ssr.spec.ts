@@ -1,4 +1,4 @@
-import { expect, test } from './fixture';
+import { expect, test } from '@playwright/test';
 
 /** Raw server output: no browser, no hydration. Exercises sequential and concurrent requests. */
 

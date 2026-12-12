@@ -293,6 +293,8 @@ test('a transformed scrolling portal inherits theme and keeps viewport offsets',
   await expect(panel).toHaveCount(0);
   await expect(workspace).toBeAttached();
   await expect(trigger).toBeFocused();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(trigger).not.toHaveAttribute('aria-controls', /.+/);
   await expectHealthy(page, health);
 });
 
