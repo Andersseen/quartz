@@ -4,9 +4,13 @@
     <div qzFormField id="demo-email-field">
       <label qzFormFieldLabel for="demo-email">Email address</label>
       <p qzFormFieldDescription id="demo-email-hint">Use a valid work email address.</p>
-      @if (email.invalid && email.touched) {
-        <p qzFormFieldError id="demo-email-error">Enter a valid email address.</p>
-      }
+      <!-- The error slot keeps its height: an error appearing on blur must not move the Validate
+           button between the press and the release of the click that caused the blur. -->
+      <div class="min-h-6">
+        @if (email.invalid && email.touched) {
+          <p qzFormFieldError id="demo-email-error">Enter a valid email address.</p>
+        }
+      </div>
       <input
         #emailInput
         qzFormFieldControl

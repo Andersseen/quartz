@@ -197,6 +197,22 @@ describe('TooltipDirective', () => {
     expect(document.querySelector('.qz-tooltip')).toBeNull();
   });
 
+  it('keeps a focus-opened tooltip through a scroll (Tab scrolls the trigger into view)', async () => {
+    await render(TestHost);
+    const button = screen.getByText('Hover me');
+
+    button.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    vi.advanceTimersByTime(400);
+    expect(document.querySelector('.qz-tooltip')).not.toBeNull();
+
+    document.dispatchEvent(new Event('scroll'));
+    expect(document.querySelector('.qz-tooltip')).not.toBeNull();
+
+    button.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    vi.advanceTimersByTime(400);
+    expect(document.querySelector('.qz-tooltip')).toBeNull();
+  });
+
   it('dismisses a template tooltip on scroll exactly once (no duplicate Overlay-internal scroll-dismiss)', async () => {
     @Component({
       standalone: true,

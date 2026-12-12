@@ -132,7 +132,7 @@ The directive exposes `arrow()` (an `OverlayArrowGeometry` or `null`) and `resol
 </ng-template>
 ```
 
-`arrow().offset` is the distance from the surface's start edge (left for top/bottom placements, top for left/right) to the arrow's start edge; `centerOffset` is relative to the surface center; `edge` is the surface edge facing the anchor. The arrow stays centered on the anchor, clamped inside the surface by `padding`; it is `available: false` (offsets `null`, never `NaN`) when it plus its padding does not fit, or the anchor no longer overlaps the tooltip. Geometry updates after flip, viewport shift, anchor or tooltip resize and window resize; tooltips still close on scroll. With no arrow size nothing is added.
+`arrow().offset` is the distance from the surface's start edge (left for top/bottom placements, top for left/right) to the arrow's start edge; `centerOffset` is relative to the surface center; `edge` is the surface edge facing the anchor. The arrow stays centered on the anchor, clamped inside the surface by `padding`; it is `available: false` (offsets `null`, never `NaN`) when it plus its padding does not fit, or the anchor no longer overlaps the tooltip. Geometry updates after flip, viewport shift, anchor or tooltip resize and window resize; tooltips opened by the pointer still close on scroll. With no arrow size nothing is added.
 
 Resolved `-start`/`-end` placements are physical: in RTL a requested `top-start` resolves to `top-end`.
 
@@ -186,7 +186,7 @@ Pressing the trigger (`pointerdown`) hides the tooltip at once and keeps it hidd
 
 The tooltip stays open while the pointer is over it, so it can be read or magnified (WCAG 1.4.13 Content on Hover or Focus); it hides once the pointer has left both the trigger and the tooltip. After leaving the trigger the pointer has at least 100 ms (or `tooltipHideDelay`, if longer) to reach the tooltip. Text tooltips receive pointer events for this; keep your tooltip styles from setting `pointer-events: none`.
 
-The directive listens to `focusin`/`focusout`, so it also works on a wrapper around a focusable element, such as a design-system button component that renders a native `<button>` inside. `aria-describedby` is set on the element that holds focus; moving focus between elements inside the trigger keeps the tooltip open. In `0.16.0` the tooltip ignored the pointer and only listened to `focus`/`blur` on the host.
+The directive listens to `focusin`/`focusout`, so it also works on a wrapper around a focusable element, such as a design-system button component that renders a native `<button>` inside. `aria-describedby` is set on the element that holds focus; moving focus between elements inside the trigger keeps the tooltip open. A tooltip opened by focus stays open through a scroll and follows its trigger, because pressing Tab scrolls a trigger below the fold into view; a tooltip opened by the pointer still closes on scroll (unless `scrollPolicy` is `'ignore'`). In `0.16.0` the tooltip ignored the pointer and only listened to `focus`/`blur` on the host.
 
 ## Tooltip vs Popover
 

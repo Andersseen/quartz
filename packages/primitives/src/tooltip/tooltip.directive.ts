@@ -299,7 +299,12 @@ export class TooltipDirective implements OnDestroy {
         ),
       rootElements: () => [this.templateTooltipChild],
       excludeElements: () => [this.elementRef.nativeElement],
-      onDismiss: () => this.hideImmediately(),
+      onDismiss: (reason) => {
+        // A focused trigger keeps its tooltip through a scroll (the layer repositions): moving
+        // focus with Tab scrolls the trigger into view, which must not close what focus opened.
+        if (reason === 'scroll' && this.focused) return;
+        this.hideImmediately();
+      },
     });
     // The window losing focus (another tab, app or an iframe) takes the tooltip down.
     this.removeWindowBlur?.();
