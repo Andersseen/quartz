@@ -7,11 +7,11 @@ order: 1063
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: candidate
+availability: published
 ---
 
-> [!IMPORTANT]
-> **Unreleased: 0.17.0 candidate only.** `OverlayPositionOptions` is not in the published `@quartz-headless/core@0.16.0`; code that uses it does not compile against `0.16.0`. See [Versions and availability](/docs/reference/versions).
+> [!NOTE]
+> Available in the published `@quartz-headless/core@0.17.0` and in the unreleased `0.18.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
 
 ## Overview
 

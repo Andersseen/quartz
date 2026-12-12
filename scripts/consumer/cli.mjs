@@ -7,7 +7,7 @@
  * 0.33 adds the version boundary: with the PUBLISHED Core (npm 0.16.0) installed, copying this
  * checkout's source must be refused (exit 7) before anything is written, with guidance that never
  * names an unpublished npm version; with the candidate Core installed it must report a match; and the
- * published path — the CLI and source of tag v0.16.0 with npm Core 0.16.0 — must compile. The target's
+ * published path — the CLI and source of the current release tag with its npm Core — must compile. The target's
  * package.json is never modified and nothing is installed by the CLI.
  *
  * Usage: node scripts/consumer/cli.mjs [--fixture angular-21.2] [--project chromium,...] [--keep]
@@ -88,9 +88,10 @@ try {
   const manifestBefore = readFileSync(join(app, 'package.json'), 'utf8');
   const dest = 'src/app/quartz sources';
 
-  // 1. Published Core from the registry + this checkout's source: refused before writing anything.
+  // Exercise a known missing export using the historical 0.16.0 regression fixture.
+  const incompatibleCore = '0.16.0';
   console.log(
-    `→ install the PUBLISHED Core peer from npm (@quartz-headless/core@${published.version})`,
+    `→ install the incompatible Core from npm (@quartz-headless/core@${incompatibleCore})`,
   );
   run(
     'npm',
@@ -99,13 +100,12 @@ try {
       '--no-save',
       '--no-audit',
       '--no-fund',
-      `@quartz-headless/core@${published.version}`,
+      `@quartz-headless/core@${incompatibleCore}`,
     ],
     { cwd: app },
   );
-  if (installedCore(app) !== published.version)
-    fail(`expected Core ${published.version} installed`);
-  console.log('→ quartz add with the published Core: must refuse (exit 7) and write nothing');
+  if (installedCore(app) !== incompatibleCore) fail(`expected Core ${incompatibleCore} installed`);
+  console.log('→ quartz add with incompatible Core: must refuse (exit 7) and write nothing');
   let r = cli(['add', 'accordion', 'dialog', 'resizable', '-o', dest]);
   process.stdout.write(r.stdout);
   process.stdout.write(r.stderr);
@@ -203,6 +203,8 @@ try {
       archive,
       published.commit,
       'cli',
+      'packages/core/package.json',
+      'packages/primitives/package.json',
       'packages/core/src',
       'packages/primitives/src',
     ],
@@ -231,10 +233,6 @@ try {
   if (r.status !== 0) fail(`${published.tag} CLI add exited ${r.status}\n${r.stderr}`);
   if (readFileSync(join(publishedApp, 'package.json'), 'utf8') !== publishedManifest)
     fail(`the ${published.tag} CLI modified package.json`);
-  if (
-    /QzIdGenerator/.test(readFileSync(join(publishedApp, dest, 'dialog/dialog.service.ts'), 'utf8'))
-  )
-    fail(`${published.tag} source unexpectedly uses QzIdGenerator`);
   console.log(`→ ng build (published path: ${published.tag} source, Core ${published.version})`);
   run('npx', ['ng', 'build'], { cwd: publishedApp });
 

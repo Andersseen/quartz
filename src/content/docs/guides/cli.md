@@ -21,34 +21,9 @@ pnpm quartz add accordion dialog resizable --output "../my-app/src/app/quartz"
 
 ## Which source you copy
 
-The CLI copies the source of the checkout you run it from. `main` holds the unpublished `0.17.0` candidate, whose Primitives import `QzIdGenerator` from Core. The published `@quartz-headless/core@0.16.0` does not export it, so that source does not compile against it.
-
-> [!IMPORTANT]
-> **Unreleased: 0.17.0 candidate only.** Primitives copied from `main` need the `0.17.0` candidate Core (`QzIdGenerator`). To work with the published `0.16.0`, copy from the `v0.16.0` tag.
-
-Before writing anything, `quartz add` reads the `@quartz-headless/core` your project has (installed in `node_modules`, else declared in `package.json`) and compares it with what the copied Primitives import:
-
-| Your project has                     | Copied from `main`                                           | Result   |
-| ------------------------------------ | ------------------------------------------------------------ | -------- |
-| No Core                              | Copies, then tells you which Core the source needs           | Exit `0` |
-| Core `0.16.0` (published)            | Lists the pieces that import `QzIdGenerator`, writes nothing | Exit `7` |
-| The `0.17.0` candidate Core tarball  | Copies and reports the match                                 | Exit `0` |
-| A spec it cannot read (`file:`, tag) | Copies with a warning that the Core could not be checked     | Exit `0` |
-| Core-only pieces                     | Copied with their Core siblings; no installed Core needed    | Exit `0` |
-
-On exit `7` you have two ways forward, and the CLI prints both:
-
-- **Stay on the published version:** check out the release tag and copy from there, with the matching Core from npm:
-
-  ```bash
-  git checkout v0.16.0
-  pnpm quartz add accordion dialog --output "../my-app/src/app/quartz"
-  npm install @quartz-headless/core@0.16.0   # in your project
-  ```
-
-- **Evaluate the candidate:** install the verified `0.17.0` Core candidate tarball (and the Primitives one too if you also use npm Primitives; never mix versions). See [Evaluating the candidate](/docs/reference/versions#evaluating-the-candidate). `0.17.0` is not on npm.
-
-Never get past the check with `--force` or `--legacy-peer-deps` on npm, or by editing the peer range. The CLI never edits your `package.json` and never installs anything; `--dry-run` reports the same refusal.
+The CLI copies source from the current checkout. For npm `0.17.0`, copy from the
+`v0.17.0` tag. To test the development branch, [install the candidate tarballs](/docs/reference/versions#evaluating-the-candidate)
+and copy from the matching candidate commit.
 
 ## Safeguards
 

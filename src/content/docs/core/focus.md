@@ -31,7 +31,7 @@ restorer.restore(); // returns focus if the element still exists
 ## Boundaries
 
 > [!NOTE]
-> **Differs in the published 0.16.0.** In `0.16.0`, the focus helpers count every radio of a group as a Tab stop and treat content inside a closed `<details>` as focusable. In the `0.17.0` candidate a checked radio group is one Tab stop (initial focus goes to the checked radio), and only the `<summary>` of a closed `<details>` counts. See the [upgrade guide](/docs/migration/upgrading-to-0-17).
+> In `0.16.0`, the focus helpers count every radio of a group as a Tab stop and treat content inside a closed `<details>` as focusable. In the `0.17.0` release a checked radio group is one Tab stop (initial focus goes to the checked radio), and only the `<summary>` of a closed `<details>` counts. See the [upgrade guide](/docs/migration/upgrading-to-0-17).
 
 - A native radio group with a checked member is one Tab stop; `focusInitialElement` therefore focuses the checked radio.
 - Content of a closed `<details>` (other than its first `<summary>`) is not focusable.

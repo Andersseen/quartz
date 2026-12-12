@@ -166,7 +166,7 @@ export class HomeDxComponent {
     },
     {
       title: 'Verified compatibility',
-      text: 'The npm release is tested on Angular 21.2. The next, unpublished one is also verified on Angular 22.',
+      text: 'The npm release is tested on Angular 21.2 and 22.',
       link: 'Compatibility',
       path: '/docs/guides/compatibility',
       visual: 'matrix',

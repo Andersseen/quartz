@@ -30,13 +30,13 @@ import {
 import { ComboboxControlDirective } from '@quartz-headless/primitives/forms';
 ```
 
-These imports exist in the published `0.16.0`. The result announcement (`ComboboxStatusDirective`, below) is newer.
+These imports exist in the `0.16.0`. The result announcement (`ComboboxStatusDirective`, below) is newer.
 
 ::playground[quartz-combobox]
 
 ## Complete example
 
-A filtering combobox with keyboard commit. It compiles against, and is driven in all three browser engines with, both the published `0.16.0` packages and the `0.17.0` candidate:
+A filtering combobox with keyboard commit. It compiles against, and is driven in all three browser engines with, both the `0.16.0` packages and the `0.17.0` release:
 
 :::code fruit-combobox.ts
 
@@ -147,10 +147,10 @@ async search(query: string) {
 ## Announcing results
 
 > [!IMPORTANT]
-> **Unreleased: 0.17.0 candidate only.** `ComboboxStatusDirective` (`qzComboboxStatus`) and `ComboboxDirective.optionCount()` are not in the published `0.16.0`: importing them fails to compile there (`TS2724`). Everything above this section works with `0.16.0`. See [Versions and availability](/docs/reference/versions).
+> `ComboboxStatusDirective` (`qzComboboxStatus`) and `ComboboxDirective.optionCount()` are not in the `0.16.0`: importing them fails to compile there (`TS2724`). Everything above this section works with `0.16.0`. See [Versions and availability](/docs/reference/versions).
 
 ```ts
-// 0.17.0 candidate only
+// Available since 0.17.0
 import { ComboboxStatusDirective } from '@quartz-headless/primitives';
 ```
 
@@ -264,6 +264,8 @@ Use your i18n tool for the text (`$localize`, ICU plurals or a pipe); `sr-only` 
 
 The input has `role="combobox"`, `aria-expanded`, `aria-autocomplete`, and `aria-controls` / `aria-activedescendant` only while the popup exists (no dangling references). DOM focus stays on the input. ArrowDown/ArrowUp open and move; Enter commits the active option; Escape closes (and restores the committed text); Tab closes and commits a freeform value. A disabled combobox is natively disabled.
 
+> **Differs in the published 0.17.0.** The candidate names a text trigger from its visible text. Published 0.17.0 uses the default Toggle suggestions name.
+
 The optional `qzComboboxTrigger` button is out of the tab order (`tabindex="-1"`). When it has visible text, that text is its accessible name, so speech-input users can say what they see (WCAG 2.5.3 Label in Name); an icon-only trigger is named "Toggle suggestions". Pass `ariaLabel` to choose the name, and start it with the visible text. In `0.16.0` every trigger was named "Toggle suggestions" by default.
 
 ## Forms
@@ -369,8 +371,6 @@ compareUsers = (a: User, b: User) => a.id === b.id;
 ```
 
 ## Virtualized results
-
-> **Unreleased: 0.17.0 candidate only.**
 
 Use `[virtualSelection]` and pass `combobox.virtualItems()` to `qzVirtualScroll`.
 The supplied records represent the complete loaded set. The normal filter runs against their

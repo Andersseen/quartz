@@ -74,7 +74,7 @@ overlayRef.open();
 ## Accessibility of the trigger
 
 > [!NOTE]
-> **Differs in the published 0.16.0.** In `0.16.0`, `OverlayTriggerDirective` always sets `aria-haspopup="true"` (announced as a menu) and overwrites a value you set. The `0.17.0` candidate sets none and keeps yours. The installed-package check asserts both.
+> In `0.16.0`, `OverlayTriggerDirective` always sets `aria-haspopup="true"` (announced as a menu) and overwrites a value you set. The `0.17.0` release sets none and keeps yours. The installed-package check asserts both.
 
 `qzOverlayTrigger` is a generic positioning and interaction primitive. It sets `aria-expanded` to the open state and handles activation (a native `<button>` or `<a href>` through its click; any other focusable host through Enter and Space). It does **not** know what your template contains, so it sets no `aria-haspopup`, no `aria-controls` and no role on the content.
 
@@ -103,7 +103,7 @@ Releases up to 0.16.0 set `aria-haspopup="true"`, which assistive technology rea
 
 ## Local portals and collision handling
 
-> **Unreleased: 0.17.0 candidate only.** These options are absent from npm latest (0.16.0).
+> These options are absent from npm latest (0.16.0).
 
 Use a connected container in the same document to inherit a theme or keep an overlay inside a modal.
 The configuration is read when the overlay ref is created. Close and reopen a primitive to apply a

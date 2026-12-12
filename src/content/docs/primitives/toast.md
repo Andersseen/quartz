@@ -54,12 +54,14 @@ this.toast.show({ type: 'info', content: this.toastTemplate, duration: 0 });
 </ng-template>
 ```
 
+> **Differs in the published 0.17.0.** Published 0.17.0 uses the implicit default timeout for actionable toasts. The candidate requires an explicit duration to enable their timeout.
+
 Actions are native buttons with accessible labels; `dismiss: true` closes after activation. Actionable toasts pause while focus is inside and resume when focus leaves. Quartz never moves focus into a newly shown toast. A toast with `actions` and no `duration` stays until it is dismissed (WCAG 2.2.1 Timing Adjustable); pass a `duration` to time it out anyway. In `0.16.0` it closed after the default 5000 ms. Use `duration: 0` for errors that need a decision, too.
 
 ### Focus when a toast is removed
 
 > [!NOTE]
-> **Differs in the published 0.16.0.** In `0.16.0`, removing a toast that holds focus leaves focus on `body`. What follows describes the `0.17.0` candidate.
+> In `0.16.0`, removing a toast that holds focus leaves focus on `body`. What follows describes the `0.17.0` release.
 
 - If a toast is removed **while focus is inside it** (close button, `dismiss: true` action, `dismiss()`, `dismissAll()`, `maxVisible` eviction), focus returns to the element it came from when it entered the toast. Tabbing from one toast into another keeps that original element.
 - The element must still be connected and able to take focus. If it was removed, disabled, hidden or made inert, Quartz does nothing and the browser's fallback (`body`) applies. It never picks a substitute.
@@ -113,12 +115,12 @@ export class SaveToast {
 Options include severity (`type`), duration (`0` persists), one of six physical positions, dismissibility, hover pause, progress display, action buttons, template/component content, and `maxVisible` per placement (default 5). Newest notifications are retained when the limit is exceeded. `closeLabel` (candidate only, see below) sets the accessible name of the built-in close button (default `"Close notification"`; localize it).
 
 > [!IMPORTANT]
-> **Unreleased: 0.17.0 candidate only.** `closeLabel` on `ToastOptions`, `Toast` and `DEFAULT_TOAST_OPTIONS` does not exist in `0.16.0`; passing it there fails to compile. See [Versions and availability](/docs/reference/versions).
+> `closeLabel` on `ToastOptions`, `Toast` and `DEFAULT_TOAST_OPTIONS` does not exist in `0.16.0`; passing it there fails to compile. See [Versions and availability](/docs/reference/versions).
 
 ## Live-region contract
 
 > [!NOTE]
-> **Differs in the published 0.16.0.** In `0.16.0`, `role` is on the `.qz-toast` root (so action and close buttons are inside the live region). The contract below is the `0.17.0` candidate's.
+> In `0.16.0`, `role` is on the `.qz-toast` root (so action and close buttons are inside the live region). The contract below is the `0.17.0` release's.
 
 What Quartz guarantees (unit, browser and installed-package tests check the DOM, not speech):
 
@@ -140,8 +142,6 @@ Whether a specific screen reader speaks each toast once is recorded only by the 
 CSS hooks include `data-qz-type`, `data-qz-announced`, `.qz-toast__body`, `.qz-toast__action`, position classes, and `--qz-toast-z-index`, `--qz-toast-gap`, `--qz-toast-inset`, and `--qz-toast-max-width`. Quartz supplies only structural placement. Toast has no special keyboard handling; action controls use native keyboard activation. The service does not start timers without a browser window, and timers/embedded content are tied to the rendered container lifecycle. Avoid server-global state in SSR. CLI source-copy usage is `pnpm quartz add toast`; consult the API reference for options and types.
 
 ## Retention policies
-
-> **Unreleased: 0.17.0 candidate only.**
 
 Configure one position at a time through the service. Custom renderers can use
 `ToastService.queue` to distinguish `pending`, `hidden` and `visible` notifications.

@@ -18,7 +18,7 @@ order: 101
 
 ## Complete example
 
-A confirmation dialog: focus moves in, Escape closes, focus returns to the opener and the result comes back through `DialogRef.close()`. It compiles against, and is driven in Chromium, Firefox and WebKit with, both the published `0.16.0` packages and the `0.17.0` candidate:
+A confirmation dialog: focus moves in, Escape closes, focus returns to the opener and the result comes back through `DialogRef.close()`. It compiles against, and is driven in Chromium, Firefox and WebKit with, both the `0.16.0` packages and the `0.17.0` release:
 
 ::source{file="examples/dialog/confirm-dialog.ts" title="confirm-dialog.ts"}
 

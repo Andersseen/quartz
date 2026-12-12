@@ -11,7 +11,7 @@ availability: published
 ---
 
 > [!NOTE]
-> Available in the published `@quartz-headless/core@0.16.0` and in the unreleased `0.17.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> Available in the published `@quartz-headless/core@0.17.0` and in the unreleased `0.18.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
 
 ## Overview
 

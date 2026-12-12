@@ -5,9 +5,11 @@ group: Primitives
 order: 102
 ---
 
-> **Differs in the published 0.16.0.** String tooltips in the candidate use the same portal wrapper as template tooltips. Use the tooltip role or class to target the element.
+> **Differs in the published 0.17.0.** The candidate supports wrapped triggers, keeps tooltip content hoverable, and follows a focused trigger when the page scrolls.
+
+> String tooltips in the candidate use the same portal wrapper as template tooltips. Use the tooltip role or class to target the element.
 >
-> **Unreleased: 0.17.0 candidate only.** Bind `overlayOptions` to configure the portal, collision handling and scroll policy.
+> Bind `overlayOptions` to configure the portal, collision handling and scroll policy.
 
 ## At a glance
 

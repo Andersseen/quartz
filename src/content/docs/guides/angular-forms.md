@@ -30,7 +30,7 @@ Adapters attach only where a Forms directive (`formControl`, `formControlName`, 
 
 ## Complete example
 
-A Reactive Forms group with a required Select (initial value `free`) and a Switch: user changes, a programmatic `setValue`, disable/enable, `reset()` and a required error. It compiles with only the public entry points (`@quartz-headless/primitives` and `@quartz-headless/primitives/forms`) and is driven in all three browser engines against both the published `0.16.0` packages and the `0.17.0` candidate; the adapters behave the same in both.
+A Reactive Forms group with a required Select (initial value `free`) and a Switch: user changes, a programmatic `setValue`, disable/enable, `reset()` and a required error. It compiles with only the public entry points (`@quartz-headless/primitives` and `@quartz-headless/primitives/forms`) and is driven in all three browser engines against both the `0.16.0` packages and the `0.17.0` release; the adapters behave the same in both.
 
 :::code subscription-form.ts
 
@@ -143,7 +143,7 @@ export class SubscriptionForm {
 [View source](https://github.com/Andersseen/quartz/blob/main/examples/forms/subscription-form.ts)
 
 > [!NOTE]
-> **Differs in the published 0.16.0.** When a Forms control sits inside `qzFormField` with `FormFieldStateDirective`, `0.16.0` sets `aria-invalid` from raw validity, so an untouched required control is already announced as invalid. The `0.17.0` candidate waits until the control is touched, dirty or submitted. See [FormField](/docs/primitives/form-field#angular-forms-state).
+> When a Forms control sits inside `qzFormField` with `FormFieldStateDirective`, `0.16.0` sets `aria-invalid` from raw validity, so an untouched required control is already announced as invalid. The `0.17.0` release waits until the control is touched, dirty or submitted. See [FormField](/docs/primitives/form-field#angular-forms-state).
 
 ## Values per control
 

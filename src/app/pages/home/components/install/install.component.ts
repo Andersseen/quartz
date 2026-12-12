@@ -75,8 +75,7 @@ const COMMANDS: Command[] = [
           </h2>
           <p class="mt-5 max-w-lg text-base leading-7 text-fg-muted sm:text-lg sm:leading-8">
             Latest on npm: <span class="font-mono text-fg">{{ npmVersion }}</span
-            >. That release is tested on Angular 21.2 and does not install on Angular 22. Use
-            zoneless change detection.
+            >. Tested on Angular 21.2 and 22. Use zoneless change detection.
           </p>
 
           <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

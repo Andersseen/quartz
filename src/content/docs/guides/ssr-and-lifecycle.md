@@ -18,12 +18,12 @@ This documentation site is itself prerendered statically and hydrated; its live 
 ## Ids
 
 > [!NOTE]
-> **Differs in the published 0.16.0.** In `0.16.0`, generated `qz-*-N` ids come from module-level counters: they keep growing across server requests, so the server and the client disagree and server ids are lost after hydration. Pass explicit ids where you reference them (`aria-labelledby`, tests, CSS) if you stay on `0.16.0`.
+> In `0.16.0`, generated `qz-*-N` ids come from module-level counters: they keep growing across server requests, so the server and the client disagree and server ids are lost after hydration. Pass explicit ids where you reference them (`aria-labelledby`, tests, CSS) if you stay on `0.16.0`.
 
-In the `0.17.0` candidate, generated ids come from `QzIdGenerator`, which is provided in root: each Angular application (each SSR request) numbers from 1 per prefix, so identical requests render identical markup and the client reuses the server's ids. Give `qzFormField` an explicit `id`.
+In the `0.17.0` release, generated ids come from `QzIdGenerator`, which is provided in root: each Angular application (each SSR request) numbers from 1 per prefix, so identical requests render identical markup and the client reuses the server's ids. Give `qzFormField` an explicit `id`.
 
 > [!IMPORTANT]
-> **Unreleased: 0.17.0 candidate only.** `QzIdGenerator` is not exported by `@quartz-headless/core@0.16.0`; importing it there fails to compile (`TS2305`). Your own components can use it for ids that are stable across SSR and hydration:
+> `QzIdGenerator` is not exported by `@quartz-headless/core@0.16.0`; importing it there fails to compile (`TS2305`). Your own components can use it for ids that are stable across SSR and hydration:
 
 :::code field-ids.ts
 

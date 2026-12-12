@@ -72,4 +72,4 @@ Import from the package root; the bundler removes what you do not use.
 | "JIT compiler unavailable" in a Vite/Analog app                            | A component skipped AOT; build client and SSR environments sequentially (see the Quartz `vite.config.ts`) |
 
 > [!IMPORTANT]
-> **Unreleased: 0.17.0 candidate only.** `QzIdGenerator` (application-scoped ids) is in the `0.17.0` candidate, not in the published `0.16.0`. On `0.16.0`, give every element you reference in a test an explicit `id`.
+> `QzIdGenerator` (application-scoped ids) is in the `0.17.0` release, not in the `0.16.0`. On `0.16.0`, give every element you reference in a test an explicit `id`.

@@ -47,7 +47,7 @@ Quartz generates DOM ids from an application-scoped `QzIdGenerator`, so concurre
 hydration. Do not wrap Quartz hosts in `ngSkipHydration`.
 
 > [!IMPORTANT]
-> **Unreleased: 0.17.0 candidate only.** `QzIdGenerator` and stable server ids need the `0.17.0` candidate; with the published `0.16.0`, pass explicit ids where you reference them. The complete, installed-package-tested recipes are [CRUD form in a dialog](/docs/guides/recipe-crud-form), [Application shell](/docs/guides/recipe-app-shell) and [SSR and hydration](/docs/guides/recipe-ssr).
+> `QzIdGenerator` and stable server ids need the `0.17.0` release; with the `0.16.0`, pass explicit ids where you reference them. The complete, installed-package-tested recipes are [CRUD form in a dialog](/docs/guides/recipe-crud-form), [Application shell](/docs/guides/recipe-app-shell) and [SSR and hydration](/docs/guides/recipe-ssr).
 
 ## Accessible form field with Angular Forms
 

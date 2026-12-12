@@ -25,15 +25,12 @@ describe('docs version bar helpers', () => {
     ]);
   });
 
-  it('lists candidate-only API and behaviour differences for mapped pages only', () => {
+  it('lists behaviour differences for mapped pages only', () => {
     const combobox = pageAvailability(VERSION_COMPAT, 'primitives/combobox');
-    expect(combobox?.candidateOnly).toEqual(
-      expect.arrayContaining(['ComboboxStatusDirective', 'ComboboxDirective.optionCount']),
-    );
+    expect(combobox?.candidateOnly).toEqual([]);
+    expect(combobox?.behaviour.map((b) => b.id)).toEqual(['combobox-trigger-name']);
     const toast = pageAvailability(VERSION_COMPAT, 'primitives/toast');
-    expect(toast?.behaviour.map((b) => b.id)).toEqual(
-      expect.arrayContaining(['toast-live-region', 'toast-focus-return']),
-    );
+    expect(toast?.behaviour.map((b) => b.id)).toEqual(['toast-action-duration']);
     expect(pageAvailability(VERSION_COMPAT, 'primitives/checkbox')).toBeNull();
     expect(pageAvailability(VERSION_COMPAT, null)).toBeNull();
   });
@@ -60,14 +57,11 @@ describe('DocsVersionBarComponent', () => {
     expect(bar.querySelector('a')?.getAttribute('href')).toBe('/docs/reference/versions');
   });
 
-  it('lists what a page needs from the candidate and what behaves differently', () => {
-    const bar = render('/docs/primitives/form-field').querySelector('section')!;
-    expect(bar.getAttribute('data-page-availability')).toBe('candidate-only behaviour');
-    expect(bar.querySelector('[data-kind="candidate-only"]')?.textContent).toContain(
-      'FormFieldDirective.showInvalid',
-    );
+  it('lists what behaves differently on a candidate page', () => {
+    const bar = render('/docs/primitives/toast').querySelector('section')!;
+    expect(bar.getAttribute('data-page-availability')).toBe('behaviour');
     const behaviour = bar.querySelector('[data-kind="behaviour"]')?.textContent ?? '';
-    expect(behaviour.replace(/\s+/g, ' ')).toMatch(/aria-invalid ?timing\.$/m);
+    expect(behaviour).toContain('Toast action duration');
     expect(behaviour).not.toMatch(/\s[.;]/);
   });
 });

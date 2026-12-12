@@ -14,6 +14,7 @@ import { assessCore, checkoutVersions, coreImports, minVersion, satisfies } from
 const BIN = path.resolve(__dirname, 'bin/quartz.js');
 const versions = checkoutVersions();
 const PUBLISHED = versions.published;
+const INCOMPATIBLE = '0.16.0';
 const CANDIDATE = versions.coreVersion;
 const candidateUnpublished = !satisfies(PUBLISHED, versions.requiredRange);
 
@@ -51,13 +52,13 @@ describe('CLI Core compatibility — quartz add', () => {
     expect(PUBLISHED).toMatch(/^\d+\.\d+\.\d+$/);
   });
 
-  it('candidate source + published Core: refuses, names the missing exports, writes nothing', () => {
-    const app = project(path.join(tmp, 'app'), { installed: PUBLISHED });
+  it('candidate source + Core missing required exports: refuses, names the missing exports, writes nothing', () => {
+    const app = project(path.join(tmp, 'app'), { installed: INCOMPATIBLE });
     const before = fs.readFileSync(path.join(app, 'package.json'), 'utf8');
     const r = quartz(app, 'add', 'navigation-menu', 'pagination', 'tabs', '-o', 'src/ui');
     expect(r.status).toBe(7);
     expect(r.stderr).toContain('E_CORE_INCOMPATIBLE');
-    expect(r.stderr).toContain(`installed ${PUBLISHED} does not export`);
+    expect(r.stderr).toContain(`installed ${INCOMPATIBLE} does not export`);
     expect(r.stderr).toMatch(/QzIdGenerator \(used by navigation-menu, tabs\)/);
     expect(r.stderr).not.toMatch(/used by [^)]*pagination/); // pagination imports nothing missing
     expect(r.stderr).toContain(`git checkout v${PUBLISHED}`);
@@ -67,11 +68,11 @@ describe('CLI Core compatibility — quartz add', () => {
     expect(fs.existsSync(path.join(app, 'package-lock.json'))).toBe(false);
   });
 
-  it('a declared (not installed) published range is checked the same way', () => {
-    const app = project(path.join(tmp, 'app'), { declared: `^${PUBLISHED}` });
+  it('a declared (not installed) incompatible range is checked the same way', () => {
+    const app = project(path.join(tmp, 'app'), { declared: `^${INCOMPATIBLE}` });
     const r = quartz(app, 'add', 'dialog', '-o', 'src/ui');
     expect(r.status).toBe(7);
-    expect(r.stderr).toContain(`declared ^${PUBLISHED} does not export`);
+    expect(r.stderr).toContain(`declared ^${INCOMPATIBLE} does not export`);
   });
 
   it('candidate source + candidate Core (tarball install): compatible', () => {
@@ -131,7 +132,7 @@ describe('CLI Core compatibility — quartz add', () => {
   });
 
   it('--dry-run still refuses an incompatible Core without writing', () => {
-    const app = project(path.join(tmp, 'app'), { installed: PUBLISHED });
+    const app = project(path.join(tmp, 'app'), { installed: INCOMPATIBLE });
     const r = quartz(app, 'add', 'toast', '-o', 'src/ui', '--dry-run');
     expect(r.status).toBe(7);
     expect(fs.existsSync(path.join(app, 'src/ui'))).toBe(false);
