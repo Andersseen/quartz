@@ -1,28 +1,29 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { release } from 'node:os';
 import { dirname } from 'node:path';
-import { voiceOverKeyCodeCommands } from '@guidepup/guidepup';
 import { screenReaderTest } from '@guidepup/playwright';
 import { expect, type Page } from '@playwright/test';
 
-type Observation = { action: string; phrase: string; log: string[] };
-type Observe = (action: string, press: () => Promise<void>) => Promise<string>;
+type Observation = { action: string; phrase: string; itemText: string; log: string[] };
+type Observe = (action: string, press: () => Promise<void>) => Promise<Observation>;
 
-const test = screenReaderTest.extend<{
-  observe: Observe;
-  describeVoiceOverFocus: () => Promise<string>;
-}>({
+const test = screenReaderTest.extend<{ observe: Observe }>({
   observe: async ({ screenReader, browser, browserName, page }, use, info) => {
     const observations: Observation[] = [];
     await use(async (action, press) => {
       await screenReader.clearSpokenPhraseLog();
-      const { spokenPhrase } = await screenReader.capture(press, { capture: true, retries: 0 });
-      observations.push({
+      const { spokenPhrase, itemText } = await screenReader.capture(press, {
+        capture: true,
+        retries: 0,
+      });
+      const observation = {
         action,
         phrase: spokenPhrase,
+        itemText,
         log: await screenReader.spokenPhraseLog(),
-      });
-      return normalizeSpeech(spokenPhrase);
+      };
+      observations.push(observation);
+      return observation;
     });
 
     const file = info.outputPath('speech.json');
@@ -48,23 +49,6 @@ const test = screenReaderTest.extend<{
       ) + '\n',
     );
     await info.attach('Speech evidence', { path: file, contentType: 'application/json' });
-  },
-  describeVoiceOverFocus: async ({ screenReader }, use, info) => {
-    await use(async () => {
-      await screenReader.clearSpokenPhraseLog();
-      // This operation already captures speech. Wrapping it in capture() would
-      // enqueue a second Guidepup operation inside the first one.
-      await screenReader.perform(voiceOverKeyCodeCommands.describeItemWithKeyboardFocus, {
-        capture: true,
-        retries: 0,
-      });
-      const log = await screenReader.spokenPhraseLog();
-      await info.attach('VoiceOver keyboard focus', {
-        body: JSON.stringify(log),
-        contentType: 'application/json',
-      });
-      return normalizeSpeech(log.join(' '));
-    });
   },
 });
 
@@ -105,15 +89,14 @@ test('speech capture distinguishes a live announcement from visible text', async
   const speak = page.getByRole('button', { name: 'Announce' });
   await observe('Focus Announce', () => speak.focus());
   await expect(speak).toBeFocused();
-  await expect(await observe('Activate Announce', () => speak.press('Enter'))).toContain(
-    'speech probe complete',
-  );
+  const spoken = await observe('Activate Announce', () => speak.press('Enter'));
+  expect(normalizeSpeech(spoken.phrase)).toContain('speech probe complete');
   const silent = page.getByRole('button', { name: 'Update' });
   await observe('Focus Update', () => silent.focus());
   await expect(silent).toBeFocused();
   const speech = await observe('Activate Update', () => silent.press('Enter'));
   await expect(page.getByText('Unannounced probe complete')).toBeVisible();
-  expect(speech).not.toContain('unannounced probe complete');
+  expect(normalizeSpeech(speech.phrase)).not.toContain('unannounced probe complete');
 });
 
 test('toast announces success without moving focus', async ({ page, screenReader, observe }) => {
@@ -121,11 +104,12 @@ test('toast announces success without moving focus', async ({ page, screenReader
   const trigger = page.getByRole('button', { name: 'Show Toast with Title' });
   await expect(trigger).toBeVisible();
   await screenReader.navigateToWebContent();
-  expect(await observe('Focus toast trigger', () => trigger.focus())).toContain(
-    'show toast with title',
-  );
+  const focused = await observe('Focus toast trigger', () => trigger.focus());
+  expect(normalizeSpeech(focused.phrase)).toContain('show toast with title');
   const phrase = await observe('Activate toast trigger', () => trigger.press('Enter'));
-  expect(phrase.match(/your changes have been saved successfully/g)).toHaveLength(1);
+  expect(
+    normalizeSpeech(phrase.phrase).match(/your changes have been saved successfully/g),
+  ).toHaveLength(1);
   await expect(trigger).toBeFocused();
 });
 
@@ -135,8 +119,8 @@ test('tooltip describes the focused Instant button', async ({ page, screenReader
   await expect(trigger).toBeVisible();
   await screenReader.navigateToWebContent();
   const phrase = await observe('Focus Instant', () => trigger.focus());
-  expect(phrase).toContain('instant');
-  expect(phrase).toContain('fast feedback');
+  expect(normalizeSpeech(phrase.phrase)).toContain('instant');
+  expect(normalizeSpeech(phrase.phrase)).toContain('fast feedback');
   await expect(trigger).toBeFocused();
 });
 
@@ -144,7 +128,6 @@ test('overlay exposes its first action to speech and restores focus', async ({
   page,
   screenReader,
   observe,
-  describeVoiceOverFocus,
 }, info) => {
   await openDemo(page, '/components/overlay');
   const trigger = page.getByRole('button', { name: 'Open menu' });
@@ -158,13 +141,11 @@ test('overlay exposes its first action to speech and restores focus', async ({
 
   const opened = await observe('Open the overlay', () => trigger.press('Enter'));
   await expect(action).toBeFocused();
-  // VoiceOver can report a usage hint in the action's caption instead of the name.
-  // Read the actual focused item in that case, without moving the DOM focus.
-  const openedSpeech =
-    info.project.name === 'voiceover' && !/\bedit\b/.test(opened)
-      ? await describeVoiceOverFocus()
-      : opened;
-  expect(openedSpeech).toMatch(/\bedit\b/);
+  // VoiceOver sometimes captures a button hint as the caption. In that case the
+  // native cursor's item text identifies the control without sending another OS shortcut.
+  const exposed =
+    info.project.name === 'voiceover' ? [opened.phrase, opened.itemText].join(' ') : opened.phrase;
+  expect(normalizeSpeech(exposed)).toMatch(/\bedit\b/);
 
   await observe('Dismiss the overlay', () => action.press('Escape'));
   await expect(action).toHaveCount(0);

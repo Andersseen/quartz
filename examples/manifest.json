@@ -16,7 +16,7 @@
       "file": "core/field-ids.ts",
       "className": "FieldIds",
       "selector": "app-field-ids",
-      "artifacts": ["candidate"],
+      "artifacts": ["published", "candidate"],
       "scenarios": ["core-only", "full"],
       "page": "guides/ssr-and-lifecycle"
     },
@@ -61,7 +61,7 @@
       "file": "combobox/city-combobox-status.ts",
       "className": "CityComboboxStatus",
       "selector": "app-city-combobox-status",
-      "artifacts": ["candidate"],
+      "artifacts": ["published", "candidate"],
       "scenarios": ["full"],
       "page": "primitives/combobox"
     },

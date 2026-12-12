@@ -5,12 +5,9 @@ import { expect, test, type Locator, type Page, type TestInfo } from '@playwrigh
  * real artifacts by scripts/consumer/adoption.mjs (0.33).
  *
  * ADOPTION_ARTIFACT=published runs against the npm registry packages; =candidate against the
- * candidate tarballs. Where the two versions legitimately differ (the documented behaviour changes
- * in docs/api/version-context.json) the assertion states the version it expects, so the suite is
- * evidence for the "Differs in the published version" labels and not just a smoke test.
+ * candidate tarballs. The flows below cover the contracts shared by both versions.
  */
 const artifact = process.env['ADOPTION_ARTIFACT'] ?? 'candidate';
-const published = artifact === 'published';
 const included = new Set((process.env['ADOPTION_EXAMPLES'] ?? '').split(',').filter(Boolean));
 
 const errors = new WeakMap<Page, string[]>();
@@ -59,17 +56,14 @@ test.describe('Core only', () => {
     await expect(page.getByRole('dialog', { name: 'Filters' })).toBeVisible();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByText('Panel open')).toBeVisible();
-    // Documented difference (overlay-trigger-haspopup): 0.16.0 forces "true"; the candidate keeps
-    // the value the application set.
-    await expect(trigger).toHaveAttribute('aria-haspopup', published ? 'true' : 'dialog');
+    await expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog', { name: 'Filters' })).toHaveCount(0);
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
     expectNoErrors(page);
   });
 
-  test('QzIdGenerator ids survive hydration (candidate only)', async ({ page, request }) => {
-    test.skip(published, 'QzIdGenerator does not exist in the published version');
+  test('QzIdGenerator ids survive hydration', async ({ page, request }) => {
     const html = await (await request.get('/field-ids')).text();
     const serverId = /<input[^>]*\sid="([^"]+)"/.exec(html)?.[1];
     expect(serverId).toMatch(/^app-display-name-\d+$/);
@@ -198,8 +192,7 @@ test.describe('Complete examples', () => {
     expectNoErrors(page);
   });
 
-  test('combobox status announcement (candidate only)', async ({ page }) => {
-    test.skip(published, 'qzComboboxStatus does not exist in the published version');
+  test('combobox status announcement', async ({ page }) => {
     await open(page, 'city-combobox-status');
     const status = page.getByRole('status');
     await expect(status).toHaveAttribute('aria-live', 'polite');
@@ -214,10 +207,7 @@ test.describe('Complete examples', () => {
     await open(page, 'email-field');
     const input = page.getByRole('textbox', { name: 'Email' });
     await expect(input).toHaveAccessibleDescription('We never share it.');
-    // Documented difference (form-field-aria-invalid): 0.16.0 announces a pristine required field as
-    // invalid; the candidate waits for touched/dirty.
-    if (published) await expect(input).toHaveAttribute('aria-invalid', 'true');
-    else await expect(input).not.toHaveAttribute('aria-invalid', 'true');
+    await expect(input).not.toHaveAttribute('aria-invalid', 'true');
     await expect(page.getByText('Enter a valid email address.')).toHaveCount(0);
     await input.focus();
     await page.keyboard.press('Tab');
@@ -242,20 +232,13 @@ test.describe('Complete examples', () => {
     await expect(toast).toHaveCount(1);
     await expect(toast).toContainText('Draft saved');
     await expect(save).toBeFocused();
-    // Documented difference (toast-live-region).
-    if (published) {
-      await expect(toast).toHaveAttribute('role', 'status');
-    } else {
-      await expect(toast).not.toHaveAttribute('role', /.+/);
-      await expect(toast.locator('.qz-toast__body')).toHaveAttribute('role', 'status');
-    }
+    await expect(toast).not.toHaveAttribute('role', /.+/);
+    await expect(toast.locator('.qz-toast__body')).toHaveAttribute('role', 'status');
     const close = toast.getByRole('button', { name: 'Close notification' });
     await close.focus();
     await page.keyboard.press('Enter');
     await expect(toast).toHaveCount(0);
-    // Documented difference (toast-focus-return): 0.16.0 leaves focus on <body>.
-    if (published) await expect(page.locator('body')).toBeFocused();
-    else await expect(save).toBeFocused();
+    await expect(save).toBeFocused();
     expectNoErrors(page);
   });
 });
@@ -348,9 +331,7 @@ test.describe('Recipe B: application shell', () => {
     await expect(page.getByRole('button', { name: 'Products' })).toBeHidden();
     const menu = page.getByRole('button', { name: 'Menu' });
     await expect(menu).toHaveAttribute('aria-expanded', 'false');
-    // Documented difference (navbar-disclosure).
-    if (published) await expect(menu).toHaveAttribute('aria-haspopup', 'menu');
-    else await expect(menu).not.toHaveAttribute('aria-haspopup', /.+/);
+    await expect(menu).not.toHaveAttribute('aria-haspopup', /.+/);
     await activate(menu);
     await expect(menu).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByRole('link', { name: 'Billing' })).toBeVisible();
@@ -397,11 +378,8 @@ test.describe('Recipe C: SSR and hydration', () => {
         -1,
     );
     expect(replaced).toBe(0);
-    if (!published) {
-      // Documented difference (ssr-ids): only the candidate keeps generated server ids.
-      const clientTabIds = await page.getByRole('tab').evaluateAll((tabs) => tabs.map((t) => t.id));
-      expect(clientTabIds).toEqual(serverTabIds);
-    }
+    const clientTabIds = await page.getByRole('tab').evaluateAll((tabs) => tabs.map((t) => t.id));
+    expect(clientTabIds).toEqual(serverTabIds);
 
     await page.getByRole('tab', { name: /Out of stock/ }).click();
     await expect(page.getByRole('tabpanel')).toContainText('Bracket');
