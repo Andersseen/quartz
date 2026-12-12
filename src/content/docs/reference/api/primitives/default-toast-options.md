@@ -16,7 +16,7 @@ availability: partial
 ## Overview
 
 - **Kind:** Constant
-- **Source:** [packages/primitives/src/toast/toast.types.ts:66](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/toast/toast.types.ts#L66)
+- **Source:** [packages/primitives/src/toast/toast.types.ts:70](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/toast/toast.types.ts#L70)
 
 ## Type
 

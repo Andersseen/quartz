@@ -22,8 +22,12 @@ A `horizontal` container lays panels out in a row, so its separator is a *vertic
 (`aria-orientation="vertical"`), and the other way round. Give the handle an accessible name
 with `aria-label`/`aria-labelledby`.
 
+Besides dragging and the arrow keys, Enter and a double click collapse the primary panel to
+`minSize` and restore it to its previous size (WAI-ARIA window splitter pattern), so the panels
+can be resized without a dragging movement (WCAG 2.5.7).
+
 - **Kind:** Directive
-- **Source:** [packages/core/src/splitter/splitter-handle.directive.ts:43](https://github.com/Andersseen/quartz/blob/main/packages/core/src/splitter/splitter-handle.directive.ts#L43)
+- **Source:** [packages/core/src/splitter/splitter-handle.directive.ts:48](https://github.com/Andersseen/quartz/blob/main/packages/core/src/splitter/splitter-handle.directive.ts#L48)
 
 ## Selector
 

@@ -18,7 +18,7 @@ availability: candidate
 Capacity belongs to the position, independently of individual toast options.
 
 - **Kind:** Interface
-- **Source:** [packages/primitives/src/toast/toast.types.ts:80](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/toast/toast.types.ts#L80)
+- **Source:** [packages/primitives/src/toast/toast.types.ts:84](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/toast/toast.types.ts#L84)
 
 ## Declaration
 

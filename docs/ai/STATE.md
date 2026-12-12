@@ -1,5 +1,14 @@
 # STATE — Current Project Status
 
+## 0.37 Accessibility audit remediation (2026-12-12)
+
+Branch `feat/quartz-0.37-a11y-audit-remediation` from `main` `533a693`. Closes the 46 distinct findings
+of the assisted WCAG 2.2 AA audit `20261212-quartz-headless` (library: tooltip, combobox trigger,
+toast default, splitter handle, virtual scroll usage; site: demos, playground, theme token). Public API
+unchanged; three behaviour changes await the maintainer's decision. Still the unpublished `0.17.0`
+candidate; screen-reader rows pending. See the [spec](specs/0.37-accessibility-audit-remediation.md)
+and the [acceptance record](../releases/0.37-acceptance.md).
+
 ## 0.36 Virtualized selection and notification lifecycle
 
 See the [acceptance record](../releases/0.36-acceptance.md) for evidence.

@@ -11,7 +11,8 @@ order: 102
 
 ## At a glance
 
-- **Hover & Focus** — Opens on mouseenter or focus
+- **Hover & Focus** — Opens on mouseenter or focus, including focus on an element inside the trigger
+- **Hoverable** — Stays open while the pointer is over the tooltip (WCAG 1.4.13)
 - **12 Placements** — All overlay positions supported
 - **Rich Templates** — HTML content via ng-template
 - **Accessible** — aria-describedby wiring
@@ -180,6 +181,12 @@ Do not override `position`, `transform` or `visibility`: positioning writes them
 ## Pressing the trigger
 
 Pressing the trigger (`pointerdown`) hides the tooltip at once and keeps it hidden while the pointer stays on the trigger, so a button that opens a dialog does not leave its tooltip above the backdrop. It shows again when the pointer leaves and re-enters, or on a new focus after focus has left the trigger (keyboard, focus return). Focus moving into a modal (`aria-modal="true"` or a modal `<dialog>`) and the window losing focus also close it. `show()` called programmatically is not affected.
+
+## Hover, focus and wrapped triggers
+
+The tooltip stays open while the pointer is over it, so it can be read or magnified (WCAG 1.4.13 Content on Hover or Focus); it hides once the pointer has left both the trigger and the tooltip. After leaving the trigger the pointer has at least 100 ms (or `tooltipHideDelay`, if longer) to reach the tooltip. Text tooltips receive pointer events for this; keep your tooltip styles from setting `pointer-events: none`.
+
+The directive listens to `focusin`/`focusout`, so it also works on a wrapper around a focusable element, such as a design-system button component that renders a native `<button>` inside. `aria-describedby` is set on the element that holds focus; moving focus between elements inside the trigger keeps the tooltip open. In `0.16.0` the tooltip ignored the pointer and only listened to `focus`/`blur` on the host.
 
 ## Tooltip vs Popover
 

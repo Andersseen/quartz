@@ -30,7 +30,7 @@ order: 34
   (positionChange)="onPositionChange($event)"
 >
   <div qzSplitterPanel="true">Panel A</div>
-  <div qzSplitterHandle></div>
+  <div qzSplitterHandle aria-label="Resize panels A and B"></div>
   <div qzSplitterPanel="false">Panel B</div>
 </div>
 ```
@@ -46,7 +46,7 @@ order: 34
   [defaultPosition]="55"
 >
   <div qzSplitterPanel="true">Top Panel</div>
-  <div qzSplitterHandle></div>
+  <div qzSplitterHandle aria-label="Resize top and bottom panels"></div>
   <div qzSplitterPanel="false">Bottom Panel</div>
 </div>
 ```
@@ -60,7 +60,7 @@ The Splitter backs the **Resizable** pattern; see [Resizable](/docs/primitives/r
 > [!NOTE]
 > **Differs in the published 0.16.0.** In `0.16.0`, Arrow, Home and End with Alt, Ctrl, Meta or Shift also move the separator and the key is consumed. The `0.17.0` candidate ignores modified keys and leaves them to the browser and assistive technology.
 
-Unmodified Arrow keys on the layout axis, Home and End move the separator. Combinations with Alt, Ctrl, Meta or Shift are left to the browser and the application. The full table is on the [Resizable](/docs/primitives/resizable) page.
+Unmodified Arrow keys on the layout axis, Home and End move the separator; Enter and a double click collapse and restore the primary panel (candidate only). Combinations with Alt, Ctrl, Meta or Shift are left to the browser and the application. The full table is on the [Resizable](/docs/primitives/resizable) page.
 
 ## Interrupted drags
 

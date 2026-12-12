@@ -16,7 +16,7 @@ availability: candidate
 ## Overview
 
 - **Kind:** Interface
-- **Source:** [packages/primitives/src/toast/toast.types.ts:85](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/toast/toast.types.ts#L85)
+- **Source:** [packages/primitives/src/toast/toast.types.ts:89](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/toast/toast.types.ts#L89)
 
 ## Declaration
 

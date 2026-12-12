@@ -16,7 +16,7 @@ availability: partial
 ## Overview
 
 - **Kind:** Interface
-- **Source:** [packages/primitives/src/toast/toast.types.ts:48](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/toast/toast.types.ts#L48)
+- **Source:** [packages/primitives/src/toast/toast.types.ts:52](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/toast/toast.types.ts#L52)
 
 ## Declaration
 

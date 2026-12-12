@@ -29,7 +29,7 @@ availability: published
 
 | Input | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `ariaLabel` | `string` | `'Toggle suggestions'` |  |  |
+| `ariaLabel` | `string \| undefined` | `undefined` |  | Accessible name of the trigger. When unset, a trigger with visible text is named by that text (WCAG 2.5.3 Label in Name) and an icon-only trigger falls back to "Toggle suggestions". |
 
 ## Public methods
 

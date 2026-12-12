@@ -67,13 +67,16 @@ Every size is a **percentage (0–100) of the container's main-axis size** taken
 > [!NOTE]
 > **Differs in the published 0.16.0.** In `0.16.0`, Arrow, Home and End with Alt, Ctrl, Meta or Shift also move the handle and the key is consumed. The `0.17.0` candidate ignores modified keys.
 
-| Key                | Horizontal           | Vertical          |
-| ------------------ | -------------------- | ----------------- |
-| Arrow Right / Down | grow primary (LTR)   | grow primary      |
-| Arrow Left / Up    | shrink primary (LTR) | shrink primary    |
-| Home / End         | minimum / maximum    | minimum / maximum |
+| Key                | Horizontal           | Vertical           |
+| ------------------ | -------------------- | ------------------ |
+| Arrow Right / Down | grow primary (LTR)   | grow primary       |
+| Arrow Left / Up    | shrink primary (LTR) | shrink primary     |
+| Home / End         | minimum / maximum    | minimum / maximum  |
+| Enter              | collapse / restore   | collapse / restore |
 
 Only unmodified keys are handled. A key pressed with Alt, Ctrl, Meta or Shift is not consumed (no `preventDefault`), moves nothing and leaves a drag in progress untouched, so browser and application shortcuts keep working. While `disabled`, no key is consumed.
+
+Enter collapses the primary panel to `minSize` and, pressed again, restores the size it had before (WAI-ARIA window splitter pattern). A double click on the handle does the same, so the panels can be resized without a dragging movement (WCAG 2.5.7). The `0.16.0` release has neither. A primary panel that starts at `minSize` is restored halfway between `minSize` and `maxSize`.
 
 In RTL the horizontal axis mirrors: Arrow Left grows the primary panel, which sits on the right. Cross-axis arrows are ignored and keep their browser behavior.
 
