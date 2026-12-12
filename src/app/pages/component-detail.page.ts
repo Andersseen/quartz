@@ -199,7 +199,7 @@ const ORDERED = GROUPS.flatMap((group) => group.entries);
                 class="code-scroll site-focus m-0 p-5 font-mono text-[0.8125rem] leading-6 text-fg"
                 tabindex="0"
                 aria-label="Install and import"
-              ><code><span class="select-none text-accent" aria-hidden="true">$ </span>{{ installCommand() }}@if (importLine(); as line) {
+              ><code><span class="select-none text-highlight" aria-hidden="true">$ </span>{{ installCommand() }}@if (importLine(); as line) {
 
 <span class="text-fg-subtle">// {{ current.kind === 'alias' ? 'backed by' : 'exports' }}</span>
 {{ line }}}</code></pre>

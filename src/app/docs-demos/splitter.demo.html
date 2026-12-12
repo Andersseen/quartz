@@ -3,8 +3,8 @@
     <section class="bg-[#0f0f13] border border-[#1e1e2a] rounded-2xl p-6">
       <h3 class="text-lg font-semibold text-gray-200 mb-2">Horizontal Splitter</h3>
       <p class="text-sm text-gray-400 mb-6 leading-relaxed">
-        Side-by-side panels with a draggable handle. Drag or use
-        <kbd>←</kbd><kbd>→</kbd> arrow keys to resize.
+        Side-by-side panels with a draggable handle. Drag, use the <kbd>←</kbd><kbd>→</kbd> arrow
+        keys, or double-click / press <kbd>Enter</kbd> on the handle to collapse and restore.
       </p>
 
       <div class="flex flex-wrap gap-2 mb-5">
@@ -30,7 +30,7 @@
             class="hd hd--panel splitter-panel"
             data-directive="qzSplitterPanel"
           >
-            <div class="hd__body">
+            <div class="hd__body" tabindex="0" role="region" aria-label="Left panel">
               <div class="hd__label">Left Panel</div>
               <div class="hd__meta">width: {{ hPosition() | number: '1.0-0' }}%</div>
             </div>
@@ -40,6 +40,7 @@
             qzSplitterHandle
             class="hd hd--handle splitter-handle--h"
             data-directive="qzSplitterHandle"
+            aria-label="Resize left and right panels"
           ></div>
 
           <div
@@ -47,7 +48,7 @@
             class="hd hd--panel splitter-panel"
             data-directive="qzSplitterPanel"
           >
-            <div class="hd__body">
+            <div class="hd__body" tabindex="0" role="region" aria-label="Right panel">
               <div class="hd__label">Right Panel</div>
               <div class="hd__meta">width: {{ 100 - hPosition() | number: '1.0-0' }}%</div>
             </div>
@@ -59,8 +60,9 @@
     <section class="bg-[#0f0f13] border border-[#1e1e2a] rounded-2xl p-6">
       <h3 class="text-lg font-semibold text-gray-200 mb-2">Vertical Splitter</h3>
       <p class="text-sm text-gray-400 mb-6 leading-relaxed">
-        Stacked panels with a horizontal handle. Ideal for editor / terminal layouts. Use
-        <kbd>↑</kbd><kbd>↓</kbd> arrow keys to resize.
+        Stacked panels with a horizontal handle. Ideal for editor / terminal layouts. Drag, use the
+        <kbd>↑</kbd><kbd>↓</kbd> arrow keys, or double-click / press <kbd>Enter</kbd> on the handle
+        to collapse and restore.
       </p>
 
       <div class="flex flex-wrap gap-2 mb-5">
@@ -85,7 +87,7 @@
             class="hd hd--panel splitter-panel"
             data-directive="qzSplitterPanel"
           >
-            <div class="hd__body">
+            <div class="hd__body" tabindex="0" role="region" aria-label="Top panel">
               <div class="hd__label">Top Panel</div>
               <div class="hd__meta">height: {{ vPosition() | number: '1.0-0' }}%</div>
             </div>
@@ -95,6 +97,7 @@
             qzSplitterHandle
             class="hd hd--handle hd--handle-v splitter-handle--v"
             data-directive="qzSplitterHandle"
+            aria-label="Resize top and bottom panels"
           ></div>
 
           <div
@@ -102,7 +105,7 @@
             class="hd hd--panel splitter-panel"
             data-directive="qzSplitterPanel"
           >
-            <div class="hd__body">
+            <div class="hd__body" tabindex="0" role="region" aria-label="Bottom panel">
               <div class="hd__label">Bottom Panel</div>
               <div class="hd__meta">height: {{ 100 - vPosition() | number: '1.0-0' }}%</div>
             </div>

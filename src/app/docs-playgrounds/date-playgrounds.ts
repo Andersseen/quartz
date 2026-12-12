@@ -74,7 +74,7 @@ const CALENDAR_IMPORTS = [
                 <button
                   [qzCalendarDateButton]="day"
                   [locale]="locale()"
-                  class="size-9 rounded data-[qz-selected]:bg-cyan-500 data-[qz-disabled]:opacity-35"
+                  class="size-9 rounded data-[qz-selected]:bg-cyan-500 data-[qz-selected]:text-[#0f1115] data-[qz-disabled]:opacity-35"
                 >
                   {{ day.day }}
                 </button>
@@ -158,7 +158,7 @@ export class DatePickerPlaygroundComponent {
                 <button
                   [qzCalendarDateButton]="day"
                   [locale]="locale()"
-                  class="size-9 rounded data-[qz-range-start]:bg-cyan-500 data-[qz-range-end]:bg-cyan-500 data-[qz-disabled]:opacity-35"
+                  class="size-9 rounded data-[qz-range-start]:bg-cyan-500 data-[qz-range-end]:bg-cyan-500 data-[qz-range-start]:text-[#0f1115] data-[qz-range-end]:text-[#0f1115] data-[qz-disabled]:opacity-35"
                 >
                   {{ day.day }}
                 </button>

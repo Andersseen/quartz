@@ -14,9 +14,10 @@ import {
   standalone: true,
   imports: [ProgressDirective, ProgressTrackDirective, ProgressIndicatorDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<label for="upload-progress">Upload progress</label>
+  template: `<span id="upload-progress-label">Upload progress</span>
     <div
       id="upload-progress"
+      aria-labelledby="upload-progress-label"
       qzProgress
       [value]="value()"
       aria-valuetext="{{ value() }} percent"
@@ -42,8 +43,14 @@ export class ProgressDemoComponent {
   standalone: true,
   imports: [MeterDirective, MeterTrackDirective, MeterIndicatorDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<label for="storage-meter">Storage used: {{ value() }}%</label>
-    <div id="storage-meter" qzMeter [value]="value()" class="demo-meter">
+  template: `<p><span id="storage-meter-label">Storage used</span>: {{ value() }}%</p>
+    <div
+      id="storage-meter"
+      qzMeter
+      aria-labelledby="storage-meter-label"
+      [value]="value()"
+      class="demo-meter"
+    >
       <div qzMeterTrack class="demo-track"><div qzMeterIndicator class="demo-indicator"></div></div>
     </div>
     <button type="button" (click)="value.set(value() + 5)">Increase usage</button>`,

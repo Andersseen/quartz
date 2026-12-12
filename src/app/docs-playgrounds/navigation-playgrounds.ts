@@ -112,11 +112,11 @@ export class NavigationMenuPlaygroundComponent {
       [(page)]="page"
       [pageCount]="pageCount()"
       [disabled]="disabled()"
-      class="flex gap-2"
+      class="flex flex-wrap gap-2"
     >
       <button qzPaginationFirst>First</button><button qzPaginationPrevious>Previous</button>
       @for (number of pages(); track number) {
-        <button [qzPaginationPage]="number">{{ number }}</button>
+        <button [qzPaginationPage]="number" class="min-w-6 min-h-6">{{ number }}</button>
       }
       <button qzPaginationNext>Next</button><button qzPaginationLast>Last</button>
     </nav>

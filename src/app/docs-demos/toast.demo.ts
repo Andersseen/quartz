@@ -24,7 +24,8 @@ export class ToastDemoComponent {
   }
 
   showError(): void {
-    this.toastService.error('Something went wrong!', 'Error');
+    // Errors stay until dismissed (duration: 0) so nobody loses them to a timer.
+    this.toastService.error('Something went wrong!', 'Error', { duration: 0 });
   }
 
   showWarning(): void {

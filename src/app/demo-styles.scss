@@ -201,7 +201,8 @@
   opacity: 0.7;
   transition: opacity 0.15s;
 }
-.hint-icon:hover {
+.hint-icon:hover,
+.hint-icon:focus-visible {
   opacity: 1;
 }
 .hint-divider {
@@ -330,7 +331,7 @@
 .qz-dialog__subtitle {
   margin: 0;
   font-size: 0.8125rem;
-  color: #6b7280;
+  color: #9ca3af;
 }
 .qz-dialog__subtitle code {
   font-family: 'Fira Code', monospace;
@@ -555,12 +556,12 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #6b7280;
+  color: #9ca3af;
   margin: 0 0 0.75rem;
 }
 .file-sources__empty {
   font-size: 0.8rem;
-  color: #4b5563;
+  color: #9ca3af;
   font-style: italic;
   margin: 0;
 }
@@ -610,7 +611,7 @@
 }
 .file-chip__size {
   font-size: 0.7rem;
-  color: #6b7280;
+  color: #9ca3af;
 }
 .file-chip__grip {
   color: #4b5563;
@@ -647,7 +648,7 @@
 }
 .upload-zone__text {
   font-size: 0.8rem;
-  color: #4b5563;
+  color: #9ca3af;
   text-align: center;
 }
 .upload-items {
@@ -879,7 +880,7 @@
 }
 .task-card__id {
   font-size: 0.65rem;
-  color: #4b5563;
+  color: #9ca3af;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -891,7 +892,7 @@
 }
 .task-card__desc {
   font-size: 0.7rem;
-  color: #6b7280;
+  color: #9ca3af;
   margin: 0;
   line-height: 1.4;
 }

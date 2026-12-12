@@ -56,7 +56,7 @@ const DEMO_STYLES = `
   .d16-arrow { position: absolute; width: 10px; height: 10px; background: #1e1e2a; border: 1px solid #3a3a4a; transform: rotate(45deg); }
   .d16-menu { background: #1e1e2a; color: #e5e5ee; border: 1px solid #3a3a4a; border-radius: 6px; padding: 0.25rem; min-width: 180px; display: flex; flex-direction: column; }
   .d16-menu [role='menuitem'], .d16-menu [role='menuitemcheckbox'], .d16-menu [role='menuitemradio'] { text-align: start; border: 0; padding: 0.3rem 0.5rem; }
-  .d16-menu [data-qz-highlighted] { background: #6d6df0; }
+  .d16-menu [data-qz-highlighted] { background: #4f46e5; color: #fff; }
   .d16-menu [aria-disabled='true'] { opacity: 0.5; }
   .d16-menu [data-qz-menu-label] { font-size: 0.75rem; text-transform: uppercase; opacity: 0.7; padding: 0.3rem 0.5rem; }
   .d16-menu [role='separator'] { height: 1px; background: #3a3a4a; margin: 0.25rem 0; }
@@ -146,7 +146,7 @@ export class DrawerDemoComponent {
   template: `
     <p>
       Horizontal, 20–80 %, 10 % keyboard step. Drag the bar or focus it and use the arrow keys, Home
-      and End.
+      and End. Double-click it or press Enter to collapse and restore.
     </p>
     <div
       class="d16-split"
@@ -178,7 +178,15 @@ export class DrawerDemoComponent {
     </div>
 
     <p>Right-to-left: the primary panel sits on the right, arrows and pointer mirror.</p>
-    <div class="d16-split" dir="rtl" qzSplitterContainer [minSize]="20" [maxSize]="80" [step]="10">
+    <div
+      class="d16-split"
+      dir="rtl"
+      lang="ar"
+      qzSplitterContainer
+      [minSize]="20"
+      [maxSize]="80"
+      [step]="10"
+    >
       <div qzSplitterPanel>الأول</div>
       <div class="d16-handle" qzSplitterHandle aria-label="تغيير الحجم"></div>
       <div [qzSplitterPanel]="false">الثاني</div>

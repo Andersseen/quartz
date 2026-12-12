@@ -99,7 +99,14 @@
   <div class="qz-drawer">
     <div class="qz-drawer__header">
       <h4 [attr.id]="ariaLabelledBy" class="qz-drawer__title">Settings Panel</h4>
-      <button class="qz-drawer__close" (click)="ref.close()">✕</button>
+      <button
+        type="button"
+        class="qz-drawer__close"
+        aria-label="Close drawer"
+        (click)="ref.close()"
+      >
+        <span aria-hidden="true">✕</span>
+      </button>
     </div>
     <div class="qz-drawer__body">
       <p>

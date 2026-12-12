@@ -8,22 +8,35 @@
       </p>
 
       <div class="flex items-center gap-4 flex-wrap">
-        <volt-button
-          variant="solid"
+        <!-- Triggers are native buttons so aria-expanded/aria-controls sit on the focused element.
+             Focus moves into the menu on open and back to the trigger on close. -->
+        <button
+          type="button"
+          class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer select-none h-10 rounded-md px-4 text-sm bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 active:scale-[0.98]"
           qzOverlayTrigger
+          #menuButton
+          #menuTrigger="qzOverlay"
           [overlayTemplate]="dropdownTpl"
           placement="bottom-start"
+          [attr.aria-controls]="menuTrigger.isOpen() ? 'overlay-demo-menu' : null"
+          (opened)="focusFirstIn('overlay-demo-menu')"
+          (closed)="restoreFocus(menuButton)"
         >
-          <span slot="leading" class="btn__chevron">▾</span>
+          <span class="btn__chevron" aria-hidden="true">▾</span>
           Open menu
-        </volt-button>
+        </button>
 
         <ng-template #dropdownTpl>
-          <div class="dropdown">
-            <div class="dropdown__label">Actions</div>
+          <div class="dropdown" id="overlay-demo-menu" role="group" aria-label="Actions">
+            <div class="dropdown__label" aria-hidden="true">Actions</div>
             @for (item of menuItems; track item.label) {
-              <button class="dropdown__item" [class.dropdown__item--danger]="item.danger">
-                <span>{{ item.icon }}</span>
+              <button
+                type="button"
+                class="dropdown__item"
+                [class.dropdown__item--danger]="item.danger"
+                (click)="menuTrigger.close()"
+              >
+                <span aria-hidden="true">{{ item.icon }}</span>
                 <span class="dropdown__item-text">{{ item.label }}</span>
                 @if (item.shortcut) {
                   <kbd class="dropdown__shortcut">{{ item.shortcut }}</kbd>
@@ -45,20 +58,23 @@
       <div class="flex items-center gap-4 flex-wrap">
         <div class="placements-grid">
           @for (p of placements; track p) {
-            <volt-button
-              variant="ghost"
+            <button
+              type="button"
+              class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer select-none h-10 rounded-md px-4 text-sm hover:bg-accent hover:text-accent-foreground"
               qzOverlayTrigger
+              #placementTrigger="qzOverlay"
               [overlayTemplate]="popoverTpl"
               [placement]="p"
               [flip]="true"
+              [attr.aria-controls]="placementTrigger.isOpen() ? 'overlay-demo-popover' : null"
             >
               {{ p }}
-            </volt-button>
+            </button>
           }
         </div>
 
         <ng-template #popoverTpl>
-          <div class="popover">
+          <div class="popover" id="overlay-demo-popover">
             <div class="popover__arrow"></div>
             <strong>Popover</strong>
             <p>Positioned with flip enabled</p>
@@ -75,24 +91,32 @@
       </p>
 
       <div class="flex items-center gap-4 flex-wrap">
-        <volt-button
-          variant="outline"
+        <button
+          type="button"
+          class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer select-none h-10 rounded-md px-4 text-sm border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground"
           qzOverlayTrigger
+          #selectButton
+          #selectTrigger="qzOverlay"
           [overlayTemplate]="selectTpl"
           placement="bottom-start"
           [matchAnchorWidth]="true"
+          [attr.aria-controls]="selectTrigger.isOpen() ? 'overlay-demo-select' : null"
+          (opened)="focusFirstIn('overlay-demo-select')"
+          (closed)="restoreFocus(selectButton)"
         >
-          <span slot="leading">{{ selectedOption() }}</span>
-          <span class="btn__chevron">▾</span>
-        </volt-button>
+          <span>{{ selectedOption() }}</span>
+          <span class="btn__chevron" aria-hidden="true">▾</span>
+        </button>
 
         <ng-template #selectTpl>
-          <div class="select-list">
+          <div class="select-list" id="overlay-demo-select">
             @for (opt of selectOptions; track opt) {
               <button
+                type="button"
                 class="select-list__item"
                 [class.select-list__item--active]="selectedOption() === opt"
-                (click)="selectedOption.set(opt)"
+                [attr.aria-pressed]="selectedOption() === opt"
+                (click)="selectedOption.set(opt); selectTrigger.close()"
               >
                 {{ opt }}
               </button>
@@ -111,17 +135,53 @@
 
       <div class="flex items-center gap-4 flex-wrap justify-center">
         <div class="hint-bar">
-          <span class="hint-icon" qzTooltip="Save document" tooltipPlacement="top">💾</span>
-          <span class="hint-icon" qzTooltip="Share with team" tooltipPlacement="top">🔗</span>
-          <span class="hint-icon" qzTooltip="Print preview" tooltipPlacement="top">🖨️</span>
+          <!-- Focusable buttons named by their hint, so keyboard focus shows the tooltip too. -->
+          <button
+            type="button"
+            class="hint-icon"
+            aria-label="Save document"
+            qzTooltip="Save document"
+            tooltipPlacement="top"
+          >
+            <span aria-hidden="true">💾</span>
+          </button>
+          <button
+            type="button"
+            class="hint-icon"
+            aria-label="Share with team"
+            qzTooltip="Share with team"
+            tooltipPlacement="top"
+          >
+            <span aria-hidden="true">🔗</span>
+          </button>
+          <button
+            type="button"
+            class="hint-icon"
+            aria-label="Print preview"
+            qzTooltip="Print preview"
+            tooltipPlacement="top"
+          >
+            <span aria-hidden="true">🖨️</span>
+          </button>
           <span class="hint-divider"></span>
-          <span class="badge" qzTooltip="3 pending reviews" tooltipPlacement="top">3</span>
-          <span
+          <button
+            type="button"
+            class="badge"
+            aria-label="3 pending reviews"
+            qzTooltip="3 pending reviews"
+            tooltipPlacement="top"
+          >
+            <span aria-hidden="true">3</span>
+          </button>
+          <button
+            type="button"
             class="badge badge--green"
+            aria-label="All systems operational"
             qzTooltip="All systems operational"
             tooltipPlacement="top"
-            >●</span
           >
+            <span aria-hidden="true">●</span>
+          </button>
         </div>
       </div>
     </section>

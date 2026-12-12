@@ -139,7 +139,7 @@ const COMMANDS: Command[] = [
                         class="code-scroll site-focus m-0 min-w-0 flex-1 rounded-lg border border-line bg-surface-0 px-3.5 py-2.5 font-mono text-[0.8125rem] leading-6 text-fg"
                         tabindex="0"
                         [attr.aria-label]="command.label + ' ' + name + ' command'"
-                      ><code><span class="select-none text-accent" aria-hidden="true">$ </span>{{ command.text[name] }}</code></pre>
+                      ><code><span class="select-none text-highlight" aria-hidden="true">$ </span>{{ command.text[name] }}</code></pre>
                       <button
                         type="button"
                         (click)="copy(command.text[name])"

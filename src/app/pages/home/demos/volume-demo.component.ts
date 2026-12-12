@@ -33,7 +33,7 @@ const SKINS: Record<VolumeSkin, Record<SkinPart, string>> = {
     range: 'rounded-full bg-brand',
     thumb: 'size-6 rounded-full border-2 border-brand bg-surface-2',
     divider: 'border-t border-line',
-    switch: 'h-7 w-12 rounded-full bg-white/15 data-[qz-state=checked]:bg-accent',
+    switch: 'h-7 w-12 rounded-full bg-white/15 data-[qz-state=checked]:bg-highlight',
     knob: 'left-1 top-1 size-5 rounded-full bg-white group-data-[qz-state=checked]:translate-x-5',
   },
   wireframe: {

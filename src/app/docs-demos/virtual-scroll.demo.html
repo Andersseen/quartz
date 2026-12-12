@@ -16,6 +16,9 @@
             [itemSize]="itemSize"
             [buffer]="4"
             #vs="qzVirtualScroll"
+            tabindex="0"
+            role="region"
+            aria-label="Users"
           >
             <div class="relative w-full" [style.height.px]="vs.contentHeight()">
               @for (row of vs.visibleItems(); track row.index) {
@@ -24,7 +27,7 @@
                   [style.top.px]="row.offset"
                 >
                   <span
-                    class="text-xs font-semibold text-[#7c3aed] w-10 text-right flex-shrink-0"
+                    class="text-xs font-semibold text-[#a78bfa] w-10 text-right flex-shrink-0"
                     >{{ row.index + 1 }}</span
                   >
                   <span

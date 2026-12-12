@@ -31,11 +31,13 @@ type Visual = 'api' | 'signals' | 'forms' | 'ssr' | 'cli' | 'matrix';
                   @case ('api') {
                     <div class="w-full space-y-1.5 font-mono text-[0.6875rem]">
                       <p>
-                        <span class="text-accent">input</span>&nbsp;<span class="text-fg">min</span
+                        <span class="text-highlight">input</span>&nbsp;<span class="text-fg"
+                          >min</span
                         ><span class="text-fg-subtle">: number = 0</span>
                       </p>
                       <p>
-                        <span class="text-accent">input</span>&nbsp;<span class="text-fg">step</span
+                        <span class="text-highlight">input</span>&nbsp;<span class="text-fg"
+                          >step</span
                         ><span class="text-fg-subtle">: number = 1</span>
                       </p>
                       <p>
@@ -53,14 +55,14 @@ type Visual = 'api' | 'signals' | 'forms' | 'ssr' | 'cli' | 'matrix';
                     <pre
                       class="m-0 font-mono text-[0.6875rem] leading-5 text-fg-muted"
                     ><span class="text-fg-subtle">&lt;div</span>&nbsp;<span class="text-signal">qzSlider</span>
-     <span class="text-accent">[(value)]</span>=<span class="text-brand">"volume"</span>
-     <span class="text-accent">[disabled]</span>=<span class="text-brand">"muted()"</span><span class="text-fg-subtle">&gt;</span></pre>
+     <span class="text-highlight">[(value)]</span>=<span class="text-brand">"volume"</span>
+     <span class="text-highlight">[disabled]</span>=<span class="text-brand">"muted()"</span><span class="text-fg-subtle">&gt;</span></pre>
                   }
                   @case ('forms') {
                     <pre
                       class="m-0 font-mono text-[0.6875rem] leading-5 text-fg-muted"
-                    ><span class="text-accent">import</span> {{ '{' }} SliderControlDirective {{ '}' }}
-  <span class="text-accent">from</span>&nbsp;<span class="text-brand">'&#64;quartz-headless/primitives/forms'</span>;</pre>
+                    ><span class="text-highlight">import</span> {{ '{' }} SliderControlDirective {{ '}' }}
+  <span class="text-highlight">from</span>&nbsp;<span class="text-brand">'&#64;quartz-headless/primitives/forms'</span>;</pre>
                   }
                   @case ('ssr') {
                     <div class="flex w-full flex-col gap-1.5 font-mono text-[0.6875rem]">
@@ -81,7 +83,7 @@ type Visual = 'api' | 'signals' | 'forms' | 'ssr' | 'cli' | 'matrix';
                   @case ('cli') {
                     <div class="w-full font-mono text-[0.6875rem] leading-5">
                       <p>
-                        <span class="text-accent">$</span>&nbsp;<span class="text-fg"
+                        <span class="text-highlight">$</span>&nbsp;<span class="text-fg"
                           >pnpm quartz add dialog</span
                         >
                       </p>
