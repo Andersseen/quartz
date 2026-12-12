@@ -12,7 +12,7 @@
           class="bg-[#0a0a0c] border border-[#1e1e2a] rounded-xl p-4 min-w-[320px] max-w-[400px] w-full"
           data-testid="basic-tree"
         >
-          <qz-tree [nodes]="fileNodes" />
+          <qz-tree [nodes]="fileNodes" aria-label="Project files" />
         </div>
       </div>
     </section>
@@ -27,7 +27,7 @@
         <div
           class="bg-[#0a0a0c] border border-[#1e1e2a] rounded-xl p-4 min-w-[320px] max-w-[400px] w-full"
         >
-          <qz-tree [nodes]="expandedNodes" />
+          <qz-tree [nodes]="expandedNodes" aria-label="Pre-expanded files" />
         </div>
       </div>
     </section>
@@ -43,7 +43,7 @@
         <div
           class="bg-[#0a0a0c] border border-[#1e1e2a] rounded-xl p-4 min-w-[320px] max-w-[400px] w-full"
         >
-          <qz-tree [nodes]="customNodes">
+          <qz-tree [nodes]="customNodes" aria-label="Custom template files">
             <!--
                 qz-tree-node's own host already owns role="treeitem", tabindex, every
                 aria-*, indentation and click/keydown/focus handling for the row — this
@@ -65,21 +65,19 @@
                     : 'text-gray-200 hover:bg-white/5')
                 "
               >
+                <!-- Pointer-only glyph: the treeitem itself expands with ArrowRight/ArrowLeft. -->
                 @if (hasChildren) {
                   <span
-                    class="inline-flex items-center justify-center w-4 h-4 text-[0.65rem] text-gray-400 cursor-pointer flex-shrink-0"
-                    tabindex="0"
-                    role="button"
-                    [attr.aria-label]="'Toggle ' + node.label"
+                    class="inline-flex items-center justify-center w-6 h-6 text-[0.65rem] text-gray-400 cursor-pointer flex-shrink-0"
+                    aria-hidden="true"
                     (click)="toggle(); $event.stopPropagation()"
-                    (keydown.enter)="toggle(); $event.stopPropagation()"
                   >
                     {{ expanded ? '▼' : '▶' }}
                   </span>
                 } @else {
-                  <span class="w-4 flex-shrink-0"></span>
+                  <span class="w-6 flex-shrink-0" aria-hidden="true"></span>
                 }
-                <span class="text-base flex-shrink-0">
+                <span class="text-base flex-shrink-0" aria-hidden="true">
                   {{ hasChildren ? (expanded ? '📂' : '📁') : '📄' }}
                 </span>
                 <span class="flex-1 min-w-0">{{ node.label }}</span>
@@ -130,17 +128,13 @@
                   : 'text-gray-200 hover:bg-white/5')
               "
             >
+              <!-- Pointer-only glyph: ArrowRight on the treeitem expands, and retries a failed load. -->
               @if (hasChildren) {
                 <span
-                  class="inline-flex items-center justify-center w-4 h-4 text-[0.65rem] cursor-pointer flex-shrink-0"
+                  class="inline-flex items-center justify-center w-6 h-6 text-[0.65rem] cursor-pointer flex-shrink-0"
                   [class]="error() ? 'text-amber-400' : 'text-gray-400'"
-                  role="button"
-                  tabindex="0"
-                  [attr.aria-label]="
-                    error() ? 'Retry loading ' + node.label : 'Toggle ' + node.label
-                  "
+                  aria-hidden="true"
                   (click)="error() ? retry() : toggle(); $event.stopPropagation()"
-                  (keydown.enter)="error() ? retry() : toggle(); $event.stopPropagation()"
                 >
                   @if (loading()) {
                     <span class="animate-pulse">◌</span>
@@ -151,9 +145,9 @@
                   }
                 </span>
               } @else {
-                <span class="w-4 flex-shrink-0"></span>
+                <span class="w-6 flex-shrink-0" aria-hidden="true"></span>
               }
-              <span class="text-base flex-shrink-0">
+              <span class="text-base flex-shrink-0" aria-hidden="true">
                 {{ hasChildren ? (expanded ? '📂' : '📁') : '📄' }}
               </span>
               <span class="flex-1 min-w-0">{{ node.label }}</span>
@@ -166,13 +160,18 @@
             </div>
           </ng-template>
 
-          <qz-tree [nodes]="lazyNodes" [loadChildren]="loadPrefix" [nodeTemplate]="lazyTpl" />
+          <qz-tree
+            [nodes]="lazyNodes"
+            [loadChildren]="loadPrefix"
+            [nodeTemplate]="lazyTpl"
+            aria-label="Storage bucket"
+          />
         </div>
         <p class="text-xs text-gray-400">
           Requests issued:
           <span class="text-gray-300 font-mono">{{ requestCount() }}</span>
           &mdash; collapse a folder and open it again, the counter stays put.
-          <code>restricted/</code> always fails, click ↻ to retry.
+          <code>restricted/</code> always fails, click ↻ or press <kbd>→</kbd> on it to retry.
         </p>
       </div>
     </section>
@@ -187,7 +186,7 @@
         <div
           class="bg-[#0a0a0c] border border-[#1e1e2a] rounded-xl p-4 pb-3 min-w-[320px] max-w-[400px] w-full"
         >
-          <qz-tree [nodes]="fileNodes" #apiTree />
+          <qz-tree [nodes]="fileNodes" #apiTree aria-label="Files controlled by the API" />
           <div class="flex gap-2 mt-4 pt-3 border-t border-[#1e1e2a]">
             <button
               class="inline-flex items-center gap-2 bg-transparent text-gray-400 border border-[#2a2a3a] rounded-md text-xs font-medium cursor-pointer transition-all duration-150 hover:bg-[#1e1e2a] hover:text-gray-200 px-3.5 py-2"

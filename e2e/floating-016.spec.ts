@@ -135,12 +135,15 @@ test.describe('drawer', () => {
       const observer = new MutationObserver(() => {
         if (panel.getAttribute('data-state') !== 'closing') return;
         observer.disconnect();
+        // Recorded in the browser: on a busy runner the exit transition can finish before
+        // Playwright polls `data-state`, so polling for "closing" from the test would race.
+        document.body.setAttribute('data-drawer-saw-closing', String(panel.isConnected));
         document.body.setAttribute('data-lock-during-drawer-close', document.body.style.overflow);
       });
       observer.observe(panel, { attributes: true, attributeFilter: ['data-state'] });
     });
     await page.locator('#drawer-close').click();
-    await expect(drawer).toHaveAttribute('data-state', 'closing');
+    await expect(page.locator('body')).toHaveAttribute('data-drawer-saw-closing', 'true');
     // Capture scroll lock in the same browser microtask that observes the closing state. This
     // remains deterministic even when a busy runner delays the Playwright process past the exit.
     await expect(page.locator('body')).toHaveAttribute('data-lock-during-drawer-close', 'hidden');

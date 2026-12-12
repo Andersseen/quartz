@@ -9,6 +9,10 @@ import { SplitterContainerDirective } from './splitter-container.directive';
  * A `horizontal` container lays panels out in a row, so its separator is a *vertical* bar
  * (`aria-orientation="vertical"`), and the other way round. Give the handle an accessible name
  * with `aria-label`/`aria-labelledby`.
+ *
+ * Besides dragging and the arrow keys, Enter and a double click collapse the primary panel to
+ * `minSize` and restore it to its previous size (WAI-ARIA window splitter pattern), so the panels
+ * can be resized without a dragging movement (WCAG 2.5.7).
  */
 @Directive({
   selector: '[qzSplitterHandle]',
@@ -38,6 +42,7 @@ import { SplitterContainerDirective } from './splitter-container.directive';
     '(pointercancel)': 'onPointerEnd($event)',
     '(lostpointercapture)': 'onPointerEnd($event)',
     '(keydown)': 'onKeydown($event)',
+    '(dblclick)': 'onDoubleClick($event)',
   },
 })
 export class SplitterHandleDirective implements OnDestroy {
@@ -47,6 +52,8 @@ export class SplitterHandleDirective implements OnDestroy {
 
   private isDragging = false;
   private pointerId: number | null = null;
+  // Size of the primary panel before it was collapsed, restored by the next toggle.
+  private restorePosition: number | null = null;
 
   ngOnDestroy(): void {
     this.releaseCapture();
@@ -138,12 +145,37 @@ export class SplitterHandleDirective implements OnDestroy {
       case 'End':
         newPosition = this.splitterService.maxSize();
         break;
+      case 'Enter':
+        event.preventDefault();
+        this.toggleCollapse();
+        return;
       default:
         return;
     }
 
     event.preventDefault();
     this.splitterService.setPosition(newPosition);
+  }
+
+  /** A double click is the single-pointer alternative to dragging the handle (WCAG 2.5.7). */
+  protected onDoubleClick(event: MouseEvent): void {
+    if (this.splitterService.disabled()) return;
+    event.preventDefault();
+    this.toggleCollapse();
+  }
+
+  /** Collapses the primary panel to `minSize`, or restores the size it had before. */
+  private toggleCollapse(): void {
+    const service = this.splitterService;
+    const min = service.minSize();
+    const position = service.position();
+    if (position > min) {
+      this.restorePosition = position;
+      service.setPosition(min);
+      return;
+    }
+    service.setPosition(this.restorePosition ?? (min + service.maxSize()) / 2);
+    this.restorePosition = null;
   }
 
   private startDrag(): void {

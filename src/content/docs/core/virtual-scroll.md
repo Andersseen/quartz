@@ -28,6 +28,9 @@ order: 36
   [itemSize]="56"
   [buffer]="4"
   #vs="qzVirtualScroll"
+  tabindex="0"
+  role="region"
+  aria-label="Users"
 >
   <div class="content" [style.height.px]="vs.contentHeight()">
     @for (row of vs.visibleItems(); track row.index) {

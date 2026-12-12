@@ -21,8 +21,13 @@ order: 35
 ### File Upload Zone
 
 ```html
-<!-- Draggable file chip -->
-<div qzDraggable [qzDraggableData]="file" qzDraggableType="file">{{ file.name }}</div>
+<!-- Draggable file chip, with a keyboard / single-click alternative -->
+<div qzDraggable [qzDraggableData]="file" qzDraggableType="file">
+  {{ file.name }}
+  <button type="button" [attr.aria-label]="'Upload ' + file.name" (click)="uploadFile(file)">
+    Upload
+  </button>
+</div>
 
 <!-- Upload drop zone — accepts only 'file' type -->
 <div qzDropZone [qzDropZoneAccept]="['file']" (qzDrop)="onFileDrop($event)">

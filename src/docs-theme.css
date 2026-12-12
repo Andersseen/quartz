@@ -116,3 +116,32 @@
   outline-offset: 2px;
   border-radius: 0.2rem;
 }
+
+/*
+ * Playground fields (0.37, WCAG 1.4.11): the shared border token is 1.3:1 on the panel, so an
+ * empty text field had no visible boundary. Inputs and selects get a 3:1 border.
+ */
+.doq-pg-control input[type='text'],
+.doq-pg-control input[type='number'],
+.doq-pg-control select {
+  border-color: #6b7280;
+}
+
+/*
+ * Playground reflow (0.37, WCAG 1.4.10): Doqs' playground rows keep `min-width: auto`, so the
+ * widest demo row widened the header, toolbar and slot past a 320 px viewport. Constrain every
+ * row to its container; the stage (overflow: auto) scrolls instead of the page.
+ */
+.doq-playground,
+.doq-pg-header,
+.doq-pg-toolbar,
+.doq-pg-slot,
+.doq-pg-events,
+.doq-pg-events-bar,
+.doq-pg-source {
+  min-width: 0;
+  max-width: 100%;
+}
+.doq-pg-events-bar {
+  flex-wrap: wrap;
+}

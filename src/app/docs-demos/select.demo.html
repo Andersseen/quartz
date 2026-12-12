@@ -4,8 +4,11 @@
       <h3 class="text-lg font-semibold text-gray-200 mb-2">Basic and disabled option</h3>
       <div class="flex flex-col gap-4 max-w-sm mx-auto">
         <div qzSelect #select="qzSelect" [(value)]="country">
+          <span id="select-basic-label" class="mb-2 block text-sm text-gray-400">Country</span>
           <button
             qzSelectTrigger
+            id="select-basic-trigger"
+            aria-labelledby="select-basic-label select-basic-trigger"
             data-testid="select-basic-trigger"
             class="w-full rounded-md border border-white/15 px-4 py-2 text-left text-gray-100 data-[qz-open]:border-emerald-400"
           >
@@ -57,8 +60,13 @@
           [displayWith]="displayCountry"
           [compareWith]="compareCountry"
         >
+          <span id="select-object-label" class="mb-2 block text-sm text-gray-400"
+            >Country (object value)</span
+          >
           <button
             qzSelectTrigger
+            id="select-object-trigger"
+            aria-labelledby="select-object-label select-object-trigger"
             class="w-full rounded-md border border-white/15 px-4 py-2 text-left text-gray-100"
           >
             {{ objectSelect.selectedLabel() }}
@@ -78,9 +86,12 @@
           </ng-template>
         </div>
 
-        <div dir="rtl" qzSelect #rtlSelect="qzSelect" [(value)]="rtlCountry">
+        <div dir="rtl" lang="ar" qzSelect #rtlSelect="qzSelect" [(value)]="rtlCountry">
+          <span id="select-rtl-label" class="mb-2 block text-sm text-gray-400">البلد</span>
           <button
             qzSelectTrigger
+            id="select-rtl-trigger"
+            aria-labelledby="select-rtl-label select-rtl-trigger"
             class="w-full rounded-md border border-white/15 px-4 py-2 text-right text-gray-100"
           >
             {{ rtlSelect.selectedLabel() || 'اختر' }}

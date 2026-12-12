@@ -4,18 +4,47 @@
     <div qzFormField id="demo-email-field">
       <label qzFormFieldLabel for="demo-email">Email address</label>
       <p qzFormFieldDescription id="demo-email-hint">Use a valid work email address.</p>
-      @if (email.invalid && email.touched) {
-        <p qzFormFieldError id="demo-email-error">Enter a valid email address.</p>
-      }
-      <input qzFormFieldControl id="demo-email" type="email" [formControl]="email" />
-      <button type="submit">Validate email</button>
-      <button type="button" (click)="resetEmail()">Reset email</button>
+      <!-- The error slot keeps its height: an error appearing on blur must not move the Validate
+           button between the press and the release of the click that caused the blur. -->
+      <div class="min-h-6">
+        @if (email.invalid && email.touched) {
+          <p qzFormFieldError id="demo-email-error">Enter a valid email address.</p>
+        }
+      </div>
+      <input
+        #emailInput
+        qzFormFieldControl
+        id="demo-email"
+        type="email"
+        autocomplete="email"
+        class="rounded-md border border-[#6b7280] bg-[#181820] px-3 py-2 text-sm text-gray-100"
+        [formControl]="email"
+      />
+      <button
+        type="submit"
+        class="rounded-md border border-[#6b7280] px-3 py-2 text-sm text-gray-200 hover:bg-white/5"
+      >
+        Validate email
+      </button>
+      <button
+        type="button"
+        class="rounded-md border border-[#6b7280] px-3 py-2 text-sm text-gray-200 hover:bg-white/5"
+        (click)="resetEmail()"
+      >
+        Reset email
+      </button>
     </div>
   </form>
 
   <div qzFormField id="demo-notifications-field">
     <span qzFormFieldLabel>Product updates</span>
-    <button type="button" qzSwitch qzFormFieldControl [formControl]="notifications">
+    <button
+      type="button"
+      qzSwitch
+      qzFormFieldControl
+      class="rounded-md border border-[#6b7280] px-3 py-2 text-sm text-gray-200 hover:bg-white/5"
+      [formControl]="notifications"
+    >
       Product updates
     </button>
   </div>
@@ -28,10 +57,21 @@
     ariaLabel="Six-digit one-time code"
     [disabled]="codeDisabled()"
     [formControl]="code"
+    class="[&_.qz-otp-input]:rounded-md [&_.qz-otp-input]:border [&_.qz-otp-input]:border-[#6b7280] [&_.qz-otp-input]:bg-[#181820] [&_.qz-otp-input]:px-3 [&_.qz-otp-input]:py-2 [&_.qz-otp-input]:text-gray-100"
     (completed)="completedCode.set($event)"
   />
-  <button type="button" (click)="resetCode()">Reset code</button>
-  <button type="button" (click)="codeDisabled.update((disabled) => !disabled)">
+  <button
+    type="button"
+    class="rounded-md border border-[#6b7280] px-3 py-2 text-sm text-gray-200 hover:bg-white/5"
+    (click)="resetCode()"
+  >
+    Reset code
+  </button>
+  <button
+    type="button"
+    class="rounded-md border border-[#6b7280] px-3 py-2 text-sm text-gray-200 hover:bg-white/5"
+    (click)="codeDisabled.update((disabled) => !disabled)"
+  >
     {{ codeDisabled() ? 'Enable code' : 'Disable code' }}
   </button>
   @if (completedCode()) {
@@ -46,6 +86,7 @@
     id="demo-autofill"
     type="email"
     autocomplete="email"
+    class="rounded-md border border-[#6b7280] bg-[#181820] px-3 py-2 text-sm text-gray-100"
     qzAutofill
     (autofilledChange)="autofilled.set($event)"
   />
@@ -64,10 +105,17 @@
       qzFileUpload
       accept="text/plain,.pdf"
       multiple
+      class="rounded-md border border-[#6b7280] bg-[#181820] px-3 py-2 text-sm text-gray-100"
       (filesChange)="files.set($event)"
       (rejected)="rejectedFiles.set($event)"
     />
-    <button type="button" (click)="upload.openPicker()">Browse files</button>
+    <button
+      type="button"
+      class="rounded-md border border-[#6b7280] px-3 py-2 text-sm text-gray-200 hover:bg-white/5"
+      (click)="upload.openPicker()"
+    >
+      Browse files
+    </button>
   </div>
   <p aria-live="polite">{{ files().length }} accepted file(s).</p>
   @if (rejectedFiles().length) {
@@ -79,9 +127,21 @@
   <h3 id="search-example-title">Search composition</h3>
   <form role="search" (submit)="submitSearch($event)">
     <label for="demo-search">Search this site</label>
-    <input #searchInput id="demo-search" type="search" [formControl]="query" />
+    <input
+      #searchInput
+      id="demo-search"
+      type="search"
+      class="rounded-md border border-[#6b7280] bg-[#181820] px-3 py-2 text-sm text-gray-100"
+      [formControl]="query"
+    />
     @if (query.value) {
-      <button type="button" (click)="query.setValue(''); searchInput.focus()">Clear search</button>
+      <button
+        type="button"
+        class="rounded-md border border-[#6b7280] px-3 py-2 text-sm text-gray-200 hover:bg-white/5"
+        (click)="query.setValue(''); searchInput.focus()"
+      >
+        Clear search
+      </button>
     }
   </form>
 </section>

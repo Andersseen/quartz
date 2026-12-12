@@ -186,12 +186,12 @@ const LAYERS: { id: LayerFilter; label: string }[] = [
                         <span class="flex shrink-0 gap-1.5">
                           @if (entry.kind === 'alias') {
                             <span
-                              class="rounded border border-accent/40 px-1.5 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-accent uppercase"
+                              class="rounded border border-highlight/40 px-1.5 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-highlight uppercase"
                               >Alias</span
                             >
                           } @else if (entry.kind === 'composition') {
                             <span
-                              class="rounded border border-accent/40 px-1.5 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-accent uppercase"
+                              class="rounded border border-highlight/40 px-1.5 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-highlight uppercase"
                               >Recipe</span
                             >
                           }

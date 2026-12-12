@@ -32,7 +32,7 @@ Usage with template:
 
 - **Kind:** Directive
 - **Export as:** `qzTooltip`
-- **Source:** [packages/primitives/src/tooltip/tooltip.directive.ts:61](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tooltip/tooltip.directive.ts#L61)
+- **Source:** [packages/primitives/src/tooltip/tooltip.directive.ts:64](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tooltip/tooltip.directive.ts#L64)
 
 ## Selector
 

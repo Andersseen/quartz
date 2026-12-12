@@ -19,15 +19,11 @@
 
         <div class="flex gap-8 text-center">
           <div class="flex flex-col items-center gap-1">
-            <span class="text-xs uppercase tracking-[0.08em] text-[var(--text-muted)]"
-              >inline-start</span
-            >
+            <span class="text-xs uppercase tracking-[0.08em] text-[#9ca3af]">inline-start</span>
             <span class="text-xl font-bold text-[var(--text-primary)]">{{ inlineStart() }}</span>
           </div>
           <div class="flex flex-col items-center gap-1">
-            <span class="text-xs uppercase tracking-[0.08em] text-[var(--text-muted)]"
-              >inline-end</span
-            >
+            <span class="text-xs uppercase tracking-[0.08em] text-[#9ca3af]">inline-end</span>
             <span class="text-xl font-bold text-[var(--text-primary)]">{{ inlineEnd() }}</span>
           </div>
         </div>
@@ -66,7 +62,7 @@
               [style.background-color]="
                 activeId() === item.id ? 'rgba(139,92,246,0.15)' : 'var(--bg-secondary)'
               "
-              [style.color]="activeId() === item.id ? 'var(--primary)' : 'var(--text-muted)'"
+              [style.color]="activeId() === item.id ? '#b9a3f5' : '#9ca3af'"
               [style.border-color]="
                 activeId() === item.id ? 'rgba(139,92,246,0.3)' : 'var(--border)'
               "
@@ -75,7 +71,7 @@
             </div>
           }
         </div>
-        <p class="text-xs text-[var(--text-muted)]">
+        <p class="text-xs text-[#9ca3af]">
           {{ direction() === 'ltr' ? '← previous · next →' : '← next · previous →' }}
         </p>
       </div>
@@ -90,17 +86,23 @@
       </p>
 
       <div class="flex items-center justify-center" [attr.dir]="direction()">
-        <volt-button
-          variant="solid"
+        <!-- A native button carries the trigger so aria-expanded/aria-controls sit on the
+             element that takes focus (a volt-button wrapper would hold them on a non-focusable host). -->
+        <button
+          type="button"
+          class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer select-none h-10 rounded-md px-4 text-sm bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 active:scale-[0.98]"
           qzOverlayTrigger
+          #dirMenu="qzOverlay"
           [overlayTemplate]="menuTpl"
           placement="bottom-start"
+          [attr.aria-controls]="dirMenu.isOpen() ? 'directionality-demo-menu' : null"
         >
           Open menu ({{ direction() === 'ltr' ? 'LTR' : 'RTL' }})
-        </volt-button>
+        </button>
 
         <ng-template #menuTpl>
           <div
+            id="directionality-demo-menu"
             class="min-w-40 rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] p-1 shadow-lg"
           >
             <div class="px-3 py-2 text-sm text-[var(--text-primary)]">Aligned to bottom-start</div>

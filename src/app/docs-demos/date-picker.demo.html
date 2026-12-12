@@ -24,14 +24,11 @@
       @for (week of calendar.weeks(); track $index) {
         <div qzCalendarRow class="grid grid-cols-7 gap-1">
           @for (day of week; track day.date.getTime()) {
-            <div
-              [qzCalendarCell]="day"
-              class="rounded-md p-1 data-[qz-outside-month]:opacity-40 data-[qz-in-range]:bg-cyan-500/20"
-            >
+            <div [qzCalendarCell]="day" class="rounded-md p-1 data-[qz-in-range]:bg-cyan-500/20">
               <button
                 [qzCalendarDateButton]="day"
                 [locale]="showLocale()"
-                class="size-9 rounded-md text-gray-100 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 data-[qz-selected]:bg-cyan-500 data-[qz-selected]:text-white data-[qz-disabled]:opacity-35"
+                class="size-9 rounded-md text-gray-100 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 data-[qz-outside-month]:text-[#9ca3af] data-[qz-selected]:bg-cyan-500 data-[qz-selected]:text-[#0f1115]! data-[qz-disabled]:opacity-35"
               >
                 {{ day.day }}
               </button>

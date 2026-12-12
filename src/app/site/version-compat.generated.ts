@@ -629,9 +629,11 @@ export const VERSION_COMPAT: VersionCompat = {
       "candidateOnly": [
         "ComboboxDirective.overlayOptions",
         "MenuTriggerDirective.overlayOptions",
+        "OverlayConfig.scrollPolicy",
         "OverlayTriggerDirective.overlayOptions",
         "PopoverTriggerDirective.overlayOptions",
         "SelectDirective.overlayOptions",
+        "TooltipConfig.scrollPolicy",
         "TooltipDirective.overlayOptions"
       ],
       "behaviour": [

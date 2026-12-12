@@ -34,7 +34,7 @@ const nodes: TreeNode[] = [
   { id: 'package', label: 'package.json' },
 ];
 
-<qz-tree [nodes]="nodes" />
+<qz-tree [nodes]="nodes" aria-label="Project files" />
 ```
 
 ### Pre-expanded Nodes
@@ -52,7 +52,7 @@ const nodes: TreeNode[] = [
   },
 ];
 
-<qz-tree [nodes]="nodes" />
+<qz-tree [nodes]="nodes" aria-label="Project files" />
 ```
 
 ### Custom Node Template
@@ -63,12 +63,17 @@ const nodes: TreeNode[] = [
 // indentation, and click/keydown/focus — the template only supplies content/visuals.
 // Don't add role, tabindex, aria-* or a row-level (click) handler here; that would
 // duplicate what the host already provides.
-<qz-tree [nodes]="nodes">
+// Keep the treeitem's name to the label: decorative glyphs are aria-hidden, and the toggle
+// is pointer-only (the treeitem expands with ArrowRight/ArrowLeft) with a 24 x 24 px target.
+<qz-tree [nodes]="nodes" aria-label="Project files">
   <ng-template let-node let-expanded="expanded" let-hasChildren="hasChildren" let-toggle="toggle">
     @if (hasChildren) {
-      <span (click)="toggle(); $event.stopPropagation()">{{ expanded ? '▼' : '▶' }}</span>
+      <span class="toggle" aria-hidden="true" (click)="toggle(); $event.stopPropagation()">
+        {{ expanded ? '▼' : '▶' }}
+      </span>
     }
-    {{ hasChildren ? (expanded ? '📂' : '📁') : '📄' }} {{ node.label }}
+    <span aria-hidden="true">{{ hasChildren ? (expanded ? '📂' : '📁') : '📄' }}</span>
+    {{ node.label }}
   </ng-template>
 </qz-tree>
 ```
@@ -88,7 +93,12 @@ readonly loadChildren: TreeLoadChildrenFn = async (node) => {
   return res.json(); // TreeNode[]
 };
 
-<qz-tree [nodes]="nodes" [loadChildren]="loadChildren" [nodeTemplate]="tpl" />
+<qz-tree
+  [nodes]="nodes"
+  [loadChildren]="loadChildren"
+  [nodeTemplate]="tpl"
+  aria-label="Storage bucket"
+/>
 
 <!-- aria-busy already comes from the host while loading() is true — the template only
      needs to render content/visuals, same as any other custom node template. -->
@@ -103,9 +113,10 @@ readonly loadChildren: TreeLoadChildrenFn = async (node) => {
   let-retry="retry"
 >
   @if (hasChildren) {
-    <button (click)="error() ? retry() : toggle()">
+    <!-- Pointer-only: ArrowRight on the treeitem expands, and retries a failed load. -->
+    <span aria-hidden="true" (click)="error() ? retry() : toggle(); $event.stopPropagation()">
       {{ loading() ? '…' : error() ? '↻' : expanded ? '▼' : '▶' }}
-    </button>
+    </span>
   }
   {{ node.label }}
   @if (error()) { <span>{{ $any(error()).message }}</span> }

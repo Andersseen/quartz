@@ -18,6 +18,17 @@ describe('ToastService', () => {
     vi.useRealTimers();
   });
 
+  it('keeps an actionable toast until dismissed unless a duration is given (WCAG 2.2.1)', () => {
+    const action = { label: 'Undo', run: () => undefined };
+    const sticky = service.show({ message: 'Saved', actions: [action] });
+    const timed = service.show({ message: 'Saved', actions: [action], duration: 3000 });
+    const plain = service.show({ message: 'Saved' });
+    vi.advanceTimersByTime(10_000);
+    expect(service.toasts().map((toast) => toast.id)).toEqual([sticky]);
+    expect(service.toasts()[0].duration).toBe(0);
+    expect([timed, plain]).not.toContain(service.toasts()[0].id);
+  });
+
   it('starts FIFO duration on promotion and stops ticking while only a pending timer exists', () => {
     const position = 'top-right';
     service.setCapacity(position, { policy: 'fifo', maxVisible: 1 });

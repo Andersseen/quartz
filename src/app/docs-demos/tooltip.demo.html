@@ -10,7 +10,7 @@
 
       <div class="flex items-center gap-4 flex-wrap justify-center">
         <button
-          class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg px-4 py-2 transition-colors"
+          class="inline-flex items-center justify-center gap-2 bg-[#047857] hover:bg-[#065f46] text-white font-medium rounded-lg px-4 py-2 transition-colors"
           qzTooltip="Save changes"
           tooltipPlacement="top"
           data-testid="tooltip-basic-trigger"
@@ -71,7 +71,9 @@
         A tooltip (<code>role="tooltip"</code>) must never contain focusable or interactive content
         per WAI-ARIA — that's what <code>Popover</code> is for. Quartz removed the earlier
         <code>tooltipInteractive</code> option for exactly this reason; use
-        <a href="/docs/primitives/popover" class="text-emerald-400 hover:underline">Popover</a>
+        <a href="/docs/primitives/popover" class="text-emerald-400 underline underline-offset-2"
+          >Popover</a
+        >
         for links, buttons, or any content a user needs to interact with.
       </p>
     </section>

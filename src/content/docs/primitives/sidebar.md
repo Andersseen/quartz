@@ -29,7 +29,7 @@ order: 118
     <nav>...</nav>
   </aside>
 
-  <main qzSidebarContent>...</main>
+  <div qzSidebarContent>...</div>
 </div>
 ```
 
@@ -38,7 +38,7 @@ order: 118
 ```html
 <div qzSidebar desktopMode="push" mobileMode="overlay" breakpoint="md" side="inline-start">
   <aside qzSidebarPanel>...</aside>
-  <main qzSidebarContent>...</main>
+  <div qzSidebarContent>...</div>
 </div>
 ```
 

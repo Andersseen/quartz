@@ -36,6 +36,10 @@ export interface ToastOptions {
   message?: string;
   content?: TemplateRef<ToastTemplateContext> | Type<ToastContentComponent>;
   actions?: readonly ToastAction[];
+  /**
+   * Ms before the toast closes itself; `0` (or less) keeps it until dismissed. When omitted, a
+   * toast with `actions` stays until dismissed (WCAG 2.2.1) and any other toast uses 5000.
+   */
   duration?: number;
   position?: ToastPosition;
   closable?: boolean;

@@ -32,7 +32,8 @@ export class TooltipService {
     config: Partial<TooltipConfig> = {},
   ): OverlayRef {
     const element = this.buildTextElement(text);
-    element.style.pointerEvents = 'none';
+    // Hoverable (WCAG 1.4.13): the pointer can move onto the tooltip without it disappearing.
+    element.style.pointerEvents = 'auto';
     return this.overlayService.createWithElement(
       element,
       viewContainerRef,

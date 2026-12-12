@@ -19,6 +19,8 @@ test.describe('0.14 text, file and field composition', () => {
     await expect(field.getByText('Enter a valid email address.', { exact: true })).toBeVisible();
     await expect(email).toHaveAttribute('aria-describedby', 'demo-email-hint demo-email-error');
     await expect(email).toHaveAttribute('aria-invalid', 'true');
+    // AF-02: focus moves to the invalid field so its description (with the error) is announced.
+    await expect(email).toBeFocused();
     await email.fill('person@example.com');
     await expect(field.getByText('Enter a valid email address.', { exact: true })).toHaveCount(0);
     await expect(field).not.toHaveAttribute('data-invalid');

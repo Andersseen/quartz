@@ -8,6 +8,7 @@ import {
   ElementRef,
   inject,
 } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import {
   OverlayTriggerDirective,
   OverlayService,
@@ -26,6 +27,7 @@ import { VoltButton } from '@voltui/components';
 export class OverlayDemoComponent {
   private overlayService = inject(OverlayService);
   private viewContainerRef = inject(ViewContainerRef);
+  private document = inject(DOCUMENT);
 
   readonly progAnchor = viewChild<ElementRef<HTMLElement>>('progAnchor');
   readonly progTpl = viewChild<TemplateRef<unknown>>('progTpl');
@@ -56,6 +58,24 @@ export class OverlayDemoComponent {
   ];
 
   readonly selectOptions = ['Design system', 'Frontend', 'Backend', 'DevOps', 'Product'];
+
+  /** Opened: move focus to the first button of the overlay content (rendered synchronously). */
+  focusFirstIn(id: string): void {
+    this.document
+      .getElementById(id)
+      ?.querySelector<HTMLElement>('button')
+      ?.focus({ preventScroll: true });
+  }
+
+  /**
+   * Closed: the content (and any focus inside it) is gone. Return focus to the trigger unless
+   * the user already moved it elsewhere, e.g. by clicking another control.
+   */
+  restoreFocus(trigger: HTMLElement): void {
+    const active = this.document.activeElement;
+    if (active && active !== this.document.body) return;
+    trigger.focus();
+  }
   toggleProgrammatic(): void {
     const anchor = this.progAnchor()?.nativeElement;
     const tpl = this.progTpl();

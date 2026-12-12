@@ -31,7 +31,7 @@ import {
     >
       <button qzPaginationFirst>First</button><button qzPaginationPrevious>Previous</button>
       @for (number of pageNumbers(); track number) {
-        <button [qzPaginationPage]="number">{{ number }}</button>
+        <button [qzPaginationPage]="number" class="min-w-6 min-h-6">{{ number }}</button>
       }
       <button qzPaginationNext>Next</button><button qzPaginationLast>Last</button>
     </nav>

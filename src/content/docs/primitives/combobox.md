@@ -264,6 +264,8 @@ Use your i18n tool for the text (`$localize`, ICU plurals or a pipe); `sr-only` 
 
 The input has `role="combobox"`, `aria-expanded`, `aria-autocomplete`, and `aria-controls` / `aria-activedescendant` only while the popup exists (no dangling references). DOM focus stays on the input. ArrowDown/ArrowUp open and move; Enter commits the active option; Escape closes (and restores the committed text); Tab closes and commits a freeform value. A disabled combobox is natively disabled.
 
+The optional `qzComboboxTrigger` button is out of the tab order (`tabindex="-1"`). When it has visible text, that text is its accessible name, so speech-input users can say what they see (WCAG 2.5.3 Label in Name); an icon-only trigger is named "Toggle suggestions". Pass `ariaLabel` to choose the name, and start it with the visible text. In `0.16.0` every trigger was named "Toggle suggestions" by default.
+
 ## Forms
 
 `ComboboxControlDirective` (`@quartz-headless/primitives/forms`): the form value is the committed selection (array for `multiple`), never the text. `writeValue` is silent, `reset()` clears selection and text, `onChange` fires once per user commit, touched on blur. See [Angular Forms adapters](/docs/guides/angular-forms).

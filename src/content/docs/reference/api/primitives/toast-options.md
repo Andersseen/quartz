@@ -33,7 +33,7 @@ interface ToastOptions
 | `message?` | `string` |  |
 | `content?` | `TemplateRef<ToastTemplateContext> \| Type<ToastContentComponent>` |  |
 | `actions?` | [`ToastAction[]`](/docs/reference/api/primitives/toast-action) |  |
-| `duration?` | `number` |  |
+| `duration?` | `number` | Ms before the toast closes itself; `0` (or less) keeps it until dismissed. When omitted, a toast with `actions` stays until dismissed (WCAG 2.2.1) and any other toast uses 5000. |
 | `position?` | [`ToastPosition`](/docs/reference/api/primitives/toast-position) |  |
 | `closable?` | `boolean` |  |
 | `closeLabel?` | `string` | Accessible name of the built-in close button. Localize it; default "Close notification". |

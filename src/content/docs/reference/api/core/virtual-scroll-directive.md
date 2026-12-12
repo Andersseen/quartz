@@ -21,9 +21,14 @@ based on the viewport size and scroll position.
 Apply it to the scrollable container. The consumer is responsible for
 rendering the items using `visibleItems()` and setting the content height.
 
+When the rows contain nothing focusable, make the viewport itself focusable and name it
+(`tabindex="0"`, `role="region"`, `aria-label`), so keyboard users can scroll it with the arrow
+keys: Firefox and Safari do not make scroll containers focusable on their own (WCAG 2.1.1).
+Leave them off when a composite widget owns focus, such as a virtual Select or Combobox listbox.
+
 - **Kind:** Directive
 - **Export as:** `qzVirtualScroll`
-- **Source:** [packages/core/src/virtual-scroll/virtual-scroll.directive.ts:42](https://github.com/Andersseen/quartz/blob/main/packages/core/src/virtual-scroll/virtual-scroll.directive.ts#L42)
+- **Source:** [packages/core/src/virtual-scroll/virtual-scroll.directive.ts:56](https://github.com/Andersseen/quartz/blob/main/packages/core/src/virtual-scroll/virtual-scroll.directive.ts#L56)
 
 ## Selector
 

@@ -53,7 +53,7 @@ this.toast.show({ type: 'info', content: this.toastTemplate, duration: 0 });
 </ng-template>
 ```
 
-Actions are native buttons with accessible labels; `dismiss: true` closes after activation. Actionable toasts pause while focus is inside and resume when focus leaves. Quartz never moves focus into a newly shown toast. Keep durations long enough for their actions, or use `duration: 0`.
+Actions are native buttons with accessible labels; `dismiss: true` closes after activation. Actionable toasts pause while focus is inside and resume when focus leaves. Quartz never moves focus into a newly shown toast. A toast with `actions` and no `duration` stays until it is dismissed (WCAG 2.2.1 Timing Adjustable); pass a `duration` to time it out anyway. In `0.16.0` it closed after the default 5000 ms. Use `duration: 0` for errors that need a decision, too.
 
 ### Focus when a toast is removed
 
@@ -96,7 +96,7 @@ What you provide:
 
 - Keep messages short; the whole region is read. Prefer `error` only for failures that need immediate attention.
 - Put interactive controls in `actions` rather than inside custom content when possible; anything inside your template is part of the announcement. Do not add another live region inside custom content.
-- Give actions a long enough `duration` (or `0`) and an alternative path: a toast can disappear before a screen-reader user reaches it.
+- Leave `duration` unset (or `0`) on toasts with actions, and give them an alternative path: a toast can disappear before a screen-reader user reaches it.
 - To change what a toast says, dismiss it and show a new one; toasts are not updated in place.
 
 Whether a specific screen reader speaks each toast once is recorded only by the manual matrix (row 10).

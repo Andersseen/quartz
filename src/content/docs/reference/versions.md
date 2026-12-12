@@ -109,7 +109,7 @@ Each of these pages marks the relevant section; the rest of the page applies to 
 - [primitives/form-field](/docs/primitives/form-field): `FormFieldDirective.showInvalid`
 - [primitives/select](/docs/primitives/select): `ComboboxDirective.virtualItems`, `ComboboxDirective.virtualSelection`, `SelectDirective.virtualItems`, `SelectDirective.virtualSelection`, `SelectOptionDirective.qzSelectVirtualKey`
 - [primitives/toast](/docs/primitives/toast): `DEFAULT_TOAST_OPTIONS.closeLabel`, `Toast.closeLabel`, `ToastOptions.closeLabel`, `ToastService.queue`, `ToastService.setCapacity`
-- [primitives/tooltip](/docs/primitives/tooltip): `ComboboxDirective.overlayOptions`, `MenuTriggerDirective.overlayOptions`, `OverlayTriggerDirective.overlayOptions`, `PopoverTriggerDirective.overlayOptions`, `SelectDirective.overlayOptions`, `TooltipDirective.overlayOptions`
+- [primitives/tooltip](/docs/primitives/tooltip): `ComboboxDirective.overlayOptions`, `MenuTriggerDirective.overlayOptions`, `OverlayConfig.scrollPolicy`, `OverlayTriggerDirective.overlayOptions`, `PopoverTriggerDirective.overlayOptions`, `SelectDirective.overlayOptions`, `TooltipConfig.scrollPolicy`, `TooltipDirective.overlayOptions`
 
 ## Evaluating the candidate
 

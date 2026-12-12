@@ -21,9 +21,23 @@ const DEFAULT_BUFFER = 5;
  * Apply it to the scrollable container. The consumer is responsible for
  * rendering the items using `visibleItems()` and setting the content height.
  *
+ * When the rows contain nothing focusable, make the viewport itself focusable and name it
+ * (`tabindex="0"`, `role="region"`, `aria-label`), so keyboard users can scroll it with the arrow
+ * keys: Firefox and Safari do not make scroll containers focusable on their own (WCAG 2.1.1).
+ * Leave them off when a composite widget owns focus, such as a virtual Select or Combobox listbox.
+ *
  * @usage
  * ```html
- * <div qzVirtualScroll [items]="items" [itemSize]="50" #vs="qzVirtualScroll" class="viewport">
+ * <div
+ *   qzVirtualScroll
+ *   [items]="items"
+ *   [itemSize]="50"
+ *   #vs="qzVirtualScroll"
+ *   class="viewport"
+ *   tabindex="0"
+ *   role="region"
+ *   aria-label="Users"
+ * >
  *   <div class="content" [style.height.px]="vs.contentHeight()">
  *     @for (row of vs.visibleItems(); track row.index) {
  *       <div class="item" [style.top.px]="row.offset">

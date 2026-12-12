@@ -56,7 +56,7 @@
       @for (link of links; track link.path) {
         <a
           [routerLink]="link.path"
-          routerLinkActive="bg-accent/15 !text-fg shadow-[inset_0_0_0_1px_rgb(167_139_250/0.35)]"
+          routerLinkActive="bg-highlight/15 !text-fg shadow-[inset_0_0_0_1px_rgb(167_139_250/0.35)]"
           ariaCurrentWhenActive="page"
           [routerLinkActiveOptions]="{ exact: link.exact }"
           class="site-focus inline-flex min-h-10 items-center rounded-full px-4 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors hover:bg-white/5 hover:text-fg"
@@ -98,7 +98,7 @@
       @for (link of links; track link.path) {
         <a
           [routerLink]="link.path"
-          routerLinkActive="bg-accent/15 !text-fg"
+          routerLinkActive="bg-highlight/15 !text-fg"
           ariaCurrentWhenActive="page"
           [routerLinkActiveOptions]="{ exact: link.exact }"
           (click)="closeMenu()"

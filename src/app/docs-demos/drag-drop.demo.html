@@ -4,8 +4,9 @@
     <section class="bg-[#0f0f13] border border-[#1e1e2a] rounded-2xl p-6">
       <h3 class="text-lg font-semibold text-gray-200 mb-2">File Upload Zone</h3>
       <p class="text-sm text-gray-400 mb-6 leading-relaxed">
-        Drag a file chip and drop it onto the upload zone. The drop zone only accepts
-        <code>qzDraggableType="file"</code> items. Progress is simulated after each drop.
+        Drag a file chip and drop it onto the upload zone, or press its Upload button. The drop zone
+        only accepts <code>qzDraggableType="file"</code> items. Progress is simulated after each
+        drop.
       </p>
 
       <div class="flex flex-wrap gap-2 mb-5">
@@ -27,12 +28,20 @@
                 qzDraggableType="file"
                 (qzDragStart)="onDragStart($event)"
               >
-                <span class="file-chip__icon">{{ file.icon }}</span>
+                <span class="file-chip__icon" aria-hidden="true">{{ file.icon }}</span>
                 <div class="file-chip__info">
                   <span class="file-chip__name">{{ file.name }}</span>
                   <span class="file-chip__size">{{ file.size }}</span>
                 </div>
-                <span class="file-chip__grip">⠿</span>
+                <button
+                  type="button"
+                  class="shrink-0 min-w-6 min-h-6 px-2 py-1 rounded-md border border-[#2a2a3a] bg-[#0f0f13] text-xs text-gray-300 hover:border-[#7c3aed] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                  [attr.aria-label]="'Upload ' + file.name"
+                  (click)="uploadFile(file)"
+                >
+                  Upload
+                </button>
+                <span class="file-chip__grip" aria-hidden="true">⠿</span>
               </div>
             }
             @if (fileItems().length === 0) {
@@ -77,7 +86,7 @@
               }
             </div>
 
-            <button class="upload-reset" (click)="resetUpload()">Reset</button>
+            <button type="button" class="upload-reset" (click)="resetUpload()">Reset</button>
           }
         </div>
       </div>
@@ -87,7 +96,7 @@
     <section class="bg-[#0f0f13] border border-[#1e1e2a] rounded-2xl p-6">
       <h3 class="text-lg font-semibold text-gray-200 mb-2">Sortable List</h3>
       <p class="text-sm text-gray-400 mb-6 leading-relaxed">
-        Drag items to reorder within a single container.
+        Drag items to reorder within a single container, or use the move up / down buttons.
         <code>[qzDropZoneSortable]="true"</code> calculates the insertion index automatically.
       </p>
 
@@ -103,16 +112,34 @@
           [qzDropZoneSortable]="true"
           (qzDrop)="onReorder($event)"
         >
-          @for (item of sortableItems(); track item.id) {
+          @for (item of sortableItems(); track item.id; let i = $index; let n = $count) {
             <div
               class="sortable-item"
               qzDraggable
               [qzDraggableData]="item"
               qzDraggableType="sortable"
             >
-              <span class="sortable-item__handle">⠿</span>
+              <span class="sortable-item__handle" aria-hidden="true">⠿</span>
               <span class="sortable-item__number">{{ item.id }}</span>
               <span class="sortable-item__text">{{ item.text }}</span>
+              <button
+                type="button"
+                class="shrink-0 min-w-6 min-h-6 px-2 py-1 rounded-md border border-[#2a2a3a] bg-[#0f0f13] text-xs text-gray-300 hover:border-[#7c3aed] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                [disabled]="i === 0"
+                [attr.aria-label]="'Move ' + item.text + ' up'"
+                (click)="moveItem(item, i - 1)"
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                class="shrink-0 min-w-6 min-h-6 px-2 py-1 rounded-md border border-[#2a2a3a] bg-[#0f0f13] text-xs text-gray-300 hover:border-[#7c3aed] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                [disabled]="i === n - 1"
+                [attr.aria-label]="'Move ' + item.text + ' down'"
+                (click)="moveItem(item, i + 1)"
+              >
+                ↓
+              </button>
             </div>
           }
         </div>
@@ -124,7 +151,7 @@
       <h3 class="text-lg font-semibold text-gray-200 mb-2">Between Containers (Kanban)</h3>
       <p class="text-sm text-gray-400 mb-6 leading-relaxed">
         Each column is a separate drop zone that accepts only <code>qzDraggableType="task"</code>.
-        Drag cards across columns to change their status.
+        Drag cards across columns, or use the arrow buttons, to change their status.
       </p>
 
       <div class="flex flex-wrap gap-2 mb-5">
@@ -135,7 +162,7 @@
 
       <div class="flex items-center gap-4 flex-wrap">
         <div class="kanban">
-          @for (column of columns; track column.id) {
+          @for (column of columns; track column.id; let c = $index) {
             <div
               class="kanban__column"
               qzDropZone
@@ -166,6 +193,28 @@
                     </div>
                     <h4 class="task-card__title">{{ task.title }}</h4>
                     <p class="task-card__desc">{{ task.description }}</p>
+                    <div class="flex gap-1 mt-2">
+                      @if (c > 0) {
+                        <button
+                          type="button"
+                          class="shrink-0 min-w-6 min-h-6 px-2 py-1 rounded-md border border-[#2a2a3a] bg-[#0f0f13] text-xs text-gray-300 hover:border-[#7c3aed] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                          [attr.aria-label]="'Move ' + task.title + ' to ' + columns[c - 1].title"
+                          (click)="moveTask(task, columns[c - 1].id)"
+                        >
+                          ←
+                        </button>
+                      }
+                      @if (c < columns.length - 1) {
+                        <button
+                          type="button"
+                          class="shrink-0 min-w-6 min-h-6 px-2 py-1 rounded-md border border-[#2a2a3a] bg-[#0f0f13] text-xs text-gray-300 hover:border-[#7c3aed] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                          [attr.aria-label]="'Move ' + task.title + ' to ' + columns[c + 1].title"
+                          (click)="moveTask(task, columns[c + 1].id)"
+                        >
+                          →
+                        </button>
+                      }
+                    </div>
                   </div>
                 }
               </div>
@@ -179,8 +228,8 @@
     <section class="bg-[#0f0f13] border border-[#1e1e2a] rounded-2xl p-6">
       <h3 class="text-lg font-semibold text-gray-200 mb-2">Free Position Drag</h3>
       <p class="text-sm text-gray-400 mb-6 leading-relaxed">
-        Drag tokens freely within a bounded canvas using pointer events. No drop zones — position is
-        updated live with pointer capture.
+        Drag tokens freely within a bounded canvas using pointer events, or focus a token and move
+        it with the arrow keys. No drop zones — position is updated live with pointer capture.
       </p>
 
       <div class="flex flex-wrap gap-2 mb-5">
@@ -198,11 +247,15 @@
         >
           @for (node of freeNodes(); track node.id) {
             <div
-              class="free-node"
+              class="free-node focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
               [style.left.px]="node.x"
               [style.top.px]="node.y"
               [style.background]="node.color"
+              tabindex="0"
+              role="img"
+              [attr.aria-label]="'Token ' + node.label + ', arrow keys move it'"
               (pointerdown)="onNodeGrab($event, node.id)"
+              (keydown)="onNodeKeydown($event, node.id)"
             >
               {{ node.label }}
             </div>
@@ -211,4 +264,5 @@
       </div>
     </section>
   </div>
+  <p class="sr-only" role="status" aria-live="polite">{{ status() }}</p>
 </div>

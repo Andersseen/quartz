@@ -98,10 +98,20 @@ export class DragDropDemoComponent {
   onTaskDrop(event: QzDropInfo, newStatus: string): void {
     const task = event.data as Task;
     if (!task) return;
+    this.moveTask(task, newStatus);
+  }
+
+  /** Shared by drag and the keyboard / single-click move buttons. */
+  moveTask(task: Task, newStatus: string): void {
     this.tasks.update((tasks) =>
       tasks.map((t) => (t.id === task.id ? { ...t, status: newStatus as Task['status'] } : t)),
     );
+    const column = this.columns.find((c) => c.id === newStatus);
+    this.status.set(`${task.title} moved to ${column?.title ?? newStatus}`);
   }
+
+  /** Polite live-region text for moves made without dragging. */
+  readonly status = signal('');
 
   // ─── Sortable list ────────────────────────────────────────────────────────
   sortableItems = signal([
@@ -116,6 +126,11 @@ export class DragDropDemoComponent {
     const item = event.data as { id: string; text: string };
     const newIndex = event.index;
     if (!item || newIndex === undefined) return;
+    this.moveItem(item, newIndex);
+  }
+
+  /** Shared by drag and the move up / down buttons. */
+  moveItem(item: { id: string; text: string }, newIndex: number): void {
     this.sortableItems.update((items) => {
       const oldIndex = items.findIndex((i) => i.id === item.id);
       if (oldIndex === -1) return items;
@@ -124,6 +139,7 @@ export class DragDropDemoComponent {
       next.splice(newIndex, 0, item);
       return next;
     });
+    this.status.set(`${item.text} moved to position ${newIndex + 1}`);
   }
 
   // ─── File upload simulation ───────────────────────────────────────────────
@@ -139,6 +155,12 @@ export class DragDropDemoComponent {
   onFileDrop(event: QzDropInfo): void {
     const file = event.data as FileItem;
     if (!file) return;
+    this.uploadFile(file);
+  }
+
+  /** Shared by drag and the "Upload" button on each file chip. */
+  uploadFile(file: FileItem): void {
+    this.status.set(`${file.name} queued for upload`);
 
     // Remove from source list
     this.fileItems.update((items) => items.filter((f) => f.id !== file.id));
@@ -227,6 +249,35 @@ export class DragDropDemoComponent {
 
   onNodeRelease(): void {
     this.activeNodeId = null;
+  }
+
+  /** Keyboard alternative: arrow keys move the focused token by 8 px. */
+  onNodeKeydown(event: KeyboardEvent, nodeId: string): void {
+    const step = 8;
+    const delta: Record<string, [number, number]> = {
+      ArrowLeft: [-step, 0],
+      ArrowRight: [step, 0],
+      ArrowUp: [0, -step],
+      ArrowDown: [0, step],
+    };
+    const move = delta[event.key];
+    const canvas = this.freeCanvas()?.nativeElement;
+    if (!move || !canvas) return;
+    event.preventDefault();
+    const size = 48;
+    const maxX = canvas.clientWidth - size;
+    const maxY = canvas.clientHeight - size;
+    this.freeNodes.update((nodes) =>
+      nodes.map((n) =>
+        n.id === nodeId
+          ? {
+              ...n,
+              x: Math.max(0, Math.min(n.x + move[0], maxX)),
+              y: Math.max(0, Math.min(n.y + move[1], maxY)),
+            }
+          : n,
+      ),
+    );
   }
 
   // ─── Snippets ─────────────────────────────────────────────────────────────
