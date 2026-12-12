@@ -30,6 +30,9 @@ import {
   QzIdGenerator,
 } from '@quartz-headless/core';
 
+/** Minimum ms a tooltip stays after the pointer leaves, so the pointer can reach the tooltip. */
+const TOOLTIP_POINTER_GRACE_MS = 100;
+
 /**
  * Headless tooltip directive. Attach to any element to show a tooltip on hover/focus.
  *
@@ -54,8 +57,8 @@ import {
     '(mouseenter)': 'onMouseEnter()',
     '(mouseleave)': 'onMouseLeave()',
     '(pointerdown)': 'handlePointerDown()',
-    '(focus)': 'onFocus()',
-    '(blur)': 'handleBlur($event)',
+    '(focusin)': 'handleFocusIn($event)',
+    '(focusout)': 'handleBlur($event)',
   },
 })
 export class TooltipDirective implements OnDestroy {
@@ -111,6 +114,11 @@ export class TooltipDirective implements OnDestroy {
   // cannot hide a tooltip the other source still asks for.
   private hovered = false;
   private focused = false;
+  // The pointer is over the open tooltip itself (WCAG 1.4.13: hoverable content).
+  private tooltipHovered = false;
+  // The element inside the host that holds focus; it carries the description. `null` = the host.
+  private focusTarget: HTMLElement | null = null;
+  private removeTooltipHoverListeners: (() => void) | null = null;
   // Set by pressing the trigger (and by focus moving into a modal): hover and the focus that the
   // press itself causes must not reopen the tooltip. Cleared when the pointer leaves the trigger
   // or focus leaves it within the page, so the next enter or keyboard focus shows it again.
@@ -118,6 +126,7 @@ export class TooltipDirective implements OnDestroy {
   private removeWindowBlur: (() => void) | null = null;
   // The id this tooltip appended to the host's `aria-describedby` (removed again on teardown).
   private describedId: string | null = null;
+  private describedElement: HTMLElement | null = null;
 
   readonly tooltipId = signal<string | null>(null);
 
@@ -175,6 +184,10 @@ export class TooltipDirective implements OnDestroy {
 
   /** Programmatically hide the tooltip */
   hide(): void {
+    this.scheduleHide(this.tooltipHideDelay());
+  }
+
+  private scheduleHide(delay: number): void {
     this.clearShowTimer();
     if (!this.isVisible()) return;
 
@@ -189,7 +202,7 @@ export class TooltipDirective implements OnDestroy {
     this.hideTimer = view.setTimeout(() => {
       this.hideTimer = null;
       this.destroyTooltip();
-    }, this.tooltipHideDelay());
+    }, delay);
   }
 
   ngOnDestroy(): void {
@@ -239,6 +252,7 @@ export class TooltipDirective implements OnDestroy {
       this.addDescription(child.id);
       child.setAttribute('role', 'tooltip');
       this.templateTooltipChild = child;
+      this.watchTooltipHover(child);
     });
 
     this.overlayClosedSubscription = this.overlayRef.closed$.subscribe(() => this.destroyTooltip());
@@ -248,6 +262,9 @@ export class TooltipDirective implements OnDestroy {
 
   private destroyTooltip(): void {
     this.removeDescription();
+    this.removeTooltipHoverListeners?.();
+    this.removeTooltipHoverListeners = null;
+    this.tooltipHovered = false;
     this.overlayClosedSubscription?.unsubscribe();
     this.overlayClosedSubscription = null;
     this.overlayMountedSubscription?.unsubscribe();
@@ -315,6 +332,33 @@ export class TooltipDirective implements OnDestroy {
     }
   }
 
+  /**
+   * Keeps the tooltip open while the pointer is over it, so it can be read or magnified
+   * (WCAG 1.4.13). Leaving the tooltip hides it unless the trigger is still hovered or focused.
+   */
+  private watchTooltipHover(element: HTMLElement): void {
+    this.removeTooltipHoverListeners?.();
+    const onEnter = () => {
+      this.tooltipHovered = true;
+      this.clearHideTimer();
+    };
+    const onLeave = () => {
+      this.tooltipHovered = false;
+      if (!this.hovered && !this.focused) this.scheduleHide(this.pointerHideDelay());
+    };
+    element.addEventListener('mouseenter', onEnter);
+    element.addEventListener('mouseleave', onLeave);
+    this.removeTooltipHoverListeners = () => {
+      element.removeEventListener('mouseenter', onEnter);
+      element.removeEventListener('mouseleave', onLeave);
+    };
+  }
+
+  /** Hide delay after the pointer leaves: never shorter than the time needed to cross the gap. */
+  private pointerHideDelay(): number {
+    return Math.max(this.tooltipHideDelay(), TOOLTIP_POINTER_GRACE_MS);
+  }
+
   private generateId(): string {
     return this.ids.next('qz-tooltip');
   }
@@ -322,23 +366,31 @@ export class TooltipDirective implements OnDestroy {
   /** Appends `id` to the host's `aria-describedby`, keeping any descriptions it already has. */
   private addDescription(id: string): void {
     this.removeDescription();
-    const host: HTMLElement = this.elementRef.nativeElement;
+    const host: HTMLElement = this.focusTarget ?? this.elementRef.nativeElement;
     const tokens = (host.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean);
     if (!tokens.includes(id)) tokens.push(id);
     host.setAttribute('aria-describedby', tokens.join(' '));
     this.describedId = id;
+    this.describedElement = host;
   }
 
   /** Removes only this tooltip's id; the attribute goes away only if nothing else remains. */
   private removeDescription(): void {
-    if (this.describedId === null) return;
-    const host: HTMLElement = this.elementRef.nativeElement;
+    if (this.describedId === null || this.describedElement === null) return;
+    const host = this.describedElement;
     const tokens = (host.getAttribute('aria-describedby') ?? '')
       .split(/\s+/)
       .filter((token) => token && token !== this.describedId);
     if (tokens.length) host.setAttribute('aria-describedby', tokens.join(' '));
     else host.removeAttribute('aria-describedby');
     this.describedId = null;
+    this.describedElement = null;
+  }
+
+  /** Moves the open tooltip's description to the element that now holds focus. */
+  private moveDescription(): void {
+    const id = this.describedId;
+    if (id !== null) this.addDescription(id);
   }
 
   // ── Host event handlers (declared in host to avoid decorator bloat) ──────
@@ -353,7 +405,8 @@ export class TooltipDirective implements OnDestroy {
   onMouseLeave(): void {
     this.hovered = false;
     this.suppressed = false;
-    if (!this.focused) this.hide();
+    // The grace delay lets the pointer cross the gap onto the tooltip, which then keeps it open.
+    if (!this.focused && !this.tooltipHovered) this.scheduleHide(this.pointerHideDelay());
   }
 
   /**
@@ -371,13 +424,32 @@ export class TooltipDirective implements OnDestroy {
     if (!this.suppressed) this.show();
   }
 
+  /**
+   * Focus entering the host or any element inside it (a wrapped native button) shows the
+   * tooltip; the description goes on the element that holds focus.
+   */
+  protected handleFocusIn(event?: FocusEvent): void {
+    const host: HTMLElement = this.elementRef.nativeElement;
+    const target = event?.target;
+    this.focusTarget =
+      target instanceof HTMLElement && target !== host && host.contains(target) ? target : null;
+    this.moveDescription();
+    if (this.focused) return;
+    this.onFocus();
+  }
+
   /** @internal */
   onBlur(): void {
     this.handleBlur();
   }
 
   protected handleBlur(event?: FocusEvent): void {
+    // Focus moving between elements inside the host does not leave the trigger.
+    const next = event?.relatedTarget;
+    const host: HTMLElement = this.elementRef.nativeElement;
+    if (next instanceof Node && host.contains(next)) return;
     this.focused = false;
+    this.focusTarget = null;
     if (this.movedIntoModal(event)) {
       // A modal now covers the trigger: the hovered pointer must not keep the tooltip above it.
       this.suppressed = true;
@@ -387,7 +459,7 @@ export class TooltipDirective implements OnDestroy {
     // Focus left within the page, so a later focus is a new one (keyboard, focus return) and may
     // show the tooltip. A blur caused by the window losing focus is not: it returns on refocus.
     if (this.document.hasFocus()) this.suppressed = false;
-    if (!this.hovered) this.hide();
+    if (!this.hovered && !this.tooltipHovered) this.hide();
   }
 
   private movedIntoModal(event?: FocusEvent): boolean {

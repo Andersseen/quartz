@@ -123,6 +123,9 @@ export class ToastService implements OnDestroy {
   show(options: ToastOptions): string {
     const id = this.ids.next('qz-toast');
     const mergedOptions = { ...DEFAULT_TOAST_OPTIONS, ...options };
+    // An action must not time out before a slow reader reaches it (WCAG 2.2.1): unless the
+    // caller chose a duration, an actionable toast stays until dismissed.
+    if (options.duration === undefined && options.actions?.length) mergedOptions.duration = 0;
     const maxVisible = Number.isFinite(mergedOptions.maxVisible)
       ? Math.max(1, Math.floor(mergedOptions.maxVisible))
       : DEFAULT_TOAST_OPTIONS.maxVisible;

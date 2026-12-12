@@ -134,3 +134,45 @@ describe('Splitter keyboard and pointer', () => {
     expect(now()).toBe('80');
   });
 });
+
+describe('Splitter collapse without dragging (WCAG 2.5.7)', () => {
+  it('Enter collapses the primary panel to minSize and restores the previous size', async () => {
+    const { press, now } = await setup(layouts[0]);
+    press('ArrowRight');
+    expect(now()).toBe('55');
+    expect(press('Enter').defaultPrevented).toBe(true);
+    expect(now()).toBe('20');
+    press('Enter');
+    expect(now()).toBe('55');
+  });
+
+  it('a double click toggles the same way, and does nothing while disabled', async () => {
+    const { fixture, handle, now } = await setup(layouts[0]);
+    const dblclick = () => {
+      handle.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true }));
+      fixture.detectChanges();
+    };
+    dblclick();
+    expect(now()).toBe('20');
+    dblclick();
+    expect(now()).toBe('50');
+
+    fixture.componentInstance.disabled.set(true);
+    fixture.detectChanges();
+    dblclick();
+    expect(now()).toBe('50');
+  });
+
+  it('restoring a panel that starts collapsed opens it halfway between the limits', async () => {
+    const { press, now } = await setup(layouts[0]);
+    press('Home');
+    press('Enter');
+    expect(now()).toBe('50');
+  });
+
+  it('leaves a modified Enter to the host', async () => {
+    const { press, now } = await setup(layouts[0]);
+    expect(press('Enter', { ctrlKey: true }).defaultPrevented).toBe(false);
+    expect(now()).toBe('50');
+  });
+});

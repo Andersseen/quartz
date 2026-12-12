@@ -152,6 +152,33 @@ describe('Combobox', () => {
     expect(host.selected()).toBe('Apricot');
   });
 
+  it('names the trigger by its visible text, or by the fallback when it has none (WCAG 2.5.3)', async () => {
+    @Component({
+      standalone: true,
+      imports: COMBOBOX_IMPORTS,
+      changeDetection: ChangeDetectionStrategy.OnPush,
+      template: `
+        <div qzCombobox [options]="['A']">
+          <input aria-label="Text" qzComboboxInput />
+          <button qzComboboxTrigger data-testid="text">Open</button>
+        </div>
+        <div qzCombobox [options]="['A']">
+          <input aria-label="Icon" qzComboboxInput />
+          <button qzComboboxTrigger data-testid="icon"><svg aria-hidden="true"></svg></button>
+        </div>
+        <div qzCombobox [options]="['A']">
+          <input aria-label="Custom" qzComboboxInput />
+          <button qzComboboxTrigger ariaLabel="Open suggestions" data-testid="custom">Open</button>
+        </div>
+      `,
+    })
+    class TriggerNameHost {}
+    await render(TriggerNameHost);
+    expect(screen.getByTestId('text')).not.toHaveAttribute('aria-label');
+    expect(screen.getByTestId('icon')).toHaveAttribute('aria-label', 'Toggle suggestions');
+    expect(screen.getByTestId('custom')).toHaveAttribute('aria-label', 'Open suggestions');
+  });
+
   it('applies combobox ARIA to the input and opens from typing', async () => {
     const { fixture } = await render(StringHost);
     const input = screen.getByRole('combobox', { name: 'Fruit' });

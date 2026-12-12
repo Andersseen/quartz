@@ -287,13 +287,13 @@ describe('TooltipDirective', () => {
       const button = screen.getByText('Hover me');
 
       button.dispatchEvent(new MouseEvent('mouseenter'));
-      button.dispatchEvent(new FocusEvent('focus'));
+      button.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
       vi.advanceTimersByTime(400);
       button.dispatchEvent(new MouseEvent('mouseleave'));
       vi.advanceTimersByTime(500);
       expect(document.querySelector('.qz-tooltip')).not.toBeNull();
 
-      button.dispatchEvent(new FocusEvent('blur'));
+      button.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
       vi.advanceTimersByTime(200);
       expect(document.querySelector('.qz-tooltip')).toBeNull();
     });
@@ -302,10 +302,10 @@ describe('TooltipDirective', () => {
       await render(TestHost);
       const button = screen.getByText('Hover me');
 
-      button.dispatchEvent(new FocusEvent('focus'));
+      button.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
       button.dispatchEvent(new MouseEvent('mouseenter'));
       vi.advanceTimersByTime(400);
-      button.dispatchEvent(new FocusEvent('blur'));
+      button.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
       vi.advanceTimersByTime(500);
       expect(document.querySelector('.qz-tooltip')).not.toBeNull();
 
@@ -363,7 +363,7 @@ describe('TooltipDirective', () => {
 
       // Moving inside the trigger, the focus the press causes and a late enter: still hidden.
       button.dispatchEvent(new MouseEvent('mousemove'));
-      button.dispatchEvent(new FocusEvent('focus'));
+      button.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
       button.dispatchEvent(new MouseEvent('mouseenter'));
       vi.advanceTimersByTime(1000);
       expect(tooltip()).toBeNull();
@@ -410,11 +410,11 @@ describe('TooltipDirective', () => {
 
       button.dispatchEvent(new MouseEvent('mouseenter'));
       press(button);
-      button.dispatchEvent(new FocusEvent('focus'));
+      button.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
 
       vi.spyOn(document, 'hasFocus').mockReturnValue(false);
-      button.dispatchEvent(new FocusEvent('blur'));
-      button.dispatchEvent(new FocusEvent('focus'));
+      button.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+      button.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
       vi.advanceTimersByTime(1000);
       expect(tooltip()).toBeNull();
     });
@@ -442,11 +442,11 @@ describe('TooltipDirective', () => {
       document.body.appendChild(modal);
 
       button.dispatchEvent(new MouseEvent('mouseenter'));
-      button.dispatchEvent(new FocusEvent('focus'));
+      button.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
       vi.advanceTimersByTime(400);
       expect(tooltip()).not.toBeNull();
 
-      button.dispatchEvent(new FocusEvent('blur', { relatedTarget: inside }));
+      button.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: inside }));
       expect(tooltip()).toBeNull();
       button.dispatchEvent(new MouseEvent('mouseenter'));
       vi.advanceTimersByTime(1000);
@@ -548,6 +548,110 @@ describe('TooltipDirective', () => {
       vi.advanceTimersByTime(400);
       expect(document.querySelector('.rich')?.id).toBe('mine');
       expect(button.getAttribute('aria-describedby')).toBe('mine');
+    });
+  });
+  describe('hoverable content (WCAG 1.4.13)', () => {
+    it('stays open while the pointer moves from the trigger onto the tooltip', async () => {
+      await render(TestHost);
+      const button = screen.getByText('Hover me');
+      button.dispatchEvent(new MouseEvent('mouseenter'));
+      vi.advanceTimersByTime(400);
+      const tip = document.querySelector<HTMLElement>('.qz-tooltip')!;
+      expect(tip.style.pointerEvents).toBe('auto');
+
+      button.dispatchEvent(new MouseEvent('mouseleave'));
+      vi.advanceTimersByTime(50);
+      tip.dispatchEvent(new MouseEvent('mouseenter'));
+      vi.advanceTimersByTime(1000);
+      expect(document.querySelector('.qz-tooltip')).not.toBeNull();
+
+      tip.dispatchEvent(new MouseEvent('mouseleave'));
+      vi.advanceTimersByTime(100);
+      expect(document.querySelector('.qz-tooltip')).toBeNull();
+    });
+
+    it('keeps a pointer grace period even when the hide delay is 0', async () => {
+      @Component({
+        standalone: true,
+        imports: [TooltipDirective],
+        changeDetection: ChangeDetectionStrategy.OnPush,
+        template: `<button qzTooltip="Hello tooltip" [tooltipHideDelay]="0">Hover me</button>`,
+      })
+      class NoDelayHost {}
+      await render(NoDelayHost);
+      const button = screen.getByText('Hover me');
+      button.dispatchEvent(new MouseEvent('mouseenter'));
+      vi.advanceTimersByTime(400);
+      button.dispatchEvent(new MouseEvent('mouseleave'));
+      vi.advanceTimersByTime(50);
+      expect(document.querySelector('.qz-tooltip')).not.toBeNull();
+      vi.advanceTimersByTime(50);
+      expect(document.querySelector('.qz-tooltip')).toBeNull();
+    });
+
+    it('keeps a template tooltip open while it is hovered', async () => {
+      @Component({
+        standalone: true,
+        imports: [TooltipDirective],
+        changeDetection: ChangeDetectionStrategy.OnPush,
+        template: `
+          <button [qzTooltip]="tpl">Hover me</button>
+          <ng-template #tpl><div class="rich">Rich</div></ng-template>
+        `,
+      })
+      class RichHost {}
+      await render(RichHost);
+      const button = screen.getByText('Hover me');
+      button.dispatchEvent(new MouseEvent('mouseenter'));
+      vi.advanceTimersByTime(400);
+      const tip = document.querySelector<HTMLElement>('.rich')!;
+      button.dispatchEvent(new MouseEvent('mouseleave'));
+      tip.dispatchEvent(new MouseEvent('mouseenter'));
+      vi.advanceTimersByTime(1000);
+      expect(document.querySelector('.rich')).not.toBeNull();
+    });
+  });
+
+  describe('wrapped focusable trigger', () => {
+    @Component({
+      standalone: true,
+      imports: [TooltipDirective],
+      changeDetection: ChangeDetectionStrategy.OnPush,
+      template: `<span qzTooltip="Wrapped hint" data-testid="wrapper"
+        ><button>Inner</button><button>Second</button></span
+      >`,
+    })
+    class WrappedHost {}
+
+    it('opens on keyboard focus of a descendant and describes the focused element', async () => {
+      await render(WrappedHost);
+      const wrapper = screen.getByTestId('wrapper');
+      const inner = screen.getByText('Inner');
+      inner.focus();
+      vi.advanceTimersByTime(400);
+      const tip = document.querySelector('.qz-tooltip');
+      expect(tip?.textContent).toBe('Wrapped hint');
+      expect(inner.getAttribute('aria-describedby')).toBe(tip?.id);
+      expect(wrapper.hasAttribute('aria-describedby')).toBe(false);
+    });
+
+    it('moves the description with focus inside the trigger and hides when focus leaves', async () => {
+      await render(WrappedHost);
+      const inner = screen.getByText('Inner');
+      const second = screen.getByText('Second');
+      inner.focus();
+      vi.advanceTimersByTime(400);
+      second.focus();
+      vi.advanceTimersByTime(400);
+      const tip = document.querySelector('.qz-tooltip');
+      expect(tip).not.toBeNull();
+      expect(inner.hasAttribute('aria-describedby')).toBe(false);
+      expect(second.getAttribute('aria-describedby')).toBe(tip?.id);
+
+      second.blur();
+      vi.advanceTimersByTime(200);
+      expect(document.querySelector('.qz-tooltip')).toBeNull();
+      expect(second.hasAttribute('aria-describedby')).toBe(false);
     });
   });
 });
