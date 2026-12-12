@@ -1,0 +1,120 @@
+name: Screen reader checks
+
+on:
+  workflow_dispatch:
+    inputs:
+      reader:
+        description: Screen reader to run
+        type: choice
+        default: both
+        options:
+          - both
+          - voiceover
+          - nvda
+      source_sha:
+        description: Full commit SHA (defaults to the selected branch head)
+        type: string
+  pull_request:
+    paths:
+      - '.github/workflows/screen-readers.yml'
+      - 'screen-reader/**'
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: Build the review site
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      source_sha: ${{ steps.plan.outputs.source_sha }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - name: Resolve the requested commit and readers
+        id: plan
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha || github.event.pull_request.head.sha || github.sha }}
+          READER: ${{ inputs.reader || 'both' }}
+        run: |
+          node --input-type=module <<'JS'
+          import { appendFileSync } from 'node:fs';
+
+          const sha = process.env.SOURCE_SHA;
+          const reader = process.env.READER;
+          const readers = [
+            { name: 'voiceover', os: 'macos-15', browser: 'webkit' },
+            { name: 'nvda', os: 'windows-2025', browser: 'firefox' },
+          ];
+          const include = readers.filter(({ name }) => reader === 'both' || name === reader);
+          if (!/^[0-9a-f]{40}$/.test(sha) || !include.length) {
+            throw new Error('Expected a full commit SHA and a supported screen reader.');
+          }
+          appendFileSync(process.env.GITHUB_OUTPUT, `source_sha=${sha}\nmatrix=${JSON.stringify({ include })}\n`);
+          JS
+
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ steps.plan.outputs.source_sha }}
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:demo
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: screen-reader-site-${{ steps.plan.outputs.source_sha }}
+          path: dist/analog/public/
+          if-no-files-found: error
+
+  reader:
+    name: ${{ matrix.name }} / ${{ matrix.browser }}
+    needs: site
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.site.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: screen-reader
+    env:
+      QUARTZ_REVIEW_SHA: ${{ needs.site.outputs.source_sha }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ needs.site.outputs.source_sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: screen-reader/package-lock.json
+
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: screen-reader-site-${{ needs.site.outputs.source_sha }}
+          path: dist/analog/public
+
+      - run: npm ci
+      - run: npx --no-install playwright install ${{ matrix.browser }}
+      - run: npx --no-install guidepup setup --ci
+      - run: npx --no-install guidepup install ${{ matrix.name }}
+      - run: npm test -- --project ${{ matrix.name }}
+
+      - name: Upload screen reader report and diagnostics
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: screen-reader-${{ matrix.name }}-${{ needs.site.outputs.source_sha }}
+          path: test-results/screen-reader/
+          if-no-files-found: warn

@@ -1,5 +1,12 @@
 # STATE — Current Project Status
 
+## 0.38 Native screen reader checks (2026-12-12)
+
+Based on main `c0fed82` (0.37 merged). The on-demand GitHub Actions workflow runs native VoiceOver
+and NVDA checks for Toast, Tooltip and Overlay, with a speech-capture control and JSON evidence.
+npm 0.17.0 is the latest published release. The 0.18.0 package bump and release acceptance are a
+follow-up. See the [0.38 run and evidence guide](../releases/0.38-acceptance.md).
+
 ## 0.37 Accessibility audit remediation (2026-12-12)
 
 Branch `feat/quartz-0.37-a11y-audit-remediation` from `main` `533a693`. Closes the 46 distinct findings
