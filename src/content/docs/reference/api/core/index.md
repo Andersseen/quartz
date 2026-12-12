@@ -11,7 +11,7 @@ availability: reference
 ---
 
 > [!NOTE]
-> Generated from `main`, the unreleased **0.17.0 candidate**. npm installs `@quartz-headless/core@0.16.0`. Rows marked **Unreleased: 0.17.0 candidate only.** (or listing candidate-only members) do not exist in `0.16.0`. Behaviour differences: [Versions and availability](/docs/reference/versions).
+> Generated from `main`, the unreleased **0.18.0 candidate**. npm installs `@quartz-headless/core@0.17.0`. Every symbol listed here also exists in `0.17.0`. Behaviour differences: [Versions and availability](/docs/reference/versions).
 
 95 public symbols generated from the TypeScript declarations of the library.
 
@@ -21,7 +21,7 @@ availability: reference
 | --- | --- |
 | [DraggableDirective](/docs/reference/api/core/draggable-directive) | Wraps native HTML5 Drag and Drop (dragstart/dragend/dragenter/dragleave/dragover/ drop). |
 | [DropZoneDirective](/docs/reference/api/core/drop-zone-directive) |  |
-| [OverlayTriggerDirective](/docs/reference/api/core/overlay-trigger-directive) | Mark a &lt;ng-template inside your component as the overlay content. _Candidate-only members: `overlayOptions`._ |
+| [OverlayTriggerDirective](/docs/reference/api/core/overlay-trigger-directive) | Mark a &lt;ng-template inside your component as the overlay content. |
 | [SplitterContainerDirective](/docs/reference/api/core/splitter-container-directive) |  |
 | [SplitterHandleDirective](/docs/reference/api/core/splitter-handle-directive) | The draggable/keyboard separator between two panels. |
 | [SplitterPanelDirective](/docs/reference/api/core/splitter-panel-directive) |  |
@@ -34,8 +34,8 @@ availability: reference
 | --- | --- |
 | [DirectionalityService](/docs/reference/api/core/directionality-service) | Root-level reactive source of truth for the document's text direction. |
 | [DragDropService](/docs/reference/api/core/drag-drop-service) |  |
-| [OverlayService](/docs/reference/api/core/overlay-service) | _Candidate-only members: `createWithElement`._ |
-| [QzIdGenerator](/docs/reference/api/core/qz-id-generator) | **Unreleased: 0.17.0 candidate only.** Application-scoped generator for DOM ids. |
+| [OverlayService](/docs/reference/api/core/overlay-service) |  |
+| [QzIdGenerator](/docs/reference/api/core/qz-id-generator) | Application-scoped generator for DOM ids. |
 | [SplitterService](/docs/reference/api/core/splitter-service) |  |
 | [ViewportService](/docs/reference/api/core/viewport-service) | Root-level service that tracks viewport dimensions and media-query matches using reactive signals. |
 
@@ -59,7 +59,7 @@ availability: reference
 | [getElement](/docs/reference/api/core/get-element) |  |
 | [getFocusableElements](/docs/reference/api/core/get-focusable-elements) |  |
 | [getLabel](/docs/reference/api/core/get-label) |  |
-| [getOverlayScrollTargets](/docs/reference/api/core/get-overlay-scroll-targets) | **Unreleased: 0.17.0 candidate only.** |
+| [getOverlayScrollTargets](/docs/reference/api/core/get-overlay-scroll-targets) |  |
 | [getScrollParents](/docs/reference/api/core/get-scroll-parents) |  |
 | [inlineEndKey](/docs/reference/api/core/inline-end-key) | The arrow key that moves toward inline-end (the reading direction's end) for direction. |
 | [inlineStartKey](/docs/reference/api/core/inline-start-key) | The arrow key that moves toward inline-start (the reading direction's beginning) for direction. |
@@ -73,15 +73,15 @@ availability: reference
 | [resolveDirection](/docs/reference/api/core/resolve-direction) | Resolves the effective direction for an element by walking up to the nearest ancestor (including itself) that carries a dir attribute — the same resolution &lt;ht… |
 | [resolveInlineArrowKey](/docs/reference/api/core/resolve-inline-arrow-key) | Classifies a keyboard event's key as an inline-start/inline-end move for direction, or null when it's not a horizontal arrow key at all. |
 | [sortByDomOrder](/docs/reference/api/core/sort-by-dom-order) |  |
-| [uniqueVirtualOptions](/docs/reference/api/core/unique-virtual-options) | **Unreleased: 0.17.0 candidate only.** Ignore empty keys and later duplicates so a mounted key has an unambiguous logical record. |
+| [uniqueVirtualOptions](/docs/reference/api/core/unique-virtual-options) | Ignore empty keys and later duplicates so a mounted key has an unambiguous logical record. |
 
 ## Classes
 
 | Name | Summary |
 | --- | --- |
-| [CollectionStore](/docs/reference/api/core/collection-store) | _Candidate-only members: `replaceItems`._ |
+| [CollectionStore](/docs/reference/api/core/collection-store) |  |
 | [OverlayRef](/docs/reference/api/core/overlay-ref) |  |
-| [VirtualSelection](/docs/reference/api/core/virtual-selection) | **Unreleased: 0.17.0 candidate only.** Logical navigation shares CollectionStore's keyboard and typeahead behavior. |
+| [VirtualSelection](/docs/reference/api/core/virtual-selection) | Logical navigation shares CollectionStore's keyboard and typeahead behavior. |
 
 ## Interfaces
 
@@ -98,10 +98,10 @@ availability: reference
 | [FocusTrap](/docs/reference/api/core/focus-trap) |  |
 | [OverlayArrowGeometry](/docs/reference/api/core/overlay-arrow-geometry) | Geometry for a consumer-rendered arrow. |
 | [OverlayArrowOptions](/docs/reference/api/core/overlay-arrow-options) |  |
-| [OverlayConfig](/docs/reference/api/core/overlay-config) | _Candidate-only members: `axisOffset`, `collisionPadding`, `dismissExclusions`, `fallbackPlacements`, `portalContainer`, `scrollPolicy`, `shift`._ |
-| [OverlayOptions](/docs/reference/api/core/overlay-options) | **Unreleased: 0.17.0 candidate only.** |
+| [OverlayConfig](/docs/reference/api/core/overlay-config) |  |
+| [OverlayOptions](/docs/reference/api/core/overlay-options) |  |
 | [OverlayPosition](/docs/reference/api/core/overlay-position) |  |
-| [OverlayPositionOptions](/docs/reference/api/core/overlay-position-options) | **Unreleased: 0.17.0 candidate only.** |
+| [OverlayPositionOptions](/docs/reference/api/core/overlay-position-options) |  |
 | [OverlayVirtualAnchor](/docs/reference/api/core/overlay-virtual-anchor) |  |
 | [QzDragEndInfo](/docs/reference/api/core/qz-drag-end-info) |  |
 | [QzDragInfo](/docs/reference/api/core/qz-drag-info) |  |
@@ -114,8 +114,8 @@ availability: reference
 | [ViewportMatchResult](/docs/reference/api/core/viewport-match-result) | Result of matching all predefined breakpoints. |
 | [VirtualScrollConfig](/docs/reference/api/core/virtual-scroll-config) | Configuration object for virtual scroll. |
 | [VirtualScrollRow](/docs/reference/api/core/virtual-scroll-row) | Represents a single visible row in the virtual viewport. |
-| [VirtualSelectionConfig](/docs/reference/api/core/virtual-selection-config) | **Unreleased: 0.17.0 candidate only.** |
-| [VirtualSelectionOption](/docs/reference/api/core/virtual-selection-option) | **Unreleased: 0.17.0 candidate only.** |
+| [VirtualSelectionConfig](/docs/reference/api/core/virtual-selection-config) |  |
+| [VirtualSelectionOption](/docs/reference/api/core/virtual-selection-option) |  |
 
 ## Types
 

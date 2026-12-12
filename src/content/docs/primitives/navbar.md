@@ -39,7 +39,7 @@ order: 119
 ## Contract
 
 > [!NOTE]
-> **Differs in the published 0.16.0.** In `0.16.0`, the mobile menu trigger carries `aria-haspopup="menu"`. The `0.17.0` candidate exposes it as a disclosure (`aria-expanded` and `aria-controls`, no `aria-haspopup`). The installed-package check asserts both.
+> In `0.16.0`, the mobile menu trigger carries `aria-haspopup="menu"`. The `0.17.0` release exposes it as a disclosure (`aria-expanded` and `aria-controls`, no `aria-haspopup`). The installed-package check asserts both.
 
 Navbar is headless behaviour for a responsive bar, not a navigation framework. Quartz owns state, ARIA and dismissal; **you own layout and visual hiding**.
 

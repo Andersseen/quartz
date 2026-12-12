@@ -49,20 +49,9 @@ afterEach(() => {
 describe('version-compat: the repository', () => {
   const record = buildRecord(ROOT);
 
-  it('derives the candidate-only API from the published baseline, not from prose', () => {
-    expect(record.published).toBe('0.16.0');
-    const names = record.candidateOnly.map((i) =>
-      i.member ? `${i.export}.${i.member}` : i.export,
-    );
-    expect(names).toEqual(
-      expect.arrayContaining([
-        'QzIdGenerator',
-        'ComboboxStatusDirective',
-        'ComboboxDirective.optionCount',
-        'FormFieldDirective.showInvalid',
-        'ToastOptions.closeLabel',
-      ]),
-    );
+  it('keeps the published declarations available', () => {
+    expect(record.published).toBe('0.17.0');
+    expect(record.candidateOnly).toEqual([]);
     expect(record.removed).toEqual([]);
   });
 
@@ -76,7 +65,9 @@ describe('version-compat: the repository', () => {
   });
 
   it('maps selectors to the declaration they belong to', () => {
-    const ids = identifiersOf(record.candidateOnly);
+    const ids = identifiersOf([
+      { export: 'ComboboxStatusDirective', selector: '[qzComboboxStatus]' },
+    ]);
     expect([...ids.get('qzComboboxStatus')]).toEqual(['ComboboxStatusDirective']);
   });
 });
@@ -117,17 +108,20 @@ describe('version-compat: content guards fail closed', () => {
 
   it('rejects candidate-only API shown without the candidate label', () => {
     const root = sandbox();
-    edit(root, 'src/content/docs/primitives/combobox.md', (t) => t.replaceAll(candidateLabel, ''));
-    expect(checkContent(root, record).join('\n')).toMatch(
-      /primitives\/combobox\.md: shows candidate-only .*ComboboxStatusDirective/,
+    const pages = {
+      ...record.pages,
+      'primitives/checkbox': { candidateOnly: ['ExampleDirective'], behaviour: [] },
+    };
+    expect(checkContent(root, { ...record, pages }).join('\n')).toMatch(
+      /primitives\/checkbox\.md: shows candidate-only .*ExampleDirective/,
     );
   });
 
   it('rejects a documented behaviour difference without the behaviour label', () => {
     const root = sandbox();
-    edit(root, 'src/content/docs/primitives/navbar.md', (t) => t.replaceAll(behaviourLabel, ''));
+    edit(root, 'src/content/docs/primitives/tooltip.md', (t) => t.replaceAll(behaviourLabel, ''));
     expect(checkContent(root, record).join('\n')).toMatch(
-      /primitives\/navbar\.md: behaviour differs \(navbar-disclosure\)/,
+      /primitives\/tooltip\.md: behaviour differs \(tooltip-interaction\)/,
     );
   });
 
@@ -144,10 +138,10 @@ describe('version-compat: content guards fail closed', () => {
     edit(
       root,
       'src/content/docs/primitives/checkbox.md',
-      (t) => `${t}\n\`\`\`bash\nnpm install @quartz-headless/primitives@0.17.0\n\`\`\`\n`,
+      (t) => `${t}\n\`\`\`bash\nnpm install @quartz-headless/primitives@0.18.0\n\`\`\`\n`,
     );
     expect(checkContent(root, record).join('\n')).toMatch(
-      /primitives\/checkbox\.md: install command names unpublished 0\.17\.0/,
+      /primitives\/checkbox\.md: install command names unpublished 0\.18\.0/,
     );
   });
 
@@ -168,10 +162,10 @@ describe('version-compat: content guards fail closed', () => {
   it('rejects a site constant that disagrees with the published version', () => {
     const root = sandbox();
     edit(root, 'src/app/site/site-config.ts', (t) =>
-      t.replace(/LATEST_NPM_VERSION = '[^']+'/, "LATEST_NPM_VERSION = '0.17.0'"),
+      t.replace(/LATEST_NPM_VERSION = '[^']+'/, "LATEST_NPM_VERSION = '0.18.0'"),
     );
     expect(checkContent(root, record)).toContain(
-      'site-config LATEST_NPM_VERSION is 0.17.0, version-context says 0.16.0',
+      'site-config LATEST_NPM_VERSION is 0.18.0, version-context says 0.17.0',
     );
   });
 

@@ -7,11 +7,11 @@ order: 1046
 generated: doq-api
 category: class
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: partial
+availability: published
 ---
 
-> [!IMPORTANT]
-> **Unreleased: 0.17.0 candidate only.** `replaceItems` is not in the published `@quartz-headless/core@0.16.0`. The rest of `CollectionStore` is published. See [Versions and availability](/docs/reference/versions).
+> [!NOTE]
+> Available in the published `@quartz-headless/core@0.17.0` and in the unreleased `0.18.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
 
 ## Overview
 

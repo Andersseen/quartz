@@ -5,32 +5,16 @@ verified. Every claim below is backed by a command you can run (see
 [Reproduce](#reproduce-the-matrix)); anything not proven is listed under
 [Known limitations](#known-limitations).
 
-> Status: the 0.17 consumer gate is merged but **not accepted** — see `docs/releases/0.17-acceptance.md` and
-> `docs/releases/0.19-acceptance.md` for the recorded results and the gate that remains open (manual
-> screen-reader review). Genuine browser autofill was verified in Chrome in 0.19. The latest published
-> version is `0.16.0`; the manifests on `main` are the prepared, **unpublished** `0.17.0` candidate (superseding the
-> unpublished `0.16.1`), and the peer ranges below are what it declares (see `docs/releases/0.17.0-acceptance.md`; Angular 22 is verified
-> as a clean `0.17.0` install, and published `0.16.0` peers Angular `^21` only).
+## Published release `0.17.0`
 
-## Published release: `0.16.0`
+The [release workflow](https://github.com/Andersseen/quartz/actions/runs/48959084641) validated
+Angular 21.2.0, 21.2.25 and 22.2.4 against the packed packages with strict AOT, SSR, and Chromium,
+Firefox and WebKit. Consult the [release record](releases/0.17.0-acceptance.md) for the manual decisions.
 
-What `npm install` gives you today. Its evidence is narrower than the candidate's and none of the candidate matrix below applies to it.
+## Candidate `0.18.0`
 
-| Angular | Result for published `0.16.0`                                                                                                   |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 21.0    | **fails to compile** (Toast template arrow function needs 21.2), although the declared peer `^21.0.0` accepts it                |
-| 21.1    | **unverified**                                                                                                                  |
-| 21.2.0  | upgrade-scenario baseline: strict AOT, SSR, hydration, three engines ([0.28 record](releases/0.28-acceptance.md) §4)            |
-| 21.2.25 | same baseline; also an independent browser probe (audit of 2026-12-03, not reproducible from this repository)                   |
-| 22      | **fails to install** (`ERESOLVE`, peer `@angular/common@^21.0.0`; reproduced 2026-12-03 with `npm install --package-lock-only`) |
-
-The upgrade scenario exercises one application, not every primitive: it is not a full consumer matrix. It also found two defects in `0.16.0` (nested Tree keyboard events, SSR ids).
-
-## Candidate `0.17.0` (not published)
-
-Overlay additions are tracked in the [0.35 candidate acceptance](releases/0.35-acceptance.md).
-
-Everything from here on describes the candidate. It cannot be installed from the public registry.
+The candidate declares the same Angular peer ranges. See its [acceptance record](releases/0.18.0-acceptance.md)
+for release validation. The reproducible fixture configurations are below.
 
 ### Supported versions
 

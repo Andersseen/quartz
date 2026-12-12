@@ -1,5 +1,11 @@
 # STATE — Current Project Status
 
+## npm 0.18.0 release candidate
+
+npm serves `0.17.0`; both package manifests prepare `0.18.0` with the 0.37 and 0.38 milestones.
+The website and version reference use the npm 0.17.0 baseline. See [0.18.0 release acceptance](../releases/0.18.0-acceptance.md)
+for the outstanding gates.
+
 ## 0.38 Native screen reader checks (2026-12-12)
 
 Based on main `c0fed82` (0.37 merged). The on-demand GitHub Actions workflow runs native VoiceOver

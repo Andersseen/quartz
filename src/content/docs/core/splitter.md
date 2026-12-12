@@ -55,10 +55,12 @@ order: 34
 
 The Splitter backs the **Resizable** pattern; see [Resizable](/docs/primitives/resizable) for units (percent of the container), the ARIA contract (`aria-orientation` is the separator's own axis), RTL mirroring, `disabled`, the `resizing` state and the pointer lifecycle (`pointerup`, `pointercancel` and `lostpointercapture` end a drag).
 
+> **Differs in the published 0.17.0.** The candidate adds Enter and double-click to collapse or restore the primary panel.
+
 ## Keyboard
 
 > [!NOTE]
-> **Differs in the published 0.16.0.** In `0.16.0`, Arrow, Home and End with Alt, Ctrl, Meta or Shift also move the separator and the key is consumed. The `0.17.0` candidate ignores modified keys and leaves them to the browser and assistive technology.
+> In `0.16.0`, Arrow, Home and End with Alt, Ctrl, Meta or Shift also move the separator and the key is consumed. The `0.17.0` release ignores modified keys and leaves them to the browser and assistive technology.
 
 Unmodified Arrow keys on the layout axis, Home and End move the separator; Enter and a double click collapse and restore the primary panel (candidate only). Combinations with Alt, Ctrl, Meta or Shift are left to the browser and the application. The full table is on the [Resizable](/docs/primitives/resizable) page.
 

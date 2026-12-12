@@ -164,8 +164,6 @@ import { SelectControlDirective } from '@quartz-headless/primitives/forms';
 
 ## Virtualized options
 
-> **Unreleased: 0.17.0 candidate only.**
-
 Provide `[virtualSelection]` with `{ items, scrollToIndex }` on the Select host. Each item
 has a stable string key, a value, a label and an optional disabled flag. Pass `select.virtualItems()`
 to `qzVirtualScroll`. For each row, use `[qzSelectOption]="row.item.value"` and

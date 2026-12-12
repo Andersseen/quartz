@@ -81,7 +81,7 @@ Behavior to check:
 ## 0.17 — consumers, SSR and hydration
 
 > [!IMPORTANT]
-> **Unreleased: 0.17.0 candidate only.** Everything in this section describes the `0.17.0` candidate, which is not on npm yet.
+> Everything in this section describes the `0.17.0` release, published on npm.
 
 - **IDs:** generated ids come from the application-scoped `QzIdGenerator` (`@quartz-headless/core`). Server renders are identical across requests and ids
   survive hydration. If you relied on module-global counters or a specific `qz-*-N` value, stop: bind your own `id` where you need a stable one.

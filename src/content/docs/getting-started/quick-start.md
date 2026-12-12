@@ -6,10 +6,10 @@ group: Getting started
 order: 2
 ---
 
-Quartz gives you behaviour, ARIA and keyboard handling; you provide every pixel. This example builds a Select with plain CSS hooks. It works with the published `0.16.0` packages:
+Quartz gives you behaviour, ARIA and keyboard handling; you provide every pixel. This example builds a Select with plain CSS hooks. It works with the published `0.17.0` packages:
 
 ```bash
-npm install @quartz-headless/core@0.16.0 @quartz-headless/primitives@0.16.0
+npm install @quartz-headless/core@0.17.0 @quartz-headless/primitives@0.17.0
 ```
 
 :::code country-select.ts
@@ -76,7 +76,7 @@ export class CountrySelect {
 
 [View source](https://github.com/Andersseen/quartz/blob/main/examples/quick-start/country-select.ts)
 
-This file is the one the installed-package check compiles (strict AOT, SSR) and drives in Chromium, Firefox and WebKit against both the published `0.16.0` packages and the `0.17.0` candidate. Copying it gives you exactly the code that was tested.
+This file is the one the installed-package check compiles (strict AOT, SSR) and drives in Chromium, Firefox and WebKit against the installed packages. Copying it gives you exactly the code that was tested.
 
 The trigger shows `displayWith(value)`. Without `[displayWith]` it shows the raw value (`fr`), which is rarely what you want on screen.
 

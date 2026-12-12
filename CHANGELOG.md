@@ -12,6 +12,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 0.18.0 candidate
+
+- Make tooltips hoverable and accessible from wrapped keyboard triggers, and keep focus-opened tooltips aligned on scroll.
+- Use visible Combobox trigger text as its accessible name. Icon-only triggers should provide a label.
+- Keep actionable toasts open by default and add Enter and double-click collapse to splitters.
+- Add native VoiceOver and NVDA CI checks with captured speech evidence.
+
+See [release acceptance](docs/releases/0.18.0-acceptance.md).
+
 ### Overlay and selection (0.35 engineering milestone)
 
 - Added consumer-owned portals, configurable offsets, collision padding, shift, fallback placements and scroll policies.
@@ -38,7 +47,7 @@ Engineering milestone 0.31 (not an npm version). Record: `docs/releases/0.31-acc
 
 - Every external GitHub Action is pinned to a full commit SHA; workflow token permissions default to `contents: read`.
 
-**Candidate `0.17.0`** (prepared by engineering milestone 0.28; **not published** — latest published is `0.16.0`; supersedes the unpublished `0.16.1`). Against the published `0.16.0` tarballs: 0 BREAKING, 7 ADDITIVE
+**Published `0.17.0`** (prepared by engineering milestone 0.28 and released after 0.36). Against the published `0.16.0` tarballs: 0 BREAKING, 7 ADDITIVE
 ([compatibility report](docs/releases/0.17.0-compatibility-report.md); [migration guide](src/content/docs/migration/upgrading-to-0-17.md)). Record: `docs/releases/0.28-acceptance.md`.
 
 Engineering milestone 0.29 adds Core corrections to the same candidate (no export or signature change). Record: `docs/releases/0.29-acceptance.md`.
