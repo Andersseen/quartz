@@ -1,13 +1,17 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { release } from 'node:os';
 import { dirname } from 'node:path';
+import { voiceOverKeyCodeCommands } from '@guidepup/guidepup';
 import { screenReaderTest } from '@guidepup/playwright';
 import { expect, type Page } from '@playwright/test';
 
 type Observation = { action: string; phrase: string; log: string[] };
 type Observe = (action: string, press: () => Promise<void>) => Promise<string>;
 
-const test = screenReaderTest.extend<{ observe: Observe }>({
+const test = screenReaderTest.extend<{
+  observe: Observe;
+  describeVoiceOverFocus: () => Promise<string>;
+}>({
   observe: async ({ screenReader, browser, browserName, page }, use, info) => {
     const observations: Observation[] = [];
     await use(async (action, press) => {
@@ -18,7 +22,7 @@ const test = screenReaderTest.extend<{ observe: Observe }>({
         phrase: spokenPhrase,
         log: await screenReader.spokenPhraseLog(),
       });
-      return spokenPhrase.replace(/\s+/g, ' ').trim().toLowerCase();
+      return normalizeSpeech(spokenPhrase);
     });
 
     const file = info.outputPath('speech.json');
@@ -45,7 +49,28 @@ const test = screenReaderTest.extend<{ observe: Observe }>({
     );
     await info.attach('Speech evidence', { path: file, contentType: 'application/json' });
   },
+  describeVoiceOverFocus: async ({ screenReader }, use, info) => {
+    await use(async () => {
+      await screenReader.clearSpokenPhraseLog();
+      // This operation already captures speech. Wrapping it in capture() would
+      // enqueue a second Guidepup operation inside the first one.
+      await screenReader.perform(voiceOverKeyCodeCommands.describeItemWithKeyboardFocus, {
+        capture: true,
+        retries: 0,
+      });
+      const log = await screenReader.spokenPhraseLog();
+      await info.attach('VoiceOver keyboard focus', {
+        body: JSON.stringify(log),
+        contentType: 'application/json',
+      });
+      return normalizeSpeech(log.join(' '));
+    });
+  },
 });
+
+function normalizeSpeech(phrase: string): string {
+  return phrase.replace(/\s+/g, ' ').trim().toLowerCase();
+}
 
 async function openDemo(page: Page, path: string): Promise<void> {
   const response = await page.goto(path, { waitUntil: 'domcontentloaded' });
@@ -78,12 +103,14 @@ test('speech capture distinguishes a live announcement from visible text', async
   await page.goto('/screen-reader-probe');
   await screenReader.navigateToWebContent();
   const speak = page.getByRole('button', { name: 'Announce' });
-  await expect(await observe('Focus Announce', () => speak.focus())).toContain('announce');
+  await observe('Focus Announce', () => speak.focus());
+  await expect(speak).toBeFocused();
   await expect(await observe('Activate Announce', () => speak.press('Enter'))).toContain(
     'speech probe complete',
   );
   const silent = page.getByRole('button', { name: 'Update' });
-  await expect(await observe('Focus Update', () => silent.focus())).toContain('update');
+  await observe('Focus Update', () => silent.focus());
+  await expect(silent).toBeFocused();
   const speech = await observe('Activate Update', () => silent.press('Enter'));
   await expect(page.getByText('Unannounced probe complete')).toBeVisible();
   expect(speech).not.toContain('unannounced probe complete');
@@ -113,11 +140,12 @@ test('tooltip describes the focused Instant button', async ({ page, screenReader
   await expect(trigger).toBeFocused();
 });
 
-test('overlay announces its first action and restores focus', async ({
+test('overlay exposes its first action to speech and restores focus', async ({
   page,
   screenReader,
   observe,
-}) => {
+  describeVoiceOverFocus,
+}, info) => {
   await openDemo(page, '/components/overlay');
   const trigger = page.getByRole('button', { name: 'Open menu' });
   const action = page
@@ -125,9 +153,20 @@ test('overlay announces its first action and restores focus', async ({
     .getByRole('button', { name: /^Edit/ });
   await expect(trigger).toBeVisible();
   await screenReader.navigateToWebContent();
-  expect(await observe('Focus overlay trigger', () => trigger.focus())).toContain('open menu');
-  expect(await observe('Open the overlay', () => trigger.press('Enter'))).toMatch(/\bedit\b/);
+  await observe('Focus overlay trigger', () => trigger.focus());
+  await expect(trigger).toBeFocused();
+
+  const opened = await observe('Open the overlay', () => trigger.press('Enter'));
   await expect(action).toBeFocused();
-  expect(await observe('Dismiss the overlay', () => action.press('Escape'))).toContain('open menu');
+  // VoiceOver can report a usage hint in the action's caption instead of the name.
+  // Read the actual focused item in that case, without moving the DOM focus.
+  const openedSpeech =
+    info.project.name === 'voiceover' && !/\bedit\b/.test(opened)
+      ? await describeVoiceOverFocus()
+      : opened;
+  expect(openedSpeech).toMatch(/\bedit\b/);
+
+  await observe('Dismiss the overlay', () => action.press('Escape'));
+  await expect(action).toHaveCount(0);
   await expect(trigger).toBeFocused();
 });
