@@ -13,9 +13,8 @@ import type { Browser, BrowserContext, BrowserType } from '@playwright/test';
  *
  * Mitigation, not a retry: the worker-scoped `browser` fixture hands the runner a stable handle whose
  * `newContext` is served by the current real browser; once that browser has created `budget` pages, new
- * contexts go to a freshly launched one and the old process is closed when its last context closes (same
- * `playwright[browserName].launch()` call as Playwright's own fixture, so launch options, tracing and
- * screenshots are unchanged). Nothing is re-run and no timeout changes. Engines without the defect get no budget.
+ * contexts go to a freshly launched one. The retired process closes independently, once it has no
+ * contexts left. Waiting for that close during test setup can consume a test's entire timeout on CI.
  */
 export const PAGE_BUDGET: Readonly<Record<string, number>> = {
   // Well below the measured 63: a single test may open several pages before the next check.
@@ -51,20 +50,34 @@ export async function leaseBrowser(
   interface Slot {
     browser: Browser;
     open: Set<BrowserContext>;
+    opening: number;
+    closing?: Promise<void>;
   }
-  let current: Slot = { browser: await launch(), open: new Set() };
+  const start = async (): Promise<Slot> => ({
+    browser: await launch(),
+    open: new Set(),
+    opening: 0,
+  });
+  let current = await start();
   /** Replaced browsers that still have open contexts; each closes when its last context closes. */
   const retired = new Set<Slot>();
   let generation = 1;
   let pages = 0;
   let totalPages = 0;
+  let replacement: Promise<void> | undefined;
 
-  const retire = async (slot: Slot) => {
-    if (slot.open.size > 0) return;
-    retired.delete(slot);
-    await slot.browser
-      .close({ reason: 'Page budget reached; a fresh browser process continues the run.' })
-      .catch(() => undefined);
+  const closeRetired = (slot: Slot, reason: string): Promise<void> => {
+    slot.closing ??= slot.browser
+      .close({ reason })
+      .catch(() => undefined)
+      .finally(() => retired.delete(slot));
+    return slot.closing;
+  };
+
+  const drain = (slot: Slot) => {
+    if (retired.has(slot) && slot.opening === 0 && slot.open.size === 0) {
+      void closeRetired(slot, 'Page budget reached; a fresh browser process continues the run.');
+    }
   };
 
   const track = (slot: Slot, context: BrowserContext) => {
@@ -75,7 +88,7 @@ export async function leaseBrowser(
     });
     context.on('close', () => {
       slot.open.delete(context);
-      if (retired.has(slot)) void retire(slot);
+      drain(slot);
     });
     return context;
   };
@@ -83,13 +96,29 @@ export async function leaseBrowser(
   // A context already open in the old process keeps working there (pages it creates are not
   // re-routed); only NEW contexts move to the fresh process.
   const renew = async () => {
-    if (pages < budget) return;
     const previous = current;
-    current = { browser: await launch(), open: new Set() };
+    current = await start();
     generation++;
     pages = 0;
     retired.add(previous);
-    await retire(previous);
+    drain(previous);
+  };
+
+  const withBrowser = async <T>(open: (slot: Slot) => Promise<T>): Promise<T> => {
+    if (pages >= budget) {
+      replacement ??= renew().finally(() => {
+        replacement = undefined;
+      });
+      await replacement;
+    }
+    const slot = current;
+    slot.opening++;
+    try {
+      return await open(slot);
+    } finally {
+      slot.opening--;
+      drain(slot);
+    }
   };
 
   const handle = new Proxy({} as Browser, {
@@ -97,29 +126,25 @@ export async function leaseBrowser(
       if (property === LEASE)
         return (): BrowserLeaseStats => ({ generation, pages, totalPages, budget });
       if (property === 'newContext')
-        return async (...args: Parameters<Browser['newContext']>) => {
-          await renew();
-          const slot = current;
-          return track(slot, await slot.browser.newContext(...args));
-        };
+        return (...args: Parameters<Browser['newContext']>) =>
+          withBrowser(async (slot) => track(slot, await slot.browser.newContext(...args)));
       if (property === 'newPage')
         // Browser.newPage creates its own context, whose `page` event fires before we can listen.
-        return async (...args: Parameters<Browser['newPage']>) => {
-          await renew();
-          const slot = current;
-          const page = await slot.browser.newPage(...args);
-          track(slot, page.context());
-          pages++;
-          totalPages++;
-          return page;
-        };
+        return (...args: Parameters<Browser['newPage']>) =>
+          withBrowser(async (slot) => {
+            const page = await slot.browser.newPage(...args);
+            track(slot, page.context());
+            if (slot === current) pages++;
+            totalPages++;
+            return page;
+          });
       if (property === 'close')
         return async (...args: Parameters<Browser['close']>) => {
-          await Promise.all(
-            [...retired].map((slot) => slot.browser.close(...args).catch(() => undefined)),
-          );
-          retired.clear();
-          await current.browser.close(...args);
+          await replacement?.catch(() => undefined);
+          await Promise.all([
+            current.browser.close(...args),
+            ...[...retired].map((slot) => closeRetired(slot, args[0]?.reason ?? 'Test ended.')),
+          ]);
         };
       const value = Reflect.get(current.browser, property, current.browser) as unknown;
       return typeof value === 'function'
@@ -152,8 +177,11 @@ export function budgetedBrowserFixture() {
         );
       const budget = PAGE_BUDGET[browserName] ?? Number.POSITIVE_INFINITY;
       const browser = await leaseBrowser(() => playwright[browserName].launch(), budget);
-      await use(browser);
-      await browser.close({ reason: 'Test ended.' });
+      try {
+        await use(browser);
+      } finally {
+        await browser.close({ reason: 'Test ended.' });
+      }
     },
     { scope: 'worker' as const, timeout: 0 },
   ] as const;
