@@ -3,15 +3,15 @@
 title: SelectDirective
 description: "Directive reference for SelectDirective with the selector [qzSelect]."
 group: "API: Primitives"
-order: 1183
+order: 1184
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/primitives@0.17.0` and in the unreleased `0.18.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.19.0 development only.** `releaseListboxElement` is not in the published `@quartz-headless/primitives@0.17.0`. The rest of `SelectDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
@@ -178,9 +178,25 @@ setTriggerElement(element: HTMLElement | null): void
 setListboxElement(element: HTMLElement | null): void
 ```
 
+Registers the listbox element. Closing the popup does not release the registration:
+projected content survives the popup and must be found again on reopening.
+
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
 | `element` | `HTMLElement \| null` |  |  |
+
+### releaseListboxElement
+
+```ts
+releaseListboxElement(owner: HTMLElement): void
+```
+
+Releases `owner` if it is still the registered listbox. A listbox replaced before the old one
+is destroyed is therefore never cleared by the old one's teardown.
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `owner` | `HTMLElement` |  |  |
 
 ### register
 

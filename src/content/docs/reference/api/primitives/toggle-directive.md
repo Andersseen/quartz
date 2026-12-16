@@ -3,7 +3,7 @@
 title: ToggleDirective
 description: "Directive reference for ToggleDirective with the selector button[qzToggle]."
 group: "API: Primitives"
-order: 1209
+order: 1210
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

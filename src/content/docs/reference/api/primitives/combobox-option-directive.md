@@ -3,7 +3,7 @@
 title: ComboboxOptionDirective
 description: "Directive reference for ComboboxOptionDirective with the selector [qzComboboxOption]."
 group: "API: Primitives"
-order: 1126
+order: 1127
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

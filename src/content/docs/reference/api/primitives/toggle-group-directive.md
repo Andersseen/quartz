@@ -3,7 +3,7 @@
 title: ToggleGroupDirective
 description: "Directive reference for ToggleGroupDirective with the selector [qzToggleGroup]."
 group: "API: Primitives"
-order: 1210
+order: 1211
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

@@ -3,7 +3,7 @@
 title: MenuTriggerDirective
 description: "Directive reference for MenuTriggerDirective with the selector [qzMenuTrigger]."
 group: "API: Primitives"
-order: 1152
+order: 1153
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

@@ -3,7 +3,7 @@
 title: TabsDirective
 description: "Directive reference for TabsDirective with the selector [qzTabs]."
 group: "API: Primitives"
-order: 1208
+order: 1209
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

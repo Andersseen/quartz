@@ -86,6 +86,12 @@ order: 102
 </button>
 ```
 
+## Measuring before positioning
+
+A text tooltip is measured by its content before it is placed, so a short label such as "Saved locally" stays on one line even when an ancestor makes Quartz's overlay container the containing block (a `transform`, `contain` or `filter`). You do not need `w-max` or `white-space: nowrap` for that; give the surface its own `max-width` if long text should wrap. See [Overlay](/docs/core/overlay#measuring-before-positioning).
+
+> **Differs in the published 0.17.0.** In 0.17.0 that label measured 58×42 px (wrapped) in Chromium and Firefox in that situation.
+
 ## Arrow geometry
 
 Quartz computes where a consumer-rendered arrow goes; it renders no arrow and no colors. Opt in with `tooltipArrowSize` (the arrow's length in px along the tooltip edge) and optionally `tooltipArrowPadding`.

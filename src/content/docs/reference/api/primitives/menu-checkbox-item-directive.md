@@ -3,7 +3,7 @@
 title: MenuCheckboxItemDirective
 description: "Directive reference for MenuCheckboxItemDirective with the selector [qzMenuCheckboxItem]."
 group: "API: Primitives"
-order: 1144
+order: 1145
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

@@ -3,7 +3,7 @@
 title: MenuRadioItemDirective
 description: "Directive reference for MenuRadioItemDirective with the selector [qzMenuRadioItem]."
 group: "API: Primitives"
-order: 1150
+order: 1151
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

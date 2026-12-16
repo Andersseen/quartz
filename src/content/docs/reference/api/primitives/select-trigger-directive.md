@@ -3,7 +3,7 @@
 title: SelectTriggerDirective
 description: "Directive reference for SelectTriggerDirective with the selector [qzSelectTrigger]."
 group: "API: Primitives"
-order: 1189
+order: 1190
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

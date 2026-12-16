@@ -3,7 +3,7 @@
 title: DEFAULT_DRAWER_CONFIG
 description: Constant reference for DEFAULT_DRAWER_CONFIG.
 group: "API: Primitives"
-order: 1313
+order: 1314
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

@@ -3,7 +3,7 @@
 title: DEFAULT_TREE_CONFIG
 description: Constant reference for DEFAULT_TREE_CONFIG.
 group: "API: Primitives"
-order: 1331
+order: 1332
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

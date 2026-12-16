@@ -3,7 +3,7 @@
 title: ToolbarDirective
 description: "Directive reference for ToolbarDirective with the selector [qzToolbar]."
 group: "API: Primitives"
-order: 1212
+order: 1213
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

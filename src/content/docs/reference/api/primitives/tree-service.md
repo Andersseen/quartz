@@ -3,7 +3,7 @@
 title: TreeService
 description: Service reference for TreeService.
 group: "API: Primitives"
-order: 1221
+order: 1222
 generated: doq-api
 category: service
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

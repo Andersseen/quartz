@@ -26,6 +26,6 @@ export class SelectListboxDirective implements OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.select.setListboxElement(null);
+    this.select.releaseListboxElement(this.elementRef.nativeElement);
   }
 }

@@ -3,7 +3,7 @@
 title: FileDropzoneDirective
 description: Adds keyboard friendly dropzone behavior around a native qzFileUpload input.
 group: "API: Primitives"
-order: 1132
+order: 1133
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

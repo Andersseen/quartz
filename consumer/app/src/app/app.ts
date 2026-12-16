@@ -11,6 +11,9 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
       <a routerLink="/navigation" routerLinkActive="active" ariaCurrentWhenActive="page"
         >Navigation</a
       >
+      <a routerLink="/interactions" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >Interactions</a
+      >
       <a routerLink="/surface" routerLinkActive="active" ariaCurrentWhenActive="page">Surface</a>
     </nav>
     <main><router-outlet /></main>

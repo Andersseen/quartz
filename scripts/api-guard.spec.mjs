@@ -229,6 +229,13 @@ describe('compatibility with the PUBLISHED 0.16.0 packages (0.28)', () => {
     expect(added.sort()).toEqual(
       [
         'core:exports.QzIdGenerator',
+        'primitives:exports.ComboboxAnchorDirective',
+        'primitives:exports.ComboboxDirective.angular.inputs.overlayAnchor',
+        'primitives:exports.ComboboxDirective.members.overlayAnchor',
+        'primitives:exports.ComboboxDirective.members.setAnchorElement',
+        'primitives:exports.MenuService.members.adoptParent',
+        'primitives:exports.MenuService.members.interactionEpoch',
+        'primitives:exports.SelectDirective.members.releaseListboxElement',
         'primitives:exports.ComboboxDirective.angular.inputs.virtualSelection',
         'primitives:exports.ComboboxDirective.members.activateVirtualOption',
         'primitives:exports.ComboboxDirective.members.virtualDisabled',

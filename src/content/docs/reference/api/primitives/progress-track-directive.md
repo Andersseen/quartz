@@ -3,7 +3,7 @@
 title: ProgressTrackDirective
 description: "Directive reference for ProgressTrackDirective with the selector [qzProgressTrack]."
 group: "API: Primitives"
-order: 1175
+order: 1176
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

@@ -3,7 +3,7 @@
 title: TooltipService
 description: Service reference for TooltipService.
 group: "API: Primitives"
-order: 1220
+order: 1221
 generated: doq-api
 category: service
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

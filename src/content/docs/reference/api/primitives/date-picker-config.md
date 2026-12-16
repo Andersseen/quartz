@@ -3,7 +3,7 @@
 title: DatePickerConfig
 description: Interface reference for DatePickerConfig.
 group: "API: Primitives"
-order: 1228
+order: 1229
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

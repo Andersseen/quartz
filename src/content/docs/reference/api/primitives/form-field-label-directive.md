@@ -3,7 +3,7 @@
 title: FormFieldLabelDirective
 description: "Use a native label for native controls; use this on a span for button-like controls."
 group: "API: Primitives"
-order: 1138
+order: 1139
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

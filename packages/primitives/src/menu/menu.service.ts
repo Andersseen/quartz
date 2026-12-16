@@ -13,7 +13,12 @@ import { DEFAULT_MENU_CONFIG, type MenuCollectionEntry, type MenuConfig } from '
 @Injectable()
 export class MenuService implements OnDestroy {
   readonly #document = inject(DOCUMENT);
-  readonly #parent = inject(MenuService, { optional: true, skipSelf: true });
+  /**
+   * Injector ancestry only finds the parent when the submenu template is declared inside the
+   * parent menu's template. The item that opens a submenu also assigns it at runtime ({@link adoptParent}),
+   * so the hierarchy no longer depends on where the template is declared.
+   */
+  #parent: MenuService | null = inject(MenuService, { optional: true, skipSelf: true });
   readonly #collection = new CollectionStore<MenuCollectionEntry>(
     {
       focusStrategy: 'roving-tabindex',
@@ -32,14 +37,25 @@ export class MenuService implements OnDestroy {
   #dismissController: DismissController | null = null;
   #dismissTimer: number | null = null;
   #dismissTracksScroll = false;
+  #interactions = 0;
 
   readonly items = this.#collection.items;
   readonly activeId = this.#collection.activeId;
   readonly activeItem = this.#collection.activeItem;
   readonly openSubmenuId = this.#openSubmenuId.asReadonly();
-  readonly isRoot = !this.#parent;
+  readonly isRoot: boolean = !this.#parent;
   readonly root: MenuService = this.#parent?.root ?? this;
   readonly config = computed(() => this.#config());
+
+  /** Makes `parent` this menu's owner. Called by the menu item that opens this menu as a submenu. */
+  adoptParent(parent: MenuService): void {
+    if (parent === this || parent.root === this || this.#parent === parent) return;
+    this.#parent = parent;
+    // `isRoot` / `root` stay `readonly` in the public type; the runtime relationship updates them.
+    const relationship = this as unknown as { isRoot: boolean; root: MenuService };
+    relationship.isRoot = false;
+    relationship.root = parent.root;
+  }
 
   configure(config: Partial<MenuConfig>): void {
     const next = { ...DEFAULT_MENU_CONFIG, ...config };
@@ -61,6 +77,7 @@ export class MenuService implements OnDestroy {
   }
 
   setActive(id: string | null, options: { focus?: boolean } = {}): void {
+    if (options.focus) this.#interactions++;
     this.#collection.setActive(id, options);
   }
 
@@ -80,7 +97,17 @@ export class MenuService implements OnDestroy {
     this.#collection.focusActive();
   }
 
+  /**
+   * Counts user interactions with this menu (key presses, pointer-driven focus moves). A deferred
+   * focus captures it when scheduled and runs only if it is unchanged, so it can never override
+   * navigation the user performed in the meantime.
+   */
+  get interactionEpoch(): number {
+    return this.#interactions;
+  }
+
   handleKeydown(event: KeyboardEvent, host: HTMLElement): void {
+    this.#interactions++;
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       this.activeItem()?.activate();

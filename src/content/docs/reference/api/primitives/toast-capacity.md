@@ -3,7 +3,7 @@
 title: ToastCapacity
 description: Capacity belongs to the position, independently of individual toast options.
 group: "API: Primitives"
-order: 1253
+order: 1254
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

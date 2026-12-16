@@ -3,7 +3,7 @@
 title: RadioDirective
 description: "Directive reference for RadioDirective with the selector [qzRadio]."
 group: "API: Primitives"
-order: 1176
+order: 1177
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

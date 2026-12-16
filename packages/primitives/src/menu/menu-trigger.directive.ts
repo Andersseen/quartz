@@ -115,9 +115,14 @@ export class MenuTriggerDirective implements OnDestroy {
       // Cancelled on close so a menu closed and reopened within one frame cannot be focused
       // by the previous opening's callback.
       this.cancelFocusFrame?.();
+      const service = this.menuService;
+      const epoch = service?.interactionEpoch;
       this.cancelFocusFrame = queueFrame(this.document, () => {
         this.cancelFocusFrame = null;
-        if (!this.isOpen()) return;
+        // A key press or pointer-driven focus move since opening supersedes this initial focus.
+        if (!this.isOpen() || service !== this.menuService || service?.interactionEpoch !== epoch) {
+          return;
+        }
         if (options.focus === 'last') this.menuService?.focusLast();
         else this.menuService?.focusFirst();
       });

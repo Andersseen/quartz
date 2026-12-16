@@ -3,7 +3,7 @@
 title: ProgressIndicatorDirective
 description: "Directive reference for ProgressIndicatorDirective with the selector [qzProgressIndicator]."
 group: "API: Primitives"
-order: 1174
+order: 1175
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

@@ -282,6 +282,7 @@ const REGISTRY = {
     layer: 'primitives',
     files: [
       'combobox/combobox.directive.ts',
+      'combobox/combobox-anchor.directive.ts',
       'combobox/combobox-input.directive.ts',
       'combobox/combobox-content.directive.ts',
       'combobox/combobox-listbox.directive.ts',

@@ -3,7 +3,7 @@
 title: ToastService
 description: Service reference for ToastService.
 group: "API: Primitives"
-order: 1219
+order: 1220
 generated: doq-api
 category: service
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

@@ -97,6 +97,12 @@ import {
 
 Use Menu for an action menu (`role="menu"`) opened from a button. Use [NavigationMenu](/docs/primitives/navigation-menu) for site navigation with links and disclosure panels.
 
-## Differences from Volt and limitations
+## Hierarchy, focus and events
 
-The submenu `ng-template` must be declared inside its parent `qzMenu` so it resolves the parent menu service. Labels are plain elements; Quartz does not add visual separators or headings.
+- **Ownership.** The item that opens a submenu makes its menu the child's parent at runtime, so the submenu `ng-template` can be declared anywhere: inside the parent, beside the root menu's template, or several levels deep. Choosing an item closes the whole tree (unless `[closeOnSelect]="false"`), Escape closes only the focused level and returns focus to the item that opened it, and destroying the root trigger cleans up every level. No global query or singleton is involved.
+- **Focus on opening.** The first item is focused immediately and once more a frame later, because a panel may only become focusable after rendering. The second focus is skipped if a key press or pointer-driven focus move happened in between, so `ArrowDown`, `ArrowUp`, `Home`, `End`, `Enter` and `Space` pressed in the opening frame are kept.
+- **Events.** `opened` and `closed` fire once per transition. Destroying the trigger while the menu is open reports one `closed`; destroying a closed one reports nothing. A click on an item does not bubble past the item (intentional: the item acts on its own element; use `(selected)` to observe activation). These are documented contracts, not defects.
+
+> **Differs in the published 0.17.0.** A submenu declared beside the root template acted as a root, so choosing its item closed only the submenu; and the opening-frame focus superseded a key press made in that frame.
+
+Labels are plain elements; Quartz does not add visual separators or headings.

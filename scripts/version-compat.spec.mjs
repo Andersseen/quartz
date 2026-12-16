@@ -51,7 +51,17 @@ describe('version-compat: the repository', () => {
 
   it('keeps the published declarations available', () => {
     expect(record.published).toBe('0.17.0');
-    expect(record.candidateOnly).toEqual([]);
+    // The 0.18.0 candidate adds no declaration; these are the 0.39 (0.19.0 development) additions.
+    expect(
+      record.candidateOnly.map((item) => item.export + (item.member ? `.${item.member}` : '')),
+    ).toEqual([
+      'ComboboxAnchorDirective',
+      'ComboboxDirective.overlayAnchor',
+      'ComboboxDirective.setAnchorElement',
+      'MenuService.adoptParent',
+      'MenuService.interactionEpoch',
+      'SelectDirective.releaseListboxElement',
+    ]);
     expect(record.removed).toEqual([]);
   });
 
@@ -121,15 +131,15 @@ describe('version-compat: content guards fail closed', () => {
     const root = sandbox();
     edit(root, 'src/content/docs/primitives/tooltip.md', (t) => t.replaceAll(behaviourLabel, ''));
     expect(checkContent(root, record).join('\n')).toMatch(
-      /primitives\/tooltip\.md: behaviour differs \(tooltip-interaction\)/,
+      /primitives\/tooltip\.md: behaviour differs \(tooltip-interaction, overlay-intrinsic-width\)/,
     );
   });
 
   it('rejects a behaviour label on a page with no recorded difference (stale label)', () => {
     const root = sandbox();
-    edit(root, 'src/content/docs/primitives/select.md', (t) => `${t}\n> **${behaviourLabel}**\n`);
+    edit(root, 'src/content/docs/primitives/checkbox.md', (t) => `${t}\n> **${behaviourLabel}**\n`);
     expect(checkContent(root, record).join('\n')).toMatch(
-      /primitives\/select\.md: carries "Differs in the published/,
+      /primitives\/checkbox\.md: carries "Differs in the published/,
     );
   });
 

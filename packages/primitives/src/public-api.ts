@@ -85,6 +85,7 @@ export type { PopoverConfig, PopoverContext } from './popover';
 // Combobox
 export {
   ComboboxDirective,
+  ComboboxAnchorDirective,
   ComboboxInputDirective,
   ComboboxContentDirective,
   ComboboxListboxDirective,

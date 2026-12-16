@@ -3,7 +3,7 @@
 title: FormFieldDescriptionDirective
 description: "Directive reference for FormFieldDescriptionDirective with the selector [qzFormFieldDescription]."
 group: "API: Primitives"
-order: 1135
+order: 1136
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

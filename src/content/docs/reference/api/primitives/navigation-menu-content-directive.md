@@ -3,7 +3,7 @@
 title: NavigationMenuContentDirective
 description: "Directive reference for NavigationMenuContentDirective with the selector ng-template[qzNavigationMenuContent]."
 group: "API: Primitives"
-order: 1159
+order: 1160
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

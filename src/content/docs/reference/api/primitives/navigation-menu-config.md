@@ -3,7 +3,7 @@
 title: NavigationMenuConfig
 description: Interface reference for NavigationMenuConfig.
 group: "API: Primitives"
-order: 1238
+order: 1239
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

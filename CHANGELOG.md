@@ -12,6 +12,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 0.19.0 development (engineering milestone 0.39)
+
+Not published; `main` still carries the unpublished 0.18.0 candidate and the package versions are unchanged. API guard: 0 BREAKING, 7 ADDITIVE. Handoff for Volt UI: [docs/integrations/volt-ui-0.39-handoff.md](docs/integrations/volt-ui-0.39-handoff.md). Record: [docs/releases/0.39-acceptance.md](docs/releases/0.39-acceptance.md).
+
+- Combobox: add `qzComboboxAnchor` / `ComboboxDirective.overlayAnchor` to anchor and size the popup from a wrapping field.
+- Combobox: editing the text of a selected option no longer rewrites the input or moves the caret.
+- Select: the listbox registration survives popup closing (persistent projected lists, virtualized lists in a Dialog).
+- Menu: submenu ownership no longer depends on where the submenu template is declared; the deferred opening focus yields to newer key presses; `opened`/`closed` and item-click contracts are pinned and documented.
+- Overlay: the wrapper measures by content (`width: max-content; max-width: 100vw`), so a surface is not wrapped before it is positioned.
+
+Migration: [upgrading to 0.19](src/content/docs/migration/upgrading-to-0-19.md).
+
 ### 0.18.0 candidate
 
 - Make tooltips hoverable and accessible from wrapped keyboard triggers, and keep focus-opened tooltips aligned on scroll.

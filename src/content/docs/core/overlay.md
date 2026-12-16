@@ -101,6 +101,14 @@ Releases up to 0.16.0 set `aria-haspopup="true"`, which assistive technology rea
 - One Angular application per document is the verified setup: generated ids are unique per application, not per page.
 - The scroll containers that dismiss an overlay are the ones found when it opened.
 
+## Measuring before positioning
+
+The first measurement happens before the overlay is placed, while its wrapper is invisible (`opacity: 0`, removed after the first position), so a surface never shows up at the corner and then jumps. The wrapper sizes itself by its content (`width: max-content; max-width: 100vw`) instead of by the space left in its containing block, so a short label such as "Saved locally" is measured on one line even when an ancestor makes the 0×0 overlay container the containing block (a `transform`, `contain` or `filter`). Quartz sets no visual width, class or style on your surface: give it its own `max-width` if it should wrap.
+
+> **Differs in the published 0.17.0.** In 0.17.0 that label measured 58×42 px (wrapped) instead of 101×26 px in Chromium and Firefox in that situation. A `w-max`-style class kept only for this can be removed.
+
+> **Unreleased: 0.19.0 development only.** `ComboboxDirective.overlayAnchor` (an element or `ElementRef`, with `qzComboboxAnchor`) anchors the Combobox popup to a wrapping field; see [Combobox](/docs/primitives/combobox#anchoring-the-popup-to-a-compound-field).
+
 ## Local portals and collision handling
 
 > These options are absent from npm latest (0.16.0).

@@ -3,7 +3,7 @@
 title: ToolbarItemDirective
 description: "Directive reference for ToolbarItemDirective with the selector [qzToolbarItem]."
 group: "API: Primitives"
-order: 1213
+order: 1214
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

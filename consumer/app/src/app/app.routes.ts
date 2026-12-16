@@ -25,6 +25,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/core-contracts.page').then((m) => m.CoreContractsPage),
   },
   {
+    path: 'interactions',
+    loadComponent: () => import('./pages/interactions.page').then((m) => m.InteractionsPage),
+  },
+  {
     path: 'navigation',
     loadComponent: () => import('./pages/navigation.page').then((m) => m.NavigationPage),
   },

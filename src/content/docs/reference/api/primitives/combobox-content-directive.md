@@ -3,7 +3,7 @@
 title: ComboboxContentDirective
 description: "Directive reference for ComboboxContentDirective with the selector ng-template[qzComboboxContent]."
 group: "API: Primitives"
-order: 1120
+order: 1121
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

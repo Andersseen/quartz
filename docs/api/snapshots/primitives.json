@@ -318,6 +318,19 @@
       "kind": "type",
       "type": "CheckboxState"
     },
+    "ComboboxAnchorDirective": {
+      "kind": "class",
+      "angular": {
+        "type": "directive",
+        "selector": "[qzComboboxAnchor]",
+        "exportAs": "[\"qzComboboxAnchor\"]",
+        "inputs": {},
+        "outputs": {}
+      },
+      "members": {
+        "ngOnDestroy": "() => void"
+      }
+    },
     "ComboboxAutocomplete": {
       "kind": "type",
       "type": "ComboboxAutocomplete"
@@ -396,6 +409,7 @@
           "openOnFocus": "{ \"alias\": \"openOnFocus\"; \"required\": false; \"isSignal\": true; }",
           "openOnTyping": "{ \"alias\": \"openOnTyping\"; \"required\": false; \"isSignal\": true; }",
           "options": "{ \"alias\": \"options\"; \"required\": false; \"isSignal\": true; }",
+          "overlayAnchor": "{ \"alias\": \"overlayAnchor\"; \"required\": false; \"isSignal\": true; }",
           "overlayOptions": "{ \"alias\": \"overlayOptions\"; \"required\": false; \"isSignal\": true; }",
           "placement": "{ \"alias\": \"placement\"; \"required\": false; \"isSignal\": true; }",
           "resetActiveOnClose": "{ \"alias\": \"resetActiveOnClose\"; \"required\": false; \"isSignal\": true; }",
@@ -467,6 +481,7 @@
         "openPopup": "(_reason?: ComboboxOpenReason, options?: { activate?: \"first\" | \"last\"; }) => void",
         "optionCount": "readonly _angular_core.Signal<number>",
         "options": "readonly _angular_core.InputSignal<readonly T[]>",
+        "overlayAnchor": "readonly _angular_core.InputSignal<HTMLElement | _angular_core.ElementRef<HTMLElement>>",
         "overlayOptions": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayOptions>",
         "panelId": "readonly _angular_core.Signal<string>",
         "placement": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayPlacement>",
@@ -478,6 +493,7 @@
         "selectedValues": "readonly _angular_core.Signal<readonly T[]>",
         "selectOption": "(option: ComboboxOptionDirective<T>) => void",
         "setActive": "(id: null | string) => void",
+        "setAnchorElement": "(element: HTMLElement | null, only?: HTMLElement) => void",
         "setContentTemplate": "(template: TemplateRef<unknown> | null) => void",
         "setFormDisabled": "(disabled: boolean) => void",
         "setInputElement": "(element: HTMLInputElement | null) => void",
@@ -1530,6 +1546,7 @@
         "activeId": "readonly _angular_core.Signal<string>",
         "activeItem": "readonly _angular_core.Signal<MenuCollectionEntry>",
         "activeTabIndex": "(id: string) => -1 | 0",
+        "adoptParent": "(parent: MenuService) => void",
         "closeAll": "(restoreFocus?: boolean) => void",
         "closeOpenSubmenu": "() => void",
         "config": "readonly _angular_core.Signal<MenuConfig>",
@@ -1539,6 +1556,7 @@
         "focusFirst": "() => void",
         "focusLast": "() => void",
         "handleKeydown": "(event: KeyboardEvent, host: HTMLElement) => void",
+        "interactionEpoch": "number",
         "isRoot": "readonly boolean",
         "items": "readonly _angular_core.Signal<MenuCollectionEntry[]>",
         "ngOnDestroy": "() => void",
@@ -2473,6 +2491,7 @@
         "panelId": "readonly _angular_core.Signal<string>",
         "placement": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayPlacement>",
         "register": "(option: SelectOptionDirective<T>) => void",
+        "releaseListboxElement": "(owner: HTMLElement) => void",
         "selected": "readonly _angular_core.OutputEmitterRef<T>",
         "selectedLabel": "readonly _angular_core.Signal<string>",
         "selectedLabels": "readonly _angular_core.Signal<string[]>",

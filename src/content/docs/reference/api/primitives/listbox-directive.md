@@ -3,7 +3,7 @@
 title: ListboxDirective
 description: "Directive reference for ListboxDirective with the selector [qzListbox]."
 group: "API: Primitives"
-order: 1139
+order: 1140
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

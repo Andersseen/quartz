@@ -91,7 +91,13 @@ export class OverlayRef {
       left: 0;
       z-index: var(--qz-overlay-z-index, 9999);
       pointer-events: none;
+      width: max-content;
+      max-width: 100vw;
     `;
+    // `max-content` measures the surface by its own content, not by the space left in the
+    // containing block. The overlay container is 0x0, and when an ancestor makes it the
+    // containing block of the fixed wrapper (transform, contain, filter), shrink-to-fit would
+    // otherwise collapse to the min-content width and wrap the text before it is positioned.
     this.containerEl.appendChild(this.wrapperEl);
 
     // Render template into the wrapper

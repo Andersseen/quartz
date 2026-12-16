@@ -3,7 +3,7 @@
 title: RangeSliderThumbDirective
 description: "One thumb of a qzRangeSlider: qzRangeSliderThumb=\"low\" or qzRangeSliderThumb=\"high\"."
 group: "API: Primitives"
-order: 1180
+order: 1181
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

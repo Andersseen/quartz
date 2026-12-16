@@ -3,7 +3,7 @@
 title: SidebarDirective
 description: "Directive reference for SidebarDirective with the selector [qzSidebar]."
 group: "API: Primitives"
-order: 1191
+order: 1192
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

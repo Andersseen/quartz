@@ -3,7 +3,7 @@
 title: RangeSliderValue
 description: "Canonical range value (also the Angular Forms value): low <= high, both within min..max."
 group: "API: Primitives"
-order: 1244
+order: 1245
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

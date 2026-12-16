@@ -3,7 +3,7 @@
 title: ToastAction
 description: Interface reference for ToastAction.
 group: "API: Primitives"
-order: 1252
+order: 1253
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

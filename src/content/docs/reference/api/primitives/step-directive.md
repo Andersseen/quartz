@@ -3,7 +3,7 @@
 title: StepDirective
 description: "Directive reference for StepDirective with the selector [qzStep]."
 group: "API: Primitives"
-order: 1198
+order: 1199
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

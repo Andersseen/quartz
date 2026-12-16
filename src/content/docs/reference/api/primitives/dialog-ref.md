@@ -3,7 +3,7 @@
 title: DialogRef
 description: Class reference for DialogRef.
 group: "API: Primitives"
-order: 1224
+order: 1225
 generated: doq-api
 category: class
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

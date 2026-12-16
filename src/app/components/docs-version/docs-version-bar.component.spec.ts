@@ -27,8 +27,14 @@ describe('docs version bar helpers', () => {
 
   it('lists behaviour differences for mapped pages only', () => {
     const combobox = pageAvailability(VERSION_COMPAT, 'primitives/combobox');
-    expect(combobox?.candidateOnly).toEqual([]);
-    expect(combobox?.behaviour.map((b) => b.id)).toEqual(['combobox-trigger-name']);
+    expect(combobox?.candidateOnly).toEqual([
+      'ComboboxAnchorDirective',
+      'ComboboxDirective.overlayAnchor',
+    ]);
+    expect(combobox?.behaviour.map((b) => b.id)).toEqual([
+      'combobox-trigger-name',
+      'combobox-query-lifecycle',
+    ]);
     const toast = pageAvailability(VERSION_COMPAT, 'primitives/toast');
     expect(toast?.behaviour.map((b) => b.id)).toEqual(['toast-action-duration']);
     expect(pageAvailability(VERSION_COMPAT, 'primitives/checkbox')).toBeNull();

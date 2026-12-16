@@ -3,7 +3,7 @@
 title: PaginationConfig
 description: Interface reference for PaginationConfig.
 group: "API: Primitives"
-order: 1239
+order: 1240
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

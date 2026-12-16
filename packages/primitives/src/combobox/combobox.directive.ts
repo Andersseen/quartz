@@ -79,10 +79,16 @@ export class ComboboxDirective<T> implements OnDestroy {
   private contentTemplate: TemplateRef<unknown> | null = null;
   private inputElement: HTMLInputElement | null = null;
   private triggerElement: HTMLElement | null = null;
+  private readonly declaredAnchor = signal<HTMLElement | null>(null);
   private panelElement = signal<HTMLElement | null>(null);
   private readonly internalOpenSync = signal(false);
   private readonly internalInputSync = signal(false);
-  private readonly internalValueSync = signal(false);
+  /**
+   * Single-mode values the directive itself committed (option chosen, selection dropped by editing
+   * the text, freeform commit). The `value` effect runs after the write, so a boolean flag would
+   * already be cleared; the value is compared instead and each internal write is consumed once.
+   */
+  #internalValueWrite: { value: T | null } | null = null;
   private readonly composing = signal(false);
   private readonly openState = signal(false);
   private readonly projectedContent = contentChild(ComboboxContentDirective);
@@ -109,6 +115,12 @@ export class ComboboxDirective<T> implements OnDestroy {
   readonly multiple = input(false, { transform: booleanAttribute });
   /** Single mode: choosing the selected option again clears the selection. */
   readonly allowDeselect = input(false, { transform: booleanAttribute });
+  /**
+   * The element the popup is positioned against and sized from. Defaults to the input; set it
+   * (or place `qzComboboxAnchor` on the wrapper) when the visual field is larger than the input.
+   * Changing it while open re-anchors the popup. Takes precedence over `qzComboboxAnchor`.
+   */
+  readonly overlayAnchor = input<HTMLElement | ElementRef<HTMLElement> | null>(null);
   /** Geometry and portal options applied on the next open. */
   readonly overlayOptions = input<OverlayOptions>({});
   readonly placement = input<OverlayPlacement>(DEFAULT_COMBOBOX_CONFIG.placement);
@@ -224,6 +236,12 @@ export class ComboboxDirective<T> implements OnDestroy {
     const value = this.value();
     return value === null ? [] : [value];
   });
+  /** The element the popup is anchored to: `overlayAnchor`, else `qzComboboxAnchor`, else the input. */
+  private readonly resolvedAnchor = computed<HTMLElement | null>(() => {
+    const explicit = this.overlayAnchor();
+    const element = explicit instanceof ElementRef ? explicit.nativeElement : explicit;
+    return element ?? this.declaredAnchor();
+  });
   readonly isOpen = this.openState.asReadonly();
   readonly panelId = computed(() => (this.isOpen() ? this.generatedPanelId : null));
   readonly filteredOptions = computed(() => {
@@ -267,8 +285,20 @@ export class ComboboxDirective<T> implements OnDestroy {
     });
 
     effect(() => {
+      const anchor = this.resolvedAnchor();
+      untracked(() => {
+        if (this.overlayRef?.isOpen) this.overlayRef.setAnchor(anchor ?? this.inputElement!);
+      });
+    });
+
+    effect(() => {
       const value = this.value();
-      if (this.multiple() || this.internalValueSync() || untracked(this.composing)) return;
+      const internal = this.#internalValueWrite;
+      if (internal) {
+        this.#internalValueWrite = null;
+        if (Object.is(internal.value, value)) return;
+      }
+      if (this.multiple() || untracked(this.composing)) return;
       untracked(() => {
         this.syncInputValue(value === null ? '' : this.displayOption(value as T));
       });
@@ -306,6 +336,12 @@ export class ComboboxDirective<T> implements OnDestroy {
   setInputElement(element: HTMLInputElement | null): void {
     this.inputElement = element;
     if (element) element.value = this.inputValue();
+  }
+
+  /** Adapter for `qzComboboxAnchor`. Passing `only` clears the anchor only if it is still that element. */
+  setAnchorElement(element: HTMLElement | null, only?: HTMLElement): void {
+    if (element === null && only && this.declaredAnchor() !== only) return;
+    this.declaredAnchor.set(element);
   }
 
   setTriggerElement(element: HTMLElement | null): void {
@@ -452,7 +488,7 @@ export class ComboboxDirective<T> implements OnDestroy {
     this.overlayRef = this.overlayService.create(
       contentTemplate,
       this.viewContainerRef,
-      this.inputElement,
+      this.resolvedAnchor() ?? this.inputElement,
       {
         placement: this.resolvedPlacement(),
         offset: this.resolvedOffset(),
@@ -534,9 +570,7 @@ export class ComboboxDirective<T> implements OnDestroy {
       const previous = this.value();
       const same = previous !== null && this.compareWith()(previous, value);
       const committed = same && this.allowDeselect() ? null : value;
-      this.internalValueSync.set(true);
-      this.value.set(committed);
-      this.internalValueSync.set(false);
+      this.commitValue(committed);
       const label = committed === null ? '' : option.label();
       this.syncInputValue(label);
       this.selected.emit(committed);
@@ -557,9 +591,7 @@ export class ComboboxDirective<T> implements OnDestroy {
     if (!this.allowFreeform() || this.multiple()) return;
     const value = this.inputValue() as unknown as T;
     const previous = this.value();
-    this.internalValueSync.set(true);
-    this.value.set(value);
-    this.internalValueSync.set(false);
+    this.commitValue(value);
     this.selected.emit(value);
     this.inputValueChangeCommitted.emit(this.inputValue());
     if (previous === null || !this.compareWith()(previous, value)) {
@@ -622,12 +654,17 @@ export class ComboboxDirective<T> implements OnDestroy {
         scrollTargets: () =>
           this.overlayOptions().scrollPolicy === 'close' && this.inputElement
             ? getOverlayScrollTargets(
-                this.inputElement,
+                this.resolvedAnchor() ?? this.inputElement,
                 this.document,
                 this.overlayOptions().portalContainer,
               )
             : [this.document],
-        rootElements: () => [this.inputElement, this.triggerElement, this.panelElement()],
+        rootElements: () => [
+          this.inputElement,
+          this.triggerElement,
+          this.resolvedAnchor(),
+          this.panelElement(),
+        ],
         onDismiss: (reason) => {
           if (reason === 'outside-pointer') this.closePopup('outside-pointer');
           else if (reason === 'focus-outside') this.closePopup('focus-outside');
@@ -664,10 +701,19 @@ export class ComboboxDirective<T> implements OnDestroy {
     const value = this.value();
     if (value === null) return;
     if (this.displayOption(value as T) === inputValue) return;
-    this.internalValueSync.set(true);
-    this.value.set(null);
-    this.internalValueSync.set(false);
+    this.commitValue(null);
     this.valueChangeCommitted.emit(null);
+  }
+
+  /**
+   * Writes the committed selection on behalf of a user action. The input text is already the
+   * authority (the user typed it, or the caller writes the label), so the `value` effect must not
+   * write it again: doing so replaced the text being typed and moved the caret.
+   */
+  private commitValue(next: T | null): void {
+    if (Object.is(this.value(), next)) return;
+    this.#internalValueWrite = { value: next };
+    this.value.set(next);
   }
 
   private resetQuery(): void {

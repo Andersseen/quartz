@@ -3,7 +3,7 @@
 title: DrawerService
 description: A side-anchored modal.
 group: "API: Primitives"
-order: 1216
+order: 1217
 generated: doq-api
 category: service
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
