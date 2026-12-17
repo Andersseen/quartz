@@ -3,7 +3,7 @@
 title: NavbarTriggerDirective
 description: "Directive reference for NavbarTriggerDirective with the selector [qzNavbarTrigger]."
 group: "API: Primitives"
-order: 1158
+order: 1159
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

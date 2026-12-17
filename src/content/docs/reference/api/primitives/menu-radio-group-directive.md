@@ -3,7 +3,7 @@
 title: MenuRadioGroupDirective
 description: "Directive reference for MenuRadioGroupDirective with the selector [qzMenuRadioGroup]."
 group: "API: Primitives"
-order: 1149
+order: 1150
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

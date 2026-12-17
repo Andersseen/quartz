@@ -3,7 +3,7 @@
 title: ComboboxStatusDirective
 description: "A polite, atomic status region for the combobox's result count."
 group: "API: Primitives"
-order: 1128
+order: 1129
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

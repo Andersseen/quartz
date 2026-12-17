@@ -223,13 +223,17 @@ export class MenuItemDirective implements OnInit, OnDestroy, MenuCollectionEntry
       panel.id = id;
       this.#submenuPanelId.set(id);
       this.childMenuService = getMenuService(panel);
+      this.childMenuService?.adoptParent(this.menuService);
       this.childMenuService?.registerLevelClose(this.closeFromChild);
       this.menuService.registerPanel(panel);
       if (options.focusFirst) {
-        this.childMenuService?.focusFirst();
+        const child = this.childMenuService;
+        child?.focusFirst();
+        const epoch = child?.interactionEpoch;
         this.cancelFocusFrame = queueFrame(this.document, () => {
           this.cancelFocusFrame = null;
-          this.childMenuService?.focusFirst();
+          if (child !== this.childMenuService || child?.interactionEpoch !== epoch) return;
+          child?.focusFirst();
         });
       }
     });

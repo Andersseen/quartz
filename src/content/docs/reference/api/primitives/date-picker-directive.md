@@ -3,7 +3,7 @@
 title: DatePickerDirective
 description: Inline single-date calendar behavior.
 group: "API: Primitives"
-order: 1130
+order: 1131
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

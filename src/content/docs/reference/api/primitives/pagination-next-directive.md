@@ -3,7 +3,7 @@
 title: PaginationNextDirective
 description: "Directive reference for PaginationNextDirective with the selector button[qzPaginationNext]."
 group: "API: Primitives"
-order: 1168
+order: 1169
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

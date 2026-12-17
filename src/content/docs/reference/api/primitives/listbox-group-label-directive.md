@@ -3,7 +3,7 @@
 title: ListboxGroupLabelDirective
 description: Visible label of a qzListboxGroup.
 group: "API: Primitives"
-order: 1141
+order: 1142
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

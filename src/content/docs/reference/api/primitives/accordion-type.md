@@ -3,7 +3,7 @@
 title: AccordionType
 description: Type alias reference for AccordionType.
 group: "API: Primitives"
-order: 1267
+order: 1268
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

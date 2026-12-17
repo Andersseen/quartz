@@ -1,7 +1,7 @@
 {
   "generator": "doq-api",
   "files": {
-    "apply-arrow-attributes.md": "42d92c4726810e4f54e59e1d2543f72d27739aeb780bca05d56cf9fa37f2f5c2",
+    "apply-arrow-attributes.md": "a10b3facea2bdfd0cb271aa22ce11a5ef12ec931126ce151add68a1892a132dd",
     "calculate-arrow-geometry.md": "bba74335afb0a5adab1844afb085fdeb5299d01d5d5f1ef0ea7342c8943545b1",
     "calculate-position.md": "e48fbde603bba571f4de8f5a416e43d8e4bac1f17c6a2fbb05ba7fb86ef36851",
     "collection-config.md": "f6192b29f48917a7aef1650b699e3f7e45fb521b5fc2b3f24d516c38261e655a",
@@ -40,8 +40,8 @@
     "get-element.md": "6a04796dae25fea630a08cdfcedc752b0a9d6f4ba173aac1896d95f2a4f3901d",
     "get-focusable-elements.md": "b845f4ad0eb9b40bf44402ef1b2a8844c7764b78022c7485dd35be37d5c662ec",
     "get-label.md": "9e8378b2e873767bf7fc4dadea54d63a03789ac0184670fe0919268e8f2190e8",
-    "get-overlay-scroll-targets.md": "81673eab7f84bbc78442536875bcbf670ae2c4fd696ba1d3b9fb19a59dbd5f59",
-    "get-scroll-parents.md": "e5ede2feb95dc9aa79bf530844d45dc5cd12f246c2bd790458a29c5279b9e4a5",
+    "get-overlay-scroll-targets.md": "cac0dffdee3fd06c21ea90fde08fb85c384044732a5b440f3421428f293b53b3",
+    "get-scroll-parents.md": "a501dec2ef7d9f9606dcc35ab15886bc11a3e31efffb330bb92a571116d835e7",
     "index.md": "e07504bf928236a6eb08ef60bd4763539961411ec73d3d7dfbb410a618975fd1",
     "inline-arrow-key.md": "58eb692889b66e10d19bcfcd3fb9159c6db795266c3558e73e4b68962cbdc3f3",
     "inline-end-key.md": "9cd6aac9de9a86e120f9337980527751b968d953fe6a86e6e01c7a9a9afe925f",

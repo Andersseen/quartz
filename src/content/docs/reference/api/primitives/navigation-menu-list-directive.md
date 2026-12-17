@@ -3,7 +3,7 @@
 title: NavigationMenuListDirective
 description: "Directive reference for NavigationMenuListDirective with the selector [qzNavigationMenuList]."
 group: "API: Primitives"
-order: 1163
+order: 1164
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

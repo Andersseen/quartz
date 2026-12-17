@@ -3,7 +3,7 @@
 title: DrawerPhysicalSide
 description: Physical edge a DrawerSide resolved to.
 group: "API: Primitives"
-order: 1278
+order: 1279
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

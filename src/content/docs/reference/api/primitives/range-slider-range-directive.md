@@ -3,7 +3,7 @@
 title: RangeSliderRangeDirective
 description: The selected span between the thumbs.
 group: "API: Primitives"
-order: 1179
+order: 1180
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

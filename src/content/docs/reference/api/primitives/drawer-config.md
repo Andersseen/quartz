@@ -3,7 +3,7 @@
 title: DrawerConfig
 description: Interface reference for DrawerConfig.
 group: "API: Primitives"
-order: 1231
+order: 1232
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

@@ -251,8 +251,26 @@ export class SelectDirective<T> implements OnDestroy {
     this.triggerElement = element;
   }
 
+  /**
+   * Registers the listbox element. Closing the popup does not release the registration:
+   * projected content survives the popup and must be found again on reopening.
+   */
   setListboxElement(element: HTMLElement | null): void {
     this.listboxElement = element;
+  }
+
+  /**
+   * Releases `owner` if it is still the registered listbox. A listbox replaced before the old one
+   * is destroyed is therefore never cleared by the old one's teardown.
+   */
+  releaseListboxElement(owner: HTMLElement): void {
+    if (this.listboxElement === owner) this.listboxElement = null;
+  }
+
+  /** The registered listbox, or null once it has left the document (never a stale element). */
+  private currentListbox(): HTMLElement | null {
+    const element = this.listboxElement;
+    return element?.isConnected ? element : null;
   }
 
   register(option: SelectOptionDirective<T>): void {
@@ -341,7 +359,6 @@ export class SelectDirective<T> implements OnDestroy {
     this.closedSubscription = null;
     const overlay = this.overlayRef;
     this.overlayRef = null;
-    this.listboxElement = null;
     overlay?.destroy();
     this.logical.clear();
     this.syncOpen(false);
@@ -474,7 +491,7 @@ export class SelectDirective<T> implements OnDestroy {
   private activatePreferredOption(): void {
     if (!this.isOpen()) return;
     if (this.virtualSelection()) {
-      focusSafely(this.listboxElement);
+      focusSafely(this.currentListbox());
       if (this.#requestedVirtualKey !== null) {
         this.logical.activate(this.#requestedVirtualKey);
         return;

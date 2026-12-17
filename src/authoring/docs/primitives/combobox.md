@@ -45,9 +45,35 @@ The text in the input (`inputValue`) is a **query**; the selection (`value` / `v
 
 - Typing changes the query, filters the options (unless `[filter]="null"`) and emits `queryChanged` — it does not change the selection.
 - Choosing an option commits it: single mode sets `value` and writes its label into the input; multiple mode toggles it in `values`, clears the query and keeps the popup open.
-- Editing the text of a selected value clears the selection (reported once through `valueChangeCommitted(null)`). With `allowFreeform` (single), the typed text is committed on blur or Tab.
+- Editing the text of a selected value clears the selection (reported once through `valueChangeCommitted(null)`). The text and caret you typed are kept: the selection is dropped, the input is never rewritten. With `allowFreeform` (single), the typed text is committed on blur or Tab.
 - `allowDeselect` (single): choosing the selected option again clears it.
 - `closeOnSelect` defaults to `true` for single and `false` for multiple.
+
+> **Differs in the published 0.17.0.** In 0.17.0 the input is rewritten to the empty label right after the selection is dropped, replacing what was typed and moving the caret. A consumer had to restore the text itself; that workaround can be removed once this version is installed.
+
+## Anchoring the popup to a compound field
+
+By default the popup is positioned against, and (with `matchAnchorWidth`) sized from, the `<input>`. When the visual field is larger than the input (an icon, chips, a clear or toggle button), name the field as the anchor. The input stays the semantic combobox; the anchor is purely geometric.
+
+> **Unreleased: 0.19.0 development only.** `qzComboboxAnchor` and `ComboboxDirective.overlayAnchor` do not exist in the published 0.17.0.
+
+```html
+<div qzCombobox [options]="cities">
+  <div qzComboboxAnchor class="field">
+    <span aria-hidden="true">🔎</span>
+    <input qzComboboxInput aria-label="City" />
+    <button qzComboboxTrigger type="button">▾</button>
+  </div>
+  <ng-template qzComboboxContent> … </ng-template>
+</div>
+```
+
+- `qzComboboxAnchor` (on the wrapper) or `[overlayAnchor]="element"` (an element or `ElementRef`, same name as `qzPopoverTrigger`'s). `overlayAnchor` takes precedence over `qzComboboxAnchor`, which takes precedence over the input.
+- Placement, `offset`, `flip`, `matchAnchorWidth`, RTL (`bottom-start` follows the anchor's writing direction) and `overlayOptions.portalContainer` apply to the anchor. A press inside the anchor does not dismiss the popup.
+- Changing `overlayAnchor` while open moves the popup; the overlay already follows size changes of the anchor, scrolling and window resizes.
+- No offsets to compute: remove any code that measures the field and shifts the popup.
+
+::source{file="examples/combobox/city-field-anchor.ts" title="city-field-anchor.ts"}
 
 ## IME composition
 

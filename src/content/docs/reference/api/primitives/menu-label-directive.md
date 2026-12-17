@@ -3,7 +3,7 @@
 title: MenuLabelDirective
 description: Visible heading of a MenuGroupDirective or qzMenuRadioGroup.
 group: "API: Primitives"
-order: 1148
+order: 1149
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

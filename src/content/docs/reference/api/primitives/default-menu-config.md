@@ -3,7 +3,7 @@
 title: DEFAULT_MENU_CONFIG
 description: Constant reference for DEFAULT_MENU_CONFIG.
 group: "API: Primitives"
-order: 1315
+order: 1316
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

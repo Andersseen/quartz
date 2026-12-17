@@ -66,6 +66,15 @@
       "page": "primitives/combobox"
     },
     {
+      "id": "city-field-anchor",
+      "file": "combobox/city-field-anchor.ts",
+      "className": "CityFieldAnchor",
+      "selector": "app-city-field-anchor",
+      "artifacts": ["candidate"],
+      "scenarios": ["full"],
+      "page": "primitives/combobox"
+    },
+    {
       "id": "email-field",
       "file": "form-field/email-field.ts",
       "className": "EmailField",

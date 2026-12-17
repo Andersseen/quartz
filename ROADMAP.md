@@ -1,5 +1,7 @@
 # Roadmap hacia Quartz Headless 1.0
 
+> **Current development · 0.39.** [Consumer-driven interaction contracts](docs/roadmap/0.39-consumer-interaction-contracts.md) (engineering milestone; intended npm `0.19.0`; `0.18.0` still an unpublished candidate on `main`; latest published `0.17.0`; API **not frozen**). Handoff for Volt UI: [docs/integrations/volt-ui-0.39-handoff.md](docs/integrations/volt-ui-0.39-handoff.md).
+
 [0.36 Virtualized selection and notification lifecycle](docs/roadmap/0.36-virtualized-selection-notification-lifecycle.md)
 
 > **Current development · 0.35.** [Advanced overlay and consumer interaction contracts](docs/roadmap/0.35-advanced-overlay-consumer-contracts.md).

@@ -3,7 +3,7 @@
 title: PaginationLastDirective
 description: "Directive reference for PaginationLastDirective with the selector button[qzPaginationLast]."
 group: "API: Primitives"
-order: 1167
+order: 1168
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

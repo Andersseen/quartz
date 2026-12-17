@@ -3,15 +3,15 @@
 title: MenuService
 description: Service reference for MenuService.
 group: "API: Primitives"
-order: 1218
+order: 1219
 generated: doq-api
 category: service
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/primitives@0.17.0` and in the unreleased `0.18.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.19.0 development only.** `adoptParent`, `interactionEpoch` are not in the published `@quartz-headless/primitives@0.17.0`. The rest of `MenuService` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
@@ -29,8 +29,21 @@ availability: published
 | `readonly isRoot` | `boolean` |  |
 | `readonly root` | [`MenuService`](/docs/reference/api/primitives/menu-service) |  |
 | `readonly config` | `Signal<MenuConfig>` |  |
+| `readonly interactionEpoch` | `number` | Counts user interactions with this menu (key presses, pointer-driven focus moves). A deferred focus captures it when scheduled and runs only if it is unchanged, so it can never override navigation the user performed in the meantime. |
 
 ## Public methods
+
+### adoptParent
+
+```ts
+adoptParent(parent: MenuService): void
+```
+
+Makes `parent` this menu's owner. Called by the menu item that opens this menu as a submenu.
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `parent` | [`MenuService`](/docs/reference/api/primitives/menu-service) |  |  |
 
 ### configure
 

@@ -3,7 +3,7 @@
 title: PaginationDirective
 description: "Directive reference for PaginationDirective with the selector [qzPagination]."
 group: "API: Primitives"
-order: 1165
+order: 1166
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

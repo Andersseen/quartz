@@ -3,7 +3,7 @@
 title: ComboboxGroupLabelDirective
 description: Visible label of a qzComboboxGroup.
 group: "API: Primitives"
-order: 1123
+order: 1124
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

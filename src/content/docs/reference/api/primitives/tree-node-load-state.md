@@ -3,7 +3,7 @@
 title: TreeNodeLoadState
 description: "Lifecycle of a node's lazily-loaded children."
 group: "API: Primitives"
-order: 1308
+order: 1309
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

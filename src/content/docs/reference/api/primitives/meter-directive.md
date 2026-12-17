@@ -3,7 +3,7 @@
 title: MeterDirective
 description: Accessible meter for a scalar measurement with a known meaningful range.
 group: "API: Primitives"
-order: 1153
+order: 1154
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

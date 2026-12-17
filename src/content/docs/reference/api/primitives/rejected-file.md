@@ -3,7 +3,7 @@
 title: RejectedFile
 description: Interface reference for RejectedFile.
 group: "API: Primitives"
-order: 1245
+order: 1246
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

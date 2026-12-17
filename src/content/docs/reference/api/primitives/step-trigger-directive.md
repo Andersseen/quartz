@@ -3,7 +3,7 @@
 title: StepTriggerDirective
 description: "Directive reference for StepTriggerDirective with the selector [qzStepTrigger]."
 group: "API: Primitives"
-order: 1200
+order: 1201
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

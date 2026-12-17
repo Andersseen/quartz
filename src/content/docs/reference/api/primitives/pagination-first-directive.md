@@ -3,7 +3,7 @@
 title: PaginationFirstDirective
 description: "Directive reference for PaginationFirstDirective with the selector button[qzPaginationFirst]."
 group: "API: Primitives"
-order: 1166
+order: 1167
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

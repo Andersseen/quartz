@@ -3,7 +3,7 @@
 title: ComboboxTriggerDirective
 description: "Directive reference for ComboboxTriggerDirective with the selector [qzComboboxTrigger]."
 group: "API: Primitives"
-order: 1129
+order: 1130
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

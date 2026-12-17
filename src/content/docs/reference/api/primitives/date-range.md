@@ -3,7 +3,7 @@
 title: DateRange
 description: An incomplete or complete calendar date range.
 group: "API: Primitives"
-order: 1229
+order: 1230
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

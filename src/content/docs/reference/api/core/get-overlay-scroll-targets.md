@@ -16,7 +16,7 @@ availability: published
 ## Overview
 
 - **Kind:** Function
-- **Source:** [packages/core/src/overlay/overlay-ref.ts:505](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay-ref.ts#L505)
+- **Source:** [packages/core/src/overlay/overlay-ref.ts:511](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay-ref.ts#L511)
 
 ## Signature
 

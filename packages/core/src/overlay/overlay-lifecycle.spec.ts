@@ -46,6 +46,18 @@ describe('OverlayRef lifecycle and geometry', () => {
     doc.body.innerHTML = '';
   });
 
+  it('measures the surface by its own content so a containing block cannot force wrapping', () => {
+    const { ref, content } = setup();
+    ref.open();
+    const wrapper = content.parentElement as HTMLElement;
+    // The overlay container is 0x0; if an ancestor makes it the containing block of the fixed
+    // wrapper, shrink-to-fit collapses to min-content and wraps the text. Verified in Chromium
+    // and Firefox: "Saved locally" measured 58x42 without these, 101x26 with them.
+    expect(wrapper.style.width).toBe('max-content');
+    expect(wrapper.style.maxWidth).toBe('100vw');
+    ref.destroy();
+  });
+
   function setup(config = {}): Harness {
     const anchor = doc.createElement('button');
     doc.body.appendChild(anchor);

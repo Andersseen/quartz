@@ -3,7 +3,7 @@
 title: SliderRangeDirective
 description: "Directive reference for SliderRangeDirective with the selector [qzSliderRange]."
 group: "API: Primitives"
-order: 1195
+order: 1196
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

@@ -3,7 +3,7 @@
 title: NavbarConfig
 description: Interface reference for NavbarConfig.
 group: "API: Primitives"
-order: 1237
+order: 1238
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

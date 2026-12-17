@@ -15,7 +15,16 @@ These pages are built from `main`. npm installs **0.17.0**; `main` holds the **0
 
 ## Candidate-only API
 
-None: every documented API is published.
+Everything else in the API reference exists in the published `0.17.0`. These declarations do not, so code that uses them does not compile against `0.17.0`:
+
+| Entry point | Declaration | Reference |
+| --- | --- | --- |
+| `@quartz-headless/primitives` | `ComboboxAnchorDirective` (`[qzComboboxAnchor]`) | [ComboboxAnchorDirective](/docs/reference/api/primitives/combobox-anchor-directive) |
+| `@quartz-headless/primitives` | `ComboboxDirective.overlayAnchor` | [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) |
+| `@quartz-headless/primitives` | `ComboboxDirective.setAnchorElement` | [ComboboxDirective](/docs/reference/api/primitives/combobox-directive) |
+| `@quartz-headless/primitives` | `MenuService.adoptParent` | [MenuService](/docs/reference/api/primitives/menu-service) |
+| `@quartz-headless/primitives` | `MenuService.interactionEpoch` | [MenuService](/docs/reference/api/primitives/menu-service) |
+| `@quartz-headless/primitives` | `SelectDirective.releaseListboxElement` | [SelectDirective](/docs/reference/api/primitives/select-directive) |
 
 ## Behaviour that differs
 
@@ -27,12 +36,19 @@ Declarations can be identical while behaviour differs. Pages describe the candid
 | Combobox trigger accessible name | Defaults to Toggle suggestions. | Visible button text provides the default name. Set ariaLabel for icon-only buttons. | [combobox](/docs/primitives/combobox) |
 | Toast action duration | Actionable toasts use the default timeout unless a duration is specified. | Actionable toasts persist unless a duration is supplied. | [toast](/docs/primitives/toast) |
 | Splitter collapse and restore | Requires resize controls or pointer movement. | Enter and double-click collapse or restore the primary panel. | [splitter](/docs/core/splitter), [resizable](/docs/primitives/resizable) |
+| Combobox editing a selected label | Typing after a selection writes the empty label over the typed text and moves the caret. | The typed text and caret are kept; the selection is dropped once, with one valueChangeCommitted(null). | [combobox](/docs/primitives/combobox) |
+| Select with persistent projected list | A closed popup forgets its listbox element; the second opening does not focus a virtualized list. | The listbox registration survives closing and is released only by the listbox itself. | [select](/docs/primitives/select) |
+| Menu submenu in a sibling template | A submenu declared beside the root menu's template acts as a root: choosing an item closes only the submenu. | The opening item assigns the parent at runtime; choosing an item closes the whole tree and Escape closes one level. | [menu](/docs/primitives/menu) |
+| Menu keys pressed in the opening frame | The first item is focused again one frame after opening, superseding a key pressed in that frame. | The deferred focus runs only if no key press or pointer-driven focus move happened since. | [menu](/docs/primitives/menu) |
+| Overlay wrapper width | The fixed wrapper shrinks to the space left in its containing block; text wraps when the 0x0 overlay container is the containing block. | The wrapper is `width: max-content; max-width: 100vw`, so surfaces measure by their content. | [overlay](/docs/core/overlay), [tooltip](/docs/primitives/tooltip) |
 
 ## Pages that show candidate-only API
 
 Each of these pages marks the relevant section; the rest of the page applies to both versions.
 
-None.
+- [core/overlay](/docs/core/overlay): `ComboboxAnchorDirective`, `ComboboxDirective.overlayAnchor`
+- [migration/upgrading-to-0-19](/docs/migration/upgrading-to-0-19): `ComboboxAnchorDirective`, `ComboboxDirective.overlayAnchor`
+- [primitives/combobox](/docs/primitives/combobox): `ComboboxAnchorDirective`, `ComboboxDirective.overlayAnchor`
 
 ## Evaluating the candidate
 

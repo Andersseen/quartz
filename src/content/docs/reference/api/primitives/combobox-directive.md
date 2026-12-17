@@ -3,15 +3,15 @@
 title: ComboboxDirective
 description: "Directive reference for ComboboxDirective with the selector [qzCombobox]."
 group: "API: Primitives"
-order: 1121
+order: 1122
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/primitives@0.17.0` and in the unreleased `0.18.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.19.0 development only.** `overlayAnchor`, `setAnchorElement` are not in the published `@quartz-headless/primitives@0.17.0`. The rest of `ComboboxDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
@@ -35,6 +35,7 @@ availability: published
 | `loading` | `unknown` | `false` |  | Transform `booleanAttribute`; reads as `boolean`. |
 | `multiple` | `unknown` | `false` |  | Multiple selection: toggles options into `values`; the input stays a pure query. Transform `booleanAttribute`; reads as `boolean`. |
 | `allowDeselect` | `unknown` | `false` |  | Single mode: choosing the selected option again clears the selection. Transform `booleanAttribute`; reads as `boolean`. |
+| `overlayAnchor` | `HTMLElement \| ElementRef<HTMLElement> \| null` | `null` |  | The element the popup is positioned against and sized from. Defaults to the input; set it (or place `qzComboboxAnchor` on the wrapper) when the visual field is larger than the input. Changing it while open re-anchors the popup. Takes precedence over `qzComboboxAnchor`. |
 | `overlayOptions` | `OverlayOptions` | `{}` |  | Geometry and portal options applied on the next open. |
 | `placement` | `OverlayPlacement` | `DEFAULT_COMBOBOX_CONFIG.placement` |  |  |
 | `offset` | `number` | `DEFAULT_COMBOBOX_CONFIG.offset` |  |  |
@@ -179,6 +180,19 @@ setInputElement(element: HTMLInputElement | null): void
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
 | `element` | `HTMLInputElement \| null` |  |  |
+
+### setAnchorElement
+
+```ts
+setAnchorElement(element: HTMLElement | null, only?: HTMLElement): void
+```
+
+Adapter for `qzComboboxAnchor`. Passing `only` clears the anchor only if it is still that element.
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `element` | `HTMLElement \| null` |  |  |
+| `only` | `HTMLElement` | Yes |  |
 
 ### setTriggerElement
 

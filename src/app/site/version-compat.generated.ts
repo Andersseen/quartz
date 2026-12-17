@@ -44,10 +44,48 @@ export const VERSION_COMPAT: VersionCompat = {
   "candidateStatus": "unpublished",
   "candidateAngular": "Angular 21.2 and 22 (declared peers)",
   "labels": {
-    "candidateOnly": "Unreleased: 0.18.0 candidate only.",
+    "candidateOnly": "Unreleased: 0.19.0 development only.",
     "behaviourDiffers": "Differs in the published 0.17.0."
   },
-  "candidateOnly": [],
+  "candidateOnly": [
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "ComboboxAnchorDirective",
+      "kind": "class",
+      "selector": "[qzComboboxAnchor]",
+      "apiPath": "/docs/reference/api/primitives/combobox-anchor-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "ComboboxDirective",
+      "member": "overlayAnchor",
+      "apiPath": "/docs/reference/api/primitives/combobox-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "ComboboxDirective",
+      "member": "setAnchorElement",
+      "apiPath": "/docs/reference/api/primitives/combobox-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "MenuService",
+      "member": "adoptParent",
+      "apiPath": "/docs/reference/api/primitives/menu-service"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "MenuService",
+      "member": "interactionEpoch",
+      "apiPath": "/docs/reference/api/primitives/menu-service"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "SelectDirective",
+      "member": "releaseListboxElement",
+      "apiPath": "/docs/reference/api/primitives/select-directive"
+    }
+  ],
   "removed": [],
   "behaviourChanges": [
     {
@@ -73,25 +111,88 @@ export const VERSION_COMPAT: VersionCompat = {
       "area": "Splitter collapse and restore",
       "published": "Requires resize controls or pointer movement.",
       "candidate": "Enter and double-click collapse or restore the primary panel."
+    },
+    {
+      "id": "combobox-query-lifecycle",
+      "area": "Combobox editing a selected label",
+      "published": "Typing after a selection writes the empty label over the typed text and moves the caret.",
+      "candidate": "The typed text and caret are kept; the selection is dropped once, with one valueChangeCommitted(null)."
+    },
+    {
+      "id": "select-listbox-reopen",
+      "area": "Select with persistent projected list",
+      "published": "A closed popup forgets its listbox element; the second opening does not focus a virtualized list.",
+      "candidate": "The listbox registration survives closing and is released only by the listbox itself."
+    },
+    {
+      "id": "menu-submenu-hierarchy",
+      "area": "Menu submenu in a sibling template",
+      "published": "A submenu declared beside the root menu's template acts as a root: choosing an item closes only the submenu.",
+      "candidate": "The opening item assigns the parent at runtime; choosing an item closes the whole tree and Escape closes one level."
+    },
+    {
+      "id": "menu-opening-focus",
+      "area": "Menu keys pressed in the opening frame",
+      "published": "The first item is focused again one frame after opening, superseding a key pressed in that frame.",
+      "candidate": "The deferred focus runs only if no key press or pointer-driven focus move happened since."
+    },
+    {
+      "id": "overlay-intrinsic-width",
+      "area": "Overlay wrapper width",
+      "published": "The fixed wrapper shrinks to the space left in its containing block; text wraps when the 0x0 overlay container is the containing block.",
+      "candidate": "The wrapper is `width: max-content; max-width: 100vw`, so surfaces measure by their content."
     }
   ],
   "pages": {
+    "core/overlay": {
+      "candidateOnly": [
+        "ComboboxAnchorDirective",
+        "ComboboxDirective.overlayAnchor"
+      ],
+      "behaviour": [
+        "overlay-intrinsic-width"
+      ]
+    },
     "core/splitter": {
       "candidateOnly": [],
       "behaviour": [
         "splitter-collapse"
       ]
     },
+    "migration/upgrading-to-0-19": {
+      "candidateOnly": [
+        "ComboboxAnchorDirective",
+        "ComboboxDirective.overlayAnchor"
+      ],
+      "behaviour": []
+    },
     "primitives/combobox": {
+      "candidateOnly": [
+        "ComboboxAnchorDirective",
+        "ComboboxDirective.overlayAnchor"
+      ],
+      "behaviour": [
+        "combobox-trigger-name",
+        "combobox-query-lifecycle"
+      ]
+    },
+    "primitives/menu": {
       "candidateOnly": [],
       "behaviour": [
-        "combobox-trigger-name"
+        "menu-submenu-hierarchy",
+        "menu-opening-focus"
       ]
     },
     "primitives/resizable": {
       "candidateOnly": [],
       "behaviour": [
         "splitter-collapse"
+      ]
+    },
+    "primitives/select": {
+      "candidateOnly": [],
+      "behaviour": [
+        "select-listbox-reopen"
       ]
     },
     "primitives/toast": {
@@ -103,8 +204,35 @@ export const VERSION_COMPAT: VersionCompat = {
     "primitives/tooltip": {
       "candidateOnly": [],
       "behaviour": [
-        "tooltip-interaction"
+        "tooltip-interaction",
+        "overlay-intrinsic-width"
       ]
+    },
+    "reference/api/primitives/combobox-anchor-directive": {
+      "candidateOnly": [
+        "ComboboxAnchorDirective"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/combobox-directive": {
+      "candidateOnly": [
+        "ComboboxDirective.overlayAnchor",
+        "ComboboxDirective.setAnchorElement"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/menu-service": {
+      "candidateOnly": [
+        "MenuService.adoptParent",
+        "MenuService.interactionEpoch"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/select-directive": {
+      "candidateOnly": [
+        "SelectDirective.releaseListboxElement"
+      ],
+      "behaviour": []
     }
   }
 };

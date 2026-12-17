@@ -3,7 +3,7 @@
 title: ListboxGroupDirective
 description: "Labelled group of options: role=\"group\" named by a qzListboxGroupLabel child."
 group: "API: Primitives"
-order: 1140
+order: 1141
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

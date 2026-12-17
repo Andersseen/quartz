@@ -14,7 +14,7 @@
     "evaluation": "/docs/reference/versions#evaluating-the-candidate"
   },
   "labels": {
-    "candidateOnly": "Unreleased: 0.18.0 candidate only.",
+    "candidateOnly": "Unreleased: 0.19.0 development only.",
     "behaviourDiffers": "Differs in the published 0.17.0."
   },
   "behaviourChanges": [
@@ -45,6 +45,41 @@
       "published": "Requires resize controls or pointer movement.",
       "candidate": "Enter and double-click collapse or restore the primary panel.",
       "pages": ["core/splitter", "primitives/resizable"]
+    },
+    {
+      "id": "combobox-query-lifecycle",
+      "area": "Combobox editing a selected label",
+      "published": "Typing after a selection writes the empty label over the typed text and moves the caret.",
+      "candidate": "The typed text and caret are kept; the selection is dropped once, with one valueChangeCommitted(null).",
+      "pages": ["primitives/combobox"]
+    },
+    {
+      "id": "select-listbox-reopen",
+      "area": "Select with persistent projected list",
+      "published": "A closed popup forgets its listbox element; the second opening does not focus a virtualized list.",
+      "candidate": "The listbox registration survives closing and is released only by the listbox itself.",
+      "pages": ["primitives/select"]
+    },
+    {
+      "id": "menu-submenu-hierarchy",
+      "area": "Menu submenu in a sibling template",
+      "published": "A submenu declared beside the root menu's template acts as a root: choosing an item closes only the submenu.",
+      "candidate": "The opening item assigns the parent at runtime; choosing an item closes the whole tree and Escape closes one level.",
+      "pages": ["primitives/menu"]
+    },
+    {
+      "id": "menu-opening-focus",
+      "area": "Menu keys pressed in the opening frame",
+      "published": "The first item is focused again one frame after opening, superseding a key pressed in that frame.",
+      "candidate": "The deferred focus runs only if no key press or pointer-driven focus move happened since.",
+      "pages": ["primitives/menu"]
+    },
+    {
+      "id": "overlay-intrinsic-width",
+      "area": "Overlay wrapper width",
+      "published": "The fixed wrapper shrinks to the space left in its containing block; text wraps when the 0x0 overlay container is the containing block.",
+      "candidate": "The wrapper is `width: max-content; max-width: 100vw`, so surfaces measure by their content.",
+      "pages": ["core/overlay", "primitives/tooltip"]
     }
   ],
   "qualifiedMembers": [

@@ -3,7 +3,7 @@
 title: ToastPosition
 description: Type alias reference for ToastPosition.
 group: "API: Primitives"
-order: 1301
+order: 1302
 generated: doq-api
 category: type
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

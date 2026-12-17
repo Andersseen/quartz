@@ -3,7 +3,7 @@
 title: ToastQueueEntry
 description: Interface reference for ToastQueueEntry.
 group: "API: Primitives"
-order: 1257
+order: 1258
 generated: doq-api
 category: interface
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

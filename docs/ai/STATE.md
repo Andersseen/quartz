@@ -1,5 +1,13 @@
 # STATE — Current Project Status
 
+## 0.39 Consumer-driven interaction contracts — engineering milestone, intended npm 0.19.0 (2026-12-16)
+
+Branch `feat/quartz-0.39-consumer-interaction-contracts` from `main` `eca59d6`. npm serves `0.17.0`; `0.18.0` is an unpublished candidate on `main` (package manifests unchanged on this branch, no tag, nothing published). `0.19.0` is the intended target; release sequencing and baseline reconciliation are **pending the maintainer** — do not merge this over the unpublished 0.18.0 candidate without approval.
+
+- Fixes in Quartz for the eight Volt UI findings that were real defects: Combobox popup anchor (`qzComboboxAnchor` / `overlayAnchor`), Combobox query/caret overwrite, Select listbox registration across openings, Menu sibling-template submenu ownership, Menu deferred-focus race, overlay wrapper measuring by content. Two menu event behaviours (`stopPropagation`, `closed` on destroy) were classified as intentional contracts and pinned. The 18 omitted Volt inputs are classified in the handoff; none implemented.
+- API guard: 0 BREAKING, 7 ADDITIVE (snapshots and inventory updated). Record: [spec](specs/0.39-consumer-interaction-contracts.md), [roadmap](../roadmap/0.39-consumer-interaction-contracts.md), [acceptance](../releases/0.39-acceptance.md), [Volt UI handoff](../integrations/volt-ui-0.39-handoff.md).
+- Open, maintainer-owned: manual screen-reader and Autofill gates, API freeze decision, 0.18.0 publication and 0.19.0 sequencing. WebKit was not run on the authoring host (missing system libraries); the hosted workflow is responsible.
+
 ## npm 0.18.0 release candidate
 
 npm serves `0.17.0`; both package manifests prepare `0.18.0` with the 0.37 and 0.38 milestones.

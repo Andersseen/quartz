@@ -3,7 +3,7 @@
 title: ListboxService
 description: Container-scoped registry and active-descendant state for qzListbox.
 group: "API: Primitives"
-order: 1217
+order: 1218
 generated: doq-api
 category: service
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.

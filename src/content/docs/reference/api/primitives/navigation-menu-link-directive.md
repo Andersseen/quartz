@@ -3,7 +3,7 @@
 title: NavigationMenuLinkDirective
 description: "Directive reference for NavigationMenuLinkDirective with the selector [qzNavigationMenuLink]."
 group: "API: Primitives"
-order: 1162
+order: 1163
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
