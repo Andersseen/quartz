@@ -12,9 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### 0.19.0 development (engineering milestone 0.39)
+### 0.19.0 candidate (engineering milestones 0.37–0.39)
 
-Not published; `main` still carries the unpublished 0.18.0 candidate and the package versions are unchanged. API guard: 0 BREAKING, 7 ADDITIVE. Handoff for Volt UI: [docs/integrations/volt-ui-0.39-handoff.md](docs/integrations/volt-ui-0.39-handoff.md). Record: [docs/releases/0.39-acceptance.md](docs/releases/0.39-acceptance.md).
+Not published. The 0.19.0 candidate supersedes the never-published 0.18.0 candidate; the migration baseline remains npm 0.17.0. API guard: 0 BREAKING, 7 ADDITIVE. Handoff for Volt UI: [docs/integrations/volt-ui-0.39-handoff.md](docs/integrations/volt-ui-0.39-handoff.md). Record: [docs/releases/0.39-acceptance.md](docs/releases/0.39-acceptance.md).
 
 - Combobox: add `qzComboboxAnchor` / `ComboboxDirective.overlayAnchor` to anchor and size the popup from a wrapping field.
 - Combobox: editing the text of a selected option no longer rewrites the input or moves the caret.
@@ -24,14 +24,14 @@ Not published; `main` still carries the unpublished 0.18.0 candidate and the pac
 
 Migration: [upgrading to 0.19](src/content/docs/migration/upgrading-to-0-19.md).
 
-### 0.18.0 candidate
+### Accessibility and screen-reader checks (included in 0.19.0)
 
 - Make tooltips hoverable and accessible from wrapped keyboard triggers, and keep focus-opened tooltips aligned on scroll.
 - Use visible Combobox trigger text as its accessible name. Icon-only triggers should provide a label.
 - Keep actionable toasts open by default and add Enter and double-click collapse to splitters.
 - Add native VoiceOver and NVDA CI checks with captured speech evidence.
 
-See [release acceptance](docs/releases/0.18.0-acceptance.md).
+See [release acceptance](docs/releases/0.19.0-acceptance.md).
 
 ### Overlay and selection (0.35 engineering milestone)
 

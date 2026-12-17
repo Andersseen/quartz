@@ -183,7 +183,7 @@ See the [tooltip docs](https://quartz-headless.pages.dev/docs/primitives/tooltip
 
 `rxjs` is `^7.8.0`; Node is whatever your Angular version requires ([table](https://angular.dev/reference/versions)). Evidence and limits for each column: [docs/compatibility.md](docs/compatibility.md).
 
-**Project status.** npm serves `0.17.0`. The next candidate is `0.18.0`. See the [release acceptance record](docs/releases/0.18.0-acceptance.md) for what is still pending.
+**Project status.** npm serves `0.17.0`. The next candidate is `0.19.0`. See the [release acceptance record](docs/releases/0.19.0-acceptance.md) for what is still pending.
 
 The official website (landing page, searchable [component catalogue](https://quartz-headless.pages.dev/components) and documentation) is a separate engineering track from the npm releases; see [docs/roadmap/0.20-website-experience.md](docs/roadmap/0.20-website-experience.md).
 

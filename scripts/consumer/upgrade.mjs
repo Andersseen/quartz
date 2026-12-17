@@ -78,7 +78,7 @@ if (!existsSync(join(fixtureDir, 'package.json'))) fail(`unknown fixture ${fixtu
   );
   if (!migration.baselineAngularMajors.includes(major))
     fail(
-      `Angular ${major}: published ${migration.from} peers Angular ${migration.baselineAngularMajors.join('/')} only, so there is no ${migration.from} baseline to upgrade from on this fixture. Angular ${major} is verified as a clean ${'0.17.0'} install: pnpm verify:consumer:runtime -- --fixture ${fixture}`,
+      `Angular ${major}: published ${migration.from} peers Angular ${migration.baselineAngularMajors.join('/')} only, so there is no ${migration.from} baseline to upgrade from on this fixture. Angular ${major} is verified as a clean ${migration.to} install: pnpm verify:consumer:runtime -- --fixture ${fixture}`,
     );
 }
 assertRepositoryToolchain('The upgrade harness (scripts/consumer/upgrade.mjs)');

@@ -11,7 +11,7 @@ availability: reference
 ---
 
 > [!NOTE]
-> Generated from `main`, the unreleased **0.18.0 candidate**. npm installs `@quartz-headless/core@0.17.0`. Every symbol listed here also exists in `0.17.0`. Behaviour differences: [Versions and availability](/docs/reference/versions).
+> Generated from `main`, the unreleased **0.19.0 candidate**. npm installs `@quartz-headless/core@0.17.0`. Every symbol listed here also exists in `0.17.0`. Behaviour differences: [Versions and availability](/docs/reference/versions).
 
 95 public symbols generated from the TypeScript declarations of the library.
 

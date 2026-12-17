@@ -11,9 +11,9 @@ The [release workflow](https://github.com/Andersseen/quartz/actions/runs/4895908
 Angular 21.2.0, 21.2.25 and 22.2.4 against the packed packages with strict AOT, SSR, and Chromium,
 Firefox and WebKit. Consult the [release record](releases/0.17.0-acceptance.md) for the manual decisions.
 
-## Candidate `0.18.0`
+## Candidate `0.19.0`
 
-The candidate declares the same Angular peer ranges. See its [acceptance record](releases/0.18.0-acceptance.md)
+The candidate declares the same Angular peer ranges. See its [acceptance record](releases/0.19.0-acceptance.md)
 for release validation. The reproducible fixture configurations are below.
 
 ### Supported versions

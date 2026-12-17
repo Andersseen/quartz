@@ -40,7 +40,7 @@ export const VERSION_COMPAT: VersionCompat = {
   "published": "0.17.0",
   "publishedTag": "v0.17.0",
   "publishedAngular": "Angular 21.2 and 22 (21.2.0, 21.2.25 and 22.2.4 tested)",
-  "candidate": "0.18.0",
+  "candidate": "0.19.0",
   "candidateStatus": "unpublished",
   "candidateAngular": "Angular 21.2 and 22 (declared peers)",
   "labels": {

@@ -11,7 +11,7 @@ availability: reference
 ---
 
 > [!NOTE]
-> Generated from `main`, the unreleased **0.18.0 candidate**. npm installs `@quartz-headless/primitives@0.17.0`. Rows marked **Unreleased: 0.19.0 development only.** (or listing candidate-only members) do not exist in `0.17.0`. Behaviour differences: [Versions and availability](/docs/reference/versions).
+> Generated from `main`, the unreleased **0.19.0 candidate**. npm installs `@quartz-headless/primitives@0.17.0`. Rows marked **Unreleased: 0.19.0 development only.** (or listing candidate-only members) do not exist in `0.17.0`. Behaviour differences: [Versions and availability](/docs/reference/versions).
 
 232 public symbols generated from the TypeScript declarations of the library.
 

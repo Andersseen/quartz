@@ -2,7 +2,7 @@
 
 For the Volt UI maintainers. Read-only inputs: Volt `main` `docs/headless-backends.md` ("Upstream limitations found by the parity harness"), `packages/volt/src/lib/quartz/migration-inventory.json`, `contract-exceptions.json`, Plans 23 and 24. Volt UI was not modified.
 
-**Publication status.** npm serves `0.17.0`. `0.18.0` is an unpublished candidate on Quartz `main`; this work (`feat/quartz-0.39-consumer-interaction-contracts`) targets `0.19.0` and is pending maintainer sequencing. Nothing below is installable from npm until `0.19.0` is published; evaluate it with the verified candidate tarballs (`pnpm release:candidate`, see the [version reference](../../src/content/docs/reference/versions.md)).
+**Publication status.** npm serves `0.17.0`. The 0.19.0 release candidate consolidates milestones 0.37–0.39 and supersedes the never-published 0.18.0 candidate. Nothing below is installable from npm until `0.19.0` is published; evaluate it with the verified candidate tarballs (`pnpm release:candidate`, see the [version reference](../../src/content/docs/reference/versions.md)).
 
 ## 1. The eight upstream findings
 
