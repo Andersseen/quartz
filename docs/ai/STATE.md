@@ -1,5 +1,13 @@
 # STATE — Current Project Status
 
+## npm 0.19.0 release candidate
+
+The 0.19.0 candidate consolidates milestones 0.37–0.39 after the merge of PR #85 (`c9cb9d1`).
+The never-published 0.18.0 candidate is superseded; npm remains on 0.17.0 until publication is verified.
+See [release acceptance](../releases/0.19.0-acceptance.md). Manual gates remain pending.
+
+The records below describe historical milestone states.
+
 ## 0.39 Consumer-driven interaction contracts — engineering milestone, intended npm 0.19.0 (2026-12-16)
 
 Branch `feat/quartz-0.39-consumer-interaction-contracts` from `main` `eca59d6`. npm serves `0.17.0`; `0.18.0` is an unpublished candidate on `main` (package manifests unchanged on this branch, no tag, nothing published). `0.19.0` is the intended target; release sequencing and baseline reconciliation are **pending the maintainer** — do not merge this over the unpublished 0.18.0 candidate without approval.

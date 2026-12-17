@@ -11,7 +11,7 @@ test.describe('Documentation versions', () => {
     await gotoReady(page, '/docs/primitives/checkbox', { heading: 'Checkbox' });
     const bar = page.getByRole('region', { name: 'Documentation version' });
     await expect(bar).toBeVisible();
-    await expect(bar).toContainText('0.18.0 candidate');
+    await expect(bar).toContainText('0.19.0 candidate');
     await expect(bar).toContainText('npm installs 0.17.0');
     await expect(bar).toHaveAttribute('data-page-availability', 'unchanged');
   });

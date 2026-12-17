@@ -5,10 +5,17 @@ group: Migration
 order: 952
 ---
 
-The 0.19 development line has **no breaking API change**: the API guard reports 0 BREAKING and 7 ADDITIVE changes against the 0.18.0 candidate snapshots. Core and Primitives still move together.
+The 0.19 candidate has **no breaking API change**: the API guard reports 0 BREAKING and 7 ADDITIVE changes against the published 0.17.0 baseline. Core and Primitives still move together.
 
 > [!IMPORTANT]
-> **Unreleased: 0.19.0 development only.** Nothing here is on npm. The latest published version is `0.17.0`, and `0.18.0` is an unpublished candidate. Evaluate with the verified candidate tarballs described on [Versions and availability](/docs/reference/versions#evaluating-the-candidate).
+> **Unreleased: 0.19.0 development only.** Nothing here is on npm. The latest published version is `0.17.0`; the never-published `0.18.0` candidate is superseded. Evaluate with the verified candidate tarballs described on [Versions and availability](/docs/reference/versions#evaluating-the-candidate).
+
+## Accessibility changes since 0.17
+
+- Tooltips support wrapped keyboard triggers and hoverable content; focus-opened tooltips follow their trigger on scroll.
+- Combobox triggers use their visible text by default. Label icon-only triggers explicitly.
+- Actionable toasts persist unless a duration is supplied.
+- Splitter handles support Enter and double-click collapse or restore.
 
 ## Added
 
