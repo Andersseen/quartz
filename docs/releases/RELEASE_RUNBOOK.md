@@ -209,10 +209,11 @@ protection, and recovery through the gate) and the workflow wiring (`workflow-ga
 
 ## 3. Merge [MANUAL]
 
-Merge the release PR. The push to `main` runs the full workflow but does **not** publish (publication is dispatch-only). Wait for it to pass, including
-`Deploy to Cloudflare Pages`, and verify the site (`https://quartz-headless.pages.dev`).
+Merge the release PR with the manual acceptance gates already recorded by the maintainer. The push to `main` runs the normal validation and deploys the site (`https://quartz-headless.pages.dev`). After those jobs pass, a bumped stable lockstep version automatically queues the guarded `CI / CD` publication dispatch for the exact merged SHA. Other pushes and prerelease transitions do not queue publication. The full consumer matrix, preflight and required reviewer approval still gate npm. If main advanced or the dispatch failed, use the manual command below after reviewing the failure.
 
-## 4. Publish [MANUAL start → IRREVERSIBLE]
+## 4. Publish [AUTO dispatch or MANUAL start → IRREVERSIBLE]
+
+For an eligible stable version bump, the main CI queues this dispatch automatically. A maintainer can still use the following command for a manual recovery or prerelease. Do not start a duplicate run if an automatic dispatch is already in progress.
 
 ```bash
 SHA=$(git rev-parse origin/main)

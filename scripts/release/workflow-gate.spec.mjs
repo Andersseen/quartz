@@ -46,6 +46,7 @@ describe('immutable source selection', () => {
       'cli-consumer',
       'e2e-shard',
       'deploy',
+      'dispatch-release',
       'release-acceptance',
       'publish',
       'release',
@@ -276,5 +277,27 @@ describe('browser toolchain', () => {
 
   it('no job installs browsers or system packages at run time', () => {
     for (const source of sources) expect(source).not.toMatch(/run: .*playwright install/);
+  });
+});
+
+describe('automatic release dispatch', () => {
+  const dispatch = job('dispatch-release');
+
+  it('only queues from a successful push to main, after regular validation and deployment', () => {
+    expect(dispatch).toContain("github.event_name == 'push'");
+    expect(dispatch).toContain("github.ref == 'refs/heads/main'");
+    expect(needs('dispatch-release')).toEqual(
+      expect.arrayContaining(['source', 'quality', 'unit-tests', 'package', 'consumer-smoke', 'adoption', 'e2e-tests', 'deploy']),
+    );
+    expect(dispatch).not.toContain('always()');
+  });
+
+  it('dispatches the existing guarded workflow without npm credentials or deployment privileges', () => {
+    expect(dispatch).toContain('actions: write');
+    expect(dispatch).toContain('gh workflow run deploy.yml');
+    expect(dispatch).toContain('source_ref="$SOURCE_SHA"');
+    expect(dispatch).toContain('publish=true');
+    expect(dispatch).toContain('confirm_version="$VERSION"');
+    expect(dispatch).not.toMatch(/id-token: write|environment:|npm publish|contents: write/);
   });
 });

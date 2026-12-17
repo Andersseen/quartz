@@ -655,6 +655,49 @@ jobs:
           command: pages deploy dist/analog/public --project-name quartz-headless --branch main --commit-dirty=true
           packageManager: pnpm
 
+  # Stable release version bumps automatically dispatch the same protected publication workflow.
+  # Ordinary pushes, PRs, schedules and the resulting dispatch cannot initiate another dispatch.
+  dispatch-release:
+    name: Queue protected release after main CI
+    runs-on: ubuntu-24.04
+    needs: [source, quality, unit-tests, package, consumer-smoke, adoption, e2e-tests, deploy]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ needs.source.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Dispatch validated version bump
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS_SHA: ${{ github.event.before }}
+          SOURCE_SHA: ${{ needs.source.outputs.sha }}
+          PACKED_VERSION: ${{ needs.package.outputs.version }}
+        run: |
+          VERSION=$(node scripts/release/auto-dispatch.mjs)
+          if [ -z "$VERSION" ]; then
+            echo "No new stable lockstep version; skipping release dispatch."
+            exit 0
+          fi
+          MAIN_SHA=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [ "$MAIN_SHA" != "$SOURCE_SHA" ]; then
+            echo "main advanced; this automatic dispatch is no longer current. Review and dispatch manually."
+            exit 0
+          fi
+          gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main \
+            -f source_ref="$SOURCE_SHA" -f publish=true -f confirm_version="$VERSION" -f verify_npm_oidc=false
+
   # Release acceptance (0.24). Runs on every manual dispatch, after all validation jobs, and
   # evaluates the fail-closed preflight (scripts/release/preflight.mjs): lockstep versions, Core
   # peer, source commit, the manifest every consumer job verified, every required job's result
@@ -761,7 +804,7 @@ jobs:
           }
           JS
 
-  # Explicit manual release only. The publish job never builds: it downloads the tarballs the
+  # Guarded workflow dispatch only. The publish job never builds: it downloads the tarballs the
   # `package` job produced and that the consumer matrix installed, re-verifies them against the
   # manifest (sha256, npm integrity, package contract, source commit, version confirmation), asks
   # the registry what already exists (fail closed), then publishes exactly those files — Core first.
