@@ -11,7 +11,7 @@ availability: partial
 ---
 
 > [!IMPORTANT]
-> **Unreleased: 0.19.0 development only.** `adoptParent`, `interactionEpoch` are not in the published `@quartz-headless/primitives@0.17.0`. The rest of `MenuService` is published. See [Versions and availability](/docs/reference/versions).
+> **Unreleased: 0.20.0 development only.** `observePanels`, `setRootExclusions` are not in the published `@quartz-headless/primitives@0.19.0`. The rest of `MenuService` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
@@ -163,6 +163,20 @@ unregisterPanel(el: HTMLElement): void
 | --- | --- | --- | --- |
 | `el` | `HTMLElement` |  |  |
 
+### observePanels
+
+```ts
+observePanels(observer: (panel: HTMLElement, present: boolean) => void): () => void
+```
+
+Reports every panel of this menu tree (the root panel and each open submenu) to `observer`,
+those already registered first. Returns the function that stops observing; it reports the
+remaining panels as removed. Used by the trigger to follow pointer and focus across the tree.
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `observer` | `(panel: HTMLElement, present: boolean) => void` |  |  |
+
 ### registerRootClose
 
 ```ts
@@ -184,6 +198,20 @@ registerRootCloseWithScrollPolicy(fn: (restoreFocus: boolean) => void, closeOnSc
 | `fn` | `(restoreFocus: boolean) => void` |  |  |
 | `closeOnScroll` | `boolean` | Yes |  |
 | `scrollTargets` | `() => readonly EventTarget[]` | Yes |  |
+
+### setRootExclusions
+
+```ts
+setRootExclusions(elements: (() => readonly (HTMLElement | null | undefined)[]) | null): void
+```
+
+Elements that belong to the menu without being panels (its trigger). A press on them is not
+an outside press: the trigger's own handler decides, so pressing it cannot close the menu
+and have the click that follows open it again.
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `elements` | `(() => readonly (HTMLElement \| null \| undefined)[]) \| null` |  |  |
 
 ### unregisterRootClose
 

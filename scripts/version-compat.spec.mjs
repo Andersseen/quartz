@@ -50,17 +50,29 @@ describe('version-compat: the repository', () => {
   const record = buildRecord(ROOT);
 
   it('keeps the published declarations available', () => {
-    expect(record.published).toBe('0.17.0');
-    // The 0.18.0 candidate adds no declaration; these are the 0.39 (0.19.0 development) additions.
+    expect(record.published).toBe('0.19.0');
+    // The additions since the published 0.19.0 (milestone 0.40).
     expect(
       record.candidateOnly.map((item) => item.export + (item.member ? `.${item.member}` : '')),
     ).toEqual([
-      'ComboboxAnchorDirective',
-      'ComboboxDirective.overlayAnchor',
-      'ComboboxDirective.setAnchorElement',
-      'MenuService.adoptParent',
-      'MenuService.interactionEpoch',
-      'SelectDirective.releaseListboxElement',
+      'DEFAULT_MENU_TRIGGERS',
+      'MenuService.observePanels',
+      'MenuService.setRootExclusions',
+      'MenuTriggerDirective.hideDelay',
+      'MenuTriggerDirective.onClick',
+      'MenuTriggerDirective.onFocusIn',
+      'MenuTriggerDirective.onFocusOut',
+      'MenuTriggerDirective.onPointerDown',
+      'MenuTriggerDirective.onPointerEnter',
+      'MenuTriggerDirective.onPointerLeave',
+      'MenuTriggerDirective.openWithoutFocus',
+      'MenuTriggerDirective.showDelay',
+      'MenuTriggerDirective.triggers',
+      'MenuTriggerMode',
+      'MenuTriggers',
+      'PopoverTriggerDirective.hideDelay',
+      'PopoverTriggerDirective.onClick',
+      'PopoverTriggerDirective.showDelay',
     ]);
     expect(record.removed).toEqual([]);
   });
@@ -129,9 +141,9 @@ describe('version-compat: content guards fail closed', () => {
 
   it('rejects a documented behaviour difference without the behaviour label', () => {
     const root = sandbox();
-    edit(root, 'src/content/docs/primitives/tooltip.md', (t) => t.replaceAll(behaviourLabel, ''));
+    edit(root, 'src/content/docs/primitives/menu.md', (t) => t.replaceAll(behaviourLabel, ''));
     expect(checkContent(root, record).join('\n')).toMatch(
-      /primitives\/tooltip\.md: behaviour differs \(tooltip-interaction, overlay-intrinsic-width\)/,
+      /primitives\/menu\.md: behaviour differs \(menu-trigger-press, menu-trigger-arrow-open, menu-trigger-escape\)/,
     );
   });
 
@@ -148,10 +160,10 @@ describe('version-compat: content guards fail closed', () => {
     edit(
       root,
       'src/content/docs/primitives/checkbox.md',
-      (t) => `${t}\n\`\`\`bash\nnpm install @quartz-headless/primitives@0.18.0\n\`\`\`\n`,
+      (t) => `${t}\n\`\`\`bash\nnpm install @quartz-headless/primitives@0.21.0\n\`\`\`\n`,
     );
     expect(checkContent(root, record).join('\n')).toMatch(
-      /primitives\/checkbox\.md: install command names unpublished 0\.18\.0/,
+      /primitives\/checkbox\.md: install command names unpublished 0\.21\.0/,
     );
   });
 
@@ -175,7 +187,7 @@ describe('version-compat: content guards fail closed', () => {
       t.replace(/LATEST_NPM_VERSION = '[^']+'/, "LATEST_NPM_VERSION = '0.18.0'"),
     );
     expect(checkContent(root, record)).toContain(
-      'site-config LATEST_NPM_VERSION is 0.18.0, version-context says 0.17.0',
+      'site-config LATEST_NPM_VERSION is 0.18.0, version-context says 0.19.0',
     );
   });
 

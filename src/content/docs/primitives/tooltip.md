@@ -5,8 +5,6 @@ group: Primitives
 order: 102
 ---
 
-> **Differs in the published 0.17.0.** The candidate supports wrapped triggers, keeps tooltip content hoverable, and follows a focused trigger when the page scrolls.
-
 > String tooltips in the candidate use the same portal wrapper as template tooltips. Use the tooltip role or class to target the element.
 >
 > Bind `overlayOptions` to configure the portal, collision handling and scroll policy.
@@ -89,8 +87,6 @@ order: 102
 ## Measuring before positioning
 
 A text tooltip is measured by its content before it is placed, so a short label such as "Saved locally" stays on one line even when an ancestor makes Quartz's overlay container the containing block (a `transform`, `contain` or `filter`). You do not need `w-max` or `white-space: nowrap` for that; give the surface its own `max-width` if long text should wrap. See [Overlay](/docs/core/overlay#measuring-before-positioning).
-
-> **Differs in the published 0.17.0.** In 0.17.0 that label measured 58×42 px (wrapped) in Chromium and Firefox in that situation.
 
 ## Arrow geometry
 

@@ -75,8 +75,9 @@ export {
   MenuRadioItemDirective,
   MenuService,
   DEFAULT_MENU_CONFIG,
+  DEFAULT_MENU_TRIGGERS,
 } from './menu';
-export type { MenuConfig, MenuCollectionEntry } from './menu';
+export type { MenuConfig, MenuCollectionEntry, MenuTriggerMode, MenuTriggers } from './menu';
 
 // Popover
 export { PopoverDirective, PopoverTriggerDirective, DEFAULT_POPOVER_CONFIG } from './popover';

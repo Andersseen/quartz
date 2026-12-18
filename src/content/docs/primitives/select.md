@@ -94,8 +94,6 @@ Set `multiple` and bind `values` (an array) instead of `value`. Toggling an opti
 
 The popup may project a list that outlives it (for example `<ng-content>` inside `qzSelectContent`) or create a new one on every opening; both work, and you never re-register the listbox yourself. The registration belongs to `qzSelectListbox`: closing the popup does not clear it, a destroyed or replaced list is released only by itself, and a list that left the document is never focused.
 
-> **Differs in the published 0.17.0.** In 0.17.0 closing the popup forgot the list element, so a projected virtualized list took focus on its first opening only: from the second, arrow keys did nothing and Escape closed the Dialog or Drawer around it. Code that hands the element back on `opened` can be removed.
-
 ## Limitations and related
 
 No virtualization or async option loading (use [Combobox](/docs/primitives/combobox) for search). Related: [Listbox](/docs/primitives/listbox), [Combobox](/docs/primitives/combobox), [Dialog](/docs/primitives/dialog) (a Select inside a Dialog stays interactive).

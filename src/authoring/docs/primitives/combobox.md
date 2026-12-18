@@ -49,13 +49,9 @@ The text in the input (`inputValue`) is a **query**; the selection (`value` / `v
 - `allowDeselect` (single): choosing the selected option again clears it.
 - `closeOnSelect` defaults to `true` for single and `false` for multiple.
 
-> **Differs in the published 0.17.0.** In 0.17.0 the input is rewritten to the empty label right after the selection is dropped, replacing what was typed and moving the caret. A consumer had to restore the text itself; that workaround can be removed once this version is installed.
-
 ## Anchoring the popup to a compound field
 
 By default the popup is positioned against, and (with `matchAnchorWidth`) sized from, the `<input>`. When the visual field is larger than the input (an icon, chips, a clear or toggle button), name the field as the anchor. The input stays the semantic combobox; the anchor is purely geometric.
-
-> **Unreleased: 0.19.0 development only.** `qzComboboxAnchor` and `ComboboxDirective.overlayAnchor` do not exist in the published 0.17.0.
 
 ```html
 <div qzCombobox [options]="cities">
@@ -160,8 +156,6 @@ Use your i18n tool for the text (`$localize`, ICU plurals or a pipe); `sr-only` 
 ## ARIA and keyboard
 
 The input has `role="combobox"`, `aria-expanded`, `aria-autocomplete`, and `aria-controls` / `aria-activedescendant` only while the popup exists (no dangling references). DOM focus stays on the input. ArrowDown/ArrowUp open and move; Enter commits the active option; Escape closes (and restores the committed text); Tab closes and commits a freeform value. A disabled combobox is natively disabled.
-
-> **Differs in the published 0.17.0.** The candidate names a text trigger from its visible text. Published 0.17.0 uses the default Toggle suggestions name.
 
 The optional `qzComboboxTrigger` button is out of the tab order (`tabindex="-1"`). When it has visible text, that text is its accessible name, so speech-input users can say what they see (WCAG 2.5.3 Label in Name); an icon-only trigger is named "Toggle suggestions". Pass `ariaLabel` to choose the name, and start it with the visible text. In `0.16.0` every trigger was named "Toggle suggestions" by default.
 

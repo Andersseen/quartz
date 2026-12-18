@@ -11,18 +11,18 @@ test.describe('Documentation versions', () => {
     await gotoReady(page, '/docs/primitives/checkbox', { heading: 'Checkbox' });
     const bar = page.getByRole('region', { name: 'Documentation version' });
     await expect(bar).toBeVisible();
-    await expect(bar).toContainText('0.19.0 candidate');
-    await expect(bar).toContainText('npm installs 0.17.0');
+    await expect(bar).toContainText('0.20.0 candidate');
+    await expect(bar).toContainText('npm installs 0.19.0');
     await expect(bar).toHaveAttribute('data-page-availability', 'unchanged');
   });
 
   test('a page with a behaviour difference names it', async ({ page }) => {
-    await gotoReady(page, '/docs/primitives/tooltip', { heading: 'Tooltip' });
+    await gotoReady(page, '/docs/primitives/menu', { heading: 'Menu' });
     await expect(page.getByRole('region', { name: 'Documentation version' })).toHaveAttribute(
       'data-page-availability',
       'behaviour',
     );
-    await expect(page.getByText('Differs in the published 0.17.0.').first()).toBeVisible();
+    await expect(page.getByText('Differs in the published 0.19.0.').first()).toBeVisible();
   });
 
   test('the API reference shows the former candidate symbols as published', async ({ page }) => {
@@ -36,7 +36,7 @@ test.describe('Documentation versions', () => {
   test('"What differs" is reachable from the keyboard and lists the differences', async ({
     page,
   }) => {
-    await gotoReady(page, '/docs/primitives/toast', { heading: 'Toast' });
+    await gotoReady(page, '/docs/primitives/menu', { heading: 'Menu' });
     const link = page
       .getByRole('region', { name: 'Documentation version' })
       .getByRole('link', { name: 'What differs' });
@@ -45,7 +45,7 @@ test.describe('Documentation versions', () => {
     await page.keyboard.press('Enter');
     await expectRoute(page, '/docs/reference/versions', 'Versions and availability');
     await expect(page.getByRole('heading', { name: 'Evaluating the candidate' })).toBeVisible();
-    await expect(page.getByRole('main')).toContainText('Toast action duration');
+    await expect(page.getByRole('main')).toContainText('Pressing the trigger of an open menu');
   });
 
   test('the bar wraps on a phone without horizontal scrolling', async ({ page }) => {

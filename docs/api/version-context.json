@@ -2,92 +2,51 @@
   "$comment": "The one hand-maintained version record (0.33). `pnpm docs:versions` derives candidate-only API from docs/api/baselines/<published>/ and docs/api/snapshots/, and writes src/app/site/version-compat.generated.ts and src/content/docs/reference/versions.md. After a real publication: set published to the new version (with its baseline), set candidate to null or the next version, and empty behaviourChanges that no longer differ. See docs/roadmap/0.33-developer-experience-adoption-readiness.md.",
   "schema": 1,
   "published": {
-    "version": "0.17.0",
-    "tag": "v0.17.0",
-    "commit": "533a6937713f8afdddd1eb567047ac28c89c6a22",
-    "angular": "Angular 21.2 and 22 (21.2.0, 21.2.25 and 22.2.4 tested)"
+    "version": "0.19.0",
+    "tag": "v0.19.0",
+    "commit": "c5783dde8259fb511d3b7e610262772e8cd2eaf1",
+    "angular": "Angular 21.2 and 22 (declared peers; the 0.19.0 tarballs were verified against 21.2.0, 21.2.25 and 22.2.4 by the guarded release)"
   },
   "candidate": {
-    "version": "0.19.0",
+    "version": "0.20.0",
     "status": "unpublished",
     "angular": "Angular 21.2 and 22 (declared peers)",
     "evaluation": "/docs/reference/versions#evaluating-the-candidate"
   },
   "labels": {
-    "candidateOnly": "Unreleased: 0.19.0 development only.",
-    "behaviourDiffers": "Differs in the published 0.17.0."
+    "candidateOnly": "Unreleased: 0.20.0 development only.",
+    "behaviourDiffers": "Differs in the published 0.19.0."
   },
   "behaviourChanges": [
     {
-      "id": "tooltip-interaction",
-      "area": "Tooltip hover and focus",
-      "published": "Host focus/blur; leaving the trigger can dismiss the tooltip; scroll closes it.",
-      "candidate": "Wrapped triggers receive focusin/focusout; tooltips are hoverable and focus-opened tooltips follow their trigger on scroll.",
-      "pages": ["primitives/tooltip"]
-    },
-    {
-      "id": "combobox-trigger-name",
-      "area": "Combobox trigger accessible name",
-      "published": "Defaults to Toggle suggestions.",
-      "candidate": "Visible button text provides the default name. Set ariaLabel for icon-only buttons.",
-      "pages": ["primitives/combobox"]
-    },
-    {
-      "id": "toast-action-duration",
-      "area": "Toast action duration",
-      "published": "Actionable toasts use the default timeout unless a duration is specified.",
-      "candidate": "Actionable toasts persist unless a duration is supplied.",
-      "pages": ["primitives/toast"]
-    },
-    {
-      "id": "splitter-collapse",
-      "area": "Splitter collapse and restore",
-      "published": "Requires resize controls or pointer movement.",
-      "candidate": "Enter and double-click collapse or restore the primary panel.",
-      "pages": ["core/splitter", "primitives/resizable"]
-    },
-    {
-      "id": "combobox-query-lifecycle",
-      "area": "Combobox editing a selected label",
-      "published": "Typing after a selection writes the empty label over the typed text and moves the caret.",
-      "candidate": "The typed text and caret are kept; the selection is dropped once, with one valueChangeCommitted(null).",
-      "pages": ["primitives/combobox"]
-    },
-    {
-      "id": "select-listbox-reopen",
-      "area": "Select with persistent projected list",
-      "published": "A closed popup forgets its listbox element; the second opening does not focus a virtualized list.",
-      "candidate": "The listbox registration survives closing and is released only by the listbox itself.",
-      "pages": ["primitives/select"]
-    },
-    {
-      "id": "menu-submenu-hierarchy",
-      "area": "Menu submenu in a sibling template",
-      "published": "A submenu declared beside the root menu's template acts as a root: choosing an item closes only the submenu.",
-      "candidate": "The opening item assigns the parent at runtime; choosing an item closes the whole tree and Escape closes one level.",
+      "id": "menu-trigger-press",
+      "area": "Pressing the trigger of an open menu",
+      "published": "The pointer press counted as an outside press: it closed the menu and the click that followed opened it again, so the menu stayed open.",
+      "candidate": "The trigger is not an outside element: pressing it again closes the menu, like every other trigger.",
       "pages": ["primitives/menu"]
     },
     {
-      "id": "menu-opening-focus",
-      "area": "Menu keys pressed in the opening frame",
-      "published": "The first item is focused again one frame after opening, superseding a key pressed in that frame.",
-      "candidate": "The deferred focus runs only if no key press or pointer-driven focus move happened since.",
+      "id": "menu-trigger-arrow-open",
+      "area": "Arrow keys on the trigger of an open menu",
+      "published": "ArrowDown / ArrowUp on the trigger of an already open menu did nothing.",
+      "candidate": "They move focus into the open menu (first / last item), which a hover- or focus-opened menu needs.",
       "pages": ["primitives/menu"]
     },
     {
-      "id": "overlay-intrinsic-width",
-      "area": "Overlay wrapper width",
-      "published": "The fixed wrapper shrinks to the space left in its containing block; text wraps when the 0x0 overlay container is the containing block.",
-      "candidate": "The wrapper is `width: max-content; max-width: 100vw`, so surfaces measure by their content.",
-      "pages": ["core/overlay", "primitives/tooltip"]
+      "id": "menu-trigger-escape",
+      "area": "Escape on a focused menu trigger",
+      "published": "Escape on the trigger did nothing.",
+      "candidate": "Escape on the trigger closes an open menu or cancels a delayed open.",
+      "pages": ["primitives/menu"]
     }
   ],
   "qualifiedMembers": [
-    "OverlayConfig.shift",
-    "TooltipConfig.flip",
-    "TooltipConfig.flipAxis",
-    "TooltipConfig.shift",
-    "ToastService.queue",
-    "CollectionStore.replaceItems"
+    "MenuTriggerDirective.triggers",
+    "MenuTriggerDirective.showDelay",
+    "MenuTriggerDirective.hideDelay",
+    "PopoverTriggerDirective.showDelay",
+    "PopoverTriggerDirective.hideDelay",
+    "MenuService.observePanels",
+    "MenuService.setRootExclusions"
   ]
 }

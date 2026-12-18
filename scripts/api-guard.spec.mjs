@@ -201,6 +201,61 @@ describe('API compatibility guard', () => {
   });
 });
 
+describe('compatibility with the PUBLISHED 0.19.0 packages (0.40)', () => {
+  // docs/api/baselines/0.19.0 is the surface of the tarballs actually on npm.
+  const root = join(import.meta.dirname, '..');
+  const read = (dir, name) => JSON.parse(readFileSync(join(root, dir, `${name}.json`), 'utf8'));
+  const names = ['core', 'primitives', 'primitives-forms'];
+  const changes = Object.fromEntries(
+    names.map((name) => [
+      name,
+      compareSurface(read('docs/api/baselines/0.19.0', name), read('docs/api/snapshots', name)),
+    ]),
+  );
+
+  it('has no BREAKING change against the published packages', () => {
+    for (const name of names)
+      expect(
+        changes[name].filter((c) => c.severity === 'breaking'),
+        name,
+      ).toEqual([]);
+  });
+
+  it('lists exactly the reviewed 0.40 ADDITIVE changes (any new one needs a compatibility entry)', () => {
+    const added = Object.entries(changes).flatMap(([name, list]) =>
+      list.map((c) => `${name}:${c.at}`),
+    );
+    expect(added.sort()).toEqual(
+      [
+        'primitives:exports.MenuService.members.observePanels',
+        'primitives:exports.MenuService.members.setRootExclusions',
+        'primitives:exports.MenuTriggerDirective.angular.inputs.hideDelay',
+        'primitives:exports.MenuTriggerDirective.angular.inputs.showDelay',
+        'primitives:exports.MenuTriggerDirective.angular.inputs.triggers',
+        'primitives:exports.MenuTriggerDirective.members.hideDelay',
+        'primitives:exports.MenuTriggerDirective.members.onClick',
+        'primitives:exports.MenuTriggerDirective.members.onFocusIn',
+        'primitives:exports.MenuTriggerDirective.members.onFocusOut',
+        'primitives:exports.MenuTriggerDirective.members.onPointerDown',
+        'primitives:exports.MenuTriggerDirective.members.onPointerEnter',
+        'primitives:exports.MenuTriggerDirective.members.onPointerLeave',
+        'primitives:exports.MenuTriggerDirective.members.openWithoutFocus',
+        'primitives:exports.MenuTriggerDirective.members.showDelay',
+        'primitives:exports.MenuTriggerDirective.members.triggers',
+        'primitives:exports.PopoverTriggerDirective.angular.inputs.hideDelay',
+        'primitives:exports.PopoverTriggerDirective.angular.inputs.showDelay',
+        'primitives:exports.PopoverTriggerDirective.members.hideDelay',
+        'primitives:exports.PopoverTriggerDirective.members.onClick',
+        'primitives:exports.PopoverTriggerDirective.members.showDelay',
+        'primitives:exports.DEFAULT_MENU_TRIGGERS',
+        'primitives:exports.MenuTriggerMode',
+        'primitives:exports.MenuTriggers',
+        'primitives:defaults.DEFAULT_MENU_TRIGGERS',
+      ].sort(),
+    );
+  });
+});
+
 describe('compatibility with the PUBLISHED 0.16.0 packages (0.28)', () => {
   // docs/api/baselines/0.16.0 is the surface of the tarballs actually on npm (integrity-checked by
   // scripts/release/published-baseline.mjs), not an earlier committed snapshot of this repository.
@@ -229,6 +284,30 @@ describe('compatibility with the PUBLISHED 0.16.0 packages (0.28)', () => {
     expect(added.sort()).toEqual(
       [
         'core:exports.QzIdGenerator',
+        'primitives:exports.MenuService.members.observePanels',
+        'primitives:exports.MenuService.members.setRootExclusions',
+        'primitives:exports.MenuTriggerDirective.angular.inputs.hideDelay',
+        'primitives:exports.MenuTriggerDirective.angular.inputs.showDelay',
+        'primitives:exports.MenuTriggerDirective.angular.inputs.triggers',
+        'primitives:exports.MenuTriggerDirective.members.hideDelay',
+        'primitives:exports.MenuTriggerDirective.members.onClick',
+        'primitives:exports.MenuTriggerDirective.members.onFocusIn',
+        'primitives:exports.MenuTriggerDirective.members.onFocusOut',
+        'primitives:exports.MenuTriggerDirective.members.onPointerDown',
+        'primitives:exports.MenuTriggerDirective.members.onPointerEnter',
+        'primitives:exports.MenuTriggerDirective.members.onPointerLeave',
+        'primitives:exports.MenuTriggerDirective.members.openWithoutFocus',
+        'primitives:exports.MenuTriggerDirective.members.showDelay',
+        'primitives:exports.MenuTriggerDirective.members.triggers',
+        'primitives:exports.PopoverTriggerDirective.angular.inputs.hideDelay',
+        'primitives:exports.PopoverTriggerDirective.angular.inputs.showDelay',
+        'primitives:exports.PopoverTriggerDirective.members.hideDelay',
+        'primitives:exports.PopoverTriggerDirective.members.onClick',
+        'primitives:exports.PopoverTriggerDirective.members.showDelay',
+        'primitives:exports.DEFAULT_MENU_TRIGGERS',
+        'primitives:exports.MenuTriggerMode',
+        'primitives:exports.MenuTriggers',
+        'primitives:defaults.DEFAULT_MENU_TRIGGERS',
         'primitives:exports.ComboboxAnchorDirective',
         'primitives:exports.ComboboxDirective.angular.inputs.overlayAnchor',
         'primitives:exports.ComboboxDirective.members.overlayAnchor',

@@ -40,6 +40,28 @@ import { PopoverDirective, PopoverTriggerDirective } from '@quartz-headless/prim
 <button qzPopoverTrigger [popover]="settings" [(open)]="open" [autoFocus]="true">Settings</button>
 ```
 
+## Delays: `showDelay` and `hideDelay`
+
+> **Unreleased: 0.20.0 development only.** `showDelay` and `hideDelay` do not exist in the published 0.19.0.
+
+```html
+<button qzPopoverTrigger [popover]="details" [showDelay]="200" [hideDelay]="100">Details</button>
+```
+
+| Input       | Default | Applies to                                         | Invalid values                                           |
+| ----------- | ------- | -------------------------------------------------- | -------------------------------------------------------- |
+| `showDelay` | `0`     | a trigger click or keyboard activation that opens  | negative, `NaN`, non-finite and non-numeric count as `0` |
+| `hideDelay` | `0`     | a trigger click or keyboard activation that closes | same                                                     |
+
+With the defaults nothing changes: opening and closing are synchronous.
+
+**Precedence.** A user activation (click, Enter, Space) is delayed. Everything below is immediate and wins over a pending delay:
+
+- the programmatic `open()` / `close()` methods and the `[(open)]` model;
+- Escape, a press outside, a scroll dismissal, disabling the trigger and destroying it.
+
+**Cancellation.** A second activation while a transition is pending cancels it (it does not queue another). Escape and a press outside the trigger cancel a pending _open_, so a popover that was never visible cannot appear afterwards. Disabling the trigger drops the pending transition; re-enabling does not resurrect it. While a delay is pending the `open` model and `aria-expanded` keep reporting the real (closed) state, and `opened` / `closed` fire once per actual transition. Focus is restored exactly as without delays: to the previously focused element when a popover closes by Escape or activation.
+
 ## Arrow geometry
 
 Set `arrowSize` (px) and optionally `arrowPadding` on the trigger to receive geometry for an arrow you render yourself.

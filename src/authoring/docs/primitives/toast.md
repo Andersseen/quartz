@@ -53,8 +53,6 @@ this.toast.show({ type: 'info', content: this.toastTemplate, duration: 0 });
 </ng-template>
 ```
 
-> **Differs in the published 0.17.0.** Published 0.17.0 uses the implicit default timeout for actionable toasts. The candidate requires an explicit duration to enable their timeout.
-
 Actions are native buttons with accessible labels; `dismiss: true` closes after activation. Actionable toasts pause while focus is inside and resume when focus leaves. Quartz never moves focus into a newly shown toast. A toast with `actions` and no `duration` stays until it is dismissed (WCAG 2.2.1 Timing Adjustable); pass a `duration` to time it out anyway. In `0.16.0` it closed after the default 5000 ms. Use `duration: 0` for errors that need a decision, too.
 
 ### Focus when a toast is removed

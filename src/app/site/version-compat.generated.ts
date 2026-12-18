@@ -37,200 +37,212 @@ export interface VersionCompat {
 }
 
 export const VERSION_COMPAT: VersionCompat = {
-  "published": "0.17.0",
-  "publishedTag": "v0.17.0",
-  "publishedAngular": "Angular 21.2 and 22 (21.2.0, 21.2.25 and 22.2.4 tested)",
-  "candidate": "0.19.0",
+  "published": "0.19.0",
+  "publishedTag": "v0.19.0",
+  "publishedAngular": "Angular 21.2 and 22 (declared peers; the 0.19.0 tarballs were verified against 21.2.0, 21.2.25 and 22.2.4 by the guarded release)",
+  "candidate": "0.20.0",
   "candidateStatus": "unpublished",
   "candidateAngular": "Angular 21.2 and 22 (declared peers)",
   "labels": {
-    "candidateOnly": "Unreleased: 0.19.0 development only.",
-    "behaviourDiffers": "Differs in the published 0.17.0."
+    "candidateOnly": "Unreleased: 0.20.0 development only.",
+    "behaviourDiffers": "Differs in the published 0.19.0."
   },
   "candidateOnly": [
     {
       "entry": "@quartz-headless/primitives",
-      "export": "ComboboxAnchorDirective",
-      "kind": "class",
-      "selector": "[qzComboboxAnchor]",
-      "apiPath": "/docs/reference/api/primitives/combobox-anchor-directive"
-    },
-    {
-      "entry": "@quartz-headless/primitives",
-      "export": "ComboboxDirective",
-      "member": "overlayAnchor",
-      "apiPath": "/docs/reference/api/primitives/combobox-directive"
-    },
-    {
-      "entry": "@quartz-headless/primitives",
-      "export": "ComboboxDirective",
-      "member": "setAnchorElement",
-      "apiPath": "/docs/reference/api/primitives/combobox-directive"
+      "export": "DEFAULT_MENU_TRIGGERS",
+      "kind": "const",
+      "apiPath": "/docs/reference/api/primitives/default-menu-triggers"
     },
     {
       "entry": "@quartz-headless/primitives",
       "export": "MenuService",
-      "member": "adoptParent",
+      "member": "observePanels",
       "apiPath": "/docs/reference/api/primitives/menu-service"
     },
     {
       "entry": "@quartz-headless/primitives",
       "export": "MenuService",
-      "member": "interactionEpoch",
+      "member": "setRootExclusions",
       "apiPath": "/docs/reference/api/primitives/menu-service"
     },
     {
       "entry": "@quartz-headless/primitives",
-      "export": "SelectDirective",
-      "member": "releaseListboxElement",
-      "apiPath": "/docs/reference/api/primitives/select-directive"
+      "export": "MenuTriggerDirective",
+      "member": "hideDelay",
+      "apiPath": "/docs/reference/api/primitives/menu-trigger-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "MenuTriggerDirective",
+      "member": "onClick",
+      "apiPath": "/docs/reference/api/primitives/menu-trigger-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "MenuTriggerDirective",
+      "member": "onFocusIn",
+      "apiPath": "/docs/reference/api/primitives/menu-trigger-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "MenuTriggerDirective",
+      "member": "onFocusOut",
+      "apiPath": "/docs/reference/api/primitives/menu-trigger-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "MenuTriggerDirective",
+      "member": "onPointerDown",
+      "apiPath": "/docs/reference/api/primitives/menu-trigger-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "MenuTriggerDirective",
+      "member": "onPointerEnter",
+      "apiPath": "/docs/reference/api/primitives/menu-trigger-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "MenuTriggerDirective",
+      "member": "onPointerLeave",
+      "apiPath": "/docs/reference/api/primitives/menu-trigger-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "MenuTriggerDirective",
+      "member": "openWithoutFocus",
+      "apiPath": "/docs/reference/api/primitives/menu-trigger-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "MenuTriggerDirective",
+      "member": "showDelay",
+      "apiPath": "/docs/reference/api/primitives/menu-trigger-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "MenuTriggerDirective",
+      "member": "triggers",
+      "apiPath": "/docs/reference/api/primitives/menu-trigger-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "MenuTriggerMode",
+      "kind": "type",
+      "apiPath": "/docs/reference/api/primitives/menu-trigger-mode"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "MenuTriggers",
+      "kind": "type",
+      "apiPath": "/docs/reference/api/primitives/menu-triggers"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "PopoverTriggerDirective",
+      "member": "hideDelay",
+      "apiPath": "/docs/reference/api/primitives/popover-trigger-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "PopoverTriggerDirective",
+      "member": "onClick",
+      "apiPath": "/docs/reference/api/primitives/popover-trigger-directive"
+    },
+    {
+      "entry": "@quartz-headless/primitives",
+      "export": "PopoverTriggerDirective",
+      "member": "showDelay",
+      "apiPath": "/docs/reference/api/primitives/popover-trigger-directive"
     }
   ],
   "removed": [],
   "behaviourChanges": [
     {
-      "id": "tooltip-interaction",
-      "area": "Tooltip hover and focus",
-      "published": "Host focus/blur; leaving the trigger can dismiss the tooltip; scroll closes it.",
-      "candidate": "Wrapped triggers receive focusin/focusout; tooltips are hoverable and focus-opened tooltips follow their trigger on scroll."
+      "id": "menu-trigger-press",
+      "area": "Pressing the trigger of an open menu",
+      "published": "The pointer press counted as an outside press: it closed the menu and the click that followed opened it again, so the menu stayed open.",
+      "candidate": "The trigger is not an outside element: pressing it again closes the menu, like every other trigger."
     },
     {
-      "id": "combobox-trigger-name",
-      "area": "Combobox trigger accessible name",
-      "published": "Defaults to Toggle suggestions.",
-      "candidate": "Visible button text provides the default name. Set ariaLabel for icon-only buttons."
+      "id": "menu-trigger-arrow-open",
+      "area": "Arrow keys on the trigger of an open menu",
+      "published": "ArrowDown / ArrowUp on the trigger of an already open menu did nothing.",
+      "candidate": "They move focus into the open menu (first / last item), which a hover- or focus-opened menu needs."
     },
     {
-      "id": "toast-action-duration",
-      "area": "Toast action duration",
-      "published": "Actionable toasts use the default timeout unless a duration is specified.",
-      "candidate": "Actionable toasts persist unless a duration is supplied."
-    },
-    {
-      "id": "splitter-collapse",
-      "area": "Splitter collapse and restore",
-      "published": "Requires resize controls or pointer movement.",
-      "candidate": "Enter and double-click collapse or restore the primary panel."
-    },
-    {
-      "id": "combobox-query-lifecycle",
-      "area": "Combobox editing a selected label",
-      "published": "Typing after a selection writes the empty label over the typed text and moves the caret.",
-      "candidate": "The typed text and caret are kept; the selection is dropped once, with one valueChangeCommitted(null)."
-    },
-    {
-      "id": "select-listbox-reopen",
-      "area": "Select with persistent projected list",
-      "published": "A closed popup forgets its listbox element; the second opening does not focus a virtualized list.",
-      "candidate": "The listbox registration survives closing and is released only by the listbox itself."
-    },
-    {
-      "id": "menu-submenu-hierarchy",
-      "area": "Menu submenu in a sibling template",
-      "published": "A submenu declared beside the root menu's template acts as a root: choosing an item closes only the submenu.",
-      "candidate": "The opening item assigns the parent at runtime; choosing an item closes the whole tree and Escape closes one level."
-    },
-    {
-      "id": "menu-opening-focus",
-      "area": "Menu keys pressed in the opening frame",
-      "published": "The first item is focused again one frame after opening, superseding a key pressed in that frame.",
-      "candidate": "The deferred focus runs only if no key press or pointer-driven focus move happened since."
-    },
-    {
-      "id": "overlay-intrinsic-width",
-      "area": "Overlay wrapper width",
-      "published": "The fixed wrapper shrinks to the space left in its containing block; text wraps when the 0x0 overlay container is the containing block.",
-      "candidate": "The wrapper is `width: max-content; max-width: 100vw`, so surfaces measure by their content."
+      "id": "menu-trigger-escape",
+      "area": "Escape on a focused menu trigger",
+      "published": "Escape on the trigger did nothing.",
+      "candidate": "Escape on the trigger closes an open menu or cancels a delayed open."
     }
   ],
   "pages": {
-    "core/overlay": {
+    "migration/upgrading-to-0-20": {
       "candidateOnly": [
-        "ComboboxAnchorDirective",
-        "ComboboxDirective.overlayAnchor"
-      ],
-      "behaviour": [
-        "overlay-intrinsic-width"
-      ]
-    },
-    "core/splitter": {
-      "candidateOnly": [],
-      "behaviour": [
-        "splitter-collapse"
-      ]
-    },
-    "migration/upgrading-to-0-19": {
-      "candidateOnly": [
-        "ComboboxAnchorDirective",
-        "ComboboxDirective.overlayAnchor"
+        "DEFAULT_MENU_TRIGGERS",
+        "MenuTriggerMode",
+        "MenuTriggers"
       ],
       "behaviour": []
-    },
-    "primitives/combobox": {
-      "candidateOnly": [
-        "ComboboxAnchorDirective",
-        "ComboboxDirective.overlayAnchor"
-      ],
-      "behaviour": [
-        "combobox-trigger-name",
-        "combobox-query-lifecycle"
-      ]
     },
     "primitives/menu": {
-      "candidateOnly": [],
-      "behaviour": [
-        "menu-submenu-hierarchy",
-        "menu-opening-focus"
-      ]
-    },
-    "primitives/resizable": {
-      "candidateOnly": [],
-      "behaviour": [
-        "splitter-collapse"
-      ]
-    },
-    "primitives/select": {
-      "candidateOnly": [],
-      "behaviour": [
-        "select-listbox-reopen"
-      ]
-    },
-    "primitives/toast": {
-      "candidateOnly": [],
-      "behaviour": [
-        "toast-action-duration"
-      ]
-    },
-    "primitives/tooltip": {
-      "candidateOnly": [],
-      "behaviour": [
-        "tooltip-interaction",
-        "overlay-intrinsic-width"
-      ]
-    },
-    "reference/api/primitives/combobox-anchor-directive": {
       "candidateOnly": [
-        "ComboboxAnchorDirective"
+        "MenuTriggerDirective.openWithoutFocus",
+        "MenuTriggerMode"
       ],
-      "behaviour": []
+      "behaviour": [
+        "menu-trigger-press",
+        "menu-trigger-arrow-open",
+        "menu-trigger-escape"
+      ]
     },
-    "reference/api/primitives/combobox-directive": {
+    "reference/api/primitives/default-menu-triggers": {
       "candidateOnly": [
-        "ComboboxDirective.overlayAnchor",
-        "ComboboxDirective.setAnchorElement"
+        "DEFAULT_MENU_TRIGGERS"
       ],
       "behaviour": []
     },
     "reference/api/primitives/menu-service": {
       "candidateOnly": [
-        "MenuService.adoptParent",
-        "MenuService.interactionEpoch"
+        "MenuService.observePanels",
+        "MenuService.setRootExclusions"
       ],
       "behaviour": []
     },
-    "reference/api/primitives/select-directive": {
+    "reference/api/primitives/menu-trigger-directive": {
       "candidateOnly": [
-        "SelectDirective.releaseListboxElement"
+        "MenuTriggerDirective.hideDelay",
+        "MenuTriggerDirective.onClick",
+        "MenuTriggerDirective.onFocusIn",
+        "MenuTriggerDirective.onFocusOut",
+        "MenuTriggerDirective.onPointerDown",
+        "MenuTriggerDirective.onPointerEnter",
+        "MenuTriggerDirective.onPointerLeave",
+        "MenuTriggerDirective.openWithoutFocus",
+        "MenuTriggerDirective.showDelay",
+        "MenuTriggerDirective.triggers"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/menu-trigger-mode": {
+      "candidateOnly": [
+        "MenuTriggerMode"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/menu-triggers": {
+      "candidateOnly": [
+        "MenuTriggers"
+      ],
+      "behaviour": []
+    },
+    "reference/api/primitives/popover-trigger-directive": {
+      "candidateOnly": [
+        "PopoverTriggerDirective.hideDelay",
+        "PopoverTriggerDirective.onClick",
+        "PopoverTriggerDirective.showDelay"
       ],
       "behaviour": []
     }
