@@ -12,6 +12,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 0.20.0 candidate (engineering milestone 0.40)
+
+Not published. Baseline: published 0.19.0. API guard: 0 BREAKING, 24 ADDITIVE against the real 0.19.0 packages. Handoff for Volt UI: [docs/integrations/volt-ui-0.40-handoff.md](docs/integrations/volt-ui-0.40-handoff.md). Record: [docs/releases/0.40-acceptance.md](docs/releases/0.40-acceptance.md).
+
+- Popover: `showDelay` / `hideDelay` on `qzPopoverTrigger` (default `0`, unchanged behaviour).
+- Menu: `triggers` (`click` | `hover` | `focus`, combinable; default click), `showDelay`, `hideDelay`, `openWithoutFocus()`. Hover and focus never steal focus; keyboard and touch always work; the pointer can cross to the portaled panel and submenus; Escape is not undone by the pointer or focus still present.
+- Menu fix: pressing the trigger of an open menu closes it (it was closed as an outside press and reopened by the click); Arrow Down/Up on the trigger of an open menu enter it; Escape on the trigger closes or cancels a delayed open.
+- Internal (not exported) interaction scheduler shared by Popover and Menu; Tooltip and Navigation Menu are unchanged.
+- Docs: the published baseline moved from 0.17.0 to 0.19.0 (`docs/api/baselines/0.19.0`); the upgrade harness now starts from 0.19.0.
+
+Migration: [upgrading to 0.20](src/content/docs/migration/upgrading-to-0-20.md).
+
 ### 0.19.0 candidate (engineering milestones 0.37–0.39)
 
 Not published. The 0.19.0 candidate supersedes the never-published 0.18.0 candidate; the migration baseline remains npm 0.17.0. API guard: 0 BREAKING, 7 ADDITIVE. Handoff for Volt UI: [docs/integrations/volt-ui-0.39-handoff.md](docs/integrations/volt-ui-0.39-handoff.md). Record: [docs/releases/0.39-acceptance.md](docs/releases/0.39-acceptance.md).

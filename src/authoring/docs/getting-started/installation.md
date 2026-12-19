@@ -28,7 +28,7 @@ build and the release on npm.
 ## npm package mode
 
 ```bash
-pnpm add @quartz-headless/core@0.17.0 @quartz-headless/primitives@0.17.0
+pnpm add @quartz-headless/core@0.19.0 @quartz-headless/primitives@0.19.0
 # or only the infrastructure layer:
 pnpm add @quartz-headless/core@0.17.0
 ```

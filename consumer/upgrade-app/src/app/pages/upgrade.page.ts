@@ -181,7 +181,7 @@ interface Row {
             type="button"
             [attr.data-testid]="'tree-action-' + node.id"
             data-migrate="tree-select"
-            (click)="treeAction(node.id)"
+            (click)="treeAction(node.id); select()"
           >
             Action {{ node.label }}
           </button>

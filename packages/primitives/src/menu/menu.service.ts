@@ -37,6 +37,8 @@ export class MenuService implements OnDestroy {
   #dismissController: DismissController | null = null;
   #dismissTimer: number | null = null;
   #dismissTracksScroll = false;
+  #exclusions: (() => readonly (HTMLElement | null | undefined)[]) | null = null;
+  #panelObserver: ((panel: HTMLElement, present: boolean) => void) | null = null;
   #interactions = 0;
 
   readonly items = this.#collection.items;
@@ -166,13 +168,35 @@ export class MenuService implements OnDestroy {
   }
 
   registerPanel(el: HTMLElement): void {
-    this.root.#panels.update((panels) => (panels.includes(el) ? panels : [...panels, el]));
-    this.root.#ensureDismissController();
+    const root = this.root;
+    const known = root.#panels().includes(el);
+    root.#panels.update((panels) => (panels.includes(el) ? panels : [...panels, el]));
+    if (!known) root.#panelObserver?.(el, true);
+    root.#ensureDismissController();
   }
 
   unregisterPanel(el: HTMLElement): void {
-    this.root.#panels.update((panels) => panels.filter((panel) => panel !== el));
-    this.root.#teardownDismissIfIdle();
+    const root = this.root;
+    const known = root.#panels().includes(el);
+    root.#panels.update((panels) => panels.filter((panel) => panel !== el));
+    if (known) root.#panelObserver?.(el, false);
+    root.#teardownDismissIfIdle();
+  }
+
+  /**
+   * Reports every panel of this menu tree (the root panel and each open submenu) to `observer`,
+   * those already registered first. Returns the function that stops observing; it reports the
+   * remaining panels as removed. Used by the trigger to follow pointer and focus across the tree.
+   */
+  observePanels(observer: (panel: HTMLElement, present: boolean) => void): () => void {
+    const root = this.root;
+    root.#panelObserver = observer;
+    for (const panel of root.#panels()) observer(panel, true);
+    return () => {
+      if (root.#panelObserver !== observer) return;
+      root.#panelObserver = null;
+      for (const panel of root.#panels()) observer(panel, false);
+    };
   }
 
   registerRootClose(fn: (restoreFocus: boolean) => void): void {
@@ -190,8 +214,20 @@ export class MenuService implements OnDestroy {
     this.root.#ensureDismissController();
   }
 
+  /**
+   * Elements that belong to the menu without being panels (its trigger). A press on them is not
+   * an outside press: the trigger's own handler decides, so pressing it cannot close the menu
+   * and have the click that follows open it again.
+   */
+  setRootExclusions(elements: (() => readonly (HTMLElement | null | undefined)[]) | null): void {
+    this.root.#exclusions = elements;
+  }
+
   unregisterRootClose(fn: (restoreFocus: boolean) => void): void {
-    if (this.root.#rootClose === fn) this.root.#rootClose = null;
+    if (this.root.#rootClose === fn) {
+      this.root.#rootClose = null;
+      this.root.#exclusions = null;
+    }
     this.root.#teardownDismissIfIdle();
   }
 
@@ -244,6 +280,7 @@ export class MenuService implements OnDestroy {
       scroll,
       scrollTargets: this.#scrollTargets,
       rootElements: () => this.#panels(),
+      excludeElements: () => this.#exclusions?.() ?? [],
       onDismiss: () => this.closeAll(true),
     });
     this.#dismissTracksScroll = scroll;

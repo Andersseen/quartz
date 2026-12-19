@@ -23,7 +23,9 @@ import {
   type OverlayAnchor,
   OverlayRef,
   OverlayService,
+  createDismissController,
   createFocusRestorer,
+  type DismissController,
   focusInitialElement,
   focusSafely,
   type FocusRestorer,
@@ -32,6 +34,11 @@ import {
   type OverlayPlacement,
   QzIdGenerator,
 } from '@quartz-headless/core';
+import {
+  InteractionScheduler,
+  normalizeDelay,
+  type InteractionTransition,
+} from '../interaction/interaction-scheduler';
 import { DEFAULT_POPOVER_CONFIG, type PopoverContext } from './popover.types';
 
 @Directive({
@@ -42,7 +49,7 @@ import { DEFAULT_POPOVER_CONFIG, type PopoverContext } from './popover.types';
     '[attr.aria-expanded]': 'isOpen()',
     '[attr.aria-controls]': 'panelId()',
     '[attr.data-qz-open]': 'isOpen() ? "" : null',
-    '(click)': 'toggle()',
+    '(click)': 'onClick()',
     '(keydown)': 'onKeydown($event)',
   },
 })
@@ -58,6 +65,16 @@ export class PopoverTriggerDirective implements OnDestroy {
   private focusRestorer: FocusRestorer | null = null;
   private readonly internalSync = signal(false);
   private cancelAutoFocus: (() => void) | null = null;
+  private pendingDismiss: DismissController | null = null;
+  private readonly scheduler = new InteractionScheduler({
+    window: () => this.document.defaultView,
+    isOpen: () => this.isOpen(),
+    open: () => this.openNow(),
+    close: () => this.finishClose(true),
+    showDelay: () => this.showDelay(),
+    hideDelay: () => this.hideDelay(),
+    pendingChanged: (pending) => this.watchPending(pending),
+  });
 
   readonly popover = input.required<TemplateRef<unknown>>();
   readonly openState = model(false, { alias: 'open' });
@@ -83,6 +100,17 @@ export class PopoverTriggerDirective implements OnDestroy {
   readonly arrowSize: InputSignal<number | undefined> = input<number | undefined>(undefined);
   /** Minimum px between the arrow and either end of the popover edge. */
   readonly arrowPadding = input<number>(0);
+  /**
+   * Milliseconds between a trigger activation (click) and the popover opening. Default `0`:
+   * synchronous, as before. Negative, `NaN` and non-finite values count as `0`. Programmatic
+   * `open()` / `close()` and the `open` model are never delayed.
+   */
+  readonly showDelay = input(0, { transform: normalizeDelay });
+  /**
+   * Milliseconds between a trigger activation closing an open popover and it closing. Default
+   * `0`. Escape, outside press, disabling and destruction always close immediately.
+   */
+  readonly hideDelay = input(0, { transform: normalizeDelay });
   readonly opened = output<void>();
   readonly closed = output<void>();
 
@@ -124,11 +152,22 @@ export class PopoverTriggerDirective implements OnDestroy {
     // Disabling a trigger while its popover is open closes it (no focus move: the user did not
     // ask for one).
     effect(() => {
-      if (this.disabled()) untracked(() => this.close(false));
+      if (this.disabled()) {
+        untracked(() => {
+          this.scheduler.dismiss();
+          this.close(false);
+        });
+      }
     });
   }
 
+  /** Opens immediately, superseding any pending delayed transition. */
   open(): void {
+    this.scheduler.cancel();
+    this.openNow();
+  }
+
+  private openNow(): void {
     if (this.disabled() || this.isOpen()) return;
     if (!this.document.defaultView) return;
     focusSafely(this.elementRef.nativeElement);
@@ -181,30 +220,71 @@ export class PopoverTriggerDirective implements OnDestroy {
     this.opened.emit();
   }
 
+  /** Closes immediately, superseding any pending delayed transition. */
   close(restoreFocus = true): void {
+    this.scheduler.cancel();
     if (!this.isOpen() && !this.overlayRef) return;
     this.finishClose(restoreFocus);
   }
 
+  /** Immediate toggle (no delay). Clicks use {@link onClick}, which honours the delays. */
   toggle(): void {
     this.isOpen() ? this.close(true) : this.open();
   }
 
+  /** Trigger click or keyboard activation: toggles through `showDelay` / `hideDelay`. */
+  onClick(): void {
+    if (this.disabled()) return;
+    // A second activation while a transition waits cancels it instead of queueing another.
+    if (this.scheduler.pending) {
+      this.scheduler.cancel();
+      return;
+    }
+    if (this.isOpen()) this.scheduler.request('close', this.hideDelay());
+    else this.scheduler.request('open', this.showDelay());
+  }
+
   onKeydown(event: KeyboardEvent): void {
-    if (event.key !== 'Escape' || !this.isOpen()) return;
+    if (event.key !== 'Escape') return;
+    if (!this.isOpen()) {
+      // Escape cancels an open that is still waiting on its delay.
+      if (this.scheduler.pending) {
+        this.scheduler.dismiss();
+        event.stopPropagation();
+      }
+      return;
+    }
     event.preventDefault();
     event.stopPropagation();
     this.close(true);
   }
 
   ngOnDestroy(): void {
+    this.scheduler.destroy();
+    this.pendingDismiss?.destroy();
+    this.pendingDismiss = null;
     // Route through close()'s guard rather than calling finishClose() directly — a trigger
     // that was destroyed while never opened (or already closed) must not emit a spurious
     // `closed` event for a transition that never happened.
     this.close(false);
   }
 
+  /** While an open waits on its delay, Escape or a press outside the trigger cancels it. */
+  private watchPending(pending: InteractionTransition | null): void {
+    this.pendingDismiss?.destroy();
+    this.pendingDismiss = null;
+    if (pending !== 'open') return;
+    this.pendingDismiss = createDismissController({
+      document: this.document,
+      escape: true,
+      outsidePointer: true,
+      rootElements: () => [this.elementRef.nativeElement],
+      onDismiss: () => this.scheduler.dismiss(),
+    });
+  }
+
   private finishClose(restoreFocus: boolean): void {
+    this.scheduler.cancel();
     const overlay = this.overlayRef;
     this.cancelAutoFocus?.();
     this.cancelAutoFocus = null;

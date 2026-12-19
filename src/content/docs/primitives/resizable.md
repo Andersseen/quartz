@@ -76,8 +76,6 @@ Every size is a **percentage (0–100) of the container's main-axis size** taken
 
 Only unmodified keys are handled. A key pressed with Alt, Ctrl, Meta or Shift is not consumed (no `preventDefault`), moves nothing and leaves a drag in progress untouched, so browser and application shortcuts keep working. While `disabled`, no key is consumed.
 
-> **Differs in the published 0.17.0.** The candidate adds Enter and double-click to collapse or restore the primary panel.
-
 Enter collapses the primary panel to `minSize` and, pressed again, restores the size it had before (WAI-ARIA window splitter pattern). A double click on the handle does the same, so the panels can be resized without a dragging movement (WCAG 2.5.7). The `0.16.0` release has neither. A primary panel that starts at `minSize` is restored halfway between `minSize` and `maxSize`.
 
 In RTL the horizontal axis mirrors: Arrow Left grows the primary panel, which sits on the right. Cross-axis arrows are ignored and keep their browser behavior.

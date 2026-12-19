@@ -107,7 +107,8 @@ describe('CLI smoke — quartz add', () => {
     const outDir = runAdd(tmpDir, ['menu', 'popover']);
     const copied = readFiles(outDir);
 
-    expect(Object.keys(copied).sort()).toEqual(['menu', 'popover']);
+    expect(Object.keys(copied).sort()).toEqual(['interaction', 'menu', 'popover']);
+    expect(copied.interaction).toContain('interaction-scheduler.ts');
     expect(copied.menu).toContain('menu-trigger.directive.ts');
     expect(copied.menu).toContain('menu-checkbox-item.directive.ts');
     expect(copied.menu).toContain('menu-radio-item.directive.ts');
@@ -241,7 +242,7 @@ describe('CLI smoke — quartz add', () => {
     const outDir = runAdd(tmpDir, ['tooltip', 'popover', 'menu']);
     const copied = readFiles(outDir);
 
-    expect(Object.keys(copied).sort()).toEqual(['menu', 'popover', 'tooltip']);
+    expect(Object.keys(copied).sort()).toEqual(['interaction', 'menu', 'popover', 'tooltip']);
     expect(copied.menu).toContain('menu-group.directive.ts');
     expect(copied.menu).toContain('menu-separator.directive.ts');
     expect(copied.tooltip).toContain('tooltip.types.ts');

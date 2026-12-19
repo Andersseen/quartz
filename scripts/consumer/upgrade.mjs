@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Upgrade scenario (0.28): published `@quartz-headless/*@0.16.0` → the 0.17.0 candidate tarballs.
+ * Upgrade scenario (0.28, baseline moved to 0.19.0 in 0.40): published `@quartz-headless/*@<from>` → the candidate tarballs
+ * (`consumer/upgrade/migration.json` names both versions).
  *
  * The clean-install matrix (`run.mjs`) never proves that an EXISTING application keeps working when its
  * Quartz packages are upgraded. This harness does, in a disposable Angular application outside the
- * workspace (`consumer/upgrade-app`, which only uses APIs that exist in the published 0.16.0):
+ * workspace (`consumer/upgrade-app`, which only uses APIs that exist in the published baseline):
  *
  *   1. install the Angular fixture, then the PUBLISHED 0.16.0 packages from the npm registry
  *      (verified against the registry integrity recorded in docs/api/baselines/0.16.0/published.json);
@@ -59,7 +60,7 @@ const migration = JSON.parse(readFileSync(join(ROOT, 'consumer/upgrade/migration
 const published = JSON.parse(
   readFileSync(join(ROOT, `docs/api/baselines/${migration.from}/published.json`), 'utf8'),
 );
-const GUIDE = join(ROOT, 'src/content/docs/migration/upgrading-to-0-17.md');
+const GUIDE = join(ROOT, 'src/content/docs/migration/upgrading-to-0-20.md');
 const PACKAGES = ['core', 'primitives'];
 
 const fail = (message) => {
@@ -378,36 +379,40 @@ bootstrapApplication(App, appConfig)
   );
   if (JSON.stringify(afterTree) === JSON.stringify(baselineTree))
     fail('the installed files did not change');
-  ok('installed files changed', 'the upgrade replaced the 0.16.0 files');
+  ok('installed files changed', `the upgrade replaced the ${migration.from} files`);
 
   // ── 4. Before migration: only the migration-sensitive tests may fail ─────
-  build('upgraded, NOT migrated');
-  await serve();
-  const before = drive('upgraded', ['--grep-invert', '@migration']);
-  if (before.status !== 0)
-    fail('the non-migration-sensitive behaviour broke after the upgrade (see output above)');
-  ok(
-    'behaviour preserved without migration',
-    `${before.tests.length} non-migration test runs pass on ${candidateVersion}`,
-  );
-  const sensitive = drive('upgraded', ['--grep', '@migration']);
-  if (sensitive.status === 0)
-    fail(
-      'the migration-sensitive tests passed without the migration: the documented steps are not needed',
+  // 0.20.0 needs no migration (steps: []): the application built for the published release is
+  // upgraded as it is and must pass the whole suite, so there is nothing to prove necessary.
+  if (migration.steps.length > 0) {
+    build('upgraded, NOT migrated');
+    await serve();
+    const before = drive('upgraded', ['--grep-invert', '@migration']);
+    if (before.status !== 0)
+      fail('the non-migration-sensitive behaviour broke after the upgrade (see output above)');
+    ok(
+      'behaviour preserved without migration',
+      `${before.tests.length} non-migration test runs pass on ${candidateVersion}`,
     );
-  const failedTitles = [
-    ...new Set(sensitive.tests.filter((t) => t.status !== 'expected').map((t) => t.title)),
-  ].sort();
-  if (failedTitles.length !== migration.steps.length)
-    fail(
-      `expected exactly ${migration.steps.length} migration-sensitive tests to fail without migration, got: ${failedTitles.join(' | ')}`,
-    );
-  ok('migration is required', `without it exactly these fail: ${failedTitles.join('; ')}`);
-  report.phases.upgradedNotMigrated = {
-    passing: before.tests.length,
-    failingWithoutMigration: failedTitles,
-  };
-  stopServer();
+    const sensitive = drive('upgraded', ['--grep', '@migration']);
+    if (sensitive.status === 0)
+      fail(
+        'the migration-sensitive tests passed without the migration: the documented steps are not needed',
+      );
+    const failedTitles = [
+      ...new Set(sensitive.tests.filter((t) => t.status !== 'expected').map((t) => t.title)),
+    ].sort();
+    if (failedTitles.length !== migration.steps.length)
+      fail(
+        `expected exactly ${migration.steps.length} migration-sensitive tests to fail without migration, got: ${failedTitles.join(' | ')}`,
+      );
+    ok('migration is required', `without it exactly these fail: ${failedTitles.join('; ')}`);
+    report.phases.upgradedNotMigrated = {
+      passing: before.tests.length,
+      failingWithoutMigration: failedTitles,
+    };
+    stopServer();
+  }
 
   // ── 5. Apply ONLY the documented migration steps ─────────────────────────
   const guide = readFileSync(GUIDE, 'utf8');

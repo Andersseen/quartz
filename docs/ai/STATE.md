@@ -1,5 +1,14 @@
 # STATE — Current Project Status
 
+## 0.40 Native overlay interactions — engineering milestone, prepares npm 0.20.0 (2026-12-18)
+
+Branch `feat/quartz-0.40-native-overlay-interactions` from `main` `c5783dd`. **npm serves `0.19.0`** (tag `v0.19.0`); `0.20.0` is an unpublished candidate (manifests bumped, nothing published or tagged). Manual screen-reader and Autofill gates for 0.20.0 are **pending** (the 0.19.0 waiver does not carry over).
+
+- Internal interaction scheduler; Popover `showDelay`/`hideDelay`; Menu `triggers`/`showDelay`/`hideDelay`/`openWithoutFocus()`; trigger no longer an outside press for its own menu. API guard vs the real 0.19.0: 0 BREAKING, 24 ADDITIVE.
+- Published baseline moved to 0.19.0 (`docs/api/baselines/0.19.0`, `version-context.json`, site constant, README, compatibility); stale 0.17.0 "latest" references corrected; upgrade harness now 0.19.0 → 0.20.0 with no migration steps.
+- Record: [spec](specs/0.40-native-overlay-interactions.md), [roadmap](../roadmap/0.40-native-overlay-interactions.md), [acceptance](../releases/0.40-acceptance.md), [0.20.0 acceptance](../releases/0.20.0-acceptance.md), [Volt UI handoff](../integrations/volt-ui-0.40-handoff.md).
+- Open, maintainer-owned: manual gates, API freeze, publication approval. WebKit not runnable on the authoring host.
+
 ## npm 0.19.0 release candidate
 
 The 0.19.0 candidate consolidates milestones 0.37–0.39 after the merge of PR #85 (`c9cb9d1`).

@@ -55,8 +55,6 @@ order: 34
 
 The Splitter backs the **Resizable** pattern; see [Resizable](/docs/primitives/resizable) for units (percent of the container), the ARIA contract (`aria-orientation` is the separator's own axis), RTL mirroring, `disabled`, the `resizing` state and the pointer lifecycle (`pointerup`, `pointercancel` and `lostpointercapture` end a drag).
 
-> **Differs in the published 0.17.0.** The candidate adds Enter and double-click to collapse or restore the primary panel.
-
 ## Keyboard
 
 > [!NOTE]

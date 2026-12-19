@@ -65,12 +65,35 @@ const cli = (cliArgs, { bin = join(ROOT, 'cli/bin/quartz.js'), cwd = app } = {})
   spawnSync('node', [bin, ...cliArgs], { cwd, encoding: 'utf8' });
 const context = JSON.parse(readFileSync(join(ROOT, 'docs/api/version-context.json'), 'utf8'));
 const published = context.published;
-const scaffold = (dir) => {
+const scaffold = (dir, { candidate = false } = {}) => {
   mkdirSync(dir, { recursive: true });
   cpSync(join(ROOT, 'consumer/cli-app'), dir, {
     recursive: true,
-    filter: (s) => !/node_modules|\/dist(\/|$)/.test(s),
+    filter: (s) => !/node_modules|\/dist(\/|$)|cli-app\/candidate/.test(s),
   });
+  // 0.40: the candidate build also exercises Popover and Menu delays and activation modes. The
+  // published release has none of those inputs, so the published-path app stays as it was.
+  if (candidate) {
+    const appFile = join(dir, 'src/app/app.ts');
+    const base = readFileSync(appFile, 'utf8');
+    const patched = base
+      .replace(
+        'import { DialogService }',
+        "import { Interactions } from './interactions';\nimport { DialogService }",
+      )
+      .replace('imports: [', 'imports: [\n    Interactions,')
+      .replace(
+        '<button type="button" data-testid="open"',
+        '<app-interactions></app-interactions>\n\n    <button type="button" data-testid="open"',
+      );
+    if ((patched.match(/Interactions|app-interactions/g) ?? []).length !== 4)
+      fail('could not add the 0.40 interactions component to the CLI consumer app');
+    writeFileSync(appFile, patched);
+    cpSync(
+      join(ROOT, 'consumer/cli-app/candidate/interactions.ts'),
+      join(dir, 'src/app/interactions.ts'),
+    );
+  }
   const fx = join(ROOT, 'consumer/fixtures', fixture);
   cpSync(join(fx, 'package.json'), join(dir, 'package.json'));
   cpSync(join(fx, 'package-lock.json'), join(dir, 'package-lock.json'));
@@ -84,7 +107,7 @@ try {
   const coreTarball = resolveTarballs(work).core;
 
   console.log('→ npm ci (Angular toolchain from the fixture lockfile)');
-  scaffold(app);
+  scaffold(app, { candidate: true });
   const manifestBefore = readFileSync(join(app, 'package.json'), 'utf8');
   const dest = 'src/app/quartz sources';
 
@@ -106,7 +129,8 @@ try {
   );
   if (installedCore(app) !== incompatibleCore) fail(`expected Core ${incompatibleCore} installed`);
   console.log('→ quartz add with incompatible Core: must refuse (exit 7) and write nothing');
-  let r = cli(['add', 'accordion', 'dialog', 'resizable', '-o', dest]);
+  const candidatePieces = ['accordion', 'dialog', 'resizable', 'popover', 'menu'];
+  let r = cli(['add', ...candidatePieces, '-o', dest]);
   process.stdout.write(r.stdout);
   process.stdout.write(r.stderr);
   if (r.status !== 7) fail(`mismatched add exited ${r.status}, expected 7`);
@@ -130,7 +154,7 @@ try {
   console.log('→ install the candidate Core peer from its tarball');
   run('npm', ['install', '--no-save', '--no-audit', '--no-fund', coreTarball], { cwd: app });
   console.log('→ quartz add (fresh directory, path with spaces)');
-  r = cli(['add', 'accordion', 'dialog', 'resizable', '-o', dest]);
+  r = cli(['add', ...candidatePieces, '-o', dest]);
   process.stdout.write(r.stdout);
   if (r.status !== 0) fail(`fresh add exited ${r.status}\n${r.stderr}`);
   if (
@@ -143,7 +167,7 @@ try {
     fail('the CLI modified package.json');
 
   console.log('→ quartz add again (existing directory): must be a clean no-op');
-  r = cli(['add', 'accordion', 'dialog', 'resizable', '-o', dest]);
+  r = cli(['add', ...candidatePieces, '-o', dest]);
   if (r.status !== 0 || !/already up to date/.test(r.stdout))
     fail(`repeat add was not idempotent (${r.status})\n${r.stderr}`);
 

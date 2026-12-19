@@ -847,6 +847,10 @@
       "kind": "const",
       "type": "MenuConfig"
     },
+    "DEFAULT_MENU_TRIGGERS": {
+      "kind": "const",
+      "type": "readonly MenuTriggerMode[]"
+    },
     "DEFAULT_NAVBAR_CONFIG": {
       "kind": "const",
       "type": "NavbarConfig"
@@ -1560,6 +1564,7 @@
         "isRoot": "readonly boolean",
         "items": "readonly _angular_core.Signal<MenuCollectionEntry[]>",
         "ngOnDestroy": "() => void",
+        "observePanels": "(observer: (panel: HTMLElement, present: boolean) => void) => () => void",
         "openSubmenuId": "readonly _angular_core.Signal<string>",
         "register": "(item: MenuCollectionEntry) => void",
         "registerLevelClose": "(fn: (restoreFocus: boolean) => void) => void",
@@ -1569,6 +1574,7 @@
         "requestOpenSubmenu": "(ownerId: string, open: () => void, close: () => void) => void",
         "root": "readonly MenuService",
         "setActive": "(id: null | string, options?: { focus?: boolean; }) => void",
+        "setRootExclusions": "(elements: (() => readonly (HTMLElement | null | undefined)[]) | null) => void",
         "unregister": "(item: MenuCollectionEntry) => void",
         "unregisterLevelClose": "(fn: (restoreFocus: boolean) => void) => void",
         "unregisterPanel": "(el: HTMLElement) => void",
@@ -1585,11 +1591,14 @@
           "disabled": "{ \"alias\": \"disabled\"; \"required\": false; \"isSignal\": true; }",
           "flip": "{ \"alias\": \"flip\"; \"required\": false; \"isSignal\": true; }",
           "flipAxis": "{ \"alias\": \"flipAxis\"; \"required\": false; \"isSignal\": true; }",
+          "hideDelay": "{ \"alias\": \"hideDelay\"; \"required\": false; \"isSignal\": true; }",
           "matchAnchorWidth": "{ \"alias\": \"matchAnchorWidth\"; \"required\": false; \"isSignal\": true; }",
           "menu": "{ \"alias\": \"menu\"; \"required\": true; \"isSignal\": true; }",
           "offset": "{ \"alias\": \"offset\"; \"required\": false; \"isSignal\": true; }",
           "overlayOptions": "{ \"alias\": \"overlayOptions\"; \"required\": false; \"isSignal\": true; }",
-          "placement": "{ \"alias\": \"placement\"; \"required\": false; \"isSignal\": true; }"
+          "placement": "{ \"alias\": \"placement\"; \"required\": false; \"isSignal\": true; }",
+          "showDelay": "{ \"alias\": \"showDelay\"; \"required\": false; \"isSignal\": true; }",
+          "triggers": "{ \"alias\": \"triggers\"; \"required\": false; \"isSignal\": true; }"
         },
         "outputs": {
           "closed": "\"closed\"",
@@ -1602,19 +1611,37 @@
         "disabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "flip": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "flipAxis": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayFlipAxis>",
+        "hideDelay": "readonly _angular_core.InputSignalWithTransform<number, unknown>",
         "isOpen": "readonly _angular_core.Signal<boolean>",
         "matchAnchorWidth": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "menu": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<unknown>>",
         "ngOnDestroy": "() => void",
         "offset": "readonly _angular_core.InputSignal<number>",
+        "onClick": "(event: MouseEvent) => void",
+        "onFocusIn": "() => void",
+        "onFocusOut": "(event: FocusEvent) => void",
         "onKeydown": "(event: KeyboardEvent) => void",
+        "onPointerDown": "(event: PointerEvent) => void",
+        "onPointerEnter": "(event: PointerEvent) => void",
+        "onPointerLeave": "(event: PointerEvent) => void",
         "open": "(options?: { focus?: \"first\" | \"last\"; }) => void",
         "opened": "readonly _angular_core.OutputEmitterRef<void>",
+        "openWithoutFocus": "() => void",
         "overlayOptions": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayOptions>",
         "panelId": "readonly _angular_core.Signal<string>",
         "placement": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayPlacement>",
-        "toggle": "() => void"
+        "showDelay": "readonly _angular_core.InputSignalWithTransform<number, unknown>",
+        "toggle": "() => void",
+        "triggers": "readonly _angular_core.InputSignalWithTransform<readonly MenuTriggerMode[], unknown>"
       }
+    },
+    "MenuTriggerMode": {
+      "kind": "type",
+      "type": "MenuTriggerMode"
+    },
+    "MenuTriggers": {
+      "kind": "type",
+      "type": "MenuTriggers"
     },
     "MeterDirective": {
       "kind": "class",
@@ -2079,13 +2106,15 @@
           "disabled": "{ \"alias\": \"disabled\"; \"required\": false; \"isSignal\": true; }",
           "flip": "{ \"alias\": \"flip\"; \"required\": false; \"isSignal\": true; }",
           "flipAxis": "{ \"alias\": \"flipAxis\"; \"required\": false; \"isSignal\": true; }",
+          "hideDelay": "{ \"alias\": \"hideDelay\"; \"required\": false; \"isSignal\": true; }",
           "matchAnchorWidth": "{ \"alias\": \"matchAnchorWidth\"; \"required\": false; \"isSignal\": true; }",
           "offset": "{ \"alias\": \"offset\"; \"required\": false; \"isSignal\": true; }",
           "openState": "{ \"alias\": \"open\"; \"required\": false; \"isSignal\": true; }",
           "overlayAnchor": "{ \"alias\": \"overlayAnchor\"; \"required\": false; \"isSignal\": true; }",
           "overlayOptions": "{ \"alias\": \"overlayOptions\"; \"required\": false; \"isSignal\": true; }",
           "placement": "{ \"alias\": \"placement\"; \"required\": false; \"isSignal\": true; }",
-          "popover": "{ \"alias\": \"popover\"; \"required\": true; \"isSignal\": true; }"
+          "popover": "{ \"alias\": \"popover\"; \"required\": true; \"isSignal\": true; }",
+          "showDelay": "{ \"alias\": \"showDelay\"; \"required\": false; \"isSignal\": true; }"
         },
         "outputs": {
           "closed": "\"closed\"",
@@ -2106,10 +2135,12 @@
         "disabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "flip": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "flipAxis": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayFlipAxis>",
+        "hideDelay": "readonly _angular_core.InputSignalWithTransform<number, unknown>",
         "isOpen": "readonly _angular_core.Signal<boolean>",
         "matchAnchorWidth": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "ngOnDestroy": "() => void",
         "offset": "readonly _angular_core.InputSignal<number>",
+        "onClick": "() => void",
         "onKeydown": "(event: KeyboardEvent) => void",
         "open": "() => void",
         "opened": "readonly _angular_core.OutputEmitterRef<void>",
@@ -2120,6 +2151,7 @@
         "placement": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayPlacement>",
         "popover": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<unknown>>",
         "resolvedPlacement": "readonly _angular_core.Signal<_quartz_headless_core.OverlayPlacement | null>",
+        "showDelay": "readonly _angular_core.InputSignalWithTransform<number, unknown>",
         "toggle": "() => void"
       }
     },
@@ -3770,6 +3802,7 @@
       "typeaheadTimeoutMs": 500,
       "submenuOpenDelayMs": 100
     },
+    "DEFAULT_MENU_TRIGGERS": ["click"],
     "DEFAULT_NAVBAR_CONFIG": {
       "sticky": false,
       "top": "0px",

@@ -63,6 +63,39 @@ import { MenuDirective, MenuTriggerDirective, MenuItemDirective } from '@quartz-
 </div>
 ```
 
+## Activation modes and delays
+
+> **Unreleased: 0.20.0 development only.** `triggers`, `showDelay`, `hideDelay` and `openWithoutFocus()` do not exist in the published 0.19.0. The default is unchanged: a click toggles the menu.
+
+```html
+<!-- Opens on hover (after 120 ms) and closes 150 ms after the pointer and focus have left -->
+<button qzMenuTrigger [menu]="menu" triggers="hover" [showDelay]="120" [hideDelay]="150">
+  Edit
+</button>
+
+<!-- Any combination: click, hover and focus -->
+<button qzMenuTrigger [menu]="menu" [triggers]="['click', 'hover', 'focus']">Edit</button>
+```
+
+`triggers` takes a `MenuTriggerMode` (`'click' | 'hover' | 'focus'`), an array of them, or a space/comma separated string. Unknown entries are ignored; nothing valid left means the default `['click']`, so a menu always keeps a pointer activation. `showDelay` and `hideDelay` (ms, default `0`; negative, `NaN` and non-finite count as `0`) delay click, hover and focus activation alike. Keyboard arrows, programmatic `open()` / `close()`, Escape, outside press, selection, disabling and destruction are never delayed.
+
+| Behaviour           | Rule                                                                                                                                                                                                                                                            |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hover               | Mouse and pen only. Touch never "hovers": a tap is a click. Opens after `showDelay`; leaving cancels a pending open.                                                                                                                                            |
+| Focus               | Focusing the trigger opens it after `showDelay`; leaving focus for anything outside the trigger and the menu closes it after `hideDelay`.                                                                                                                       |
+| Focus is not stolen | A menu opened by hover or focus opens **without moving focus**; an unrelated focused control keeps it. Arrow Down / Arrow Up on the trigger then move focus into the menu.                                                                                      |
+| Trigger to panel    | The pointer may cross the gap into the portaled panel (and into submenu panels). Closing after a pointer exit waits at least 100 ms, whatever `hideDelay` is, and entering the panel cancels it.                                                                |
+| Focus keeps it open | Focus inside the menu counts in every mode: a keyboard user is never closed on because the pointer left.                                                                                                                                                        |
+| Independent sources | Pointer and focus are separate intents. The menu stays open until both have ended.                                                                                                                                                                              |
+| Click               | With `'click'` in `triggers` (default) a mouse click toggles. Without it, a click only opens or confirms. A click on a menu that hover or focus opened **confirms** it: the pointer leaving no longer closes it (Escape, outside press and selection still do). |
+| Keyboard and touch  | Enter and Space (a click from the keyboard), Arrow Down/Up, and touch or pen taps always work, in every mode. Like every click, Enter and Space follow `showDelay`; the arrow keys are immediate.                                                               |
+| Escape              | Closes immediately, wherever focus is (a menu opened by hover while focus is elsewhere included), and drops hover and focus intent: it is not reopened by the pointer or focus that is still there, only by a new enter or focus.                               |
+| Selection           | Unchanged: choosing an item closes the whole tree and returns focus to the trigger when focus was in the menu.                                                                                                                                                  |
+
+`openWithoutFocus()` opens immediately without moving focus (the way hover and focus intent open the menu); `open()` and `close()` stay immediate and unchanged.
+
+> **Differs in the published 0.19.0.** Pressing the trigger of an open menu now closes it. In 0.19.0 the pointer press counted as an outside press: it closed the menu and the click that followed opened it again. Arrow Down / Arrow Up on the trigger of an open menu now move focus into it, and Escape on the trigger closes the menu or cancels a delayed open; in 0.19.0 neither did anything.
+
 ## Groups, labels and separators
 
 ::demo[menu-groups]
@@ -102,7 +135,5 @@ Use Menu for an action menu (`role="menu"`) opened from a button. Use [Navigatio
 - **Ownership.** The item that opens a submenu makes its menu the child's parent at runtime, so the submenu `ng-template` can be declared anywhere: inside the parent, beside the root menu's template, or several levels deep. Choosing an item closes the whole tree (unless `[closeOnSelect]="false"`), Escape closes only the focused level and returns focus to the item that opened it, and destroying the root trigger cleans up every level. No global query or singleton is involved.
 - **Focus on opening.** The first item is focused immediately and once more a frame later, because a panel may only become focusable after rendering. The second focus is skipped if a key press or pointer-driven focus move happened in between, so `ArrowDown`, `ArrowUp`, `Home`, `End`, `Enter` and `Space` pressed in the opening frame are kept.
 - **Events.** `opened` and `closed` fire once per transition. Destroying the trigger while the menu is open reports one `closed`; destroying a closed one reports nothing. A click on an item does not bubble past the item (intentional: the item acts on its own element; use `(selected)` to observe activation). These are documented contracts, not defects.
-
-> **Differs in the published 0.17.0.** A submenu declared beside the root template acted as a root, so choosing its item closed only the submenu; and the opening-frame focus superseded a key press made in that frame.
 
 Labels are plain elements; Quartz does not add visual separators or headings.

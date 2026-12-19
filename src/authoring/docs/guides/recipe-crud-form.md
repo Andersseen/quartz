@@ -10,7 +10,7 @@ A list of team members with **Add** and **Edit** buttons. Each opens a dialog wi
 The file below is the one the installed-package check compiles (strict AOT, `strictTemplates`, SSR) in a fresh Angular application outside this repository, using only public entry points. It then drives it in Chromium, Firefox and WebKit against both the `0.16.0` packages from npm and the `0.17.0` release tarballs. Copy it as it is.
 
 ```bash
-npm install @quartz-headless/core@0.17.0 @quartz-headless/primitives@0.17.0 @angular/forms
+npm install @quartz-headless/core@0.19.0 @quartz-headless/primitives@0.19.0 @angular/forms
 ```
 
 ::source{file="examples/recipes/crud-form/team-members.ts" title="team-members.ts"}

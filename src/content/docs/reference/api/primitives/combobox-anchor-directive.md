@@ -7,11 +7,11 @@ order: 1120
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: candidate
+availability: published
 ---
 
-> [!IMPORTANT]
-> **Unreleased: 0.19.0 development only.** `ComboboxAnchorDirective` is not in the published `@quartz-headless/primitives@0.17.0`; code that uses it does not compile against `0.17.0`. See [Versions and availability](/docs/reference/versions).
+> [!NOTE]
+> Available in the published `@quartz-headless/primitives@0.19.0` and in the unreleased `0.20.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
 
 ## Overview
 

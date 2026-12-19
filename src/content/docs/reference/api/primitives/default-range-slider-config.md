@@ -3,7 +3,7 @@
 title: DEFAULT_RANGE_SLIDER_CONFIG
 description: Constant reference for DEFAULT_RANGE_SLIDER_CONFIG.
 group: "API: Primitives"
-order: 1322
+order: 1325
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
@@ -11,7 +11,7 @@ availability: published
 ---
 
 > [!NOTE]
-> Available in the published `@quartz-headless/primitives@0.17.0` and in the unreleased `0.19.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> Available in the published `@quartz-headless/primitives@0.19.0` and in the unreleased `0.20.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
 
 ## Overview
 

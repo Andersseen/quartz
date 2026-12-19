@@ -10,9 +10,8 @@ import {
 } from '@quartz-headless/primitives';
 
 /**
- * Unreleased: 0.19.0 development only. `ComboboxAnchorDirective` (`qzComboboxAnchor`) does not exist
- * in the published 0.17.0: this file does not compile against it. The popup is positioned against,
- * and as wide as, the whole field; the `<input>` stays the one `role="combobox"`.
+ * Available since 0.19.0 (`ComboboxAnchorDirective` / `qzComboboxAnchor`). The popup is positioned
+ * against, and as wide as, the whole field; the `<input>` stays the one `role="combobox"`.
  */
 @Component({
   selector: 'app-city-field-anchor',

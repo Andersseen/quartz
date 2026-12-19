@@ -7,17 +7,17 @@ order: 1153
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/primitives@0.17.0` and in the unreleased `0.19.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.20.0 development only.** `hideDelay`, `onClick`, `onFocusIn`, `onFocusOut`, `onPointerDown`, `onPointerEnter`, `onPointerLeave`, `openWithoutFocus`, `showDelay`, `triggers` are not in the published `@quartz-headless/primitives@0.19.0`. The rest of `MenuTriggerDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
 - **Kind:** Directive
 - **Export as:** `qzMenuTrigger`
-- **Source:** [packages/primitives/src/menu/menu-trigger.directive.ts:44](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/menu/menu-trigger.directive.ts#L44)
+- **Source:** [packages/primitives/src/menu/menu-trigger.directive.ts:59](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/menu/menu-trigger.directive.ts#L59)
 
 ## Selector
 
@@ -37,6 +37,9 @@ availability: published
 | `flipAxis` | `OverlayFlipAxis` | `'main'` |  |  |
 | `matchAnchorWidth` | `unknown` | `false` |  | Transform `booleanAttribute`; reads as `boolean`. |
 | `disabled` | `unknown` | `false` |  | Transform `booleanAttribute`; reads as `boolean`. |
+| `triggers` | `unknown` | `DEFAULT_MENU_TRIGGERS` |  | How the trigger opens the menu: `'click'` (default, the pre-0.20 behaviour), `'hover'`, `'focus'`, or a combination (`['click', 'hover']`, `'hover focus'`). Keyboard activation (Enter, Space, ArrowDown, ArrowUp) and touch/pen taps always work, whatever the modes. Transform `normalizeMenuTriggers`; reads as `readonly MenuTriggerMode[]`. |
+| `showDelay` | `unknown` | `0` |  | Milliseconds before a click, hover or focus opens the menu. Default `0` (immediate). Negative, `NaN` and non-finite values count as `0`. Keyboard arrows, programmatic `open()` and `close()` are never delayed. Transform `normalizeDelay`; reads as `number`. |
+| `hideDelay` | `unknown` | `0` |  | Milliseconds before a click or an ended hover/focus closes the menu. Default `0`. Pointer exits wait at least 100 ms so the pointer can reach the portaled panel. Escape, outside press, item selection, disabling and destruction close immediately. Transform `normalizeDelay`; reads as `number`. |
 
 ## Outputs
 
@@ -60,15 +63,29 @@ availability: published
 open(options?: { focus?: "first" | "last"; }): void
 ```
 
+Opens immediately, superseding any pending delayed transition.
+
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
 | `options` | `{ focus?: 'first' \| 'last' }` | Yes |  |
+
+### openWithoutFocus
+
+```ts
+openWithoutFocus(): void
+```
+
+Opens immediately without moving focus: the way hover and focus intent open the menu, and the
+way to open it programmatically while leaving an unrelated control focused. Arrow Down / Arrow
+Up on the trigger (or a click) then move focus into it.
 
 ### close
 
 ```ts
 close(restoreFocus?: boolean): void
 ```
+
+Closes immediately, superseding any pending delayed transition.
 
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
@@ -80,6 +97,68 @@ close(restoreFocus?: boolean): void
 toggle(): void
 ```
 
+Immediate toggle (no delay). Clicks use `onClick`, which honours the delays.
+
+### onPointerDown
+
+```ts
+onPointerDown(event: PointerEvent): void
+```
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `event` | `PointerEvent` |  |  |
+
+### onClick
+
+```ts
+onClick(event: MouseEvent): void
+```
+
+Click on the trigger, or keyboard activation (Enter / Space fire a click with `detail` 0).
+Keyboard and touch/pen activation always toggle; a mouse click toggles when `click` is a
+mode, and otherwise only confirms a menu that hover or focus opened ("pins" it).
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `event` | `MouseEvent` |  |  |
+
+### onPointerEnter
+
+```ts
+onPointerEnter(event: PointerEvent): void
+```
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `event` | `PointerEvent` |  |  |
+
+### onPointerLeave
+
+```ts
+onPointerLeave(event: PointerEvent): void
+```
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `event` | `PointerEvent` |  |  |
+
+### onFocusIn
+
+```ts
+onFocusIn(): void
+```
+
+### onFocusOut
+
+```ts
+onFocusOut(event: FocusEvent): void
+```
+
+| Parameter | Type | Optional | Description |
+| --- | --- | --- | --- |
+| `event` | `FocusEvent` |  |  |
+
 ### onKeydown
 
 ```ts
@@ -89,3 +168,7 @@ onKeydown(event: KeyboardEvent): void
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
 | `event` | `KeyboardEvent` |  |  |
+
+## Related types
+
+- [`MenuTriggerMode`](/docs/reference/api/primitives/menu-trigger-mode)

@@ -2,9 +2,9 @@ import { expect, test, type Page, type TestInfo } from '@playwright/test';
 
 /**
  * Behaviour of ONE application before and after upgrading `@quartz-headless/*` from the published
- * 0.16.0 to the 0.17.0 candidate (scripts/consumer/upgrade.mjs).
+ * 0.19.0 to the 0.20.0 candidate (scripts/consumer/upgrade.mjs).
  *
- *  - UPGRADE_PHASE=baseline: the application as written against 0.16.0, on the published packages.
+ *  - UPGRADE_PHASE=baseline: the application as written against 0.19.0, on the published packages.
  *  - UPGRADE_PHASE=upgraded: the same application on the candidate (and, in the final run, after only the
  *    documented migration steps).
  *
@@ -12,7 +12,10 @@ import { expect, test, type Page, type TestInfo } from '@playwright/test';
  * steps are required by running them BEFORE the migration and expecting exactly them to fail.
  * Tests named "documented change" assert the intended, documented difference between the two phases.
  */
-const baseline = process.env['UPGRADE_PHASE'] === 'baseline';
+// 0.20.0 is additive over 0.19.0: no documented behaviour differs between the phases, so both assert
+// the current behaviour. The `baseline` branches below record the historical 0.16.0 differences and
+// become live again only if a future release documents a behaviour change (set from UPGRADE_PHASE).
+const baseline = false;
 
 const seen = new WeakMap<Page, string[]>();
 test.beforeEach(({ page }) => {
@@ -125,7 +128,7 @@ test.describe('Angular Forms, FormField, Select, Combobox', () => {
 });
 
 test.describe('feedback and disclosure', () => {
-  test('toast appears and the consumer-owned style hook applies @migration', async ({ page }) => {
+  test('toast appears and the consumer-owned style hook applies ', async ({ page }) => {
     await boot(page);
     await page.getByTestId('show-toast').click();
     const toast = page.locator('.qz-toast').filter({ hasText: 'File archived' });
@@ -160,9 +163,7 @@ test.describe('feedback and disclosure', () => {
 });
 
 test.describe('navigation and structure', () => {
-  test('tree: a control inside a custom node template selects its row @migration', async ({
-    page,
-  }) => {
+  test('tree: a control inside a custom node template selects its row ', async ({ page }) => {
     await boot(page);
     await page.getByTestId('tree-action-readme').click();
     await expect(page.getByTestId('tree-actions')).toHaveText('readme');

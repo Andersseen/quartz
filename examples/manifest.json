@@ -70,7 +70,7 @@
       "file": "combobox/city-field-anchor.ts",
       "className": "CityFieldAnchor",
       "selector": "app-city-field-anchor",
-      "artifacts": ["candidate"],
+      "artifacts": ["published", "candidate"],
       "scenarios": ["full"],
       "page": "primitives/combobox"
     },
@@ -118,6 +118,15 @@
       "artifacts": ["published", "candidate"],
       "scenarios": ["full"],
       "page": "guides/recipe-ssr"
+    },
+    {
+      "id": "hover-menu",
+      "file": "menu/hover-menu.ts",
+      "className": "HoverMenu",
+      "selector": "app-hover-menu",
+      "artifacts": ["candidate"],
+      "scenarios": ["full"],
+      "page": "primitives/menu"
     }
   ]
 }

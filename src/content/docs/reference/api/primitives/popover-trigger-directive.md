@@ -7,17 +7,17 @@ order: 1173
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: published
+availability: partial
 ---
 
-> [!NOTE]
-> Available in the published `@quartz-headless/primitives@0.17.0` and in the unreleased `0.19.0` candidate this page is generated from. Behaviour differences between them: [Versions and availability](/docs/reference/versions).
+> [!IMPORTANT]
+> **Unreleased: 0.20.0 development only.** `hideDelay`, `onClick`, `showDelay` are not in the published `@quartz-headless/primitives@0.19.0`. The rest of `PopoverTriggerDirective` is published. See [Versions and availability](/docs/reference/versions).
 
 ## Overview
 
 - **Kind:** Directive
 - **Export as:** `qzPopoverTrigger`
-- **Source:** [packages/primitives/src/popover/popover-trigger.directive.ts:49](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/popover/popover-trigger.directive.ts#L49)
+- **Source:** [packages/primitives/src/popover/popover-trigger.directive.ts:56](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/popover/popover-trigger.directive.ts#L56)
 
 ## Selector
 
@@ -43,6 +43,8 @@ availability: published
 | `autoFocus` | `unknown` | `DEFAULT_POPOVER_CONFIG.autoFocus` |  | Transform `booleanAttribute`; reads as `boolean`. |
 | `arrowSize` | `number \| undefined` | `undefined` |  | Arrow length in px for consumer-rendered arrows; unset means no arrow geometry. |
 | `arrowPadding` | `number` | `0` |  | Minimum px between the arrow and either end of the popover edge. |
+| `showDelay` | `unknown` | `0` |  | Milliseconds between a trigger activation (click) and the popover opening. Default `0`: synchronous, as before. Negative, `NaN` and non-finite values count as `0`. Programmatic `open()` / `close()` and the `open` model are never delayed. Transform `normalizeDelay`; reads as `number`. |
+| `hideDelay` | `unknown` | `0` |  | Milliseconds between a trigger activation closing an open popover and it closing. Default `0`. Escape, outside press, disabling and destruction always close immediately. Transform `normalizeDelay`; reads as `number`. |
 
 ## Models
 
@@ -77,11 +79,15 @@ Two-way bindings: each model is an input and emits the matching change output.
 open(): void
 ```
 
+Opens immediately, superseding any pending delayed transition.
+
 ### close
 
 ```ts
 close(restoreFocus?: boolean): void
 ```
+
+Closes immediately, superseding any pending delayed transition.
 
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
@@ -92,6 +98,16 @@ close(restoreFocus?: boolean): void
 ```ts
 toggle(): void
 ```
+
+Immediate toggle (no delay). Clicks use `onClick`, which honours the delays.
+
+### onClick
+
+```ts
+onClick(): void
+```
+
+Trigger click or keyboard activation: toggles through `showDelay` / `hideDelay`.
 
 ### onKeydown
 

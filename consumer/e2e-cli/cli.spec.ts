@@ -76,3 +76,83 @@ test('copied accordion toggles, copied splitter resizes, copied dialog opens and
 
   expect(errors).toEqual([]);
 });
+
+/**
+ * 0.40: copied `popover` and `menu` sources (`quartz add popover menu`) with delays and activation
+ * modes. The page clock is frozen so each delay is exact; every window leaves a margin of tens of
+ * milliseconds, so the 1 ms flush Zoneless change detection needs never decides a boundary.
+ */
+test('copied popover and menu: delayed open, hover + focus menu, nested submenu, dialog', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
+  const now = await page.evaluate(() => Date.now());
+  await page.clock.install({ time: now });
+  await page.clock.pauseAt(now + 1_000);
+  const advance = async (ms: number) => {
+    await page.clock.runFor(ms);
+    await page.clock.runFor(1);
+  };
+
+  // Delayed popover + programmatic (controlled) open.
+  await page.getByTestId('popover-trigger').click();
+  await advance(100);
+  await expect(page.getByTestId('popover-body')).toHaveCount(0);
+  await advance(80);
+  await expect(page.getByTestId('popover-body')).toBeVisible();
+  await expect(page.getByTestId('popover-state')).toHaveText('open');
+  await page.keyboard.press('Escape');
+  await expect(page.getByTestId('popover-body')).toHaveCount(0);
+
+  // Click menu keeps the default behaviour.
+  await page.getByTestId('click-trigger').click();
+  await expect(page.getByTestId('click-panel')).toBeVisible();
+  await page.getByRole('menuitem', { name: 'Click item' }).click();
+  await advance(0);
+  await expect(page.getByTestId('choice')).toHaveText('click');
+
+  // Hover + focus menu: no focus theft, submenu, keyboard.
+  const unrelated = page.getByTestId('unrelated');
+  await unrelated.focus();
+  await page.getByTestId('hover-trigger').hover();
+  await advance(60);
+  await expect(page.getByTestId('hover-panel')).toHaveCount(0);
+  await advance(80);
+  await expect(page.getByTestId('hover-panel')).toBeVisible();
+  await expect(unrelated).toBeFocused();
+  await page.getByRole('menuitem', { name: 'More' }).hover({ steps: 6 });
+  await advance(120);
+  await expect(page.getByTestId('sub-panel')).toBeVisible();
+  await page.getByRole('menuitem', { name: 'Deep item' }).hover({ steps: 6 });
+  await advance(1_000);
+  await expect(page.getByTestId('hover-panel')).toBeVisible();
+  await unrelated.hover();
+  await advance(300);
+  await expect(page.getByTestId('hover-panel')).toHaveCount(0);
+
+  await page.getByTestId('hover-trigger').focus();
+  await advance(150);
+  await expect(page.getByTestId('hover-panel')).toBeVisible();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('menuitem', { name: 'Hover item' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.getByTestId('hover-panel')).toHaveCount(0);
+  await advance(1_000);
+  await expect(page.getByTestId('hover-panel')).toHaveCount(0);
+
+  // Inside a dialog.
+  await page.getByTestId('dialog-open').click();
+  await expect(page.getByTestId('dialog-interactions')).toBeVisible();
+  await page.getByTestId('dialog-menu').hover();
+  await advance(100);
+  await page.getByRole('menuitem', { name: 'Dialog item' }).click();
+  await advance(0);
+  await expect(page.getByTestId('choice')).toHaveText('dialog');
+  await expect(page.getByTestId('dialog-interactions')).toBeVisible();
+
+  expect(errors).toEqual([]);
+});

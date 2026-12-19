@@ -26,17 +26,15 @@ describe('docs version bar helpers', () => {
   });
 
   it('lists behaviour differences for mapped pages only', () => {
-    const combobox = pageAvailability(VERSION_COMPAT, 'primitives/combobox');
-    expect(combobox?.candidateOnly).toEqual([
-      'ComboboxAnchorDirective',
-      'ComboboxDirective.overlayAnchor',
+    const menu = pageAvailability(VERSION_COMPAT, 'primitives/menu');
+    expect(menu?.candidateOnly).toEqual(
+      expect.arrayContaining(['MenuTriggerDirective.openWithoutFocus', 'MenuTriggerMode']),
+    );
+    expect(menu?.behaviour.map((b) => b.id)).toEqual([
+      'menu-trigger-press',
+      'menu-trigger-arrow-open',
+      'menu-trigger-escape',
     ]);
-    expect(combobox?.behaviour.map((b) => b.id)).toEqual([
-      'combobox-trigger-name',
-      'combobox-query-lifecycle',
-    ]);
-    const toast = pageAvailability(VERSION_COMPAT, 'primitives/toast');
-    expect(toast?.behaviour.map((b) => b.id)).toEqual(['toast-action-duration']);
     expect(pageAvailability(VERSION_COMPAT, 'primitives/checkbox')).toBeNull();
     expect(pageAvailability(VERSION_COMPAT, null)).toBeNull();
   });
@@ -64,10 +62,10 @@ describe('DocsVersionBarComponent', () => {
   });
 
   it('lists what behaves differently on a candidate page', () => {
-    const bar = render('/docs/primitives/toast').querySelector('section')!;
-    expect(bar.getAttribute('data-page-availability')).toBe('behaviour');
+    const bar = render('/docs/primitives/menu').querySelector('section')!;
+    expect(bar.getAttribute('data-page-availability')).toBe('candidate-only behaviour');
     const behaviour = bar.querySelector('[data-kind="behaviour"]')?.textContent ?? '';
-    expect(behaviour).toContain('Toast action duration');
+    expect(behaviour).toContain('Pressing the trigger of an open menu');
     expect(behaviour).not.toMatch(/\s[.;]/);
   });
 });

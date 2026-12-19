@@ -29,6 +29,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/interactions.page').then((m) => m.InteractionsPage),
   },
   {
+    path: 'overlay-interactions',
+    loadComponent: () =>
+      import('./pages/overlay-interactions.page').then((m) => m.OverlayInteractionsPage),
+  },
+  {
     path: 'navigation',
     loadComponent: () => import('./pages/navigation.page').then((m) => m.NavigationPage),
   },
