@@ -20,7 +20,7 @@ test.describe('Documentation versions', () => {
     await gotoReady(page, '/docs/primitives/menu', { heading: 'Menu' });
     await expect(page.getByRole('region', { name: 'Documentation version' })).toHaveAttribute(
       'data-page-availability',
-      'behaviour',
+      'candidate-only behaviour',
     );
     await expect(page.getByText('Differs in the published 0.19.0.').first()).toBeVisible();
   });
