@@ -1,5 +1,9 @@
 # STATE — Current Project Status
 
+## 0.20.0 manual gates waived by the maintainer (2026-12-22)
+
+Both manual gates are `waived` in [the acceptance record](../releases/0.20.0-acceptance.md), pending the maintainer's `npm-release` approval. No screen-reader or Autofill review was run; rows 3 and 5 are unverified with assistive technology and stay owed after publication. 0.20.0 is not published yet.
+
 ## 0.20.0 final accessibility remediation (2026-12-22)
 
 Branch `fix/quartz-0.20-final-accessibility-remediation` from `main` `52b9706`. Fixed duplicate popup ids on wrapped Select/Combobox listboxes; corrected manual rows 3 (Select focus model) and 5 (Combobox steps). No Combobox scheduling defect reproduced; default delay unchanged. Manual gates **pending** and every earlier result is historical. Record and checklist: [remediation](../releases/0.20.0-accessibility-remediation.md).
