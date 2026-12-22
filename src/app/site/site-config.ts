@@ -5,7 +5,7 @@
  * `packages/*\/package.json`: manifests can run ahead of the registry, and the site must never call an unpublished version released. Update it only after
  * the guarded publish workflow has put the version on npm (see docs/releases/RELEASE_RUNBOOK.md).
  */
-export const LATEST_NPM_VERSION = '0.19.0';
+export const LATEST_NPM_VERSION = '0.20.0';
 
 export const SITE_ORIGIN = 'https://quartz-headless.pages.dev';
 export const GITHUB_URL = 'https://github.com/Andersseen/quartz';

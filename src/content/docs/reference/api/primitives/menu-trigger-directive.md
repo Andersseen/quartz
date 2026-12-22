@@ -7,11 +7,11 @@ order: 1153
 generated: doq-api
 category: directive
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: partial
+availability: published
 ---
 
-> [!IMPORTANT]
-> **Unreleased: 0.20.0 development only.** `hideDelay`, `onClick`, `onFocusIn`, `onFocusOut`, `onPointerDown`, `onPointerEnter`, `onPointerLeave`, `openWithoutFocus`, `showDelay`, `triggers` are not in the published `@quartz-headless/primitives@0.19.0`. The rest of `MenuTriggerDirective` is published. See [Versions and availability](/docs/reference/versions).
+> [!NOTE]
+> Available in the published `@quartz-headless/primitives@0.20.0`.
 
 ## Overview
 

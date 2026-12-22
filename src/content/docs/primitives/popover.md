@@ -42,7 +42,7 @@ import { PopoverDirective, PopoverTriggerDirective } from '@quartz-headless/prim
 
 ## Delays: `showDelay` and `hideDelay`
 
-> **Unreleased: 0.20.0 development only.** `showDelay` and `hideDelay` do not exist in the published 0.19.0.
+Added in 0.20.0.
 
 ```html
 <button qzPopoverTrigger [popover]="details" [showDelay]="200" [hideDelay]="100">Details</button>

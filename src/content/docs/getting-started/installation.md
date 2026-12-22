@@ -29,7 +29,7 @@ build and the release on npm.
 ## npm package mode
 
 ```bash
-pnpm add @quartz-headless/core@0.19.0 @quartz-headless/primitives@0.19.0
+pnpm add @quartz-headless/core@0.20.0 @quartz-headless/primitives@0.20.0
 # or only the infrastructure layer:
 pnpm add @quartz-headless/core@0.17.0
 ```
@@ -95,10 +95,6 @@ export class FiltersPopover {
 
 [View source](https://github.com/Andersseen/quartz/blob/main/examples/core/filters-popover.ts)
 
-### Evaluating the 0.18.0 candidate
-
-`0.18.0` is not on npm. To evaluate it, build the candidate tarballs from a verified commit and install **both** files. Never mix a candidate Primitives with the published Core, and never install it with `--force` or `--legacy-peer-deps`. The steps are on [Versions and availability](/docs/reference/versions#evaluating-the-candidate).
-
 Quartz targets zoneless change detection:
 
 ```ts
@@ -111,7 +107,7 @@ export const appConfig: ApplicationConfig = {
 
 ## CLI source-copy mode
 
-The CLI copies raw TypeScript from this repository into your project so you own and can edit it. It copies what is on the branch you cloned (`main` holds the unpublished candidate), not the `0.17.0` sources.
+The CLI copies raw TypeScript from this repository into your project so you own and can edit it. It copies what is on the branch you cloned (`main` can be ahead of npm); check out the release tag to get the published sources.
 
 ```bash
 git clone https://github.com/Andersseen/quartz.git

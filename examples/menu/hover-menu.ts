@@ -8,8 +8,7 @@ import {
 } from '@quartz-headless/primitives';
 
 /**
- * Unreleased: 0.20.0 development only. `triggers`, `showDelay` and `hideDelay` do not exist in the
- * published 0.19.0: this file does not compile against it. A menu that opens on hover or focus
+ * Needs 0.20.0 or later. A menu that opens on hover or focus
  * (without taking focus from another control), stays reachable from the keyboard, and a popover
  * whose click activation waits 200 ms.
  */

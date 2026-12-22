@@ -22,7 +22,7 @@ pnpm quartz add accordion dialog resizable --output "../my-app/src/app/quartz"
 ## Which source you copy
 
 The CLI copies source from the current checkout. For npm `0.17.0`, copy from the
-`v0.17.0` tag. To test the development branch, [install the candidate tarballs](/docs/reference/versions#evaluating-the-candidate)
+`v0.17.0` tag. To test the development branch, [install the candidate tarballs](/docs/reference/versions)
 and copy from the matching candidate commit.
 
 ## Safeguards

@@ -2,51 +2,16 @@
   "$comment": "The one hand-maintained version record (0.33). `pnpm docs:versions` derives candidate-only API from docs/api/baselines/<published>/ and docs/api/snapshots/, and writes src/app/site/version-compat.generated.ts and src/content/docs/reference/versions.md. After a real publication: set published to the new version (with its baseline), set candidate to null or the next version, and empty behaviourChanges that no longer differ. See docs/roadmap/0.33-developer-experience-adoption-readiness.md.",
   "schema": 1,
   "published": {
-    "version": "0.19.0",
-    "tag": "v0.19.0",
-    "commit": "c5783dde8259fb511d3b7e610262772e8cd2eaf1",
-    "angular": "Angular 21.2 and 22 (declared peers; the 0.19.0 tarballs were verified against 21.2.0, 21.2.25 and 22.2.4 by the guarded release)"
-  },
-  "candidate": {
     "version": "0.20.0",
-    "status": "unpublished",
-    "angular": "Angular 21.2 and 22 (declared peers)",
-    "evaluation": "/docs/reference/versions#evaluating-the-candidate"
+    "tag": "v0.20.0",
+    "commit": "e1c372ed8f962abee5a737d98dea63448d03503b",
+    "angular": "Angular 21.2 and 22 (declared peers; the 0.20.0 tarballs were verified against 21.2.0, 21.2.25 and 22.2.4 by the guarded release)"
   },
+  "candidate": null,
   "labels": {
-    "candidateOnly": "Unreleased: 0.20.0 development only.",
-    "behaviourDiffers": "Differs in the published 0.19.0."
+    "candidateOnly": "Unreleased: development only.",
+    "behaviourDiffers": "Differs in the published 0.20.0."
   },
-  "behaviourChanges": [
-    {
-      "id": "menu-trigger-press",
-      "area": "Pressing the trigger of an open menu",
-      "published": "The pointer press counted as an outside press: it closed the menu and the click that followed opened it again, so the menu stayed open.",
-      "candidate": "The trigger is not an outside element: pressing it again closes the menu, like every other trigger.",
-      "pages": ["primitives/menu"]
-    },
-    {
-      "id": "menu-trigger-arrow-open",
-      "area": "Arrow keys on the trigger of an open menu",
-      "published": "ArrowDown / ArrowUp on the trigger of an already open menu did nothing.",
-      "candidate": "They move focus into the open menu (first / last item), which a hover- or focus-opened menu needs.",
-      "pages": ["primitives/menu"]
-    },
-    {
-      "id": "menu-trigger-escape",
-      "area": "Escape on a focused menu trigger",
-      "published": "Escape on the trigger did nothing.",
-      "candidate": "Escape on the trigger closes an open menu or cancels a delayed open.",
-      "pages": ["primitives/menu"]
-    }
-  ],
-  "qualifiedMembers": [
-    "MenuTriggerDirective.triggers",
-    "MenuTriggerDirective.showDelay",
-    "MenuTriggerDirective.hideDelay",
-    "PopoverTriggerDirective.showDelay",
-    "PopoverTriggerDirective.hideDelay",
-    "MenuService.observePanels",
-    "MenuService.setRootExclusions"
-  ]
+  "behaviourChanges": [],
+  "qualifiedMembers": []
 }

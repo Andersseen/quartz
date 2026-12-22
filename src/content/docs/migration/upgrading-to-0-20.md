@@ -5,10 +5,7 @@ group: Migration
 order: 953
 ---
 
-The 0.20 candidate has **no breaking API change**: the API guard reports 0 BREAKING changes against the real published 0.19.0 packages (baseline `docs/api/baselines/0.19.0`). Core and Primitives still move together. The application built for 0.19.0 compiles and passes its suite unchanged on the 0.20 tarballs (`pnpm verify:consumer:upgrade`), so this release has no migration steps.
-
-> [!IMPORTANT]
-> **Unreleased: 0.20.0 development only.** Nothing here is on npm. The latest published version is `0.19.0`. Evaluate with the verified candidate tarballs described on [Versions and availability](/docs/reference/versions#evaluating-the-candidate).
+0.20.0 has **no breaking API change**: the API guard reports 0 BREAKING changes against the real published 0.19.0 packages (baseline `docs/api/baselines/0.19.0`). Core and Primitives still move together. The application built for 0.19.0 compiles and passes its suite unchanged on the 0.20 tarballs (`pnpm verify:consumer:upgrade`), so this release has no migration steps.
 
 ## Added
 
