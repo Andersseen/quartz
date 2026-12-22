@@ -327,7 +327,12 @@ export class SelectDirective<T> implements OnDestroy {
     );
     const overlay = this.overlayRef;
     this.mountedSubscription = overlay.mounted$.subscribe((panel) => {
-      panel.id = this.generatedPanelId;
+      // A listbox nested in a consumer wrapper carries the id itself; stamping the wrapper too
+      // would duplicate it and point `aria-controls` at the wrapper.
+      const listbox = this.currentListbox();
+      if (!listbox || listbox === panel || !panel.contains(listbox)) {
+        panel.id = this.generatedPanelId;
+      }
       this.installDismiss(panel);
       this.queueFrame(() => {
         if (this.overlayRef === overlay) this.activatePreferredOption();

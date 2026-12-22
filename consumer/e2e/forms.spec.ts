@@ -81,9 +81,22 @@ test.describe('forms (hydrated)', () => {
     await page.keyboard.press('Enter');
     await expect(page.getByRole('listbox')).toBeVisible();
     await expect(page.getByRole('option').first()).toBeFocused();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('option', { name: 'Pear' })).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('listbox')).toHaveCount(0);
+    await expect(trigger).toHaveText('pear');
+    await expect(trigger).toBeFocused();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('option', { name: 'Pear', selected: true })).toBeFocused();
+    await page.keyboard.press('ArrowUp');
+    await expect(page.getByRole('option', { name: 'Apple' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    await expect(trigger).toBeFocused();
     await expect(trigger).toHaveText('pear');
   });
 
@@ -96,6 +109,35 @@ test.describe('forms (hydrated)', () => {
     await page.getByRole('option', { name: 'Prague' }).click();
     await expect(city).toHaveValue('Prague');
   });
+
+  for (const delay of [300, 500, 700]) {
+    test(`combobox status at ${delay} ms: 2, 1 and 0 results each reach the region once`, async ({
+      page,
+    }) => {
+      await boot(page, `/forms?statusDelay=${delay}`);
+      const city = page.getByRole('combobox', { name: 'City' });
+      const status = page.getByTestId('city-status');
+      await status.evaluate((region) => {
+        const texts: string[] = [];
+        (window as unknown as { __cityStatus: string[] }).__cityStatus = texts;
+        new MutationObserver(() => {
+          const text = region.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+          if (text !== (texts.at(-1) ?? '')) texts.push(text);
+        }).observe(region, { childList: true, subtree: true, characterData: true });
+      });
+
+      await city.click();
+      await page.keyboard.type('P');
+      await expect(status).toHaveText('2 cities available');
+      await page.keyboard.type('ra');
+      await expect(status).toHaveText('1 city available');
+      await page.keyboard.type('zz');
+      await expect(status).toHaveText('No cities found');
+      expect(
+        await page.evaluate(() => (window as unknown as { __cityStatus: string[] }).__cityStatus),
+      ).toEqual(['2 cities available', '1 city available', 'No cities found']);
+    });
+  }
 
   test('combobox result count: one settled, polite status update; focus and active option stay', async ({
     page,
