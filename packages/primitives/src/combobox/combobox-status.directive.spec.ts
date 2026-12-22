@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { fireEvent, render, screen, waitFor } from '@testing-library/angular';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ComboboxContentDirective } from './combobox-content.directive';
 import { ComboboxInputDirective } from './combobox-input.directive';
 import { ComboboxListboxDirective } from './combobox-listbox.directive';
@@ -33,7 +34,7 @@ const CITIES = ['Madrid', 'Paris', 'Prague', 'Porto', 'Lisbon'];
       [(values)]="values"
     >
       <input aria-label="City" qzComboboxInput />
-      <p qzComboboxStatus #status="qzComboboxStatus" [delay]="delay" data-testid="status">
+      <p qzComboboxStatus #status="qzComboboxStatus" [delay]="delay()" data-testid="status">
         @switch (status.status()) {
           @case ('loading') {
             Loading
@@ -57,7 +58,7 @@ const CITIES = ['Madrid', 'Paris', 'Prague', 'Porto', 'Lisbon'];
   `,
 })
 class Host {
-  readonly delay = DELAY;
+  readonly delay = signal(DELAY);
   readonly items = signal<readonly string[]>(CITIES);
   readonly loading = signal(false);
   readonly filter = signal<ComboboxFilter<string> | null | undefined>(undefined);
@@ -81,6 +82,7 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, DELAY * 3));
 
 describe('ComboboxStatusDirective', () => {
   afterEach(() => {
+    vi.useRealTimers();
     document.querySelectorAll('[data-qz-overlay-container]').forEach((el) => el.remove());
   });
 
@@ -284,6 +286,81 @@ describe('ComboboxStatusDirective', () => {
     await settle();
     expect(log.texts).toEqual(['5 cities']);
     log.stop();
+  });
+
+  describe('announcement scheduling (controlled clock)', () => {
+    /** Moves the clock, then renders whatever the elapsed timers published. */
+    const advance = (ms: number) => {
+      vi.advanceTimersByTime(ms);
+      TestBed.tick();
+    };
+    const text = () => region().textContent?.replace(/\s+/g, ' ').trim();
+
+    async function clocked(delay: number) {
+      const { fixture } = await setup();
+      fixture.componentInstance.delay.set(delay);
+      fixture.detectChanges();
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      const press = (value: string) => {
+        type(value);
+        TestBed.tick();
+      };
+      return { fixture, press };
+    }
+
+    it.each([300, 500, 700])(
+      'publishes each of 2, 1 and 0 results exactly once, %i ms after the change',
+      async (delay) => {
+        const { press } = await clocked(delay);
+        const log = recordRegion(region());
+        for (const [query, expected] of [
+          ['pa', '1 cities'],
+          ['p', '3 cities'],
+          ['pr', '1 cities'],
+          ['zz', 'No cities'],
+        ]) {
+          const before = text();
+          press(query);
+          // The active option is already exposed; the count follows only after the pause.
+          expect(input().getAttribute('aria-activedescendant')).toBe(
+            screen.queryAllByRole('option')[0]?.id ?? null,
+          );
+          advance(delay - 1);
+          expect(text()).toBe(before);
+          advance(1);
+          expect(text()).toBe(expected);
+          await Promise.resolve(); // let the region recorder observe this state
+        }
+        expect(log.texts).toEqual(['1 cities', '3 cities', '1 cities', 'No cities']);
+        log.stop();
+      },
+    );
+
+    it('cancels a pending announcement when the popup is dismissed', async () => {
+      const { press } = await clocked(300);
+      press('pr');
+      advance(299);
+      fireEvent.keyDown(input(), { key: 'Escape' });
+      TestBed.tick();
+      expect(vi.getTimerCount()).toBe(0);
+      advance(1000);
+      expect(text()).toBe('');
+      expect(region()).toHaveAttribute('data-qz-combobox-status', 'idle');
+    });
+
+    it('cancels a pending announcement when a composition starts', async () => {
+      const { press } = await clocked(300);
+      press('pr');
+      advance(299);
+      fireEvent.compositionStart(input());
+      TestBed.tick();
+      advance(1000);
+      expect(text()).toBe('');
+      fireEvent.compositionEnd(input());
+      TestBed.tick();
+      advance(300);
+      expect(text()).toBe('1 cities');
+    });
   });
 
   it('re-activates the first rendered option after a re-filter that keeps an earlier option', async () => {

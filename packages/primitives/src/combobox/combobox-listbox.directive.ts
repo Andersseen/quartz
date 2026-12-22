@@ -1,4 +1,4 @@
-import { Directive, inject } from '@angular/core';
+import { Directive, ElementRef, afterNextRender, inject } from '@angular/core';
 import { ComboboxDirective } from './combobox.directive';
 
 @Directive({
@@ -18,4 +18,14 @@ import { ComboboxDirective } from './combobox.directive';
 })
 export class ComboboxListboxDirective {
   readonly combobox = inject(ComboboxDirective);
+
+  constructor() {
+    const listbox: HTMLElement = inject(ElementRef).nativeElement;
+    // Content rendered after opening (e.g. behind a loading state) leaves the wrapper stamped.
+    afterNextRender(() => {
+      for (let el = listbox.parentElement; el; el = el.parentElement) {
+        if (el.id && el.id === this.combobox.panelId()) el.removeAttribute('id');
+      }
+    });
+  }
 }

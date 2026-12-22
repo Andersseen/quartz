@@ -20,6 +20,8 @@ Not published. Baseline: published 0.19.0. API guard: 0 BREAKING, 24 ADDITIVE ag
 - Menu: `triggers` (`click` | `hover` | `focus`, combinable; default click), `showDelay`, `hideDelay`, `openWithoutFocus()`. Hover and focus never steal focus; keyboard and touch always work; the pointer can cross to the portaled panel and submenus; Escape is not undone by the pointer or focus still present.
 - Menu fix: pressing the trigger of an open menu closes it (it was closed as an outside press and reopened by the click); Arrow Down/Up on the trigger of an open menu enter it; Escape on the trigger closes or cancels a delayed open.
 - Internal (not exported) interaction scheduler shared by Popover and Menu; Tooltip and Navigation Menu are unchanged.
+- Select and Combobox fix: a listbox wrapped in another element no longer shares its generated id with the wrapper, so `aria-controls` resolves to the listbox; Select no longer overwrites a consumer id on that wrapper.
+- Accessibility review contract: rows 3 (Select) and 5 (Combobox) corrected to the implemented focus model; the Select focus model is now documented. Select behaviour and Combobox announcement timing are unchanged.
 - Docs: the published baseline moved from 0.17.0 to 0.19.0 (`docs/api/baselines/0.19.0`); the upgrade harness now starts from 0.19.0.
 
 Migration: [upgrading to 0.20](src/content/docs/migration/upgrading-to-0-20.md).

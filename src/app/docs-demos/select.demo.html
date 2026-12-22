@@ -128,6 +128,12 @@
         <code>aria-label</code>/<code>aria-labelledby</code> on <code>qzSelectListbox</code> to
         override. Touched fires when focus leaves the trigger/popup pair.
       </p>
+      <p class="mt-4 text-sm text-gray-400">
+        Focus model: opening moves focus into the popup, onto the selected (or first) option, or
+        onto the listbox itself with <code>aria-activedescendant</code> when virtualized. Choosing
+        an option or pressing Escape returns focus to the trigger. The trigger does not keep focus
+        while the popup is open.
+      </p>
     </section>
   </div>
 </div>

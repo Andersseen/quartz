@@ -504,7 +504,9 @@ export class ComboboxDirective<T> implements OnDestroy {
     );
     this.#activationEpoch++;
     this.mountedSubscription = this.overlayRef.mounted$.subscribe((panel) => {
-      panel.id ||= this.generatedPanelId;
+      // A listbox nested in a consumer wrapper carries the id itself; stamping the wrapper too
+      // would duplicate it and point `aria-controls` at the wrapper.
+      if (!panel.querySelector('[data-qz-combobox-listbox]')) panel.id ||= this.generatedPanelId;
       this.panelElement.set(panel);
       this.attachDismissController();
       if (this.virtualSelection()) {

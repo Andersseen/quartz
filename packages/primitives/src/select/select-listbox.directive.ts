@@ -22,7 +22,14 @@ export class SelectListboxDirective implements OnDestroy {
     this.select.setListboxElement(this.elementRef.nativeElement);
     // Runs after the consumer's own attribute bindings were applied, so an explicit
     // `aria-label` / `aria-labelledby` on the listbox always wins over the trigger's name.
-    afterNextRender(() => this.select.nameListbox(this.elementRef.nativeElement));
+    afterNextRender(() => {
+      const listbox = this.elementRef.nativeElement;
+      this.select.nameListbox(listbox);
+      // Content rendered after opening (e.g. behind a loading state) leaves the wrapper stamped.
+      for (let el = listbox.parentElement; el; el = el.parentElement) {
+        if (el.id && el.id === this.select.panelId()) el.removeAttribute('id');
+      }
+    });
   }
 
   ngOnDestroy(): void {

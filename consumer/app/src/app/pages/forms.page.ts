@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import {
   AutofillDirective,
   CheckboxDirective,
@@ -113,6 +114,7 @@ import { QUARTZ_FORMS } from '@quartz-headless/primitives/forms';
           <p
             qzComboboxStatus
             #cityStatus="qzComboboxStatus"
+            [delay]="statusDelay"
             class="sr-only"
             data-testid="city-status"
           >
@@ -177,6 +179,10 @@ import { QUARTZ_FORMS } from '@quartz-headless/primitives/forms';
 })
 export class FormsPage {
   readonly cities = ['Madrid', 'Paris', 'Prague'];
+  /** `?statusDelay=500` lets a reviewer or test vary the announcement delay (default 300 ms). */
+  readonly statusDelay = Number(
+    inject(ActivatedRoute).snapshot.queryParamMap.get('statusDelay') ?? 300,
+  );
   readonly submitted = signal(false);
   readonly summary = signal('');
   readonly autofilled = signal(false);

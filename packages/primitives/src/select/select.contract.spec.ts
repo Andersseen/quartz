@@ -169,6 +169,45 @@ describe('Select contract (0.9)', () => {
       expect(fixture.componentInstance.commits).toEqual([]);
     });
 
+    // The supported focus model (manual review row 3): DOM focus moves into the popup and comes
+    // back to the trigger. The trigger never holds focus while the popup is open.
+    it('moves focus into the popup on open and returns it on commit and on Escape', async () => {
+      const { fixture } = await render(Host);
+      const host = fixture.componentInstance;
+      const trigger = screen.getByRole('button', { name: 'Pick' });
+      expect(trigger).toHaveAttribute('aria-haspopup', 'listbox');
+      expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+      trigger.focus();
+      fireEvent.keyDown(trigger, { key: 'Enter' });
+      const listbox = await screen.findByRole('listbox');
+      const options = screen.getAllByRole('option');
+      await waitFor(() => expect(document.activeElement).toBe(options[0]));
+      expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      expect(trigger.getAttribute('aria-controls')).toBe(listbox.id);
+
+      fireEvent.keyDown(options[0], { key: 'ArrowDown' });
+      await waitFor(() => expect(document.activeElement).toBe(options[1]));
+      expect(host.value()).toBeNull(); // navigating does not commit
+      fireEvent.keyDown(options[1], { key: 'Enter' });
+      await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
+      const committed = host.value();
+      expect(committed).not.toBeNull();
+      expect(document.activeElement).toBe(trigger);
+      expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+      fireEvent.keyDown(trigger, { key: 'Enter' });
+      await screen.findByRole('listbox');
+      const selected = screen.getByRole('option', { selected: true });
+      await waitFor(() => expect(document.activeElement).toBe(selected));
+      fireEvent.keyDown(selected, { key: 'ArrowDown' });
+      fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+      await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
+      expect(document.activeElement).toBe(trigger);
+      expect(host.value()).toBe(committed);
+      expect(host.commits).toEqual([committed]);
+    });
+
     it('reopens after selection with the selected option active', async () => {
       const { fixture } = await render(Host);
       const trigger = screen.getByRole('button', { name: 'Pick' });
