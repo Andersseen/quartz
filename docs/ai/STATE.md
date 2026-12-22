@@ -1,5 +1,9 @@
 # STATE — Current Project Status
 
+## 0.20.0 final accessibility remediation (2026-12-22)
+
+Branch `fix/quartz-0.20-final-accessibility-remediation` from `main` `52b9706`. Fixed duplicate popup ids on wrapped Select/Combobox listboxes; corrected manual rows 3 (Select focus model) and 5 (Combobox steps). No Combobox scheduling defect reproduced; default delay unchanged. Manual gates **pending** and every earlier result is historical. Record and checklist: [remediation](../releases/0.20.0-accessibility-remediation.md).
+
 ## 0.40 Native overlay interactions — engineering milestone, prepares npm 0.20.0 (2026-12-18)
 
 Branch `feat/quartz-0.40-native-overlay-interactions` from `main` `c5783dd`. **npm serves `0.19.0`** (tag `v0.19.0`); `0.20.0` is an unpublished candidate (manifests bumped, nothing published or tagged). Manual screen-reader and Autofill gates for 0.20.0 are **pending** (the 0.19.0 waiver does not carry over).
