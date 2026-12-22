@@ -11,7 +11,7 @@ availability: reference
 ---
 
 > [!NOTE]
-> Generated from `main`, the unreleased **0.20.0 candidate**. npm installs `@quartz-headless/primitives@0.19.0`. Rows marked **Unreleased: 0.20.0 development only.** (or listing candidate-only members) do not exist in `0.19.0`. Behaviour differences: [Versions and availability](/docs/reference/versions).
+> Generated from `main`; every symbol listed here is in the published `@quartz-headless/primitives@0.20.0`.
 
 235 public symbols generated from the TypeScript declarations of the library.
 
@@ -76,7 +76,7 @@ availability: reference
 | [MenuRadioGroupDirective](/docs/reference/api/primitives/menu-radio-group-directive) |  |
 | [MenuRadioItemDirective](/docs/reference/api/primitives/menu-radio-item-directive) |  |
 | [MenuSeparatorDirective](/docs/reference/api/primitives/menu-separator-directive) |  |
-| [MenuTriggerDirective](/docs/reference/api/primitives/menu-trigger-directive) | _Candidate-only members: `hideDelay`, `onClick`, `onFocusIn`, `onFocusOut`, `onPointerDown`, `onPointerEnter`, `onPointerLeave`, `openWithoutFocus`, `showDelay`, `triggers`._ |
+| [MenuTriggerDirective](/docs/reference/api/primitives/menu-trigger-directive) |  |
 | [MeterDirective](/docs/reference/api/primitives/meter-directive) | Accessible meter for a scalar measurement with a known meaningful range. |
 | [MeterIndicatorDirective](/docs/reference/api/primitives/meter-indicator-directive) |  |
 | [MeterTrackDirective](/docs/reference/api/primitives/meter-track-directive) |  |
@@ -96,7 +96,7 @@ availability: reference
 | [PaginationPageDirective](/docs/reference/api/primitives/pagination-page-directive) |  |
 | [PaginationPreviousDirective](/docs/reference/api/primitives/pagination-previous-directive) |  |
 | [PopoverDirective](/docs/reference/api/primitives/popover-directive) |  |
-| [PopoverTriggerDirective](/docs/reference/api/primitives/popover-trigger-directive) | _Candidate-only members: `hideDelay`, `onClick`, `showDelay`._ |
+| [PopoverTriggerDirective](/docs/reference/api/primitives/popover-trigger-directive) |  |
 | [ProgressDirective](/docs/reference/api/primitives/progress-directive) | Accessible progress root. |
 | [ProgressIndicatorDirective](/docs/reference/api/primitives/progress-indicator-directive) |  |
 | [ProgressTrackDirective](/docs/reference/api/primitives/progress-track-directive) |  |
@@ -147,7 +147,7 @@ availability: reference
 | [DialogService](/docs/reference/api/primitives/dialog-service) |  |
 | [DrawerService](/docs/reference/api/primitives/drawer-service) | A side-anchored modal. |
 | [ListboxService](/docs/reference/api/primitives/listbox-service) | Container-scoped registry and active-descendant state for qzListbox. |
-| [MenuService](/docs/reference/api/primitives/menu-service) | _Candidate-only members: `observePanels`, `setRootExclusions`._ |
+| [MenuService](/docs/reference/api/primitives/menu-service) |  |
 | [ToastService](/docs/reference/api/primitives/toast-service) |  |
 | [TooltipService](/docs/reference/api/primitives/tooltip-service) |  |
 | [TreeService](/docs/reference/api/primitives/tree-service) |  |
@@ -230,8 +230,8 @@ availability: reference
 | [DrawerPhysicalSide](/docs/reference/api/primitives/drawer-physical-side) | Physical edge a DrawerSide resolved to. |
 | [DrawerSide](/docs/reference/api/primitives/drawer-side) | Edge a drawer is anchored to. |
 | [ListboxOrientation](/docs/reference/api/primitives/listbox-orientation) |  |
-| [MenuTriggerMode](/docs/reference/api/primitives/menu-trigger-mode) | **Unreleased: 0.20.0 development only.** How a pointer or focus gesture on a qzMenuTrigger opens its menu. |
-| [MenuTriggers](/docs/reference/api/primitives/menu-triggers) | **Unreleased: 0.20.0 development only.** One mode, or a combination: 'hover', ['click', 'hover'], 'click hover'. |
+| [MenuTriggerMode](/docs/reference/api/primitives/menu-trigger-mode) | How a pointer or focus gesture on a qzMenuTrigger opens its menu. |
+| [MenuTriggers](/docs/reference/api/primitives/menu-triggers) | One mode, or a combination: 'hover', ['click', 'hover'], 'click hover'. |
 | [NavbarBreakpoint](/docs/reference/api/primitives/navbar-breakpoint) |  |
 | [NavbarRevealMode](/docs/reference/api/primitives/navbar-reveal-mode) |  |
 | [NavbarScrollDirection](/docs/reference/api/primitives/navbar-scroll-direction) |  |
@@ -272,7 +272,7 @@ availability: reference
 | [DEFAULT_DRAWER_CONFIG](/docs/reference/api/primitives/default-drawer-config) |  |
 | [DEFAULT_LISTBOX_CONFIG](/docs/reference/api/primitives/default-listbox-config) |  |
 | [DEFAULT_MENU_CONFIG](/docs/reference/api/primitives/default-menu-config) |  |
-| [DEFAULT_MENU_TRIGGERS](/docs/reference/api/primitives/default-menu-triggers) | **Unreleased: 0.20.0 development only.** Click-based activation: the behaviour of every Quartz release before 0.20.0. |
+| [DEFAULT_MENU_TRIGGERS](/docs/reference/api/primitives/default-menu-triggers) | Click-based activation: the behaviour of every Quartz release before 0.20.0. |
 | [DEFAULT_NAVBAR_CONFIG](/docs/reference/api/primitives/default-navbar-config) |  |
 | [DEFAULT_NAVIGATION_MENU_CONFIG](/docs/reference/api/primitives/default-navigation-menu-config) |  |
 | [DEFAULT_PAGINATION_CONFIG](/docs/reference/api/primitives/default-pagination-config) |  |

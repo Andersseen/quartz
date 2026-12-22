@@ -7,11 +7,11 @@ order: 1319
 generated: doq-api
 category: constant
 # Availability added by scripts/docs-api.mjs from scripts/version-compat.mjs.
-availability: candidate
+availability: published
 ---
 
-> [!IMPORTANT]
-> **Unreleased: 0.20.0 development only.** `DEFAULT_MENU_TRIGGERS` is not in the published `@quartz-headless/primitives@0.19.0`; code that uses it does not compile against `0.19.0`. See [Versions and availability](/docs/reference/versions).
+> [!NOTE]
+> Available in the published `@quartz-headless/primitives@0.20.0`.
 
 ## Overview
 

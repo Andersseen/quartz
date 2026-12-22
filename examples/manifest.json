@@ -124,7 +124,7 @@
       "file": "menu/hover-menu.ts",
       "className": "HoverMenu",
       "selector": "app-hover-menu",
-      "artifacts": ["candidate"],
+      "artifacts": ["published", "candidate"],
       "scenarios": ["full"],
       "page": "primitives/menu"
     }

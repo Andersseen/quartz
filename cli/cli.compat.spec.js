@@ -6,8 +6,8 @@ import os from 'os';
 import { assessCore, checkoutVersions, coreImports, minVersion, satisfies } from './core-compat.js';
 
 /**
- * Core compatibility of copied Primitives source (0.33). The source comes from this checkout (the
- * unreleased candidate on `main`); the target project installs Core from npm. These tests build
+ * Core compatibility of copied Primitives source (0.33). The source comes from this checkout, which
+ * may be ahead of npm; the target project installs Core from npm. These tests build
  * synthetic target projects (a package.json and, where relevant, a node_modules Core manifest) and
  * run the real CLI binary against them.
  */
@@ -15,6 +15,8 @@ const BIN = path.resolve(__dirname, 'bin/quartz.js');
 const versions = checkoutVersions();
 const PUBLISHED = versions.published;
 const INCOMPATIBLE = '0.16.0';
+// An earlier release: outside the checkout's Core range, but still exporting what pagination imports.
+const EARLIER = '0.19.0';
 const CANDIDATE = versions.coreVersion;
 const candidateUnpublished = !satisfies(PUBLISHED, versions.requiredRange);
 
@@ -61,7 +63,12 @@ describe('CLI Core compatibility — quartz add', () => {
     expect(r.stderr).toContain(`installed ${INCOMPATIBLE} does not export`);
     expect(r.stderr).toMatch(/QzIdGenerator \(used by navigation-menu, tabs\)/);
     expect(r.stderr).not.toMatch(/used by [^)]*pagination/); // pagination imports nothing missing
-    expect(r.stderr).toContain(`git checkout v${PUBLISHED}`);
+    // Point back to the published tag only while this checkout is ahead of npm.
+    expect(r.stderr).toContain(
+      candidateUnpublished
+        ? `git checkout v${PUBLISHED}`
+        : `npm install @quartz-headless/core@^${CANDIDATE}`,
+    );
     expect(r.stderr).toContain('Nothing was written');
     expect(listed(path.join(app, 'src/ui'))).toEqual([]);
     expect(fs.readFileSync(path.join(app, 'package.json'), 'utf8')).toBe(before);
@@ -99,8 +106,8 @@ describe('CLI Core compatibility — quartz add', () => {
     expect(listed(path.join(app, 'src/ui'))).toEqual(['select']);
   });
 
-  it('a primitive that only imports published Core exports is copied with an unverified-pairing warning', () => {
-    const app = project(path.join(tmp, 'app'), { installed: PUBLISHED });
+  it('a primitive whose imports an earlier Core exports is copied with an unverified-pairing warning', () => {
+    const app = project(path.join(tmp, 'app'), { installed: EARLIER });
     const r = quartz(app, 'add', 'pagination', '-o', 'src/ui');
     expect(r.status).toBe(0);
     expect(r.stdout).toContain(`outside ^${CANDIDATE}`);

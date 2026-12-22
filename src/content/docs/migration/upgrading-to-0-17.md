@@ -9,7 +9,7 @@ order: 951
 Both packages move in lockstep, and `@quartz-headless/primitives` peers on `@quartz-headless/core@^0.17.0`.
 
 > [!IMPORTANT]
-> **Unreleased: 0.17.0 candidate only.** `0.17.0` is a prepared candidate; the latest published version is still `0.16.0`. The install command below works only once `0.17.0` is on npm; until then, evaluate the candidate tarballs as described on [Versions and availability](/docs/reference/versions#evaluating-the-candidate). The API is a freeze candidate, not frozen.
+> **Unreleased: 0.17.0 candidate only.** `0.17.0` is a prepared candidate; the latest published version is still `0.16.0`. The install command below works only once `0.17.0` is on npm; until then, evaluate the candidate tarballs as described on [Versions and availability](/docs/reference/versions). The API is a freeze candidate, not frozen.
 
 ## Peer dependencies
 

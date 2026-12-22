@@ -306,26 +306,30 @@ export function renderVersionsPage(record) {
   for (const [id, page] of docPages)
     lines.push(`- [${id}](/docs/${id}): ${page.candidateOnly.map((n) => `\`${n}\``).join(', ')}`);
   if (!docPages.length) lines.push('None.');
+  if (record.candidate)
+    lines.push(
+      '',
+      '## Evaluating the candidate',
+      '',
+      `The candidate is not on npm, so \`npm install @quartz-headless/core@${record.candidate}\` does not work. To evaluate it, install the **verified candidate tarballs** (the exact files that would be published) instead of the registry:`,
+      '',
+      '```bash',
+      '# in a clone of the repository, with the GitHub CLI signed in',
+      'pnpm install --frozen-lockfile',
+      '# <sha>: the main commit you want to evaluate; downloads and verifies its hosted, validated candidate',
+      `pnpm release:candidate --commit <sha> --version ${record.candidate} --out candidate-artifacts`,
+      '# in your application',
+      'npm install /path/to/candidate-artifacts/quartz-headless-core-<version>.tgz /path/to/candidate-artifacts/quartz-headless-primitives-<version>.tgz',
+      '```',
+      '',
+      'Install both tarballs together, never one next to a published package, and keep the peer checks on (no `--force`, no `--legacy-peer-deps`). A tarball install is an evaluation, not a release: it is not on npm and it can still change.',
+      '',
+    );
   lines.push(
-    '',
-    '## Evaluating the candidate',
-    '',
-    `The candidate is not on npm, so \`npm install @quartz-headless/core@${record.candidate ?? record.published}\` does not work. To evaluate it, install the **verified candidate tarballs** (the exact files that would be published) instead of the registry:`,
-    '',
-    '```bash',
-    '# in a clone of the repository, with the GitHub CLI signed in',
-    'pnpm install --frozen-lockfile',
-    '# <sha>: the main commit you want to evaluate; downloads and verifies its hosted, validated candidate',
-    `pnpm release:candidate --commit <sha> --version ${record.candidate ?? record.published} --out candidate-artifacts`,
-    '# in your application',
-    'npm install /path/to/candidate-artifacts/quartz-headless-core-<version>.tgz /path/to/candidate-artifacts/quartz-headless-primitives-<version>.tgz',
-    '```',
-    '',
-    'Install both tarballs together, never one next to a published package, and keep the peer checks on (no `--force`, no `--legacy-peer-deps`). A tarball install is an evaluation, not a release: it is not on npm and it can still change.',
     '',
     '## Using the published version',
     '',
-    `Pin \`${record.published}\` and skip the marked sections. Source copied with the CLI must come from the matching release tag; see [CLI source-copy](/docs/guides/cli#which-source-you-copy).`,
+    `${record.candidate ? `Pin \`${record.published}\` and skip the marked sections. ` : `Pin \`${record.published}\`. `}Source copied with the CLI must come from the matching release tag; see [CLI source-copy](/docs/guides/cli#which-source-you-copy).`,
     '',
   );
   return lines.join('\n');

@@ -2,27 +2,17 @@ import { test, expect } from './support/test';
 import { expectRoute, gotoReady } from './support/readiness';
 
 /**
- * Version-aware documentation (0.33): the docs are built from `main`, which is ahead of npm. Every
- * docs page names the published version; pages that show candidate-only API or a behaviour that
- * differs say so, and the reference pages carry the availability from the generated record.
+ * Version-aware documentation (0.33): every docs page names the published version. While `main`
+ * holds an unpublished candidate the bar also names it and marks what differs; that state is covered
+ * by the component and `version-compat` unit tests.
  */
 test.describe('Documentation versions', () => {
-  test('every docs page names the published version and the candidate', async ({ page }) => {
+  test('every docs page names the published version', async ({ page }) => {
     await gotoReady(page, '/docs/primitives/checkbox', { heading: 'Checkbox' });
     const bar = page.getByRole('region', { name: 'Documentation version' });
     await expect(bar).toBeVisible();
-    await expect(bar).toContainText('0.20.0 candidate');
-    await expect(bar).toContainText('npm installs 0.19.0');
+    await expect(bar).toContainText('Describes the published 0.20.0');
     await expect(bar).toHaveAttribute('data-page-availability', 'unchanged');
-  });
-
-  test('a page with a behaviour difference names it', async ({ page }) => {
-    await gotoReady(page, '/docs/primitives/menu', { heading: 'Menu' });
-    await expect(page.getByRole('region', { name: 'Documentation version' })).toHaveAttribute(
-      'data-page-availability',
-      'candidate-only behaviour',
-    );
-    await expect(page.getByText('Differs in the published 0.19.0.').first()).toBeVisible();
   });
 
   test('the API reference shows the former candidate symbols as published', async ({ page }) => {
@@ -44,8 +34,7 @@ test.describe('Documentation versions', () => {
     await expect(link).toBeFocused();
     await page.keyboard.press('Enter');
     await expectRoute(page, '/docs/reference/versions', 'Versions and availability');
-    await expect(page.getByRole('heading', { name: 'Evaluating the candidate' })).toBeVisible();
-    await expect(page.getByRole('main')).toContainText('Pressing the trigger of an open menu');
+    await expect(page.getByRole('heading', { name: 'Using the published version' })).toBeVisible();
   });
 
   test('the bar wraps on a phone without horizontal scrolling', async ({ page }) => {

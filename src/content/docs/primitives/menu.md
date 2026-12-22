@@ -65,7 +65,7 @@ import { MenuDirective, MenuTriggerDirective, MenuItemDirective } from '@quartz-
 
 ## Activation modes and delays
 
-> **Unreleased: 0.20.0 development only.** `triggers`, `showDelay`, `hideDelay` and `openWithoutFocus()` do not exist in the published 0.19.0. The default is unchanged: a click toggles the menu.
+Added in 0.20.0. The default is unchanged: a click toggles the menu.
 
 ```html
 <!-- Opens on hover (after 120 ms) and closes 150 ms after the pointer and focus have left -->
@@ -94,7 +94,7 @@ import { MenuDirective, MenuTriggerDirective, MenuItemDirective } from '@quartz-
 
 `openWithoutFocus()` opens immediately without moving focus (the way hover and focus intent open the menu); `open()` and `close()` stay immediate and unchanged.
 
-> **Differs in the published 0.19.0.** Pressing the trigger of an open menu now closes it. In 0.19.0 the pointer press counted as an outside press: it closed the menu and the click that followed opened it again. Arrow Down / Arrow Up on the trigger of an open menu now move focus into it, and Escape on the trigger closes the menu or cancels a delayed open; in 0.19.0 neither did anything.
+Since 0.20.0, pressing the trigger of an open menu closes it. In 0.19.0 the pointer press counted as an outside press: it closed the menu and the click that followed opened it again. Arrow Down / Arrow Up on the trigger of an open menu now move focus into it, and Escape on the trigger closes the menu or cancels a delayed open; in 0.19.0 neither did anything.
 
 ## Groups, labels and separators
 

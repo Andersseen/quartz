@@ -1,12 +1,12 @@
 {
   "generator": "doq content",
   "files": {
-    "getting-started/installation.md": "06ddaa0ad2c94139b1e6bdc2c8566bab0ead46625b146254796adcde4faaca8d",
-    "getting-started/quick-start.md": "54e4faac0caa00e403428aa7fd37ab3db2d926a6ddbd8ad2c1c60754e1326e9f",
+    "getting-started/installation.md": "a4ec658b52934651ca75de0c4b9e07c4d644a40e1a9ef200f08f6426f2eb0ee0",
+    "getting-started/quick-start.md": "2a9f45d3a7e2bdd84a7f446d52370ae6601aeba19072e47671c44e8e6bd9a28a",
     "guides/angular-forms.md": "90ba324336f4a1c00f5647d4f794ace7c8450fb08d09f7bba3cf3f989363ebf9",
     "guides/how-these-docs-work.md": "0d3d81b5445df060813fbba924a07f7beaaf5cc778ecb6d759ec2d8f26834e9f",
     "guides/recipe-app-shell.md": "5547ddb63e1581deb719f36ab64e00fae7103d292ea8723769675d6aedbd2570",
-    "guides/recipe-crud-form.md": "db293adf7f99225c27d0d5957057eb6a8f1c4cb40d2e82a75d78aaf3d217bad4",
+    "guides/recipe-crud-form.md": "cbb46ce0b9d456a6d35a330af496230d429789ba9523371f1a92231a0e048408",
     "guides/recipe-ssr.md": "9f263c0194ea79b286204568bcd64f94c492028a65c3db13cc0d3aed29c0cfd4",
     "guides/ssr-and-lifecycle.md": "118bc588cc949426f61bb14eb19b4bd222c6ec2b264f618a8c055e22a5791a3e",
     "primitives/combobox.md": "d9543dc8b037b8b225f20b12e5651fa81d3e20f8a4e5bb1addf0b1c76be6ce5a",

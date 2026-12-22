@@ -50,30 +50,10 @@ describe('version-compat: the repository', () => {
   const record = buildRecord(ROOT);
 
   it('keeps the published declarations available', () => {
-    expect(record.published).toBe('0.19.0');
-    // The additions since the published 0.19.0 (milestone 0.40).
-    expect(
-      record.candidateOnly.map((item) => item.export + (item.member ? `.${item.member}` : '')),
-    ).toEqual([
-      'DEFAULT_MENU_TRIGGERS',
-      'MenuService.observePanels',
-      'MenuService.setRootExclusions',
-      'MenuTriggerDirective.hideDelay',
-      'MenuTriggerDirective.onClick',
-      'MenuTriggerDirective.onFocusIn',
-      'MenuTriggerDirective.onFocusOut',
-      'MenuTriggerDirective.onPointerDown',
-      'MenuTriggerDirective.onPointerEnter',
-      'MenuTriggerDirective.onPointerLeave',
-      'MenuTriggerDirective.openWithoutFocus',
-      'MenuTriggerDirective.showDelay',
-      'MenuTriggerDirective.triggers',
-      'MenuTriggerMode',
-      'MenuTriggers',
-      'PopoverTriggerDirective.hideDelay',
-      'PopoverTriggerDirective.onClick',
-      'PopoverTriggerDirective.showDelay',
-    ]);
+    expect(record.published).toBe('0.20.0');
+    // Nothing is unreleased right after a publication.
+    expect(record.candidate).toBeNull();
+    expect(record.candidateOnly).toEqual([]);
     expect(record.removed).toEqual([]);
   });
 
@@ -140,10 +120,12 @@ describe('version-compat: content guards fail closed', () => {
   });
 
   it('rejects a documented behaviour difference without the behaviour label', () => {
-    const root = sandbox();
-    edit(root, 'src/content/docs/primitives/menu.md', (t) => t.replaceAll(behaviourLabel, ''));
-    expect(checkContent(root, record).join('\n')).toMatch(
-      /primitives\/menu\.md: behaviour differs \(menu-trigger-press, menu-trigger-arrow-open, menu-trigger-escape\)/,
+    const pages = {
+      ...record.pages,
+      'primitives/menu': { candidateOnly: [], behaviour: ['example-change'] },
+    };
+    expect(checkContent(ROOT, { ...record, pages }).join('\n')).toMatch(
+      /primitives\/menu\.md: behaviour differs \(example-change\)/,
     );
   });
 
@@ -187,7 +169,7 @@ describe('version-compat: content guards fail closed', () => {
       t.replace(/LATEST_NPM_VERSION = '[^']+'/, "LATEST_NPM_VERSION = '0.18.0'"),
     );
     expect(checkContent(root, record)).toContain(
-      'site-config LATEST_NPM_VERSION is 0.18.0, version-context says 0.19.0',
+      'site-config LATEST_NPM_VERSION is 0.18.0, version-context says 0.20.0',
     );
   });
 
@@ -195,7 +177,7 @@ describe('version-compat: content guards fail closed', () => {
     const root = sandbox();
     edit(root, 'docs/api/version-context.json', (t) => {
       const context = JSON.parse(t);
-      context.behaviourChanges[0].pages.push('primitives/no-such-page');
+      context.behaviourChanges = [{ id: 'example', pages: ['primitives/no-such-page'] }];
       return JSON.stringify(context);
     });
     expect(checkContent(root, record).join('\n')).toMatch(

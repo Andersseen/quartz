@@ -1,8 +1,12 @@
 # STATE — Current Project Status
 
+## 0.20.0 published (2026-12-22)
+
+npm `latest` is 0.20.0 (Core and Primitives), tag `v0.20.0` at `e1c372e`. Owed: screen-reader and Autofill review (rows 3 and 5 first), and a longer registry confirmation window in `scripts/release/publish.mjs`.
+
 ## 0.20.0 manual gates waived by the maintainer (2026-12-22)
 
-Both manual gates are `waived` in [the acceptance record](../releases/0.20.0-acceptance.md), pending the maintainer's `npm-release` approval. No screen-reader or Autofill review was run; rows 3 and 5 are unverified with assistive technology and stay owed after publication. 0.20.0 is not published yet.
+Both manual gates are `waived` in [the acceptance record](../releases/0.20.0-acceptance.md), pending the maintainer's `npm-release` approval. No screen-reader or Autofill review was run; rows 3 and 5 are unverified with assistive technology and stay owed after publication.
 
 ## 0.20.0 final accessibility remediation (2026-12-22)
 

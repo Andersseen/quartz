@@ -136,14 +136,20 @@ try {
   if (r.status !== 7) fail(`mismatched add exited ${r.status}, expected 7`);
   const guidance = r.stdout + r.stderr;
   if (!/QzIdGenerator/.test(guidance)) fail('mismatch guidance does not name QzIdGenerator');
-  if (!guidance.includes(`git checkout ${published.tag}`))
-    fail('mismatch guidance lacks the published-tag path');
-  if (
-    new RegExp(
-      `npm install[^\\n]*@quartz-headless/(core|primitives)@\\^?${context.candidate.version.replace(/\./g, '\\.')}`,
-    ).test(guidance)
-  )
-    fail('mismatch guidance recommends an unpublished npm version');
+  // While this checkout is ahead of npm the way back is the published tag; once its version is
+  // published, installing it from npm is.
+  if (context.candidate) {
+    if (!guidance.includes(`git checkout ${published.tag}`))
+      fail('mismatch guidance lacks the published-tag path');
+    if (
+      new RegExp(
+        `npm install[^\\n]*@quartz-headless/(core|primitives)@\\^?${context.candidate.version.replace(/\./g, '\\.')}`,
+      ).test(guidance)
+    )
+      fail('mismatch guidance recommends an unpublished npm version');
+  } else if (!guidance.includes(`npm install @quartz-headless/core@^${published.version}`)) {
+    fail('mismatch guidance lacks the npm install path');
+  }
   if (/--force|--legacy-peer-deps/.test(guidance.replace(/Do not use --force[^\n]*/g, '')))
     fail('mismatch guidance recommends --force or --legacy-peer-deps');
   if (existsSync(join(app, dest))) fail('a refused add wrote files');

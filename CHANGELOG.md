@@ -12,9 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### 0.20.0 candidate (engineering milestone 0.40)
+### 0.20.0 (engineering milestone 0.40)
 
-Not published. Baseline: published 0.19.0. API guard: 0 BREAKING, 24 ADDITIVE against the real 0.19.0 packages. Handoff for Volt UI: [docs/integrations/volt-ui-0.40-handoff.md](docs/integrations/volt-ui-0.40-handoff.md). Record: [docs/releases/0.40-acceptance.md](docs/releases/0.40-acceptance.md).
+Published 2026-12-22 with both manual accessibility gates waived by the maintainer ([record](docs/releases/0.20.0-acceptance.md)). Baseline: published 0.19.0. API guard: 0 BREAKING, 24 ADDITIVE against the real 0.19.0 packages. Handoff for Volt UI: [docs/integrations/volt-ui-0.40-handoff.md](docs/integrations/volt-ui-0.40-handoff.md). Record: [docs/releases/0.40-acceptance.md](docs/releases/0.40-acceptance.md).
 
 - Popover: `showDelay` / `hideDelay` on `qzPopoverTrigger` (default `0`, unchanged behaviour).
 - Menu: `triggers` (`click` | `hover` | `focus`, combinable; default click), `showDelay`, `hideDelay`, `openWithoutFocus()`. Hover and focus never steal focus; keyboard and touch always work; the pointer can cross to the portaled panel and submenus; Escape is not undone by the pointer or focus still present.
