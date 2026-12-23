@@ -29,7 +29,7 @@ the shadcn/ui distribution model (copy the source into your project).
      published version.
   2. **Copy-source CLI** — `pnpm quartz add <component>` copies raw `.ts` files into a
      consumer project (registry: `cli/registry.js`).
-- A live docs/demo site — <https://quartz-headless.pages.dev> — built with AnalogJS and
+- A live docs/demo site — <https://quartz-headless.andersseen.dev> — built with AnalogJS and
   deployed to Cloudflare Pages, where every primitive has an interactive demo page with
   code snippets.
 
@@ -62,7 +62,7 @@ the shadcn/ui distribution model (copy the source into your project).
 | --------------- | ------------------------------------------------------------------------------------------ |
 | npm packages    | `@quartz-headless/core`, `@quartz-headless/primitives` (legacy: `quartz-headless`, frozen) |
 | GitHub          | `Andersseen/quartz`                                                                        |
-| Docs site       | https://quartz-headless.pages.dev                                                          |
+| Docs site       | https://quartz-headless.andersseen.dev                                                     |
 | License         | MIT                                                                                        |
 | Angular target  | ^21.0.0 (peer), zoneless, standalone                                                       |
 | Selector prefix | `qz-` / `qzCamelCase` (lib), `app-` (demo app)                                             |

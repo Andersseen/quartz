@@ -3,8 +3,10 @@
  * Production-style static server for the prerendered documentation site.
  *
  * Mimics the Cloudflare Pages behaviours the site relies on: `<dir>/index.html` for directory
- * URLs, the `_redirects` file (301/302 rules and `:splat`), and a
- * real 404 for unknown paths. No SPA fallback. Usage: node scripts/preview-static.mjs <dir> [port]
+ * URLs, the `_redirects` file (301/302 rules and `:splat`), and `404.html` with status 404 for
+ * unknown paths. Like Pages, a site WITHOUT a top-level `404.html` is treated as a single-page
+ * application: unknown paths get the home page with status 200, so a missing 404 page fails the
+ * tests here instead of only showing in production. Usage: node scripts/preview-static.mjs <dir> [port]
  *
  * Reliability contract (0.21):
  *  - a bad request can never take the process down: malformed percent-encoding is a 400, any
@@ -120,10 +122,13 @@ function handle(request, response) {
   const file = resolveFile(url.pathname);
   if (!file) {
     const notFound = join(root, '404.html');
-    const body = isFile(notFound) ? readFileSync(notFound) : 'Not found';
+    const home = join(root, 'index.html');
+    const hasNotFound = isFile(notFound);
+    const fallback = hasNotFound ? notFound : isFile(home) ? home : null;
+    const body = fallback ? readFileSync(fallback) : 'Not found';
     return send(
       response,
-      404,
+      hasNotFound || !fallback ? 404 : 200,
       { 'content-type': TYPES['.html'] },
       method === 'HEAD' ? undefined : body,
     );

@@ -182,7 +182,7 @@ function assessCore(files, { outputDir, root = CHECKOUT } = {}) {
       `       then npm install ${CORE}@${versions.published}`,
       `     • or evaluate the candidate: install the verified ${CORE} candidate tarball`,
       `       (and, if you also use npm Primitives, its candidate tarball too, never a mix with ${versions.published}),`,
-      `       see https://quartz-headless.pages.dev/docs/reference/versions#evaluating-the-candidate`,
+      `       see https://quartz-headless.andersseen.dev/docs/reference/versions#evaluating-the-candidate`,
       `   Do not use --force or --legacy-peer-deps to get past the peer range.`,
     ];
   };

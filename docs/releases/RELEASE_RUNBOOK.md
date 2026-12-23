@@ -209,7 +209,7 @@ protection, and recovery through the gate) and the workflow wiring (`workflow-ga
 
 ## 3. Merge [MANUAL]
 
-Merge the release PR with the manual acceptance gates already recorded by the maintainer. The push to `main` runs the normal validation and deploys the site (`https://quartz-headless.pages.dev`). After those jobs pass, a bumped stable lockstep version automatically queues the guarded `CI / CD` publication dispatch for the exact merged SHA. Other pushes and prerelease transitions do not queue publication. The full consumer matrix, preflight and required reviewer approval still gate npm. If main advanced or the dispatch failed, use the manual command below after reviewing the failure.
+Merge the release PR with the manual acceptance gates already recorded by the maintainer. The push to `main` runs the normal validation and deploys the site (`https://quartz-headless.andersseen.dev`). After those jobs pass, a bumped stable lockstep version automatically queues the guarded `CI / CD` publication dispatch for the exact merged SHA. Other pushes and prerelease transitions do not queue publication. The full consumer matrix, preflight and required reviewer approval still gate npm. If main advanced or the dispatch failed, use the manual command below after reviewing the failure.
 
 ## 4. Publish [AUTO dispatch or MANUAL start → IRREVERSIBLE]
 

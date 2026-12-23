@@ -69,7 +69,7 @@ test.describe('Component pages (/components/:slug)', () => {
     await expect(page).toHaveTitle('Tabs · Components · Quartz Headless');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://quartz-headless.pages.dev/components/tabs',
+      'https://quartz-headless.andersseen.dev/components/tabs',
     );
     await expect(page.locator('[data-doq-playground="quartz-tabs"]')).toBeVisible();
   });
@@ -77,7 +77,7 @@ test.describe('Component pages (/components/:slug)', () => {
   test('prerendered HTML carries the component metadata', async ({ request }) => {
     const html = await (await request.get('/components/dialog')).text();
     expect(html).toContain('<title>Dialog · Components · Quartz Headless</title>');
-    expect(html).toContain('href="https://quartz-headless.pages.dev/components/dialog"');
+    expect(html).toContain('href="https://quartz-headless.andersseen.dev/components/dialog"');
   });
 
   test('passes axe and has no horizontal overflow on mobile', async ({ page }) => {
@@ -90,4 +90,26 @@ test.describe('Component pages (/components/:slug)', () => {
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
+});
+
+test.describe('documentation at 360 px', () => {
+  // Long inline code and the index cards used to widen these pages past the viewport.
+  for (const path of [
+    '/docs/core/drag-drop',
+    '/docs',
+    '/docs/primitives/stepper',
+    '/docs/migration/upgrading-to-0-11',
+  ]) {
+    test(`${path} does not scroll sideways`, async ({ page }) => {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await gotoReady(page, path);
+      if (path === '/docs/core/drag-drop')
+        await expect(page.getByRole('heading', { name: 'File Upload Zone' }).first()).toBeVisible();
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        ),
+      ).toBe(0);
+    });
+  }
 });

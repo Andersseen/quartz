@@ -527,14 +527,14 @@ test.describe('Metadata and quality', () => {
     expect(home).toContain(
       '<title>Quartz Headless: unstyled, accessible Angular primitives</title>',
     );
-    expect(home).toContain('<link rel="canonical" href="https://quartz-headless.pages.dev/"');
-    expect(home).toContain('property="og:url" content="https://quartz-headless.pages.dev/"');
+    expect(home).toContain('<link rel="canonical" href="https://quartz-headless.andersseen.dev/"');
+    expect(home).toContain('property="og:url" content="https://quartz-headless.andersseen.dev/"');
     expect(home).toContain('name="twitter:card"');
     expect(home).toContain('property="og:site_name"');
 
     const catalogue = await (await request.get('/components')).text();
     expect(catalogue).toContain('<title>Component catalogue · Quartz Headless</title>');
-    expect(catalogue).toContain('href="https://quartz-headless.pages.dev/components"');
+    expect(catalogue).toContain('href="https://quartz-headless.andersseen.dev/components"');
     expect(catalogue.match(/rel="canonical"/g)).toHaveLength(1);
   });
 
@@ -542,13 +542,13 @@ test.describe('Metadata and quality', () => {
     request,
   }) => {
     const robots = await (await request.get('/robots.txt')).text();
-    expect(robots).toContain('Sitemap: https://quartz-headless.pages.dev/sitemap.xml');
+    expect(robots).toContain('Sitemap: https://quartz-headless.andersseen.dev/sitemap.xml');
     expect(robots).toContain('Disallow: /e2e-');
     const sitemap = await (await request.get('/sitemap.xml')).text();
-    expect(sitemap).toContain('<loc>https://quartz-headless.pages.dev/</loc>');
-    expect(sitemap).toContain('<loc>https://quartz-headless.pages.dev/components</loc>');
+    expect(sitemap).toContain('<loc>https://quartz-headless.andersseen.dev/</loc>');
+    expect(sitemap).toContain('<loc>https://quartz-headless.andersseen.dev/components</loc>');
     expect(sitemap).toContain(
-      '<loc>https://quartz-headless.pages.dev/docs/primitives/select</loc>',
+      '<loc>https://quartz-headless.andersseen.dev/docs/primitives/select</loc>',
     );
     expect(sitemap).not.toContain('e2e-');
   });
