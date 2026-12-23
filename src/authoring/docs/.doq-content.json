@@ -1,7 +1,7 @@
 {
   "generator": "doq content",
   "files": {
-    "getting-started/installation.md": "36261e79469676efac82316443283ed56970fdcde0b3b99c387b889eb0104ea5",
+    "getting-started/installation.md": "e231277a8d51fd9f167dfab9e28724f773644d1337e52a80c52129af43eafa64",
     "getting-started/quick-start.md": "2a9f45d3a7e2bdd84a7f446d52370ae6601aeba19072e47671c44e8e6bd9a28a",
     "guides/angular-forms.md": "6af9a522c42ab3f1d0bb2b11f2165a4baf1a5f29ae8aa327a1a8b53a58db52aa",
     "guides/how-these-docs-work.md": "0d3d81b5445df060813fbba924a07f7beaaf5cc778ecb6d759ec2d8f26834e9f",
@@ -10,7 +10,7 @@
     "guides/recipe-ssr.md": "42858385da12e973e289ddbfdf68155055e000335275ec93ca01f9aceb2f957c",
     "guides/ssr-and-lifecycle.md": "0bde2eeca0d44919f3dc89c0efdda2ad93d0e8ca8bd4a75b91ab0c21c3e49752",
     "primitives/combobox.md": "77337d8d2a7efc015b6e6ed3c48e09b6c8db36434be16a3ff5cba85c6a6bb649",
-    "primitives/dialog.md": "0a7f6d75337589af1910549dddf0beb9c41d45b0f90760517becb1ca216d5fbc",
+    "primitives/dialog.md": "f20797af8903569f65bc6febccaa50891272ef2ddcaf4526f7ac74eb605f35de",
     "primitives/form-field.md": "7b8385718b5d6a223fe37b72bf4ac00e151d55c8f85247932af4671a0ad63a69",
     "primitives/toast.md": "28fed410e56eaa44539829d9c3c156cddb54ff2907896e66fca0aba757e3f1cd"
   }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Upgrade scenario (0.28, baseline moved to 0.19.0 in 0.40): published `@quartz-headless/*@<from>` → the candidate tarballs
+ * Upgrade scenario (0.28, baseline is the latest published release): published `@quartz-headless/*@<from>` → the candidate tarballs
  * (`consumer/upgrade/migration.json` names both versions).
  *
  * The clean-install matrix (`run.mjs`) never proves that an EXISTING application keeps working when its
@@ -60,7 +60,7 @@ const migration = JSON.parse(readFileSync(join(ROOT, 'consumer/upgrade/migration
 const published = JSON.parse(
   readFileSync(join(ROOT, `docs/api/baselines/${migration.from}/published.json`), 'utf8'),
 );
-const GUIDE = join(ROOT, 'src/content/docs/migration/upgrading-to-0-20.md');
+const GUIDE = join(ROOT, 'src/content/docs/migration/upgrading-to-0-21.md');
 const PACKAGES = ['core', 'primitives'];
 
 const fail = (message) => {
@@ -382,7 +382,7 @@ bootstrapApplication(App, appConfig)
   ok('installed files changed', `the upgrade replaced the ${migration.from} files`);
 
   // ── 4. Before migration: only the migration-sensitive tests may fail ─────
-  // 0.20.0 needs no migration (steps: []): the application built for the published release is
+  // 0.21.0 needs no migration (steps: []): the application built for the published release is
   // upgraded as it is and must pass the whole suite, so there is nothing to prove necessary.
   if (migration.steps.length > 0) {
     build('upgraded, NOT migrated');

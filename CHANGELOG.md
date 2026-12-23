@@ -12,12 +12,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 0.21.0 candidate
+
+Not published. Baseline: published 0.20.0. The four sections below are its contents. Migration: [upgrading to 0.21](src/content/docs/migration/upgrading-to-0-21.md). Record: [docs/releases/0.21.0-acceptance.md](docs/releases/0.21.0-acceptance.md).
+
 ### Fixed after 0.20.0
 
 - Dialog, Drawer and every overlay (`qzOverlayTrigger`, Popover, Menu, Select, Combobox, Tooltip): template root content that changes while open now stays inside the panel. Only elements were moved, so the anchors of a root `@if`, `@for` or `@switch` stayed at the origin and the next branch rendered outside. Loose text and SVG at the root move too, in template order.
 - Overlay: root elements that appear after opening receive pointer events, are measured and tracked, and inherit the id of the surface they replace so `aria-controls` keeps resolving. `mounted$` emits when the first surface appears, also when that happens after opening.
 
-### Published types keep `null` (breaking for types only, planned for 0.21.0)
+### Published types keep `null` (breaking for types only)
 
 - The published `.d.ts` files dropped `| null` and `| undefined` from 119 public members, because the library builds ran without `strict`. They now match the source, for example `DatePickerDirective.date` is `ModelSignal<Date | null>` instead of `ModelSignal<Date>`. Runtime behaviour is unchanged.
 - `SelectDirective` and `ComboboxDirective`: `activeOption` and `activeId` are declared with the `null` they already returned.

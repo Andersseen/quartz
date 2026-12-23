@@ -1,7 +1,7 @@
 {
-  "$comment": "The ONLY edits the upgrade scenario applies between published 0.19.0 and the current 0.20.0 candidate. There are none: 0.20.0 is additive and the application built for 0.19.0 must compile and behave unchanged. Steps, when a future release needs them, map to a section of the release's migration guide (guideAnchor) and are proven necessary by `@migration`-tagged tests that fail before and pass after. Installed Quartz files are never patched.",
-  "from": "0.19.0",
-  "to": "0.20.0",
+  "$comment": "The ONLY edits the upgrade scenario applies between published 0.20.0 and the current 0.21.0 candidate. There are none: the type changes of 0.21.0 only ask for edits in projects that read a nullable member as if it could not be null, and the application built for 0.20.0 does not. Steps, when a future release needs them, map to a section of the release's migration guide (guideAnchor) and are proven necessary by `@migration`-tagged tests that fail before and pass after. Installed Quartz files are never patched.",
+  "from": "0.20.0",
+  "to": "0.21.0",
   "steps": [],
   "baselineAngularMajors": [21, 22]
 }

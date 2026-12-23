@@ -7,11 +7,31 @@
     "commit": "e1c372ed8f962abee5a737d98dea63448d03503b",
     "angular": "Angular 21.2 and 22 (declared peers; the 0.20.0 tarballs were verified against 21.2.0, 21.2.25 and 22.2.4 by the guarded release)"
   },
-  "candidate": null,
+  "candidate": {
+    "version": "0.21.0",
+    "status": "unpublished",
+    "angular": "Angular 21.2 and 22 (declared peers)",
+    "evaluation": "/docs/reference/versions#evaluating-the-candidate"
+  },
   "labels": {
-    "candidateOnly": "Unreleased: development only.",
+    "candidateOnly": "Unreleased: 0.21.0 development only.",
     "behaviourDiffers": "Differs in the published 0.20.0."
   },
-  "behaviourChanges": [],
+  "behaviourChanges": [
+    {
+      "id": "overlay-root-content",
+      "area": "Root content of a panel that changes while open",
+      "published": "A root `@if`, `@for` or `@switch` that rendered after opening put its content outside the panel; root text and SVG were never moved in.",
+      "candidate": "Everything the template renders at its root, now or later, stays inside the panel.",
+      "pages": ["core/overlay", "primitives/dialog"]
+    },
+    {
+      "id": "calendar-month-focus",
+      "area": "Calendar keys and clicks that change the month",
+      "published": "Page Up, Page Down and arrows into another month could lose the focus to the page, and pressing a day of another month could lose the click.",
+      "candidate": "The focus stays on the day after the month renders, and the click selects the day.",
+      "pages": ["primitives/date-picker"]
+    }
+  ],
   "qualifiedMembers": []
 }

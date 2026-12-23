@@ -60,6 +60,7 @@ describe('DocsVersionBarComponent', () => {
   }
 
   it('names the published version on every page', () => {
+    Object.assign(VERSION_COMPAT, { candidate: null, candidateStatus: null, pages: {} });
     const bar = render('/docs/primitives/checkbox').querySelector(
       '[data-testid="docs-version-bar"]',
     )!;

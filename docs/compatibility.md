@@ -5,16 +5,15 @@ verified. Every claim below is backed by a command you can run (see
 [Reproduce](#reproduce-the-matrix)); anything not proven is listed under
 [Known limitations](#known-limitations).
 
-## Published release `0.19.0`
+## Published release `0.20.0`
 
-The [release workflow](https://github.com/Andersseen/quartz/actions/runs/48959084641) validated
+The [release workflow](https://github.com/Andersseen/quartz/actions/runs/51111204903) validated
 Angular 21.2.0, 21.2.25 and 22.2.4 against the packed packages with strict AOT, SSR, and Chromium,
-Firefox and WebKit. Consult the [release record](releases/0.19.0-acceptance.md) for the manual decisions (the manual gates were waived by the maintainer, not executed).
-The earlier `0.17.0` release record remains at [releases/0.17.0-acceptance.md](releases/0.17.0-acceptance.md).
+Firefox and WebKit. Consult the [release record](releases/0.20.0-acceptance.md) for the manual decisions (the manual gates were waived by the maintainer, not executed).
 
-## Candidate `0.20.0`
+## Candidate `0.21.0`
 
-The candidate declares the same Angular peer ranges. See its [acceptance record](releases/0.20.0-acceptance.md)
+The candidate declares the same Angular peer ranges. See its [acceptance record](releases/0.21.0-acceptance.md)
 for release validation. The reproducible fixture configurations are below.
 
 ### Supported versions
