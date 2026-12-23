@@ -9,7 +9,7 @@
 import { readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 
-const ORIGIN = 'https://quartz-headless.pages.dev';
+const ORIGIN = 'https://quartz-headless.andersseen.dev';
 const root = resolve(process.argv[2] ?? 'dist/analog/public');
 
 function pages(dir) {

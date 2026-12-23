@@ -20,7 +20,7 @@ Mirrors arrow geometry onto a surface element so consumers can style an arrow in
 unavailable, with `data-qz-arrow="hidden"`).
 
 - **Kind:** Function
-- **Source:** [packages/core/src/overlay/overlay-ref.ts:480](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay-ref.ts#L480)
+- **Source:** [packages/core/src/overlay/overlay-ref.ts:529](https://github.com/Andersseen/quartz/blob/main/packages/core/src/overlay/overlay-ref.ts#L529)
 
 ## Signature
 

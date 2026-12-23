@@ -12,6 +12,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed after 0.20.0
+
+- Dialog, Drawer and every overlay (`qzOverlayTrigger`, Popover, Menu, Select, Combobox, Tooltip): template root content that changes while open now stays inside the panel. Only elements were moved, so the anchors of a root `@if`, `@for` or `@switch` stayed at the origin and the next branch rendered outside. Loose text and SVG at the root move too, in template order.
+- Overlay: root elements that appear after opening receive pointer events, are measured and tracked, and inherit the id of the surface they replace so `aria-controls` keeps resolving. `mounted$` emits when the first surface appears, also when that happens after opening.
+
+### Published types keep `null` (breaking for types only, planned for 0.21.0)
+
+- The published `.d.ts` files dropped `| null` and `| undefined` from 119 public members, because the library builds ran without `strict`. They now match the source, for example `DatePickerDirective.date` is `ModelSignal<Date | null>` instead of `ModelSignal<Date>`. Runtime behaviour is unchanged.
+- `SelectDirective` and `ComboboxDirective`: `activeOption` and `activeId` are declared with the `null` they already returned.
+- `verify:build` fails when a `null` or `undefined` of the source is missing from the published types, and when a bundle is not partially compiled.
+
+Migration, only for projects with `strictNullChecks`:
+
+- Writing is easier: `signal<Date | null>(null)`, `[min]="null"` or `[value]="null"` in Progress compile without casts. Remove any `$any(...)` or `as` added for this.
+- Reading can report new errors where a value was already `null` at runtime. Use `select.activeOption()?.id`, or check the value first.
+- Handlers of `valueChange`, `valueChangeCommitted` and `selected` receive `T | null`: widen a parameter typed as `string` to `string | null`. Two-way bindings such as `[(value)]` to a signal without `null` still compile, but the directive can write `null` to them.
+
+### Calendar focus fixed after 0.20.0
+
+- DatePicker and DateRangePicker: Page Up, Page Down and arrows that cross into another month keep the focus on the day instead of losing it to the page. The focus moves after the new month renders, and only if it was still in the grid. Keys pressed before that render are applied in order.
+- Pressing a day of another month with a mouse selects it. The month changed on press, which removed the button before the release and could lose the click; now it changes on click, and the day keeps the focus.
+
+### Website and documentation
+
+- The installation page takes its versions from `docs/api/version-context.json`, and `pnpm docs:versions:check` fails on install commands, version tables or "candidate" mentions that do not match npm. Outdated 0.16.0/0.17.0 notes were removed from the guides.
+- Unknown URLs return a real 404 page with status 404 instead of the home page with status 200. The local preview server falls back to the home page when `404.html` is missing, as Cloudflare Pages does.
+- Documentation pages with long inline code, and the documentation index, no longer scroll sideways at 360 px.
+- The canonical site is `https://quartz-headless.andersseen.dev` (canonical URLs, sitemap, package `homepage` and CLI links).
+- README: complete list of pieces and an explicit note that the screen-reader review is pending. ROADMAP: one current status; earlier ones moved to its history.
+
 ### 0.20.0 (engineering milestone 0.40)
 
 Published 2026-12-22 with both manual accessibility gates waived by the maintainer ([record](docs/releases/0.20.0-acceptance.md)). Baseline: published 0.19.0. API guard: 0 BREAKING, 24 ADDITIVE against the real 0.19.0 packages. Handoff for Volt UI: [docs/integrations/volt-ui-0.40-handoff.md](docs/integrations/volt-ui-0.40-handoff.md). Record: [docs/releases/0.40-acceptance.md](docs/releases/0.40-acceptance.md).

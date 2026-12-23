@@ -16,7 +16,7 @@ Not supported or not verified: Angular < 21.2, Node outside Angular's table, tou
 
 ## Getting help
 
-1. Check the docs (<https://quartz-headless.pages.dev>), `docs/compatibility.md` and the migration notes.
+1. Check the docs (<https://quartz-headless.andersseen.dev>), `docs/compatibility.md` and the migration notes.
 2. Search existing issues; then open a _Bug report_ with a minimal reproduction, or a question as a discussion/issue.
 3. Accessibility regressions have their own template. Security issues: `SECURITY.md`.
 

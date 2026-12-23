@@ -61,6 +61,11 @@ import {
       <button type="button" data-testid="open-dialog" (click)="openDialog()">Open dialog</button>
       <output data-testid="dialog-choice">{{ choice() }}</output>
       <button type="button" data-testid="open-drawer" (click)="openDrawer()">Open drawer</button>
+      <button type="button" data-testid="open-wizard" (click)="openWizard()">Open wizard</button>
+      <output data-testid="wizard-result">{{ wizardResult() }}</output>
+      <button type="button" qzPopoverTrigger [popover]="steps" data-testid="steps-trigger">
+        Steps popover
+      </button>
     </section>
 
     <ng-template
@@ -109,6 +114,32 @@ import {
         <button type="button" (click)="finish(ref)">Done</button>
         <button type="button" (click)="ref.close()">Cancel</button>
       </div>
+    </ng-template>
+
+    <!-- Control flow at the template root: every step must render inside the panel. -->
+    <ng-template #wizardTpl let-ref let-labelledBy="ariaLabelledBy">
+      @if (wizardStep() === 1) {
+        <div class="panel">
+          <h2 [id]="labelledBy">Create account</h2>
+          <button type="button" (click)="wizardStep.set(2)">Next step</button>
+        </div>
+      } @else {
+        <div class="panel" data-testid="wizard-step-two">
+          <h2 [id]="labelledBy">Create account</h2>
+          <button type="button" (click)="finishWizard(ref)">Create</button>
+        </div>
+      }
+    </ng-template>
+    <ng-template #steps>
+      @if (popoverStep() === 1) {
+        <div qzPopover class="panel">
+          <button type="button" (click)="popoverStep.set(2)">Show details</button>
+        </div>
+      } @else {
+        <div qzPopover class="panel" data-testid="steps-details" style="width: 280px">
+          <button type="button" (click)="popoverStep.set(1)">Hide details</button>
+        </div>
+      }
     </ng-template>
 
     <ng-template
@@ -289,6 +320,7 @@ export class OverlaysPage {
   readonly focusOpener = signal(true);
   private readonly vcr = inject(ViewContainerRef);
   readonly dialogTpl = viewChild.required<TemplateRef<unknown>>('dialogTpl');
+  readonly wizardTpl = viewChild.required<TemplateRef<unknown>>('wizardTpl');
   readonly drawerTpl = viewChild.required<TemplateRef<unknown>>('drawerTpl');
   readonly virtualSelected = signal<string | null>('Item 9998');
   readonly virtualChoice = signal<string | null>(null);
@@ -316,6 +348,9 @@ export class OverlaysPage {
   readonly choice = signal('none');
   readonly menuChoice = signal('none');
   readonly undone = signal('no');
+  readonly wizardStep = signal(1);
+  readonly wizardResult = signal('none');
+  readonly popoverStep = signal(1);
 
   openDialog(): void {
     this.picked.set(null);
@@ -324,6 +359,16 @@ export class OverlaysPage {
 
   finish(ref: DialogRef): void {
     this.choice.set(this.picked() ?? 'none');
+    ref.close();
+  }
+
+  openWizard(): void {
+    this.wizardStep.set(1);
+    this.dialogs.open(this.wizardTpl(), this.vcr);
+  }
+
+  finishWizard(ref: DialogRef): void {
+    this.wizardResult.set('created');
     ref.close();
   }
 

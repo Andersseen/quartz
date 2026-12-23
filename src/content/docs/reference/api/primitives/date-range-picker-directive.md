@@ -19,7 +19,7 @@ Inline range calendar. Picking a new start clears the previous end; the second p
 
 - **Kind:** Directive
 - **Export as:** `qzDateRangePicker`
-- **Source:** [packages/primitives/src/date-picker/date-range-picker.directive.ts:37](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/date-picker/date-range-picker.directive.ts#L37)
+- **Source:** [packages/primitives/src/date-picker/date-range-picker.directive.ts:36](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/date-picker/date-range-picker.directive.ts#L36)
 
 ## Selector
 

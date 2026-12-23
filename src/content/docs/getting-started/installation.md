@@ -10,28 +10,27 @@ Quartz ships as two npm packages and, optionally, as copy-the-source files. Pick
 
 ## Compatibility by version
 
-| Version | npm | Angular peers |
+| Version | npm | Angular |
 | --- | --- | --- |
-| `0.17.0` | Published | `^21.2.0 \|\| ^22.0.0` |
-| `0.18.0` | Candidate | `^21.2.0 \|\| ^22.0.0` |
+| `0.20.0` | Published | Angular 21.2 and 22 (declared peers; the 0.20.0 tarballs were verified against 21.2.0, 21.2.25 and 22.2.4 by the guarded release) |
 
-See [Versions and availability](/docs/reference/versions) for the differences between the docs
-build and the release on npm.
+See [Versions and availability](/docs/reference/versions) for the differences between these docs and
+the release on npm.
 
-## Requirements (0.17.0)
+## Requirements (0.20.0)
 
-| Requirement                                             | Version                                                  |
-| ------------------------------------------------------- | -------------------------------------------------------- |
-| Angular                                                 | 21.2 and 22 (zoneless, standalone)                              |
-| `@quartz-headless/primitives` → `@quartz-headless/core` | same minor (`primitives@0.17.0` peers on `core@^0.17.0`) |
-| `@angular/forms`                                        | optional, only for `@quartz-headless/primitives/forms`   |
+| Requirement | Version |
+| --- | --- |
+| Angular | see the table above; zoneless and standalone |
+| `@quartz-headless/primitives` → `@quartz-headless/core` | same minor (`0.20.x` with `0.20.x`) |
+| `@angular/forms` | optional, only for `@quartz-headless/primitives/forms` |
 
 ## npm package mode
 
 ```bash
 pnpm add @quartz-headless/core@0.20.0 @quartz-headless/primitives@0.20.0
 # or only the infrastructure layer:
-pnpm add @quartz-headless/core@0.17.0
+pnpm add @quartz-headless/core@0.20.0
 ```
 
 The two packages version in lockstep. `@quartz-headless/core` has no Angular Forms or Primitives dependency; `@quartz-headless/primitives` declares Core as a real `peerDependency`, so install both.
@@ -120,7 +119,7 @@ pnpm quartz add toast --output src/app/ui
 ```
 
 - **Core** pieces are pure copy-source with zero npm dependencies; siblings they need are copied too.
-- **Primitives** depend on `@quartz-headless/core` as an installed package. `quartz add select` copies only `select/` and checks the Core your project has. Use matching source and packages to keep the Core peer and the copied primitives aligned. To use the published version, copy from the `v0.17.0` tag instead. See [Which source you copy](/docs/guides/cli#which-source-you-copy).
+- **Primitives** depend on `@quartz-headless/core` as an installed package. `quartz add select` copies only `select/` and checks the Core your project has. Use matching source and packages to keep the Core peer and the copied primitives aligned. To use the published version, copy from its release tag instead. See [Which source you copy](/docs/guides/cli#which-source-you-copy).
 - The CLI never edits your `package.json` and never installs anything.
 - The CLI does not distribute the optional Forms entry point (`@quartz-headless/primitives/forms`); use the npm package for Angular Forms adapters.
 

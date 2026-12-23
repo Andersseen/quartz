@@ -26,8 +26,8 @@ Container-scoped registry and active-descendant state for qzListbox.
 | --- | --- | --- |
 | `readonly options` | `Signal<ListboxOptionDirective<unknown>[]>` |  |
 | `readonly enabledOptions` | `Signal<ListboxOptionDirective<unknown>[]>` |  |
-| `readonly activeId` | `Signal<string>` |  |
-| `readonly activeOption` | `Signal<ListboxOptionDirective<unknown>>` |  |
+| `readonly activeId` | `Signal<string \| null>` |  |
+| `readonly activeOption` | `Signal<ListboxOptionDirective<unknown> \| null>` |  |
 
 ## Public methods
 

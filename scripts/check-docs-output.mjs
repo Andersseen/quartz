@@ -6,6 +6,7 @@
  *    `_redirects` rule, and `#fragment` links point to an existing id in the target page;
  *  - every page has one <title>, one meta description, and docs pages exactly one <h1>;
  *  - no page declares more than one canonical URL, and no two pages share a canonical URL;
+ *  - `404.html` exists, is static and is not indexable;
  *  - every `_redirects` target exists (no redirect to a 404, no redirect loops);
  *  - no shipped JavaScript contains an application component that skipped AOT compilation (a raw
  *    `selector:`/`template:` decorator). Such a component only fails at runtime with "JIT compiler
@@ -137,7 +138,7 @@ for (const [from, to] of redirects) {
 }
 
 // Landing and catalogue: route-specific metadata, social defaults, robots and sitemap.
-const ORIGIN = 'https://quartz-headless.pages.dev';
+const ORIGIN = 'https://quartz-headless.andersseen.dev';
 for (const [path, file] of [
   ['/', 'index.html'],
   ['/components', 'components/index.html'],
@@ -153,6 +154,18 @@ for (const [path, file] of [
   if (!/<h1[\s>]/.test(html)) fail(`${path}: missing <h1>`);
   if (!html.includes('<main')) fail(`${path}: missing <main> landmark`);
 }
+// Cloudflare Pages answers unknown URLs with 404.html; without it they return the home page and 200.
+const notFoundFile = join(root, '404.html');
+if (!existsSync(notFoundFile)) fail('404.html: missing (unknown URLs would return the home page)');
+else {
+  const html = readFileSync(notFoundFile, 'utf8');
+  if (!/<h1[\s>]/.test(html)) fail('404.html: missing <h1>');
+  if (!html.includes('name="robots" content="noindex"')) fail('404.html: must be noindex');
+  if (html.includes('rel="canonical"')) fail('404.html: must not declare a canonical URL');
+  if (html.includes('<script'))
+    fail('404.html: must be static (it is served for every unknown URL)');
+}
+
 const robotsFile = join(root, 'robots.txt');
 const sitemapFile = join(root, 'sitemap.xml');
 if (!existsSync(robotsFile) || !readFileSync(robotsFile, 'utf8').includes(`${ORIGIN}/sitemap.xml`))

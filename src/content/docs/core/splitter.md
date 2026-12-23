@@ -60,7 +60,7 @@ The Splitter backs the **Resizable** pattern; see [Resizable](/docs/primitives/r
 > [!NOTE]
 > In `0.16.0`, Arrow, Home and End with Alt, Ctrl, Meta or Shift also move the separator and the key is consumed. The `0.17.0` release ignores modified keys and leaves them to the browser and assistive technology.
 
-Unmodified Arrow keys on the layout axis, Home and End move the separator; Enter and a double click collapse and restore the primary panel (candidate only). Combinations with Alt, Ctrl, Meta or Shift are left to the browser and the application. The full table is on the [Resizable](/docs/primitives/resizable) page.
+Unmodified Arrow keys on the layout axis, Home and End move the separator; Enter and a double click collapse and restore the primary panel. Combinations with Alt, Ctrl, Meta or Shift are left to the browser and the application. The full table is on the [Resizable](/docs/primitives/resizable) page.
 
 ## Interrupted drags
 

@@ -43,6 +43,13 @@ function maxTiming(durations: string, delays: string): number {
   return max;
 }
 
+/** `rootNodes` lists a control flow anchor before its content; the DOM has it after. */
+function byDocumentOrder(a: Node, b: Node): number {
+  const position = a.compareDocumentPosition(b);
+  if (position & 1) return 0; // Disconnected from each other: no order to preserve.
+  return position & 4 ? -1 : position & 2 ? 1 : 0;
+}
+
 @Injectable({ providedIn: 'root' })
 export class DialogService {
   private readonly ids = inject(QzIdGenerator);
@@ -191,9 +198,9 @@ export class DialogService {
       else ref.close();
     });
 
-    for (const node of viewRef.rootNodes) {
-      if (node instanceof HTMLElement) panelEl.appendChild(node);
-    }
+    // Every root node moves, not only elements: control flow anchors (`@if`, `@for`, `@switch`)
+    // are comments, and Angular renders later content next to its anchor.
+    panelEl.append(...[...(viewRef.rootNodes as Node[])].sort(byDocumentOrder));
     wrapperEl.appendChild(panelEl);
 
     // Accessible name / description. A reference is only written when its target exists, so the

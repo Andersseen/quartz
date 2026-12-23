@@ -182,6 +182,14 @@ export class MenuTriggerDirective implements OnDestroy {
           : undefined,
       );
       if (options.focus === 'none') return;
+      // Content that arrives after opening must not pull focus from where the user went since.
+      const active = this.document.activeElement;
+      if (
+        this.isOpen() &&
+        active !== this.document.body &&
+        active !== this.elementRef.nativeElement
+      )
+        return;
       if (options.focus === 'last') this.menuService?.focusLast();
       else this.menuService?.focusFirst();
       // Re-focus after layout: the panel may not be focusable on the first synchronous attempt.

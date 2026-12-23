@@ -12,7 +12,7 @@ import { QUARTZ_FORMS } from '@quartz-headless/primitives/forms';
 /**
  * FormField wires the label, description and error to the control. With Angular Forms it reads the
  * control state through `QUARTZ_FORMS`. When the error is shown is your decision; here: after the
- * user leaves the field or submits. Uses only API that exists in 0.16.0 and 0.17.0.
+ * user leaves the field or submits.
  */
 @Component({
   selector: 'app-email-field',

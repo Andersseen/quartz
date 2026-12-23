@@ -7,7 +7,7 @@
  */
 export const LATEST_NPM_VERSION = '0.20.0';
 
-export const SITE_ORIGIN = 'https://quartz-headless.pages.dev';
+export const SITE_ORIGIN = 'https://quartz-headless.andersseen.dev';
 export const GITHUB_URL = 'https://github.com/Andersseen/quartz';
 export const NPM_CORE_URL = 'https://www.npmjs.com/package/@quartz-headless/core';
 export const NPM_PRIMITIVES_URL = 'https://www.npmjs.com/package/@quartz-headless/primitives';

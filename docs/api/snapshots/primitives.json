@@ -48,7 +48,7 @@
         "toggle": "(item: AccordionItemDirective<T>) => void",
         "type": "readonly _angular_core.InputSignal<AccordionType>",
         "unregisterItem": "(item: AccordionItemDirective<T>) => void",
-        "value": "readonly _angular_core.ModelSignal<T | T[]>"
+        "value": "readonly _angular_core.ModelSignal<T | T[] | null>"
       }
     },
     "AccordionItemDirective": {
@@ -168,7 +168,7 @@
         "onError": "(event: Event) => void",
         "onLoad": "(event: Event) => void",
         "showFallback": "readonly _angular_core.WritableSignal<boolean>",
-        "src": "readonly _angular_core.InputSignal<string>",
+        "src": "readonly _angular_core.InputSignal<null | string>",
         "state": "readonly () => \"empty\" | \"fallback\" | \"loaded\" | \"loading\""
       }
     },
@@ -203,7 +203,7 @@
       "members": {
         "accessibleName": "readonly _angular_core.Signal<string>",
         "dateKey": "(date: Date) => string",
-        "dateLabel": "readonly _angular_core.InputSignal<(date: Date, locale: string) => string>",
+        "dateLabel": "readonly _angular_core.InputSignal<((date: Date, locale: string) => string) | null>",
         "day": "readonly _angular_core.InputSignal<CalendarDay>",
         "locale": "readonly _angular_core.InputSignal<string>",
         "sameDate": "(a: Date, b: Date) => boolean"
@@ -434,8 +434,8 @@
       },
       "members": {
         "activateVirtualOption": "(key: string) => void",
-        "activeId": "readonly _angular_core.Signal<string>",
-        "activeOption": "readonly _angular_core.Signal<ComboboxOptionDirective<T> & _quartz_headless_core.CollectionItem>",
+        "activeId": "readonly _angular_core.Signal<null | string>",
+        "activeOption": "readonly _angular_core.Signal<(ComboboxOptionDirective<T> & _quartz_headless_core.CollectionItem) | null>",
         "allowDeselect": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "allowFreeform": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "autocomplete": "readonly _angular_core.InputSignal<ComboboxAutocomplete>",
@@ -444,18 +444,18 @@
         "closeOnFocusOutside": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "closeOnOutsidePointer": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "closeOnScroll": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
-        "closeOnSelect": "readonly _angular_core.InputSignal<boolean>",
+        "closeOnSelect": "readonly _angular_core.InputSignal<boolean | undefined>",
         "closePopup": "(reason?: ComboboxCloseReason) => void",
         "commitFreeformValue": "() => void",
         "compareWith": "readonly _angular_core.InputSignal<ComboboxCompareWith<T>>",
         "config": "readonly _angular_core.InputSignal<Partial<ComboboxConfig<T>>>",
-        "content": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<unknown>>",
+        "content": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<unknown> | null>",
         "disabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "displayOption": "(value: T) => string",
         "displayWith": "readonly _angular_core.InputSignal<ComboboxDisplayWith<T>>",
         "empty": "readonly _angular_core.Signal<boolean>",
         "endComposition": "(value: string) => void",
-        "filter": "readonly _angular_core.InputSignal<ComboboxFilter<T>>",
+        "filter": "readonly _angular_core.InputSignal<ComboboxFilter<T> | null>",
         "filteredOptions": "readonly _angular_core.Signal<readonly T[]>",
         "flip": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "flipAxis": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayFlipAxis>",
@@ -480,16 +480,16 @@
         "openOnTyping": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "openPopup": "(_reason?: ComboboxOpenReason, options?: { activate?: \"first\" | \"last\"; }) => void",
         "optionCount": "readonly _angular_core.Signal<number>",
-        "options": "readonly _angular_core.InputSignal<readonly T[]>",
-        "overlayAnchor": "readonly _angular_core.InputSignal<HTMLElement | _angular_core.ElementRef<HTMLElement>>",
+        "options": "readonly _angular_core.InputSignal<null | readonly T[]>",
+        "overlayAnchor": "readonly _angular_core.InputSignal<HTMLElement | _angular_core.ElementRef<HTMLElement> | null>",
         "overlayOptions": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayOptions>",
-        "panelId": "readonly _angular_core.Signal<string>",
+        "panelId": "readonly _angular_core.Signal<null | string>",
         "placement": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayPlacement>",
         "queryChanged": "readonly _angular_core.OutputEmitterRef<string>",
         "register": "(option: ComboboxOptionDirective<T>) => void",
         "resetActiveOnClose": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "selectActive": "() => void",
-        "selected": "readonly _angular_core.OutputEmitterRef<T>",
+        "selected": "readonly _angular_core.OutputEmitterRef<T | null>",
         "selectedValues": "readonly _angular_core.Signal<readonly T[]>",
         "selectOption": "(option: ComboboxOptionDirective<T>) => void",
         "setActive": "(id: null | string) => void",
@@ -503,14 +503,14 @@
         "togglePopup": "() => void",
         "touched": "readonly _angular_core.OutputEmitterRef<void>",
         "unregister": "(option: ComboboxOptionDirective<T>) => void",
-        "value": "readonly _angular_core.ModelSignal<T>",
-        "valueChangeCommitted": "readonly _angular_core.OutputEmitterRef<T>",
+        "value": "readonly _angular_core.ModelSignal<T | null>",
+        "valueChangeCommitted": "readonly _angular_core.OutputEmitterRef<T | null>",
         "values": "readonly _angular_core.ModelSignal<readonly T[]>",
         "valuesChangeCommitted": "readonly _angular_core.OutputEmitterRef<readonly T[]>",
         "virtualDisabled": "(key: null | string) => boolean",
         "virtualItems": "readonly _angular_core.Signal<_quartz_headless_core.VirtualSelectionOption<T>[]>",
         "virtualPosition": "(key: null | string) => null | number",
-        "virtualSelection": "readonly _angular_core.InputSignal<_quartz_headless_core.VirtualSelectionConfig<T>>",
+        "virtualSelection": "readonly _angular_core.InputSignal<_quartz_headless_core.VirtualSelectionConfig<T> | null>",
         "writeFormValue": "(value: unknown) => void"
       }
     },
@@ -610,8 +610,8 @@
         "optionDisabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "qzComboboxOption": "readonly _angular_core.InputSignal<T>",
         "qzComboboxOptionDisabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
-        "qzComboboxOptionLabel": "readonly _angular_core.InputSignal<string>",
-        "qzComboboxVirtualKey": "readonly _angular_core.InputSignal<string>",
+        "qzComboboxOptionLabel": "readonly _angular_core.InputSignal<null | string>",
+        "qzComboboxVirtualKey": "readonly _angular_core.InputSignal<null | string>",
         "selected": "readonly _angular_core.Signal<boolean>",
         "value": "readonly _angular_core.InputSignal<T>"
       }
@@ -642,7 +642,7 @@
         "combobox": "readonly ComboboxDirective<any>",
         "count": "readonly _angular_core.Signal<number>",
         "delay": "readonly _angular_core.InputSignalWithTransform<number, unknown>",
-        "status": "readonly _angular_core.Signal<\"empty\" | \"loading\" | \"results\">"
+        "status": "readonly _angular_core.Signal<\"empty\" | \"loading\" | \"results\" | null>"
       }
     },
     "ComboboxTriggerDirective": {
@@ -657,7 +657,7 @@
         "outputs": {}
       },
       "members": {
-        "ariaLabel": "readonly _angular_core.InputSignal<string>",
+        "ariaLabel": "readonly _angular_core.InputSignal<string | undefined>",
         "combobox": "readonly ComboboxDirective<any>",
         "ngOnDestroy": "() => void",
         "onClick": "(event: MouseEvent) => void"
@@ -707,24 +707,24 @@
       "members": {
         "chooseDate": "(value: Date) => void",
         "currentToday": "readonly _angular_core.Signal<Date>",
-        "date": "readonly _angular_core.ModelSignal<Date>",
+        "date": "readonly _angular_core.ModelSignal<Date | null>",
         "dateChangeCommitted": "readonly _angular_core.OutputEmitterRef<Date>",
-        "dateDisabled": "readonly _angular_core.InputSignal<DateDisabled>",
+        "dateDisabled": "readonly _angular_core.InputSignal<DateDisabled | null>",
         "days": "readonly _angular_core.Signal<{ disabled: boolean; date: Date; day: number; inCurrentMonth: boolean; today: boolean; selected: boolean; rangeStart: boolean; rangeEnd: boolean; inRange: boolean; preview: boolean; }[]>",
-        "dir": "readonly _angular_core.InputSignal<\"ltr\" | \"rtl\">",
+        "dir": "readonly _angular_core.InputSignal<\"ltr\" | \"rtl\" | null>",
         "disabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
-        "displayedMonth": "readonly _angular_core.ModelSignal<Date>",
+        "displayedMonth": "readonly _angular_core.ModelSignal<Date | null>",
         "firstDayOfWeek": "readonly _angular_core.InputSignal<number>",
         "focused": "readonly _angular_core.Signal<Date>",
-        "focusedDate": "readonly _angular_core.ModelSignal<Date>",
+        "focusedDate": "readonly _angular_core.ModelSignal<Date | null>",
         "isDateDisabled": "(value: Date) => boolean",
         "isDateFocused": "(value: Date) => boolean",
         "isDateSelected": "(value: Date) => boolean",
         "isDisabled": "readonly _angular_core.Signal<boolean>",
         "isFocused": "(date: Date) => boolean",
         "locale": "readonly _angular_core.InputSignal<string>",
-        "max": "readonly _angular_core.InputSignal<Date>",
-        "min": "readonly _angular_core.InputSignal<Date>",
+        "max": "readonly _angular_core.InputSignal<Date | null>",
+        "min": "readonly _angular_core.InputSignal<Date | null>",
         "month": "readonly _angular_core.Signal<Date>",
         "monthLabel": "readonly _angular_core.Signal<string>",
         "moveFocus": "(value: Date) => void",
@@ -732,10 +732,10 @@
         "onDateButtonKeydown": "(date: Date, event: KeyboardEvent) => void",
         "onFocusOut": "(event: FocusEvent) => void",
         "previousMonth": "() => void",
-        "selectedDate": "readonly _angular_core.Signal<Date>",
+        "selectedDate": "readonly _angular_core.Signal<Date | null>",
         "setFormDisabled": "(value: boolean) => void",
         "setPreview": "(_date: Date | null) => void",
-        "today": "readonly _angular_core.InputSignal<Date>",
+        "today": "readonly _angular_core.InputSignal<Date | null>",
         "weekdays": "readonly _angular_core.Signal<string[]>",
         "weeks": "readonly _angular_core.Signal<{ disabled: boolean; date: Date; day: number; inCurrentMonth: boolean; today: boolean; selected: boolean; rangeStart: boolean; rangeEnd: boolean; inRange: boolean; preview: boolean; }[][]>",
         "writeFormValue": "(value: Date | null | undefined) => void"
@@ -780,16 +780,16 @@
         "chooseDate": "(value: Date) => void",
         "clear": "() => void",
         "currentToday": "readonly _angular_core.Signal<Date>",
-        "dateDisabled": "readonly _angular_core.InputSignal<DateDisabled>",
+        "dateDisabled": "readonly _angular_core.InputSignal<DateDisabled | null>",
         "days": "readonly _angular_core.Signal<CalendarDay[]>",
-        "dir": "readonly _angular_core.InputSignal<\"ltr\" | \"rtl\">",
+        "dir": "readonly _angular_core.InputSignal<\"ltr\" | \"rtl\" | null>",
         "disabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
-        "displayedMonth": "readonly _angular_core.ModelSignal<Date>",
-        "end": "readonly _angular_core.Signal<Date>",
-        "endDate": "readonly _angular_core.ModelSignal<Date>",
+        "displayedMonth": "readonly _angular_core.ModelSignal<Date | null>",
+        "end": "readonly _angular_core.Signal<Date | null>",
+        "endDate": "readonly _angular_core.ModelSignal<Date | null>",
         "firstDayOfWeek": "readonly _angular_core.InputSignal<number>",
         "focused": "readonly _angular_core.Signal<Date>",
-        "focusedDate": "readonly _angular_core.ModelSignal<Date>",
+        "focusedDate": "readonly _angular_core.ModelSignal<Date | null>",
         "isDateDisabled": "(value: Date) => boolean",
         "isDateFocused": "(value: Date) => boolean",
         "isDateSelected": "(value: Date) => boolean",
@@ -798,22 +798,22 @@
         "isInRange": "(value: Date) => boolean",
         "isSelectingEnd": "readonly _angular_core.Signal<boolean>",
         "locale": "readonly _angular_core.InputSignal<string>",
-        "max": "readonly _angular_core.InputSignal<Date>",
-        "min": "readonly _angular_core.InputSignal<Date>",
+        "max": "readonly _angular_core.InputSignal<Date | null>",
+        "min": "readonly _angular_core.InputSignal<Date | null>",
         "month": "readonly _angular_core.Signal<Date>",
         "monthLabel": "readonly _angular_core.Signal<string>",
         "moveFocus": "(value: Date) => void",
         "nextMonth": "() => void",
         "onDateButtonKeydown": "(date: Date, event: KeyboardEvent) => void",
-        "previewDate": "readonly _angular_core.WritableSignal<Date>",
+        "previewDate": "readonly _angular_core.WritableSignal<Date | null>",
         "previousMonth": "() => void",
         "range": "readonly _angular_core.Signal<DateRange>",
         "rangeChangeCommitted": "readonly _angular_core.OutputEmitterRef<DateRange>",
         "setFormDisabled": "(value: boolean) => void",
         "setPreview": "(value: Date | null) => void",
-        "start": "readonly _angular_core.Signal<Date>",
-        "startDate": "readonly _angular_core.ModelSignal<Date>",
-        "today": "readonly _angular_core.InputSignal<Date>",
+        "start": "readonly _angular_core.Signal<Date | null>",
+        "startDate": "readonly _angular_core.ModelSignal<Date | null>",
+        "today": "readonly _angular_core.InputSignal<Date | null>",
         "weekdays": "readonly _angular_core.Signal<string[]>",
         "weeks": "readonly _angular_core.Signal<CalendarDay[][]>",
         "writeFormValue": "(value: DateRange | null | undefined) => void"
@@ -1053,7 +1053,7 @@
       },
       "members": {
         "field": "readonly FormFieldDirective",
-        "id": "readonly _angular_core.InputSignal<string>"
+        "id": "readonly _angular_core.InputSignal<string | undefined>"
       }
     },
     "FormFieldDescriptionDirective": {
@@ -1089,7 +1089,7 @@
         "outputs": {}
       },
       "members": {
-        "describedBy": "readonly _angular_core.Signal<string>",
+        "describedBy": "readonly _angular_core.Signal<null | string>",
         "descriptionIds": "readonly _angular_core.Signal<any[]>",
         "descriptions": "readonly _angular_core.Signal<readonly any[]>",
         "dirty": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
@@ -1103,7 +1103,7 @@
         "isPending": "readonly _angular_core.Signal<boolean>",
         "isTouched": "readonly _angular_core.Signal<boolean>",
         "labelIds": "readonly _angular_core.Signal<any[]>",
-        "labelledBy": "readonly _angular_core.Signal<string>",
+        "labelledBy": "readonly _angular_core.Signal<null | string>",
         "labels": "readonly _angular_core.Signal<readonly any[]>",
         "required": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "setFormState": "(state: FormFieldControlState | null) => void",
@@ -1140,7 +1140,7 @@
         "outputs": {}
       },
       "members": {
-        "id": "readonly _angular_core.InputSignal<string>",
+        "id": "readonly _angular_core.InputSignal<string | undefined>",
         "resolvedId": "readonly _angular_core.Signal<string>"
       }
     },
@@ -1231,8 +1231,8 @@
         }
       },
       "members": {
-        "activeId": "readonly _angular_core.Signal<string>",
-        "activeOption": "readonly _angular_core.Signal<ListboxOptionDirective<T>>",
+        "activeId": "readonly _angular_core.Signal<null | string>",
+        "activeOption": "readonly _angular_core.Signal<ListboxOptionDirective<T> | null>",
         "compareWith": "readonly _angular_core.InputSignal<(a: T, b: T) => boolean>",
         "config": "readonly _angular_core.InputSignal<Partial<ListboxConfig>>",
         "disabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
@@ -1247,8 +1247,8 @@
         "setActive": "(option: ListboxOptionDirective<T>) => void",
         "setFormDisabled": "(disabled: boolean) => void",
         "unregister": "(option: ListboxOptionDirective<T>) => void",
-        "value": "readonly _angular_core.ModelSignal<T | T[]>",
-        "valueChangeCommitted": "readonly _angular_core.OutputEmitterRef<T | T[]>"
+        "value": "readonly _angular_core.ModelSignal<T | T[] | null>",
+        "valueChangeCommitted": "readonly _angular_core.OutputEmitterRef<T | T[] | null>"
       }
     },
     "ListboxGroupDirective": {
@@ -1321,8 +1321,8 @@
     "ListboxService": {
       "kind": "class",
       "members": {
-        "activeId": "readonly _angular_core.Signal<string>",
-        "activeOption": "readonly _angular_core.Signal<ListboxOptionDirective<unknown>>",
+        "activeId": "readonly _angular_core.Signal<null | string>",
+        "activeOption": "readonly _angular_core.Signal<ListboxOptionDirective<unknown> | null>",
         "configure": "(options: { orientation: \"horizontal\" | \"vertical\"; typeaheadTimeoutMs: number; }) => void",
         "destroy": "() => void",
         "enabledOptions": "readonly _angular_core.Signal<ListboxOptionDirective<unknown>[]>",
@@ -1458,9 +1458,9 @@
         "onPointerLeave": "() => void",
         "openSubmenu": "(options?: { focusFirst?: boolean; }) => void",
         "selected": "readonly _angular_core.OutputEmitterRef<void>",
-        "submenu": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<unknown>>",
+        "submenu": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<unknown> | null>",
         "submenuOverlayOptions": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayOptions & Partial<Pick<_quartz_headless_core.OverlayConfig, \"flip\" | \"flipAxis\" | \"offset\" | \"placement\">>>",
-        "submenuPanelId": "readonly _angular_core.Signal<string>",
+        "submenuPanelId": "readonly _angular_core.Signal<null | string>",
         "tabIndex": "readonly _angular_core.Signal<-1 | 0>"
       }
     },
@@ -1497,7 +1497,7 @@
         "registerLabel": "(id: string) => void",
         "select": "(value: T) => void",
         "unregisterLabel": "(id: string) => void",
-        "value": "readonly _angular_core.ModelSignal<T>"
+        "value": "readonly _angular_core.ModelSignal<T | null>"
       }
     },
     "MenuRadioItemDirective": {
@@ -1547,8 +1547,8 @@
     "MenuService": {
       "kind": "class",
       "members": {
-        "activeId": "readonly _angular_core.Signal<string>",
-        "activeItem": "readonly _angular_core.Signal<MenuCollectionEntry>",
+        "activeId": "readonly _angular_core.Signal<null | string>",
+        "activeItem": "readonly _angular_core.Signal<MenuCollectionEntry | null>",
         "activeTabIndex": "(id: string) => -1 | 0",
         "adoptParent": "(parent: MenuService) => void",
         "closeAll": "(restoreFocus?: boolean) => void",
@@ -1565,7 +1565,7 @@
         "items": "readonly _angular_core.Signal<MenuCollectionEntry[]>",
         "ngOnDestroy": "() => void",
         "observePanels": "(observer: (panel: HTMLElement, present: boolean) => void) => () => void",
-        "openSubmenuId": "readonly _angular_core.Signal<string>",
+        "openSubmenuId": "readonly _angular_core.Signal<null | string>",
         "register": "(item: MenuCollectionEntry) => void",
         "registerLevelClose": "(fn: (restoreFocus: boolean) => void) => void",
         "registerPanel": "(el: HTMLElement) => void",
@@ -1628,7 +1628,7 @@
         "opened": "readonly _angular_core.OutputEmitterRef<void>",
         "openWithoutFocus": "() => void",
         "overlayOptions": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayOptions>",
-        "panelId": "readonly _angular_core.Signal<string>",
+        "panelId": "readonly _angular_core.Signal<null | string>",
         "placement": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayPlacement>",
         "showDelay": "readonly _angular_core.InputSignalWithTransform<number, unknown>",
         "toggle": "() => void",
@@ -1664,7 +1664,7 @@
         "normalizedValue": "readonly _angular_core.Signal<number>",
         "percentage": "readonly _angular_core.Signal<number>",
         "value": "readonly _angular_core.InputSignal<number>",
-        "valueText": "readonly _angular_core.InputSignal<string>"
+        "valueText": "readonly _angular_core.InputSignal<null | string>"
       }
     },
     "MeterIndicatorDirective": {
@@ -1793,7 +1793,7 @@
       "members": {
         "disabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "element": "() => HTMLElement",
-        "menuId": "readonly _angular_core.Signal<string>",
+        "menuId": "readonly _angular_core.Signal<null | string>",
         "ngOnDestroy": "() => void",
         "setControlledMenuId": "(id: null | string) => void",
         "toggle": "(event: MouseEvent) => void"
@@ -1846,7 +1846,7 @@
         }
       },
       "members": {
-        "activeItem": "readonly _angular_core.WritableSignal<NavigationMenuItemDirective>",
+        "activeItem": "readonly _angular_core.WritableSignal<NavigationMenuItemDirective | null>",
         "cancelTimers": "() => void",
         "close": "(restoreFocus: boolean) => void",
         "contentChanged": "(item: NavigationMenuItemDirective, available: boolean) => void",
@@ -1982,7 +1982,7 @@
       },
       "members": {
         "controlDisabled": "(action: \"first\" | \"last\" | \"next\" | \"previous\") => boolean",
-        "currentPage": "readonly _angular_core.Signal<number>",
+        "currentPage": "readonly _angular_core.Signal<null | number>",
         "disabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "first": "(event?: Event) => void",
         "isCurrent": "(page: number) => boolean",
@@ -2145,9 +2145,9 @@
         "open": "() => void",
         "opened": "readonly _angular_core.OutputEmitterRef<void>",
         "openState": "readonly _angular_core.ModelSignal<boolean>",
-        "overlayAnchor": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayAnchor>",
+        "overlayAnchor": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayAnchor | null>",
         "overlayOptions": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayOptions>",
-        "panelId": "readonly _angular_core.Signal<string>",
+        "panelId": "readonly _angular_core.Signal<null | string>",
         "placement": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayPlacement>",
         "popover": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<unknown>>",
         "resolvedPlacement": "readonly _angular_core.Signal<_quartz_headless_core.OverlayPlacement | null>",
@@ -2170,14 +2170,14 @@
         "outputs": {}
       },
       "members": {
-        "ariaValueText": "readonly _angular_core.InputSignal<string>",
+        "ariaValueText": "readonly _angular_core.InputSignal<null | string>",
         "bounds": "readonly _angular_core.Signal<{ min: number; max: number; }>",
         "indeterminate": "readonly _angular_core.Signal<boolean>",
         "max": "readonly _angular_core.InputSignal<number>",
         "min": "readonly _angular_core.InputSignal<number>",
-        "normalizedValue": "readonly _angular_core.Signal<number>",
-        "percentage": "readonly _angular_core.Signal<number>",
-        "value": "readonly _angular_core.InputSignal<number>"
+        "normalizedValue": "readonly _angular_core.Signal<null | number>",
+        "percentage": "readonly _angular_core.Signal<null | number>",
+        "value": "readonly _angular_core.InputSignal<null | number>"
       }
     },
     "ProgressIndicatorDirective": {
@@ -2256,8 +2256,8 @@
         }
       },
       "members": {
-        "activeId": "readonly _angular_core.Signal<string>",
-        "activeRadio": "readonly _angular_core.Signal<RadioDirective<T> & _quartz_headless_core.CollectionItem>",
+        "activeId": "readonly _angular_core.Signal<null | string>",
+        "activeRadio": "readonly _angular_core.Signal<(RadioDirective<T> & _quartz_headless_core.CollectionItem) | null>",
         "activeTabIndex": "(id: string) => -1 | 0",
         "compareWith": "readonly _angular_core.InputSignal<(a: T, b: T) => boolean>",
         "disabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
@@ -2272,8 +2272,8 @@
         "setActive": "(radio: RadioDirective<T>, options?: { focus?: boolean; }) => void",
         "setFormDisabled": "(disabled: boolean) => void",
         "unregister": "(radio: RadioDirective<T>) => void",
-        "value": "readonly _angular_core.ModelSignal<T>",
-        "valueChangeCommitted": "readonly _angular_core.OutputEmitterRef<T>"
+        "value": "readonly _angular_core.ModelSignal<T | null>",
+        "valueChangeCommitted": "readonly _angular_core.OutputEmitterRef<T | null>"
       }
     },
     "RadioGroupOrientation": {
@@ -2316,7 +2316,7 @@
         }
       },
       "members": {
-        "activeThumb": "readonly _angular_core.WritableSignal<RangeSliderThumbName>",
+        "activeThumb": "readonly _angular_core.WritableSignal<RangeSliderThumbName | null>",
         "bounds": "readonly _angular_core.Signal<{ min: number; max: number; }>",
         "disabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "distance": "readonly _angular_core.Signal<number>",
@@ -2342,7 +2342,7 @@
         "step": "readonly _angular_core.InputSignal<number>",
         "thumbValue": "(thumb: RangeSliderThumbName) => number",
         "valueChangeCommitted": "readonly _angular_core.OutputEmitterRef<RangeSliderValue>",
-        "valueText": "readonly _angular_core.InputSignal<(value: number, thumb: RangeSliderThumbName) => string>",
+        "valueText": "readonly _angular_core.InputSignal<((value: number, thumb: RangeSliderThumbName) => string) | null>",
         "writeFormValue": "(value: RangeSliderValue | null | undefined) => void"
       }
     },
@@ -2487,19 +2487,19 @@
       },
       "members": {
         "activateVirtualOption": "(key: string) => void",
-        "activeId": "readonly _angular_core.Signal<string>",
-        "activeOption": "readonly _angular_core.Signal<SelectOptionDirective<T> & _quartz_headless_core.CollectionItem>",
+        "activeId": "readonly _angular_core.Signal<null | string>",
+        "activeOption": "readonly _angular_core.Signal<(SelectOptionDirective<T> & _quartz_headless_core.CollectionItem) | null>",
         "activeTabIndex": "(id: string) => -1 | 0",
         "closed": "readonly _angular_core.OutputEmitterRef<void>",
         "closeOnEscape": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "closeOnFocusOutside": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "closeOnOutsidePointer": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "closeOnScroll": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
-        "closeOnSelect": "readonly _angular_core.InputSignal<boolean>",
+        "closeOnSelect": "readonly _angular_core.InputSignal<boolean | undefined>",
         "closePopup": "(reason: SelectCloseReason, restoreFocus?: boolean) => void",
         "compareWith": "readonly _angular_core.InputSignal<(a: T, b: T) => boolean>",
         "config": "readonly _angular_core.InputSignal<Partial<SelectConfig<T>>>",
-        "content": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<unknown>>",
+        "content": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<unknown> | null>",
         "disabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "displayWith": "readonly _angular_core.InputSignal<(value: T) => string>",
         "flip": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
@@ -2520,14 +2520,14 @@
         "opened": "readonly _angular_core.OutputEmitterRef<void>",
         "openPopup": "(reason: SelectOpenReason, options?: { activate?: \"first\" | \"last\" | \"selected\"; }) => void",
         "overlayOptions": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayOptions>",
-        "panelId": "readonly _angular_core.Signal<string>",
+        "panelId": "readonly _angular_core.Signal<null | string>",
         "placement": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayPlacement>",
         "register": "(option: SelectOptionDirective<T>) => void",
         "releaseListboxElement": "(owner: HTMLElement) => void",
         "selected": "readonly _angular_core.OutputEmitterRef<T>",
         "selectedLabel": "readonly _angular_core.Signal<string>",
         "selectedLabels": "readonly _angular_core.Signal<string[]>",
-        "selectedOption": "readonly _angular_core.Signal<SelectOptionDirective<T> & _quartz_headless_core.CollectionItem>",
+        "selectedOption": "readonly _angular_core.Signal<(SelectOptionDirective<T> & _quartz_headless_core.CollectionItem) | null>",
         "selectedValues": "readonly _angular_core.Signal<readonly T[]>",
         "selectOption": "(option: SelectOptionDirective<T>) => void",
         "setActive": "(option: SelectOptionDirective<T>, options?: { focus?: boolean; }) => void",
@@ -2536,14 +2536,14 @@
         "setTriggerElement": "(element: HTMLElement | null) => void",
         "touched": "readonly _angular_core.OutputEmitterRef<void>",
         "unregister": "(option: SelectOptionDirective<T>) => void",
-        "value": "readonly _angular_core.ModelSignal<T>",
+        "value": "readonly _angular_core.ModelSignal<T | null>",
         "valueChangeCommitted": "readonly _angular_core.OutputEmitterRef<T>",
         "values": "readonly _angular_core.ModelSignal<readonly T[]>",
         "valuesChangeCommitted": "readonly _angular_core.OutputEmitterRef<readonly T[]>",
         "virtualDisabled": "(key: null | string) => boolean",
         "virtualItems": "readonly _angular_core.Signal<_quartz_headless_core.VirtualSelectionOption<T>[]>",
         "virtualPosition": "(key: null | string) => null | number",
-        "virtualSelection": "readonly _angular_core.InputSignal<_quartz_headless_core.VirtualSelectionConfig<T>>",
+        "virtualSelection": "readonly _angular_core.InputSignal<_quartz_headless_core.VirtualSelectionConfig<T> | null>",
         "writeFormValue": "(value: unknown) => void"
       }
     },
@@ -2614,8 +2614,8 @@
         "onFocus": "() => void",
         "onPointerEnter": "() => void",
         "optionDisabled": "readonly _angular_core.Signal<boolean>",
-        "qzSelectOptionLabel": "readonly _angular_core.InputSignal<string>",
-        "qzSelectVirtualKey": "readonly _angular_core.InputSignal<string>",
+        "qzSelectOptionLabel": "readonly _angular_core.InputSignal<null | string>",
+        "qzSelectVirtualKey": "readonly _angular_core.InputSignal<null | string>",
         "selected": "readonly _angular_core.Signal<boolean>",
         "tabIndex": "readonly _angular_core.Signal<-1 | 0>",
         "value": "readonly _angular_core.InputSignal<T>"
@@ -2714,7 +2714,7 @@
         "isDesktop": "readonly _angular_core.Signal<boolean>",
         "isOverlayOpen": "readonly _angular_core.Signal<boolean>",
         "mobileMode": "readonly _angular_core.InputSignal<SidebarMode>",
-        "mode": "readonly _angular_core.InputSignal<SidebarMode>",
+        "mode": "readonly _angular_core.InputSignal<SidebarMode | null>",
         "ngOnDestroy": "() => void",
         "open": "readonly _angular_core.ModelSignal<boolean>",
         "panelId": "readonly _angular_core.Signal<string>",
@@ -2747,7 +2747,7 @@
       },
       "members": {
         "element": "() => HTMLElement",
-        "gridColumn": "readonly _angular_core.Signal<\"1\" | \"2\">",
+        "gridColumn": "readonly _angular_core.Signal<\"1\" | \"2\" | null>",
         "id": "readonly string",
         "inlineSize": "readonly _angular_core.Signal<\"0px\" | \"var(--qz-sidebar-collapsed-size, 4rem)\" | \"var(--qz-sidebar-size, 16rem)\">",
         "ngOnDestroy": "() => void",
@@ -2778,7 +2778,7 @@
         "disabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "element": "() => HTMLElement",
         "ngOnDestroy": "() => void",
-        "panelId": "readonly _angular_core.Signal<string>",
+        "panelId": "readonly _angular_core.Signal<null | string>",
         "setControlledPanelId": "(id: null | string) => void",
         "toggle": "(event: MouseEvent) => void"
       }
@@ -2815,7 +2815,7 @@
         }
       },
       "members": {
-        "ariaValueText": "readonly _angular_core.Signal<string>",
+        "ariaValueText": "readonly _angular_core.Signal<null | string>",
         "bounds": "readonly _angular_core.Signal<{ min: number; max: number; }>",
         "currentValue": "readonly _angular_core.Signal<number>",
         "decrement": "(multiplier?: number) => void",
@@ -2836,7 +2836,7 @@
         "step": "readonly _angular_core.InputSignal<number>",
         "value": "readonly _angular_core.ModelSignal<number>",
         "valueChangeCommitted": "readonly _angular_core.OutputEmitterRef<number>",
-        "valueText": "readonly _angular_core.InputSignal<(value: number) => string>"
+        "valueText": "readonly _angular_core.InputSignal<((value: number) => string) | null>"
       }
     },
     "SliderOrientation": {
@@ -2918,8 +2918,8 @@
         "ngOnDestroy": "() => void",
         "ngOnInit": "() => void",
         "stepValue": "() => T",
-        "triggerId": "readonly _angular_core.Signal<string>",
-        "value": "readonly _angular_core.InputSignal<T>"
+        "triggerId": "readonly _angular_core.Signal<null | string>",
+        "value": "readonly _angular_core.InputSignal<T | null>"
       }
     },
     "StepperActivationMode": {
@@ -2979,7 +2979,7 @@
         "unregisterPanel": "(panel: StepPanelDirective<T>) => void",
         "unregisterStep": "(step: StepDirective<T>) => void",
         "unregisterTrigger": "(trigger: StepTriggerDirective<T>) => void",
-        "value": "readonly _angular_core.ModelSignal<T>"
+        "value": "readonly _angular_core.ModelSignal<T | null>"
       }
     },
     "StepperNextDirective": {
@@ -3050,7 +3050,7 @@
         "stepDisabled": "readonly _angular_core.Signal<boolean>",
         "stepValue": "() => T",
         "tabIndex": "readonly _angular_core.Signal<-1 | 0>",
-        "value": "readonly _angular_core.InputSignal<T>"
+        "value": "readonly _angular_core.InputSignal<T | null>"
       }
     },
     "SwitchDirective": {
@@ -3099,7 +3099,7 @@
         "ngOnInit": "() => void",
         "onClick": "(event: MouseEvent) => void",
         "onFocus": "() => void",
-        "panelId": "readonly _angular_core.Signal<string>",
+        "panelId": "readonly _angular_core.Signal<null | string>",
         "selected": "readonly _angular_core.Signal<boolean>",
         "tabDisabled": "readonly _angular_core.Signal<boolean>",
         "tabIndex": "readonly _angular_core.Signal<-1 | 0>",
@@ -3133,7 +3133,7 @@
         "ngOnDestroy": "() => void",
         "ngOnInit": "() => void",
         "selected": "readonly _angular_core.Signal<boolean>",
-        "tabId": "readonly _angular_core.Signal<string>",
+        "tabId": "readonly _angular_core.Signal<null | string>",
         "value": "readonly _angular_core.InputSignal<T>"
       }
     },
@@ -3170,8 +3170,8 @@
       "members": {
         "activate": "(tab: TabDirective<T>, options?: { focus?: boolean; }) => void",
         "activationMode": "readonly _angular_core.InputSignal<TabsActivationMode>",
-        "activeId": "readonly _angular_core.Signal<string>",
-        "activeTab": "readonly _angular_core.Signal<TabDirective<T> & _quartz_headless_core.CollectionItem>",
+        "activeId": "readonly _angular_core.Signal<null | string>",
+        "activeTab": "readonly _angular_core.Signal<(TabDirective<T> & _quartz_headless_core.CollectionItem) | null>",
         "activeTabIndex": "(id: string) => -1 | 0",
         "compareWith": "readonly _angular_core.InputSignal<(a: T, b: T) => boolean>",
         "config": "readonly _angular_core.InputSignal<Partial<TabsConfig<T>>>",
@@ -3188,7 +3188,7 @@
         "tabIdFor": "(panel: TabPanelDirective<T>) => null | string",
         "unregisterPanel": "(panel: TabPanelDirective<T>) => void",
         "unregisterTab": "(tab: TabDirective<T>) => void",
-        "value": "readonly _angular_core.ModelSignal<T>"
+        "value": "readonly _angular_core.ModelSignal<T | null>"
       }
     },
     "TabsOrientation": {
@@ -3409,8 +3409,8 @@
         }
       },
       "members": {
-        "activeId": "readonly _angular_core.Signal<string>",
-        "activeItem": "readonly _angular_core.Signal<ToggleItemDirective<T> & _quartz_headless_core.CollectionItem>",
+        "activeId": "readonly _angular_core.Signal<null | string>",
+        "activeItem": "readonly _angular_core.Signal<(ToggleItemDirective<T> & _quartz_headless_core.CollectionItem) | null>",
         "activeTabIndex": "(id: string) => -1 | 0",
         "allowDeselection": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
         "compareWith": "readonly _angular_core.InputSignal<(a: T, b: T) => boolean>",
@@ -3427,8 +3427,8 @@
         "toggle": "(item: ToggleItemDirective<T>, options?: { focus?: boolean; }) => void",
         "type": "readonly _angular_core.InputSignal<ToggleGroupType>",
         "unregister": "(item: ToggleItemDirective<T>) => void",
-        "value": "readonly _angular_core.ModelSignal<T | readonly T[]>",
-        "valueChangeCommitted": "readonly _angular_core.OutputEmitterRef<T | readonly T[]>"
+        "value": "readonly _angular_core.ModelSignal<T | null | readonly T[]>",
+        "valueChangeCommitted": "readonly _angular_core.OutputEmitterRef<T | null | readonly T[]>"
       }
     },
     "ToggleGroupOrientation": {
@@ -3590,7 +3590,7 @@
         "tooltipDelay": "readonly _angular_core.InputSignal<number>",
         "tooltipDisabled": "readonly _angular_core.InputSignal<boolean>",
         "tooltipHideDelay": "readonly _angular_core.InputSignal<number>",
-        "tooltipId": "readonly _angular_core.WritableSignal<string>",
+        "tooltipId": "readonly _angular_core.WritableSignal<null | string>",
         "tooltipOffset": "readonly _angular_core.InputSignal<number>",
         "tooltipPlacement": "readonly _angular_core.InputSignal<_quartz_headless_core.OverlayPlacement>"
       }
@@ -3623,9 +3623,9 @@
       },
       "members": {
         "config": "readonly _angular_core.InputSignal<Partial<TreeConfig>>",
-        "loadChildren": "readonly _angular_core.InputSignal<TreeLoadChildrenFn<unknown>>",
+        "loadChildren": "readonly _angular_core.InputSignal<TreeLoadChildrenFn<unknown> | null>",
         "nodes": "readonly _angular_core.InputSignal<TreeNode<unknown>[]>",
-        "nodeTemplate": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<TreeNodeContext>>",
+        "nodeTemplate": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<TreeNodeContext> | null>",
         "treeService": "readonly TreeService"
       }
     },
@@ -3687,7 +3687,7 @@
         "posinset": "readonly _angular_core.InputSignal<number>",
         "setsize": "readonly _angular_core.InputSignal<number>",
         "tabindex": "readonly _angular_core.Signal<-1 | 0>",
-        "template": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<TreeNodeContext>>",
+        "template": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<TreeNodeContext> | null>",
         "toggleGlyph": "readonly _angular_core.Signal<\"↻\" | \"⋯\" | \"▶\" | \"▼\">"
       }
     },
@@ -3715,7 +3715,7 @@
     "TreeService": {
       "kind": "class",
       "members": {
-        "activeId": "readonly _angular_core.Signal<string>",
+        "activeId": "readonly _angular_core.Signal<null | string>",
         "clearSelection": "() => void",
         "collapse": "(id: string) => void",
         "collapseAll": "() => void",

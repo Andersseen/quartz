@@ -107,8 +107,6 @@ The first measurement happens before the overlay is placed, while its wrapper is
 
 ## Local portals and collision handling
 
-> These options are absent from npm latest (0.16.0).
-
 Use a connected container in the same document to inherit a theme or keep an overlay inside a modal.
 The configuration is read when the overlay ref is created. Close and reopen a primitive to apply a
 new container.

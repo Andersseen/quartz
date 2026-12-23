@@ -218,17 +218,16 @@ export class ComboboxDirective<T> implements OnDestroy {
     }
   }
 
-  // Keep the published signal declaration. At runtime an inactive or pending option is null.
-  readonly activeOption: Signal<ComboboxOptionDirective<T> & CollectionItem> = computed(() =>
-    this.virtualSelection()
-      ? this.isOpen()
-        ? this.logical.active()
-        : null
-      : this.collection.activeItem(),
-  ) as Signal<ComboboxOptionDirective<T> & CollectionItem>;
-  readonly activeId: Signal<string> = computed(
-    () => this.activeOption()?.id ?? null,
-  ) as Signal<string>;
+  /** `null` while no option is active, and while a virtual option is still being mounted. */
+  readonly activeOption: Signal<(ComboboxOptionDirective<T> & CollectionItem) | null> = computed(
+    () =>
+      this.virtualSelection()
+        ? this.isOpen()
+          ? this.logical.active()
+          : null
+        : this.collection.activeItem(),
+  );
+  readonly activeId: Signal<string | null> = computed(() => this.activeOption()?.id ?? null);
   /** Effective disabled state: the `disabled` input OR a disabled Angular Forms control. */
   readonly isDisabled = computed(() => this.disabled() || this.#formDisabled());
   readonly selectedValues = computed<readonly T[]>(() => {

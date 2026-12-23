@@ -12,8 +12,9 @@
  *   node scripts/version-compat.mjs generate   # pnpm docs:versions
  *   node scripts/version-compat.mjs check      # pnpm docs:versions:check (writes nothing)
  *
- * Outputs: src/app/site/version-compat.generated.ts (read by the site and scripts/docs-api.mjs) and
- * src/content/docs/reference/versions.md. `check` also verifies the documentation content (see
+ * Outputs: src/app/site/version-compat.generated.ts (read by the site and scripts/docs-api.mjs),
+ * src/content/docs/reference/versions.md and the authored partial that the installation page
+ * includes (run "pnpm docs:content" after it changes). `check` also verifies the documentation content (see
  * `checkContent`). After a publication only version-context.json (and a new baseline) change.
  */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
@@ -31,6 +32,9 @@ export const ENTRY_POINTS = [
 
 export const GENERATED_TS = 'src/app/site/version-compat.generated.ts';
 export const VERSIONS_PAGE = 'src/content/docs/reference/versions.md';
+/** Version table and install commands, included by src/authoring/docs/getting-started/installation.md. */
+export const INSTALL_PARTIAL = 'src/authoring/docs/_partials/published-version.md';
+const INSTALL_PAGE = 'src/content/docs/getting-started/installation.md';
 const CONTENT_DIR = 'src/content/docs';
 
 const readJson = (root, file) => JSON.parse(readFileSync(join(root, file), 'utf8'));
@@ -335,6 +339,89 @@ export function renderVersionsPage(record) {
   return lines.join('\n');
 }
 
+/** The installation page's version-dependent part. */
+export function renderInstallPartial(record) {
+  const { published } = record;
+  const minor = published.split('.').slice(0, 2).join('.');
+  const rows = [`| \`${published}\` | Published | ${record.publishedAngular} |`];
+  if (record.candidate)
+    rows.push(`| \`${record.candidate}\` | Not published yet | ${record.candidateAngular} |`);
+  return `## Compatibility by version
+
+| Version | npm | Angular |
+| --- | --- | --- |
+${rows.join('\n')}
+
+See [Versions and availability](/docs/reference/versions) for the differences between these docs and
+the release on npm.
+
+## Requirements (${published})
+
+| Requirement | Version |
+| --- | --- |
+| Angular | see the table above; zoneless and standalone |
+| \`@quartz-headless/primitives\` → \`@quartz-headless/core\` | same minor (\`${minor}.x\` with \`${minor}.x\`) |
+| \`@angular/forms\` | optional, only for \`@quartz-headless/primitives/forms\` |
+
+## npm package mode
+
+\`\`\`bash
+pnpm add @quartz-headless/core@${published} @quartz-headless/primitives@${published}
+# or only the infrastructure layer:
+pnpm add @quartz-headless/core@${published}
+\`\`\`
+`;
+}
+
+/** Pages about a specific older version: they may name it in commands and prose. */
+const isMigrationPage = (id) => id.startsWith('migration/');
+
+/**
+ * Statements about the present that name the wrong version. History ("In \`0.16.0\`, …") is fine; an
+ * install command, a "Published"/"Candidate" table row, "npm serves X" or an unreleased "candidate"
+ * is not.
+ */
+export function staleVersionClaims(text, record) {
+  const problems = [];
+  const version = String.raw`\`?v?(\d+\.\d+\.\d+)\`?`;
+  const current = [record.published, record.candidate].filter(Boolean);
+  for (const match of text.matchAll(
+    /(?:add|install|i)\s[^\n]*@quartz-headless\/(?:core|primitives)@[^\n]*/g,
+  ))
+    for (const [, v] of match[0].matchAll(
+      /@quartz-headless\/(?:core|primitives)@[\^~]?(\d+\.\d+\.\d+)/g,
+    ))
+      if (!current.includes(v))
+        problems.push(`install command names ${v}, but npm serves ${record.published}`);
+  for (const [, v] of text.matchAll(
+    new RegExp(String.raw`^\|\s*${version}\s*\|\s*Published\b`, 'gim'),
+  ))
+    if (v !== record.published)
+      problems.push(`table says ${v} is published, but npm serves ${record.published}`);
+  for (const [, v] of text.matchAll(
+    new RegExp(
+      String.raw`\b(?:npm (?:serves|latest)|for npm|npm installs|the published)\s*[(*]*${version}`,
+      'gi',
+    ),
+  ))
+    if (v !== record.published)
+      problems.push(`says ${v} is on npm, but npm serves ${record.published}`);
+  if (!record.candidate && /\bcandidate\b/i.test(text))
+    problems.push('mentions a "candidate", but there is no unreleased version');
+  return [...new Set(problems)];
+}
+
+/** The installation page is built by doq content, so it can lag behind the generated partial. */
+export function checkInstallPage(root, record) {
+  return readFileSync(join(root, INSTALL_PAGE), 'utf8').includes(
+    renderInstallPartial(record).trim(),
+  )
+    ? []
+    : [
+        `${INSTALL_PAGE}: versions differ from version-context.json (run "pnpm docs:versions && pnpm docs:content")`,
+      ];
+}
+
 /** Problems in the documentation content for this record (empty when the content is consistent). */
 export function checkContent(root, record) {
   const problems = [];
@@ -383,6 +470,8 @@ export function checkContent(root, record) {
     const id = pageId(file);
     if (isApiPage(id) || id === VERSIONS_ID) continue;
     const text = body(readFileSync(join(root, file), 'utf8'));
+    if (!isMigrationPage(id))
+      problems.push(...staleVersionClaims(text, record).map((problem) => `${file}: ${problem}`));
     const page = record.pages[id];
     const hasCandidate = text.includes(candidateLabel);
     const hasBehaviour = text.includes(behaviourLabel);
@@ -421,6 +510,7 @@ function main(mode) {
   const outputs = {
     [GENERATED_TS]: renderTs(record),
     [VERSIONS_PAGE]: renderVersionsPage(record),
+    [INSTALL_PARTIAL]: renderInstallPartial(record),
   };
   // The versions page is itself content: recompute page mapping after it exists is unnecessary
   // (it is excluded from the scan), so one pass is deterministic.
@@ -431,11 +521,13 @@ function main(mode) {
     );
   }
   const problems = [];
-  if (mode === 'check')
+  if (mode === 'check') {
     for (const [file, text] of Object.entries(outputs)) {
       const current = existsSync(join(ROOT, file)) ? readFileSync(join(ROOT, file), 'utf8') : '';
       if (current !== text) problems.push(`${file} is stale: run "pnpm docs:versions"`);
     }
+    problems.push(...checkInstallPage(ROOT, record));
+  }
   problems.push(...checkContent(ROOT, record));
   if (problems.length) {
     console.error(`✗ version compat:\n  - ${problems.join('\n  - ')}`);

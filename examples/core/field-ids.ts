@@ -2,8 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { QzIdGenerator } from '@quartz-headless/core';
 
 /**
- * Unreleased: 0.17.0 candidate only. `QzIdGenerator` does not exist in the published 0.16.0.
- * Application-scoped ids: identical for identical server renders, kept by hydration.
+ * Application-scoped ids from `QzIdGenerator`: identical for identical server renders, kept by hydration.
  */
 @Component({
   selector: 'app-field-ids',

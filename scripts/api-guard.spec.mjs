@@ -201,6 +201,43 @@ describe('API compatibility guard', () => {
   });
 });
 
+/**
+ * Every release up to 0.20.0 was built without `strict`, so its declarations dropped `null` and
+ * `undefined`. 0.21.0 restores them (approved by the maintainer). A change only counts as such when
+ * removing `null` / `undefined` from the new type gives back exactly the published one.
+ */
+function restoresNullability({ change, before, after }) {
+  if (change !== 'changed' || typeof before !== 'string' || typeof after !== 'string') return false;
+  const bare = (type) =>
+    type.replace(/\b(null|undefined) \| | \| (null|undefined)\b/g, '').replace(/[()]/g, '');
+  return before !== after && !/\b(null|undefined)\b/.test(before) && bare(after) === bare(before);
+}
+
+describe('restored null types against the PUBLISHED 0.20.0 packages (0.21.0)', () => {
+  const root = join(import.meta.dirname, '..');
+  const read = (dir, name) => JSON.parse(readFileSync(join(root, dir, `${name}.json`), 'utf8'));
+  const changes = (name) =>
+    compareSurface(read('docs/api/baselines/0.20.0', name), read('docs/api/snapshots', name));
+
+  it.each([
+    ['core', 13],
+    ['primitives', 106],
+    ['primitives-forms', 0],
+  ])('%s differs only in the %i reviewed members', (name, reviewed) => {
+    const list = changes(name);
+    expect(list.filter((c) => !restoresNullability(c))).toEqual([]);
+    expect(list).toHaveLength(reviewed);
+  });
+
+  it('does not accept other type changes as a restored null', () => {
+    const change = (before, after) => restoresNullability({ change: 'changed', before, after });
+    expect(change('Signal<Date>', 'Signal<Date | null>')).toBe(true);
+    expect(change('Signal<Date>', 'Signal<null | string>')).toBe(false);
+    expect(change('Signal<Date | null>', 'Signal<Date>')).toBe(false);
+    expect(restoresNullability({ change: 'removed', before: 'Signal<Date>' })).toBe(false);
+  });
+});
+
 describe('compatibility with the PUBLISHED 0.19.0 packages (0.40)', () => {
   // docs/api/baselines/0.19.0 is the surface of the tarballs actually on npm.
   const root = join(import.meta.dirname, '..');
@@ -213,17 +250,17 @@ describe('compatibility with the PUBLISHED 0.19.0 packages (0.40)', () => {
     ]),
   );
 
-  it('has no BREAKING change against the published packages', () => {
+  it('has no BREAKING change against the published packages except the restored null types', () => {
     for (const name of names)
       expect(
-        changes[name].filter((c) => c.severity === 'breaking'),
+        changes[name].filter((c) => c.severity === 'breaking' && !restoresNullability(c)),
         name,
       ).toEqual([]);
   });
 
   it('lists exactly the reviewed 0.40 ADDITIVE changes (any new one needs a compatibility entry)', () => {
     const added = Object.entries(changes).flatMap(([name, list]) =>
-      list.map((c) => `${name}:${c.at}`),
+      list.filter((c) => !restoresNullability(c)).map((c) => `${name}:${c.at}`),
     );
     expect(added.sort()).toEqual(
       [
@@ -269,17 +306,17 @@ describe('compatibility with the PUBLISHED 0.16.0 packages (0.28)', () => {
     ]),
   );
 
-  it('has no BREAKING change against the published packages', () => {
+  it('has no BREAKING change against the published packages except the restored null types', () => {
     for (const name of names)
       expect(
-        changes[name].filter((c) => c.severity === 'breaking'),
+        changes[name].filter((c) => c.severity === 'breaking' && !restoresNullability(c)),
         name,
       ).toEqual([]);
   });
 
   it('lists exactly the reviewed ADDITIVE changes (any new one needs a compatibility entry)', () => {
     const added = Object.entries(changes).flatMap(([name, list]) =>
-      list.map((c) => `${name}:${c.at}`),
+      list.filter((c) => !restoresNullability(c)).map((c) => `${name}:${c.at}`),
     );
     expect(added.sort()).toEqual(
       [

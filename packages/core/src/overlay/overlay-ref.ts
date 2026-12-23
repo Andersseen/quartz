@@ -28,6 +28,9 @@ export class OverlayRef {
   #destroyed = false;
   #unregisterElementOwner: (() => void) | null = null;
   #untrack: (() => void) | null = null;
+  #surface: HTMLElement | null = null;
+  #rootObserver: MutationObserver | null = null;
+  #resizeObserver: ResizeObserver | null = null;
 
   /**
    * Plain `Subject` on purpose: an overlay is reusable (open/close/open), so replaying
@@ -113,13 +116,10 @@ export class OverlayRef {
         if (this.#session === session) this.#close(true);
       });
 
-      for (const node of this.viewRef.rootNodes) {
-        if (isElementNode(node)) {
-          const element = node as HTMLElement;
-          element.style.pointerEvents = 'auto';
-          this.wrapperEl.appendChild(element);
-        }
-      }
+      // Every root node moves, not only elements: control flow anchors (`@if`, `@for`, `@switch`)
+      // are comments, and Angular renders later content next to its anchor.
+      this.wrapperEl.append(...[...(this.viewRef.rootNodes as Node[])].sort(byDocumentOrder));
+      this.#watchRootNodes(session);
     } else {
       this.wrapperEl.appendChild(this.templateRef);
       this.#unregisterElementOwner =
@@ -132,10 +132,7 @@ export class OverlayRef {
     // another layer opens before the next animation frame.
     this.attachListeners();
 
-    const firstChild = this.wrapperEl.firstElementChild as HTMLElement | null;
-    if (firstChild) {
-      this.#mounted$.next(firstChild);
-    }
+    this.#syncSurface();
     // A subscriber may have closed (or reopened) the overlay synchronously.
     if (this.#session !== session) return;
 
@@ -167,6 +164,9 @@ export class OverlayRef {
     this.#cancelFrame = null;
     this.#untrack?.();
     this.#untrack = null;
+    this.#rootObserver?.disconnect();
+    this.#rootObserver = null;
+    this.#surface = null;
     this.detachListeners();
     this.#unregisterElementOwner?.();
     this.#unregisterElementOwner = null;
@@ -218,19 +218,19 @@ export class OverlayRef {
       return;
     }
 
-    const firstChild = this.wrapperEl.firstElementChild as HTMLElement | null;
-    if (!firstChild) return;
+    const surface = this.#surface;
+    if (!surface) return;
 
     const anchorRect = this.getAnchorRect();
     const portal = this.getPortalCoordinates();
 
     if (this.config.matchAnchorWidth) {
-      firstChild.style.width = `${anchorRect.width / portal.x}px`;
+      surface.style.width = `${anchorRect.width / portal.x}px`;
     }
 
     const pos = calculateOverlayPosition(
       anchorRect,
-      firstChild,
+      surface,
       this.config.placement,
       this.config.offset,
       this.config.flip,
@@ -256,17 +256,65 @@ export class OverlayRef {
         {
           left,
           top,
-          width: firstChild.offsetWidth,
-          height: firstChild.offsetHeight,
+          width: surface.offsetWidth,
+          height: surface.offsetHeight,
         },
         pos.placement,
         { size: this.config.arrowSize, padding: this.config.arrowPadding },
       );
       pos.arrow = arrow;
-      applyArrowAttributes(firstChild, arrow);
+      applyArrowAttributes(surface, arrow);
     }
     this.#lastPosition = pos;
     this.#position$.next(pos);
+  }
+
+  // ── Surface ──────────────────────────────────────────────────────────────
+
+  /** Follows root nodes that Angular adds, replaces or removes while the overlay is open. */
+  #watchRootNodes(session: number): void {
+    const ViewMutationObserver = this.document.defaultView?.MutationObserver;
+    if (!ViewMutationObserver || !this.wrapperEl) return;
+    this.#rootObserver = new ViewMutationObserver(() => {
+      if (this.#session !== session) return;
+      this.#syncSurface();
+      // Before the first frame the pending initial measurement covers this change. Afterwards
+      // measure now, before the browser paints the new content at the old position.
+      if (this.#session === session && this.#untrack) this.updatePosition();
+    });
+    this.#rootObserver.observe(this.wrapperEl, { childList: true });
+  }
+
+  /**
+   * The surface is the element that is measured, tracked and announced through `mounted$`: the
+   * first root element or, for a template that renders only text, the wrapper itself.
+   */
+  #syncSurface(): void {
+    const wrapper = this.wrapperEl;
+    if (!wrapper) return;
+
+    let hasText = false;
+    for (const node of Array.from(wrapper.childNodes)) {
+      if (isElementNode(node)) (node as HTMLElement).style.pointerEvents = 'auto';
+      else if (node.nodeType === 3 && node.textContent?.trim()) hasText = true;
+    }
+    // The wrapper lets the pointer through; text has no box of its own to opt back in.
+    wrapper.style.pointerEvents = hasText ? 'auto' : 'none';
+
+    const previous = this.#surface;
+    const surface = (wrapper.firstElementChild as HTMLElement | null) ?? (hasText ? wrapper : null);
+    if (!surface || surface === previous) return;
+
+    this.#surface = surface;
+    if (previous) {
+      // The replacement keeps the identity that `aria-controls` / `aria-describedby` point at.
+      if (previous.id && !surface.id && !previous.isConnected) surface.id = previous.id;
+      this.#resizeObserver?.unobserve(previous);
+    }
+    // Border box: padding and border changes move edges too, and the default content box
+    // would not report them.
+    this.#resizeObserver?.observe(surface, { box: 'border-box' });
+    if (!previous) this.#mounted$.next(surface);
   }
 
   // ── Listeners ──────────────────────────────────────────────────────────────
@@ -356,16 +404,17 @@ export class OverlayRef {
     const ViewResizeObserver = view.ResizeObserver;
     if (ViewResizeObserver) {
       const observer = new ViewResizeObserver(schedule);
-      const content = this.wrapperEl?.firstElementChild;
-      // Border box: padding and border changes move edges too, and the default content box
-      // would not report them.
-      if (content) observer.observe(content, { box: 'border-box' });
+      this.#resizeObserver = observer;
+      if (this.#surface) observer.observe(this.#surface, { box: 'border-box' });
       const anchorEl = this.getAnchorElement();
       if (anchorEl) observer.observe(anchorEl, { box: 'border-box' });
       if (this.config.portalContainer && this.containerEl === this.config.portalContainer) {
         observer.observe(this.config.portalContainer, { box: 'border-box' });
       }
-      cleanups.push(() => observer.disconnect());
+      cleanups.push(() => {
+        observer.disconnect();
+        this.#resizeObserver = null;
+      });
     }
 
     const ViewMutationObserver = view.MutationObserver;
@@ -495,6 +544,13 @@ export function applyArrowAttributes(el: HTMLElement, arrow: OverlayArrowGeometr
 
 function isVirtualAnchor(anchor: OverlayAnchor): anchor is OverlayVirtualAnchor {
   return !('getBoundingClientRect' in anchor);
+}
+
+/** `rootNodes` lists a control flow anchor before its content; the DOM has it after. */
+function byDocumentOrder(a: Node, b: Node): number {
+  const position = a.compareDocumentPosition(b);
+  if (position & 1) return 0; // Disconnected from each other: no order to preserve.
+  return position & 4 ? -1 : position & 2 ? 1 : 0;
 }
 
 function isElementNode(node: unknown): node is Element {

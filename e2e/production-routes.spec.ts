@@ -35,3 +35,24 @@ test('client-side navigation activates lazily loaded route components', async ({
   await expect(page.locator('h1').first()).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test.describe('unknown URLs', () => {
+  for (const path of ['/noexiste', '/docs/primitives/noexiste']) {
+    test(`${path} answers 404 with a static, non-indexable page`, async ({ page, request }) => {
+      const response = await request.get(path);
+      expect(response.status()).toBe(404);
+      const html = await response.text();
+      expect(html).toContain('<meta name="robots" content="noindex"');
+      expect(html).not.toContain('rel="canonical"');
+
+      await page.goto(path);
+      await expect(page).toHaveTitle('Page not found · Quartz Headless');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+      await page.getByRole('link', { name: 'Component catalogue' }).click();
+      await expect(page).toHaveURL(/\/components\/?$/);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+        'Find the behaviour you need.',
+      );
+    });
+  }
+});

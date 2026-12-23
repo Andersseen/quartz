@@ -9,9 +9,8 @@ import {
 } from '@quartz-headless/primitives';
 
 /**
- * Unreleased: 0.17.0 candidate only. `ComboboxStatusDirective` (`qzComboboxStatus`) does not exist
- * in the published 0.16.0: this file does not compile against it. Quartz decides WHEN the status
- * changes; the words are yours (and localizable).
+ * Announces the number of results with `ComboboxStatusDirective` (`qzComboboxStatus`). Quartz
+ * decides WHEN the status changes; the words are yours (and localizable).
  */
 @Component({
   selector: 'app-city-combobox-status',

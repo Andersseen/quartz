@@ -7,7 +7,7 @@ import {
   ComboboxOptionDirective,
 } from '@quartz-headless/primitives';
 
-/** An editable combobox with built-in filtering. Works with the published and candidate versions. */
+/** An editable combobox with built-in filtering. */
 @Component({
   selector: 'app-fruit-combobox',
   imports: [

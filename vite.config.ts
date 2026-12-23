@@ -64,6 +64,7 @@ export default defineConfig(() => ({
         routes: async () => [
           '/',
           '/components',
+          '/404.html',
           ...CATALOGUE.map(componentPath),
           // Browser-contract fixtures driven by Playwright (unstyled, not linked from the site).
           '/e2e-forms',

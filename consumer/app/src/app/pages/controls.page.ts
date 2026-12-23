@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import {
@@ -19,11 +19,13 @@ import {
   PaginationNextDirective,
   PaginationPageDirective,
   PaginationPreviousDirective,
+  ProgressDirective,
   RangeSliderDirective,
   RangeSliderRangeDirective,
   type RangeSliderValue,
   RangeSliderThumbDirective,
   RangeSliderTrackDirective,
+  SelectDirective,
   SliderDirective,
   SliderThumbDirective,
   SliderTrackDirective,
@@ -57,10 +59,12 @@ import { QUARTZ_FORMS } from '@quartz-headless/primitives/forms';
     PaginationNextDirective,
     PaginationPageDirective,
     PaginationPreviousDirective,
+    ProgressDirective,
     RangeSliderDirective,
     RangeSliderRangeDirective,
     RangeSliderThumbDirective,
     RangeSliderTrackDirective,
+    SelectDirective,
     SliderDirective,
     SliderThumbDirective,
     SliderTrackDirective,
@@ -170,6 +174,26 @@ import { QUARTZ_FORMS } from '@quartz-headless/primitives/forms';
       </section>
     </form>
 
+    <!-- Empty values under strictTemplates: this section only compiles if the types keep null. -->
+    <section aria-labelledby="nl-h">
+      <h2 id="nl-h">Empty values</h2>
+      <section
+        qzDatePicker
+        [(date)]="emptyDate"
+        [min]="emptyMin()"
+        #empty="qzDatePicker"
+        aria-label="Empty date picker"
+      >
+        <output data-testid="empty-date">{{
+          empty.selectedDate()?.getFullYear() ?? 'none'
+        }}</output>
+      </section>
+      <div qzProgress [value]="null" aria-label="Loading" data-testid="empty-progress"></div>
+      <div qzSelect [(value)]="emptyChoice">
+        <output data-testid="empty-option">{{ activeOptionId() ?? 'none' }}</output>
+      </div>
+    </section>
+
     <section aria-labelledby="lb-h">
       <h2 id="lb-h">Listbox, pagination, toolbar</h2>
       <div qzListbox aria-label="Sections" [(value)]="section" data-testid="listbox">
@@ -229,6 +253,17 @@ export class ControlsPage {
   });
   readonly section = signal<string | string[] | null>(null);
   readonly page = signal(1);
+  readonly emptyDate = signal<Date | null>(null);
+  readonly emptyMin = signal<Date | null>(null);
+  readonly emptyChoice = signal<string | null>(null);
+  private readonly select = viewChild.required<SelectDirective<string>>(SelectDirective);
+
+  activeOptionId(): string | null {
+    // @ts-expect-error -- activeOption() is null while nothing is active: reading it unguarded must
+    // stay a compile error. If the published type loses its null, this directive fails the build.
+    void (() => this.select().activeOption().id);
+    return this.select().activeOption()?.id ?? null;
+  }
 
   dateText(): string {
     return this.dateValue() ? this.fmt(this.dateValue() as Date) : 'none';

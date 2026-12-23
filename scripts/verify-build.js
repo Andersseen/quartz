@@ -17,6 +17,7 @@
 const fs = require('fs');
 const path = require('path');
 const { checkApiSurface } = require('./api-guard');
+const { checkNullability } = require('./api-nullability');
 
 const PACKAGES = {
   core: {
@@ -134,6 +135,19 @@ function checkExports(distDir, flatModuleName, expectedExports) {
   }
 }
 
+/**
+ * Libraries must ship partially compiled: fully compiled output only works with the exact Angular
+ * version that built it. A build target with its own `tsConfig` has to opt in explicitly.
+ */
+function checkPartialCompilation(distDir, flatModuleName) {
+  const bundle = fs.readFileSync(path.join(distDir, `fesm2022/${flatModuleName}.mjs`), 'utf8');
+  if (!bundle.includes('ɵɵngDeclare') || /ɵɵdefine(Directive|Component|Injectable)/.test(bundle)) {
+    throw new Error(
+      `${flatModuleName}: not partially compiled ("compilationMode": "partial" in tsconfig.lib.json)`,
+    );
+  }
+}
+
 function checkPackageMetadata(distDir, npmName) {
   const pkg = JSON.parse(fs.readFileSync(path.join(distDir, 'package.json'), 'utf8'));
 
@@ -226,10 +240,12 @@ function verifyPackage(name, { dir, npmName, flatModuleName, expectedExports }) 
 
   checkExports(dir, flatModuleName, expectedExports);
   checkPackageMetadata(dir, npmName);
+  checkPartialCompilation(dir, flatModuleName);
 
   if (name === 'primitives') {
     checkPrimitivesDependsOnCoreAsPackage(dir, flatModuleName);
     checkFormsEntryPoint(dir);
+    checkPartialCompilation(dir, 'quartz-headless-primitives-forms');
   }
 }
 
@@ -237,6 +253,7 @@ function main() {
   for (const [name, config] of Object.entries(PACKAGES)) {
     verifyPackage(name, config);
   }
+  checkNullability();
   checkApiSurface();
   console.log(
     '✓ Build verification passed for @quartz-headless/core and @quartz-headless/primitives',

@@ -678,7 +678,7 @@ items remain open.
   `package.json` version isn't already live on npm.
 - Root monorepo package stays `"private": true`; npm publication happens per-package from
   CI on push to `main` (see "Publish" row in ARCHITECTURE.md's build/test topology table).
-- Docs site live at <https://quartz-headless.pages.dev> (Cloudflare Pages).
+- Docs site live at <https://quartz-headless.andersseen.dev> (Cloudflare Pages).
 - Pre-1.0: breaking API changes are acceptable but should be deliberate and documented in
   the README/demo pages.
 

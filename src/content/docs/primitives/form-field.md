@@ -48,10 +48,7 @@ The control receives `aria-labelledby`, `aria-describedby` and `aria-invalid` fr
 
 Import `FormFieldStateDirective` next to the control's native or Quartz Forms directive. The observer follows Angular control events for invalid, touched, dirty, disabled and pending state. Structural composition alone does not mark fields invalid or decide when to show errors.
 
-> [!NOTE]
-> In `0.16.0`, `aria-invalid` reflects raw validity: an untouched required control is already `aria-invalid="true"`. `showInvalid()` is Available since 0.17.0. With `0.16.0`, decide visibility from the field state yourself, as the complete example below does (`isInvalid() && (isTouched() || submitted())`). See [Versions and availability](/docs/reference/versions).
-
-With Forms state in the `0.17.0` release, `aria-invalid` follows `showInvalid()`: the control is invalid **and** the user has touched or edited it. An untouched required field is not announced as invalid before the user attempts it (ARIA: authors should not flag required fields the user has not yet attempted); a submit handler that calls `markAllAsTouched()` exposes every error at once. `writeValue`/`setValue` stays silent (neither touched nor dirty), and `reset()` clears it. Without Forms state, `aria-invalid` is exactly your `invalid` input — you choose the timing.
+With Forms state, `aria-invalid` follows `showInvalid()`: the control is invalid **and** the user has touched or edited it. An untouched required field is not announced as invalid before the user attempts it (ARIA: authors should not flag required fields the user has not yet attempted); a submit handler that calls `markAllAsTouched()` exposes every error at once. `writeValue`/`setValue` stays silent (neither touched nor dirty), and `reset()` clears it. Without Forms state, `aria-invalid` is exactly your `invalid` input — you choose the timing.
 
 The root and control expose `data-invalid` (raw validity, for styling) and `data-disabled`; the root also exposes `data-touched`, `data-dirty` and `data-pending` when active. Consumer CSS owns presentation.
 
@@ -75,7 +72,7 @@ What you choose, per scenario:
 | Async result while the user is still typing | A persistent polite region around the error slot; render nothing while pending                                                               | "Checking…" text in a live region (noise on every keystroke)            |
 | Critical, blocking error (rare)             | `role="alert"` on one message                                                                                                                | Alerts for routine validation                                           |
 
-A complete example that works with both `0.16.0` and the candidate. It is compiled and driven against both, and the browser check asserts the `aria-invalid` difference above:
+A complete example, compiled and driven against the installed packages:
 
 :::code email-field.ts
 
@@ -94,7 +91,7 @@ import { QUARTZ_FORMS } from '@quartz-headless/primitives/forms';
 /**
  * FormField wires the label, description and error to the control. With Angular Forms it reads the
  * control state through `QUARTZ_FORMS`. When the error is shown is your decision; here: after the
- * user leaves the field or submits. Uses only API that exists in 0.16.0 and 0.17.0.
+ * user leaves the field or submits.
  */
 @Component({
   selector: 'app-email-field',
@@ -133,7 +130,7 @@ export class EmailField {
 
 [View source](https://github.com/Andersseen/quartz/blob/main/examples/form-field/email-field.ts)
 
-Synchronous validation with a submit summary (`showInvalid()` needs the candidate):
+Synchronous validation with a submit summary:
 
 ```html
 <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
