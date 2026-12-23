@@ -202,7 +202,7 @@ See the [tooltip docs](https://quartz-headless.andersseen.dev/docs/primitives/to
 
 `rxjs` is `^7.8.0`; Node is whatever your Angular version requires ([table](https://angular.dev/reference/versions)). Evidence and limits for each column: [docs/compatibility.md](docs/compatibility.md).
 
-**Project status.** npm serves `0.20.0` (published through the guarded release workflow; the manual accessibility gates were waived by the maintainer, see its [acceptance record](docs/releases/0.20.0-acceptance.md)). Screen-reader review of this version is still owed.
+**Project status.** npm serves `0.20.0` (published through the guarded release workflow; the manual accessibility gates were waived by the maintainer, see its [acceptance record](docs/releases/0.20.0-acceptance.md)). Screen-reader review of this version is still owed. The next candidate is `0.21.0`, not published; see its [acceptance record](docs/releases/0.21.0-acceptance.md).
 
 The official website (landing page, searchable [component catalogue](https://quartz-headless.andersseen.dev/components) and documentation) is a separate engineering track from the npm releases; see [docs/roadmap/0.20-website-experience.md](docs/roadmap/0.20-website-experience.md).
 

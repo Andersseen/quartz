@@ -3,6 +3,7 @@
 | Version | npm | Angular |
 | --- | --- | --- |
 | `0.20.0` | Published | Angular 21.2 and 22 (declared peers; the 0.20.0 tarballs were verified against 21.2.0, 21.2.25 and 22.2.4 by the guarded release) |
+| `0.21.0` | Not published yet | Angular 21.2 and 22 (declared peers) |
 
 See [Versions and availability](/docs/reference/versions) for the differences between these docs and
 the release on npm.

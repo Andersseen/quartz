@@ -60,8 +60,8 @@ describe('version-compat: the repository', () => {
 
   it('keeps the published declarations available', () => {
     expect(record.published).toBe('0.20.0');
-    // Nothing is unreleased right after a publication.
-    expect(record.candidate).toBeNull();
+    // 0.21.0 only changes types and behaviour: it adds no declaration.
+    expect(record.candidate).toBe('0.21.0');
     expect(record.candidateOnly).toEqual([]);
     expect(record.removed).toEqual([]);
   });
@@ -172,7 +172,8 @@ describe('version-compat: content guards fail closed', () => {
         .replace(/core@0\.20\.0$/m, 'core@0.17.0'),
     );
     expect(checkInstallPage(root, record)).toHaveLength(1);
-    const problems = checkContent(root, record).join('\n');
+    // As right after a publication, when no page may mention a candidate.
+    const problems = checkContent(root, { ...record, candidate: null }).join('\n');
     expect(problems).toMatch(/installation\.md: table says 0\.17\.0 is published/);
     expect(problems).toMatch(/installation\.md: install command names 0\.17\.0/);
     expect(problems).toMatch(/installation\.md: mentions a "candidate"/);

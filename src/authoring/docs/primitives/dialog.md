@@ -5,6 +5,8 @@ group: Primitives
 order: 101
 ---
 
+> **Differs in the published 0.20.0.** A root `@if`, `@for` or `@switch` that renders after opening puts its content outside the panel there. In the 0.21.0 candidate everything the template renders at its root stays inside.
+
 ## At a glance
 
 - **5 Positions** — Center, left, right, top, bottom
