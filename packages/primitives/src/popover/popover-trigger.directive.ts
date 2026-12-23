@@ -200,7 +200,8 @@ export class PopoverTriggerDirective implements OnDestroy {
       const id = panel.id || this.ids.next('qz-popover');
       panel.id = id;
       this.#panelId.set(id);
-      if (this.autoFocus()) {
+      // Content that arrives after opening must not pull focus from where the user went since.
+      if (this.autoFocus() && (!this.isOpen() || this.focusStillOutside())) {
         // The frame is cancelled on close, so a popover that closed (or was destroyed) before
         // it fires can never pull focus.
         this.cancelAutoFocus = queueFrame(this.document, () => {
@@ -267,6 +268,11 @@ export class PopoverTriggerDirective implements OnDestroy {
     // that was destroyed while never opened (or already closed) must not emit a spurious
     // `closed` event for a transition that never happened.
     this.close(false);
+  }
+
+  private focusStillOutside(): boolean {
+    const active = this.document.activeElement;
+    return !active || active === this.document.body || active === this.elementRef.nativeElement;
   }
 
   /** While an open waits on its delay, Escape or a press outside the trigger cancels it. */

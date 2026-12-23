@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed after 0.20.0
+
+- Dialog, Drawer and every overlay (`qzOverlayTrigger`, Popover, Menu, Select, Combobox, Tooltip): template root content that changes while open now stays inside the panel. Only elements were moved, so the anchors of a root `@if`, `@for` or `@switch` stayed at the origin and the next branch rendered outside. Loose text and SVG at the root move too, in template order.
+- Overlay: root elements that appear after opening receive pointer events, are measured and tracked, and inherit the id of the surface they replace so `aria-controls` keeps resolving. `mounted$` emits when the first surface appears, also when that happens after opening.
+
 ### 0.20.0 (engineering milestone 0.40)
 
 Published 2026-12-22 with both manual accessibility gates waived by the maintainer ([record](docs/releases/0.20.0-acceptance.md)). Baseline: published 0.19.0. API guard: 0 BREAKING, 24 ADDITIVE against the real 0.19.0 packages. Handoff for Volt UI: [docs/integrations/volt-ui-0.40-handoff.md](docs/integrations/volt-ui-0.40-handoff.md). Record: [docs/releases/0.40-acceptance.md](docs/releases/0.40-acceptance.md).
