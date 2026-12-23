@@ -85,12 +85,12 @@ moveFocus(value: Date): void
 ### onDateButtonKeydown
 
 ```ts
-onDateButtonKeydown(from: Date, event: KeyboardEvent): void
+onDateButtonKeydown(date: Date, event: KeyboardEvent): void
 ```
 
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
-| `from` | `Date` |  |  |
+| `date` | `Date` |  |  |
 | `event` | `KeyboardEvent` |  |  |
 
 ### chooseDate
