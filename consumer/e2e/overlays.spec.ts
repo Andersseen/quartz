@@ -85,6 +85,8 @@ test.describe('overlays (hydrated)', () => {
     await details.getByRole('button', { name: 'Hide details' }).click();
     await page.keyboard.press('Escape');
     await expect(page.locator('[data-qz-popover]')).toHaveCount(0);
+    // The panel leaves synchronously; the trigger's bindings follow on the next render.
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
     await expectHealthy(page, health);
   });
 
