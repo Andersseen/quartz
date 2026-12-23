@@ -142,8 +142,8 @@ export class DateRangePickerDirective extends CalendarContext {
       this.followFocus(date);
     }
   }
-  override onDateButtonKeydown(from: Date, event: KeyboardEvent): void {
-    const date = this.keyboardOrigin(from);
+  override onDateButtonKeydown(date: Date, event: KeyboardEvent): void {
+    date = this.keyboardOrigin(date);
     const rtl =
       this.dir() === 'rtl' ||
       (!this.dir() &&

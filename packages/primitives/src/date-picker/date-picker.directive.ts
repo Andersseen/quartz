@@ -109,8 +109,8 @@ export class DatePickerDirective extends CalendarContext {
     }
   }
 
-  override onDateButtonKeydown(from: Date, event: KeyboardEvent): void {
-    const date = this.keyboardOrigin(from);
+  override onDateButtonKeydown(date: Date, event: KeyboardEvent): void {
+    date = this.keyboardOrigin(date);
     const rtl = this.dir() === 'rtl' || (!this.dir() && this.#isRtlFromDom(event.currentTarget));
     const amount = event.shiftKey ? 12 : 1;
     let next: Date | null = null;
