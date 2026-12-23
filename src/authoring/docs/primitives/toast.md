@@ -53,12 +53,9 @@ this.toast.show({ type: 'info', content: this.toastTemplate, duration: 0 });
 </ng-template>
 ```
 
-Actions are native buttons with accessible labels; `dismiss: true` closes after activation. Actionable toasts pause while focus is inside and resume when focus leaves. Quartz never moves focus into a newly shown toast. A toast with `actions` and no `duration` stays until it is dismissed (WCAG 2.2.1 Timing Adjustable); pass a `duration` to time it out anyway. In `0.16.0` it closed after the default 5000 ms. Use `duration: 0` for errors that need a decision, too.
+Actions are native buttons with accessible labels; `dismiss: true` closes after activation. Actionable toasts pause while focus is inside and resume when focus leaves. Quartz never moves focus into a newly shown toast. A toast with `actions` and no `duration` stays until it is dismissed (WCAG 2.2.1 Timing Adjustable); pass a `duration` to time it out anyway. Use `duration: 0` for errors that need a decision, too.
 
 ### Focus when a toast is removed
-
-> [!NOTE]
-> In `0.16.0`, removing a toast that holds focus leaves focus on `body`. What follows describes the `0.17.0` release.
 
 - If a toast is removed **while focus is inside it** (close button, `dismiss: true` action, `dismiss()`, `dismissAll()`, `maxVisible` eviction), focus returns to the element it came from when it entered the toast. Tabbing from one toast into another keeps that original element.
 - The element must still be connected and able to take focus. If it was removed, disabled, hidden or made inert, Quartz does nothing and the browser's fallback (`body`) applies. It never picks a substitute.
@@ -68,21 +65,15 @@ Actions are native buttons with accessible labels; `dismiss: true` closes after 
 
 ## Complete example
 
-Save with an Undo action and `duration: 0`. It compiles against, and is driven with, both `0.16.0` and the candidate; the browser check asserts where each version puts the live region and where focus goes after the toast is closed:
+Save with an Undo action and `duration: 0`. It is compiled and driven against the installed packages; the browser check asserts where the live region is and where focus goes after the toast is closed:
 
 ::source{file="examples/toast/save-toast.ts" title="save-toast.ts"}
 
 ## State and accessibility
 
-Options include severity (`type`), duration (`0` persists), one of six physical positions, dismissibility, hover pause, progress display, action buttons, template/component content, and `maxVisible` per placement (default 5). Newest notifications are retained when the limit is exceeded. `closeLabel` (candidate only, see below) sets the accessible name of the built-in close button (default `"Close notification"`; localize it).
-
-> [!IMPORTANT]
-> `closeLabel` on `ToastOptions`, `Toast` and `DEFAULT_TOAST_OPTIONS` does not exist in `0.16.0`; passing it there fails to compile. See [Versions and availability](/docs/reference/versions).
+Options include severity (`type`), duration (`0` persists), one of six physical positions, dismissibility, hover pause, progress display, action buttons, template/component content, and `maxVisible` per placement (default 5). Newest notifications are retained when the limit is exceeded. `closeLabel` sets the accessible name of the built-in close button (default `"Close notification"`; localize it).
 
 ## Live-region contract
-
-> [!NOTE]
-> In `0.16.0`, `role` is on the `.qz-toast` root (so action and close buttons are inside the live region). The contract below is the `0.17.0` release's.
 
 What Quartz guarantees (unit, browser and installed-package tests check the DOM, not speech):
 

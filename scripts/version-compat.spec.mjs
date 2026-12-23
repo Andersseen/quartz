@@ -13,13 +13,17 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   GENERATED_TS,
+  INSTALL_PARTIAL,
   VERSIONS_PAGE,
   buildRecord,
   checkContent,
+  checkInstallPage,
   diffSurface,
   identifiersOf,
   renderTs,
+  renderInstallPartial,
   renderVersionsPage,
+  staleVersionClaims,
 } from './version-compat.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,6 +52,11 @@ afterEach(() => {
 
 describe('version-compat: the repository', () => {
   const record = buildRecord(ROOT);
+
+  it('generates the version part of the installation page', () => {
+    expect(readFileSync(join(ROOT, INSTALL_PARTIAL), 'utf8')).toBe(renderInstallPartial(record));
+    expect(renderInstallPartial(record)).toContain('core@0.20.0');
+  });
 
   it('keeps the published declarations available', () => {
     expect(record.published).toBe('0.20.0');
@@ -147,6 +156,38 @@ describe('version-compat: content guards fail closed', () => {
     expect(checkContent(root, record).join('\n')).toMatch(
       /primitives\/checkbox\.md: install command names unpublished 0\.21\.0/,
     );
+  });
+
+  it('rejects an installation page that names other versions than version-context.json', () => {
+    const page = 'src/content/docs/getting-started/installation.md';
+    expect(checkInstallPage(ROOT, record)).toEqual([]);
+    // The exact drift the 0.20.0 site shipped with.
+    const root = sandbox();
+    edit(root, page, (t) =>
+      t
+        .replace(
+          /^\| `0\.20\.0` \| Published.*$/m,
+          '| `0.17.0` | Published | x |\n| `0.18.0` | Candidate | x |',
+        )
+        .replace(/core@0\.20\.0$/m, 'core@0.17.0'),
+    );
+    expect(checkInstallPage(root, record)).toHaveLength(1);
+    const problems = checkContent(root, record).join('\n');
+    expect(problems).toMatch(/installation\.md: table says 0\.17\.0 is published/);
+    expect(problems).toMatch(/installation\.md: install command names 0\.17\.0/);
+    expect(problems).toMatch(/installation\.md: mentions a "candidate"/);
+  });
+
+  it('separates stale claims about today from version history', () => {
+    const claims = (text, r = record) => staleVersionClaims(text, r);
+    expect(claims('Npm serves `0.17.0`, verified on Angular 21.')).toHaveLength(1);
+    expect(claims('absent from npm latest (0.16.0).')).toHaveLength(1);
+    expect(claims('For npm `0.17.0`, copy from the tag.')).toHaveLength(1);
+    expect(claims('works with the published `0.20.0` packages')).toEqual([]);
+    expect(claims('> In `0.16.0`, Arrow also moves the separator.')).toEqual([]);
+    const next = { ...record, candidate: '0.21.0' };
+    expect(claims('the 0.21.0 candidate', next)).toEqual([]);
+    expect(claims('npm install @quartz-headless/core@0.21.0', next)).toEqual([]);
   });
 
   it('rejects deep imports but allows the Forms entry point', () => {

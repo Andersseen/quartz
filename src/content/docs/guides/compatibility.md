@@ -7,10 +7,9 @@ order: 17
 
 Quartz is verified against **installed package tarballs** in a separate Angular application, not against the monorepo. The full statement, with reproduction commands, is in [`docs/compatibility.md`](https://github.com/Andersseen/quartz/blob/main/docs/compatibility.md).
 
-## Published and candidate versions
+## Published version
 
-Npm serves `0.17.0`, verified on Angular 21.2.0, 21.2.25 and 22.2.4.
-The `0.18.0` candidate declares the same peers. See [Versions and availability](/docs/reference/versions).
+[Versions and availability](/docs/reference/versions) names the version on npm and the Angular versions it was verified on.
 
 ## What was checked on each version
 
@@ -22,9 +21,6 @@ The `0.18.0` candidate declares the same peers. See [Versions and availability](
 ## SSR and hydration notes
 
 - Generated ids are scoped to the Angular application (`QzIdGenerator`), so every request numbers from 1 and the server and client agree. Pass your own `id` to `qzFormField`.
-
-> [!NOTE]
-> `0.16.0` numbers ids from module-level counters, so they differ between requests and are lost after hydration. `QzIdGenerator` is Available since 0.17.0. See [SSR and lifecycle](/docs/guides/ssr-and-lifecycle#ids).
 
 - The server has no viewport: responsive primitives render their desktop default and settle after hydration. A hydrated Sidebar on a phone starts closed.
 - Set the SSR host allow-list (`security.allowedHosts`, or `NG_ALLOWED_HOSTS`) or Angular silently falls back to client rendering.

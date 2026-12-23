@@ -29,13 +29,11 @@ import {
 import { ComboboxControlDirective } from '@quartz-headless/primitives/forms';
 ```
 
-These imports exist in the `0.16.0`. The result announcement (`ComboboxStatusDirective`, below) is newer.
-
 ::playground[quartz-combobox]
 
 ## Complete example
 
-A filtering combobox with keyboard commit. It compiles against, and is driven in all three browser engines with, both the `0.16.0` packages and the `0.17.0` release:
+A filtering combobox with keyboard commit. It is compiled against the installed packages and driven in Chromium, Firefox and WebKit:
 
 ::source{file="examples/combobox/fruit-combobox.ts" title="fruit-combobox.ts"}
 
@@ -114,11 +112,7 @@ async search(query: string) {
 
 ## Announcing results
 
-> [!IMPORTANT]
-> `ComboboxStatusDirective` (`qzComboboxStatus`) and `ComboboxDirective.optionCount()` are not in the `0.16.0`: importing them fails to compile there (`TS2724`). Everything above this section works with `0.16.0`. See [Versions and availability](/docs/reference/versions).
-
 ```ts
-// Available since 0.17.0
 import { ComboboxStatusDirective } from '@quartz-headless/primitives';
 ```
 
@@ -147,7 +141,7 @@ What `qzComboboxStatus` guarantees (and the unit, browser and installed-package 
 - It never moves focus and never changes `aria-activedescendant`; the listbox gets no `aria-live`, so active options are not re-read.
 - In `multiple` mode a toggle that clears the query restores the full list, and that new count is announced once.
 
-The complete candidate example, compiled and driven against the candidate tarballs (and proven to be rejected by `0.16.0`):
+The complete example, compiled and driven against the installed packages:
 
 ::source{file="examples/combobox/city-combobox-status.ts" title="city-combobox-status.ts"}
 
@@ -157,7 +151,7 @@ Use your i18n tool for the text (`$localize`, ICU plurals or a pipe); `sr-only` 
 
 The input has `role="combobox"`, `aria-expanded`, `aria-autocomplete`, and `aria-controls` / `aria-activedescendant` only while the popup exists (no dangling references). DOM focus stays on the input. ArrowDown/ArrowUp open and move; Enter commits the active option; Escape closes (and restores the committed text); Tab closes and commits a freeform value. A disabled combobox is natively disabled.
 
-The optional `qzComboboxTrigger` button is out of the tab order (`tabindex="-1"`). When it has visible text, that text is its accessible name, so speech-input users can say what they see (WCAG 2.5.3 Label in Name); an icon-only trigger is named "Toggle suggestions". Pass `ariaLabel` to choose the name, and start it with the visible text. In `0.16.0` every trigger was named "Toggle suggestions" by default.
+The optional `qzComboboxTrigger` button is out of the tab order (`tabindex="-1"`). When it has visible text, that text is its accessible name, so speech-input users can say what they see (WCAG 2.5.3 Label in Name); an icon-only trigger is named "Toggle suggestions". Pass `ariaLabel` to choose the name, and start it with the visible text.
 
 ## Forms
 

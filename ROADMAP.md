@@ -1,58 +1,20 @@
 # Roadmap hacia Quartz Headless 1.0
 
-> **Current development · 0.40.** [Native overlay interactions and trigger orchestration](docs/roadmap/0.40-native-overlay-interactions.md) (engineering milestone; prepares npm `0.20.0`, unpublished; latest published `0.19.0`; API **not frozen**). Handoff for Volt UI: [docs/integrations/volt-ui-0.40-handoff.md](docs/integrations/volt-ui-0.40-handoff.md).
+## Estado actual (2026-12-23)
 
-> **Current development · 0.39.** [Consumer-driven interaction contracts](docs/roadmap/0.39-consumer-interaction-contracts.md) (engineering milestone; intended npm `0.19.0`; `0.18.0` still an unpublished candidate on `main`; latest published `0.17.0`; API **not frozen**). Handoff for Volt UI: [docs/integrations/volt-ui-0.39-handoff.md](docs/integrations/volt-ui-0.39-handoff.md).
+- **Publicado en npm:** `0.20.0` (Core y Primitives), con las puertas manuales de accesibilidad exceptuadas por el maintainer ([registro](docs/releases/0.20.0-acceptance.md)).
+- **Siguiente versión:** `0.21.0`, sin publicar. Su contenido está en `[Unreleased]` del [CHANGELOG](CHANGELOG.md).
+- **API:** candidata a congelación, **no congelada**.
+- **Pendiente antes de la beta:** revisión manual con lector de pantalla y Autofill, decisión de congelar la API y dos integraciones externas (ver §4, de beta a 1.0).
 
-[0.36 Virtualized selection and notification lifecycle](docs/roadmap/0.36-virtualized-selection-notification-lifecycle.md)
+Las secciones 1 a 8 son el plan original hacia la 1.0; los hitos 0.7–0.40 ya están implementados. Los estados anteriores están en el [historial](#historial-de-estados).
 
-> **Current development · 0.35.** [Advanced overlay and consumer interaction contracts](docs/roadmap/0.35-advanced-overlay-consumer-contracts.md).
-
-> **Status · 2026-12-11 (0.34).** PR #75 (0.33) is integrated (`main` `5f5d07a`, post-merge run `48734196576` green). On branch: [0.34 — consumer runtime reliability and integration diagnostics](docs/roadmap/0.34-consumer-runtime-reliability.md). The recurring local WebKit `page.goto` / `browserContext.close` timeouts are explained: macOS WebKit under Playwright 1.59 stops navigating after 63 pages in one browser process (reproduced without Quartz; Linux unaffected); the test suites now give each WebKit process a page budget. Latest published `0.16.0`, candidate `0.17.0` (unpublished, bytes unchanged), API **not frozen**, manual gates pending, no adopter. Older status blocks below are history.
->
-> **Current status · 2026-12-10 (0.33).** PRs #72–#74 are integrated (`main` `bd68484`, run `47347042510` green; scheduled `47844718083` green). On branch: [0.33 — developer experience, version-aware documentation and adoption readiness](docs/roadmap/0.33-developer-experience-adoption-readiness.md). Latest published `0.16.0`, candidate `0.17.0` (unpublished), API **not frozen**, manual gates pending, no adopter. Older status blocks below are history.
->
-> **Current status · 2026-12-03 (0.31).** 0.30 is integrated (PR #68, `1d8589e`; its post-merge run `47136533324` failed on a Firefox test race), as is PR #69 (npm Trusted Publishing, `0f96b15`). On branch: [0.31 — distribution accuracy, Toast focus return, release integrity](docs/roadmap/0.31-distribution-accessibility-assurance.md). Latest published `0.16.0`, candidate `0.17.0` (unpublished), API **not frozen**, manual gates pending. Older status blocks below are history.
->
-> **Current status · 2026-12-03 (0.30).** 0.29 is **integrated**: PR #67 merged as `main` `622669d`, post-merge workflow `47082872245` green. On branch: **0.30 — pre-publication API cleanup**
-> ([roadmap](docs/roadmap/0.30-prepublication-api-cleanup.md)), an engineering milestone, not an npm version. Latest published `0.16.0`, candidate `0.17.0` (unpublished), API **not frozen**, manual gates pending. Open decisions: [register](docs/api/v1-scope.md#v1-decision-register). Older status blocks below are history.
->
-> **Status · 2026-12-03 (0.29).** 0.28 is **integrated**: PR #66 merged as `main` `61a07c2`, post-merge workflow `46961305475` green. Then in progress: **0.29 — Core foundation contracts**
-> ([roadmap](docs/roadmap/0.29-core-foundation-contracts.md)). Engineering milestones are not npm versions: latest published `0.16.0`, candidate `0.17.0` (unpublished), API **not frozen**, no external adopter accepted, manual gates pending.
-> The table in §4 below records the original 0.7–0.19 plan; every one of those milestones has since been implemented, and its `0.x` labels were never all npm releases. The remaining path is §4's beta → RC → 1.0 rows. The previous status follows.
->
-> **Status · 2026-12-02 (0.28).** Then in progress: **0.28 — release consolidation** ([roadmap](docs/roadmap/0.28-release-consolidation.md)), an engineering milestone that **prepares** npm `0.17.0` and publishes nothing. Against the real
-> npm `0.16.0` tarballs the surface has 0 BREAKING and 11 ADDITIVE changes ([report](docs/releases/0.17.0-compatibility-report.md)); the upgrade from `0.16.0` is executed by `pnpm verify:consumer:upgrade` and described in the
-> [migration guide](src/content/docs/migration/upgrading-to-0-17.md). Latest published: `0.16.0`. Candidate: `0.17.0` (supersedes the unpublished `0.16.1`). The API is a freeze candidate, **not frozen**; manual screen-reader and Autofill gates remain
-> **pending** a human. The previous status follows.
->
-> **Current status · 2026-12-02 (0.27).** 0.26 is **integrated**: PR #64 merged as `main` `63d8da6`, post-merge workflow `46471491247` green and Cloudflare Pages
-> deployed; nothing published. In progress: **0.27 — public surface hardening** ([roadmap](docs/roadmap/0.27-public-surface-hardening.md)): the five non-Volt families
-> (Drag & Drop, Virtual Scroll, Tree, Navbar, Stepper) were audited, 19 defects fixed with regressions, verified through the installed packages in three engines and given a
-> V1 scope _recommendation_ in [`docs/api/v1-scope.md`](docs/api/v1-scope.md) (maintainer decides). 0.26's acceptance record was never committed and is reconstructed from verifiable
-> facts only ([`0.26-acceptance.md`](docs/releases/0.26-acceptance.md)); the first hosted five-round run **has not happened**. The previous status follows.
->
-> **Status · 2026-11-30 (0.26).** 0.25 is **integrated**: PR #63 merged as `main` `7668388`, post-merge workflow `46395525596` green
-> and Cloudflare Pages deployed; npm and the GitHub Release were skipped (nothing published; latest published `0.16.0`, manifests the unpublished
-> `0.16.1`). 0.26 — RC stability evidence ([roadmap](docs/roadmap/0.26-rc-stability-evidence.md)): the five-round, three-engine, zero-retry runner
-> (`pnpm e2e:stability`), the dispatch-only `release-stability.yml` workflow, the `rc-stability` preflight gate for `-rc.N` / `1.0.0`, and the fix
-> for the Firefox catalogue flake. The RC gate itself is **not** satisfied (no candidate exists). Open gates unchanged: manual screen-reader matrix
-> (rows 1–13 PENDING), genuine Firefox/Safari Autofill, API freeze decision, `npm-release` environment, first guarded publication, two external
-> integrations. The Spanish paragraph below is the previous status and is kept as history.
->
-> **Estado actual · 2026-11-30.** Integrados en `main`: 0.15 (PR #46), 0.16 (PR #49), 0.17 (PR #50), 0.18 (PR #51), 0.19 (PR #52), 0.20 (PR #53), 0.21 (PR #54),
-> 0.22 (PR #57), 0.23 (PR #58), preparación de 0.16.1 (PR #61) y 0.24 (PR #62, `dc40b04`, workflow post-merge `45977898831` verde). Desde 0.17 cada
-> "0.x" es un **hito de ingeniería, no una versión npm**: la última versión publicada es `0.16.0`; las manifests contienen `0.16.1` preparada y **no
-> publicada**. La API es candidata a congelación, **no congelada**; no existe beta 1.0. En curso: **0.25 — contratos de accesibilidad y tecnología de
-> asistencia** ([roadmap](docs/roadmap/0.25-accessibility-contracts.md)). Puertas abiertas: matriz manual de lector de pantalla (filas 1–13 PENDING),
-> Autofill genuino en Firefox/Safari (solo Chrome verificado), decisión de congelación de la API, primera publicación guardada.
-> Estado histórico (2026-10-29), conservado: 0.16 (Drawer, Resizable, flechas Tooltip/Popover, grupos de Menu) está implementado en `feat/quartz-0.16-drawer-resizable-floating`; ver [0.16 acceptance](docs/releases/0.16-acceptance.md). Estado anterior (2026-10-28): PR #45 integró 0.14; el workflow `40654239949` falló E2E y omitió npm/Pages. Las manifests siguen en 0.13.0, cuya publicación también sigue sin verificar. 0.15 está implementado en `feat/quartz-0.15-feedback-indicators` (PR #46, borrador); la rama de mantenimiento de versiones y E2E (PR #47, borrador) sigue validándose. Los gates pendientes están en [0.15 acceptance](docs/releases/0.15-acceptance.md). No integrar/publicar antes de reconciliar versiones y E2E anteriores.
-> Requisito de producto nuevo: la 1.0 cubre el comportamiento headless de **todos** los componentes de Volt UI ([inventario](docs/api/volt-parity.md)). Por eso la secuencia 0.10/0.11 anterior (consumo y congelación) pasa a 0.17/0.18, detrás de siete hitos de paridad.
-> Este documento recoge el camino restante hacia 1.0; el hito 0.6 queda archivado en
-> [0.6 acceptance](docs/releases/0.6-acceptance.md).
-> Evidencias y resultados: [diagnóstico técnico](docs/releases/V1_AUDIT.md).
-> Encargos por minor, reparto de responsabilidades y protocolo para modelos:
-> [manual de ejecución](docs/roadmap/README.md).
+Requisito de producto nuevo: la 1.0 cubre el comportamiento headless de **todos** los componentes de Volt UI ([inventario](docs/api/volt-parity.md)). Por eso la secuencia 0.10/0.11 anterior (consumo y congelación) pasa a 0.17/0.18, detrás de siete hitos de paridad.
+Este documento recoge el camino restante hacia 1.0; el hito 0.6 queda archivado en
+[0.6 acceptance](docs/releases/0.6-acceptance.md).
+Evidencias y resultados: [diagnóstico técnico](docs/releases/V1_AUDIT.md).
+Encargos por minor, reparto de responsabilidades y protocolo para modelos:
+[manual de ejecución](docs/roadmap/README.md).
 
 ## 1. Objetivo de producto
 
@@ -60,7 +22,7 @@ Publicar dos bibliotecas Angular que otro equipo pueda instalar, integrar en su 
 diseño y actualizar con confianza. La 1.0 debe garantizar una API documentada, comportamiento
 accesible verificado, compatibilidad declarada y releases reproducibles.
 
-No hace falta ampliar el catálogo: hoy existen **10 áreas de Core y 20 de Primitives**.
+No hace falta ampliar el catálogo actual ([lista completa](README.md#-what-is-included)).
 La prioridad es reducir incertidumbre en lo que se promete mantener.
 Una 1.0 no garantiza ausencia absoluta de bugs; sí contratos explícitos, evidencias repetibles
 y un proceso fiable para corregir regresiones sin romper a los consumidores.
@@ -443,3 +405,55 @@ resuelto, archivos permitidos y aceptación concreta. Los encargos se detallan a
 | [Beta → RC → 1.0](docs/roadmap/1.0-validation.md)                      | `V1-REL-01` a `V1-REL-05`                               |
 
 Los números de tarea identifican encargos; no indican que ya estén implementados o aprobados.
+
+## Historial de estados
+
+Registro de estados anteriores, del más reciente al más antiguo. «Actual», «en curso» o «candidate» se refieren a la fecha de cada bloque.
+
+> **Development · 0.40.** [Native overlay interactions and trigger orchestration](docs/roadmap/0.40-native-overlay-interactions.md) (engineering milestone; prepares npm `0.20.0`, unpublished; latest published `0.19.0`; API **not frozen**). Handoff for Volt UI: [docs/integrations/volt-ui-0.40-handoff.md](docs/integrations/volt-ui-0.40-handoff.md).
+
+> **Development · 0.39.** [Consumer-driven interaction contracts](docs/roadmap/0.39-consumer-interaction-contracts.md) (engineering milestone; intended npm `0.19.0`; `0.18.0` still an unpublished candidate on `main`; latest published `0.17.0`; API **not frozen**). Handoff for Volt UI: [docs/integrations/volt-ui-0.39-handoff.md](docs/integrations/volt-ui-0.39-handoff.md).
+
+[0.36 Virtualized selection and notification lifecycle](docs/roadmap/0.36-virtualized-selection-notification-lifecycle.md)
+
+> **Development · 0.35.** [Advanced overlay and consumer interaction contracts](docs/roadmap/0.35-advanced-overlay-consumer-contracts.md).
+
+> **Status · 2026-12-11 (0.34).** PR #75 (0.33) is integrated (`main` `5f5d07a`, post-merge run `48734196576` green). On branch: [0.34 — consumer runtime reliability and integration diagnostics](docs/roadmap/0.34-consumer-runtime-reliability.md). The recurring local WebKit `page.goto` / `browserContext.close` timeouts are explained: macOS WebKit under Playwright 1.59 stops navigating after 63 pages in one browser process (reproduced without Quartz; Linux unaffected); the test suites now give each WebKit process a page budget. Latest published `0.16.0`, candidate `0.17.0` (unpublished, bytes unchanged), API **not frozen**, manual gates pending, no adopter. Older status blocks below are history.
+>
+> **Status · 2026-12-10 (0.33).** PRs #72–#74 are integrated (`main` `bd68484`, run `47347042510` green; scheduled `47844718083` green). On branch: [0.33 — developer experience, version-aware documentation and adoption readiness](docs/roadmap/0.33-developer-experience-adoption-readiness.md). Latest published `0.16.0`, candidate `0.17.0` (unpublished), API **not frozen**, manual gates pending, no adopter. Older status blocks below are history.
+>
+> **Status · 2026-12-03 (0.31).** 0.30 is integrated (PR #68, `1d8589e`; its post-merge run `47136533324` failed on a Firefox test race), as is PR #69 (npm Trusted Publishing, `0f96b15`). On branch: [0.31 — distribution accuracy, Toast focus return, release integrity](docs/roadmap/0.31-distribution-accessibility-assurance.md). Latest published `0.16.0`, candidate `0.17.0` (unpublished), API **not frozen**, manual gates pending. Older status blocks below are history.
+>
+> **Status · 2026-12-03 (0.30).** 0.29 is **integrated**: PR #67 merged as `main` `622669d`, post-merge workflow `47082872245` green. On branch: **0.30 — pre-publication API cleanup**
+> ([roadmap](docs/roadmap/0.30-prepublication-api-cleanup.md)), an engineering milestone, not an npm version. Latest published `0.16.0`, candidate `0.17.0` (unpublished), API **not frozen**, manual gates pending. Open decisions: [register](docs/api/v1-scope.md#v1-decision-register). Older status blocks below are history.
+>
+> **Status · 2026-12-03 (0.29).** 0.28 is **integrated**: PR #66 merged as `main` `61a07c2`, post-merge workflow `46961305475` green. Then in progress: **0.29 — Core foundation contracts**
+> ([roadmap](docs/roadmap/0.29-core-foundation-contracts.md)). Engineering milestones are not npm versions: latest published `0.16.0`, candidate `0.17.0` (unpublished), API **not frozen**, no external adopter accepted, manual gates pending.
+> The table in §4 below records the original 0.7–0.19 plan; every one of those milestones has since been implemented, and its `0.x` labels were never all npm releases. The remaining path is §4's beta → RC → 1.0 rows. The previous status follows.
+>
+> **Status · 2026-12-02 (0.28).** Then in progress: **0.28 — release consolidation** ([roadmap](docs/roadmap/0.28-release-consolidation.md)), an engineering milestone that **prepares** npm `0.17.0` and publishes nothing. Against the real
+> npm `0.16.0` tarballs the surface has 0 BREAKING and 11 ADDITIVE changes ([report](docs/releases/0.17.0-compatibility-report.md)); the upgrade from `0.16.0` is executed by `pnpm verify:consumer:upgrade` and described in the
+> [migration guide](src/content/docs/migration/upgrading-to-0-17.md). Latest published: `0.16.0`. Candidate: `0.17.0` (supersedes the unpublished `0.16.1`). The API is a freeze candidate, **not frozen**; manual screen-reader and Autofill gates remain
+> **pending** a human. The previous status follows.
+>
+> **Status · 2026-12-02 (0.27).** 0.26 is **integrated**: PR #64 merged as `main` `63d8da6`, post-merge workflow `46471491247` green and Cloudflare Pages
+> deployed; nothing published. In progress: **0.27 — public surface hardening** ([roadmap](docs/roadmap/0.27-public-surface-hardening.md)): the five non-Volt families
+> (Drag & Drop, Virtual Scroll, Tree, Navbar, Stepper) were audited, 19 defects fixed with regressions, verified through the installed packages in three engines and given a
+> V1 scope _recommendation_ in [`docs/api/v1-scope.md`](docs/api/v1-scope.md) (maintainer decides). 0.26's acceptance record was never committed and is reconstructed from verifiable
+> facts only ([`0.26-acceptance.md`](docs/releases/0.26-acceptance.md)); the first hosted five-round run **has not happened**. The previous status follows.
+>
+> **Status · 2026-11-30 (0.26).** 0.25 is **integrated**: PR #63 merged as `main` `7668388`, post-merge workflow `46395525596` green
+> and Cloudflare Pages deployed; npm and the GitHub Release were skipped (nothing published; latest published `0.16.0`, manifests the unpublished
+> `0.16.1`). 0.26 — RC stability evidence ([roadmap](docs/roadmap/0.26-rc-stability-evidence.md)): the five-round, three-engine, zero-retry runner
+> (`pnpm e2e:stability`), the dispatch-only `release-stability.yml` workflow, the `rc-stability` preflight gate for `-rc.N` / `1.0.0`, and the fix
+> for the Firefox catalogue flake. The RC gate itself is **not** satisfied (no candidate exists). Open gates unchanged: manual screen-reader matrix
+> (rows 1–13 PENDING), genuine Firefox/Safari Autofill, API freeze decision, `npm-release` environment, first guarded publication, two external
+> integrations. The Spanish paragraph below is the previous status and is kept as history.
+>
+> **Estado · 2026-11-30.** Integrados en `main`: 0.15 (PR #46), 0.16 (PR #49), 0.17 (PR #50), 0.18 (PR #51), 0.19 (PR #52), 0.20 (PR #53), 0.21 (PR #54),
+> 0.22 (PR #57), 0.23 (PR #58), preparación de 0.16.1 (PR #61) y 0.24 (PR #62, `dc40b04`, workflow post-merge `45977898831` verde). Desde 0.17 cada
+> "0.x" es un **hito de ingeniería, no una versión npm**: la última versión publicada es `0.16.0`; las manifests contienen `0.16.1` preparada y **no
+> publicada**. La API es candidata a congelación, **no congelada**; no existe beta 1.0. En curso: **0.25 — contratos de accesibilidad y tecnología de
+> asistencia** ([roadmap](docs/roadmap/0.25-accessibility-contracts.md)). Puertas abiertas: matriz manual de lector de pantalla (filas 1–13 PENDING),
+> Autofill genuino en Firefox/Safari (solo Chrome verificado), decisión de congelación de la API, primera publicación guardada.
+> Estado histórico (2026-10-29), conservado: 0.16 (Drawer, Resizable, flechas Tooltip/Popover, grupos de Menu) está implementado en `feat/quartz-0.16-drawer-resizable-floating`; ver [0.16 acceptance](docs/releases/0.16-acceptance.md). Estado anterior (2026-10-28): PR #45 integró 0.14; el workflow `40654239949` falló E2E y omitió npm/Pages. Las manifests siguen en 0.13.0, cuya publicación también sigue sin verificar. 0.15 está implementado en `feat/quartz-0.15-feedback-indicators` (PR #46, borrador); la rama de mantenimiento de versiones y E2E (PR #47, borrador) sigue validándose. Los gates pendientes están en [0.15 acceptance](docs/releases/0.15-acceptance.md). No integrar/publicar antes de reconciliar versiones y E2E anteriores.

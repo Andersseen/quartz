@@ -41,6 +41,18 @@
 }
 
 /*
+ * Mobile reflow: long inline code (file paths, `Directive.member` names) and the index cards did
+ * not wrap, so the page scrolled sideways at 360 px.
+ */
+.doq-markdown :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+.doq-index-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/*
  * Documentation version bar (0.33): which version these pages describe and, per page, what is not in
  * the published release. Uses the Doqs host tokens; chips carry text, never color alone.
  */

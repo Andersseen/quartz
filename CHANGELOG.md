@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Website and documentation
+
+- The installation page takes its versions from `docs/api/version-context.json`, and `pnpm docs:versions:check` fails on install commands, version tables or "candidate" mentions that do not match npm. Outdated 0.16.0/0.17.0 notes were removed from the guides.
+- Unknown URLs return a real 404 page with status 404 instead of the home page with status 200. The local preview server falls back to the home page when `404.html` is missing, as Cloudflare Pages does.
+- Documentation pages with long inline code, and the documentation index, no longer scroll sideways at 360 px.
+- The canonical site is `https://quartz-headless.andersseen.dev` (canonical URLs, sitemap, package `homepage` and CLI links).
+- README: complete list of pieces and an explicit note that the screen-reader review is pending. ROADMAP: one current status; earlier ones moved to its history.
+
 ### 0.20.0 (engineering milestone 0.40)
 
 Published 2026-12-22 with both manual accessibility gates waived by the maintainer ([record](docs/releases/0.20.0-acceptance.md)). Baseline: published 0.19.0. API guard: 0 BREAKING, 24 ADDITIVE against the real 0.19.0 packages. Handoff for Volt UI: [docs/integrations/volt-ui-0.40-handoff.md](docs/integrations/volt-ui-0.40-handoff.md). Record: [docs/releases/0.40-acceptance.md](docs/releases/0.40-acceptance.md).

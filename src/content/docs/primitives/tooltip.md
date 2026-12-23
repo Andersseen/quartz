@@ -5,7 +5,7 @@ group: Primitives
 order: 102
 ---
 
-> String tooltips in the candidate use the same portal wrapper as template tooltips. Use the tooltip role or class to target the element.
+> String tooltips use the same portal wrapper as template tooltips. Use the tooltip role or class to target the element.
 >
 > Bind `overlayOptions` to configure the portal, collision handling and scroll policy.
 

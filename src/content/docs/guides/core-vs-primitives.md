@@ -25,7 +25,7 @@ Primitives are mostly directives, with a few components (`ToastContainerComponen
 
 ## Packaging rules
 
-- Primitives peers on Core with the same minor version (lockstep): `primitives@0.16.0` needs `core@^0.16.0`.
+- Primitives peers on Core with the same minor version (lockstep): install the same version of both.
 - `@angular/forms` is an optional peer, only reached through the `/forms` entry point; the main entry never imports it.
 - In the CLI source-copy mode, Core folders are copied; Primitives point you at the npm Core package.
 

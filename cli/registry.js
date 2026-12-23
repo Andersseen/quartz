@@ -21,7 +21,7 @@ const REGISTRY = {
       'progress/progress-indicator.directive.ts',
       'progress/index.ts',
     ],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/progress',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/progress',
   },
   meter: {
     description: 'Accessible scalar meter semantics with normalized range state',
@@ -32,37 +32,37 @@ const REGISTRY = {
       'meter/meter-indicator.directive.ts',
       'meter/index.ts',
     ],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/meter',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/meter',
   },
   avatar: {
     description: 'Image loading state with configurable consumer supplied fallback',
     layer: 'primitives',
     files: ['avatar/avatar.component.ts', 'avatar/index.ts'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/avatar',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/avatar',
   },
   'form-field': {
     description: 'Accessible field labels, descriptions, errors and control relationships',
     layer: 'primitives',
     files: ['form-field/form-field.directive.ts', 'form-field/index.ts'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/form-field',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/form-field',
   },
   autofill: {
     description: 'Best-effort browser autofill transition detection',
     layer: 'primitives',
     files: ['autofill/autofill.directive.ts', 'autofill/index.ts'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/autofill',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/autofill',
   },
   'file-upload': {
     description: 'Native file picker and drag/drop filtering behavior',
     layer: 'primitives',
     files: ['file-upload/file-upload.directive.ts', 'file-upload/index.ts'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/file-upload',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/file-upload',
   },
   'input-otp': {
     description: 'Single-input one-time-code control with slot state and paste filtering',
     layer: 'primitives',
     files: ['input-otp/input-otp.component.ts', 'input-otp/index.ts'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/input-otp',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/input-otp',
   },
   collection: {
     description: 'Interactive collection foundation',
@@ -70,27 +70,27 @@ const REGISTRY = {
     internal: true,
     files: ['collection/collection.ts', 'collection/collection.types.ts', 'collection/index.ts'],
     deps: ['directionality'],
-    docs: 'https://quartz-headless.pages.dev/docs/core/collection',
+    docs: 'https://quartz-headless.andersseen.dev/docs/core/collection',
   },
   focus: {
     description: 'Focus management foundation',
     layer: 'core',
     internal: true,
     files: ['focus/focus.ts', 'focus/index.ts'],
-    docs: 'https://quartz-headless.pages.dev/docs/core/focus',
+    docs: 'https://quartz-headless.andersseen.dev/docs/core/focus',
   },
   dismiss: {
     description: 'Dismissal foundation',
     layer: 'core',
     internal: true,
     files: ['dismiss/dismiss.ts', 'dismiss/index.ts'],
-    docs: 'https://quartz-headless.pages.dev/docs/core/dismiss',
+    docs: 'https://quartz-headless.andersseen.dev/docs/core/dismiss',
   },
   'scroll-lock': {
     description: 'Document-scoped body scroll locking for overlays and modal surfaces',
     layer: 'core',
     files: ['scroll-lock/scroll-lock.ts', 'scroll-lock/index.ts'],
-    docs: 'https://quartz-headless.pages.dev/docs/core/scroll-lock',
+    docs: 'https://quartz-headless.andersseen.dev/docs/core/scroll-lock',
   },
   directionality: {
     description: 'LTR/RTL direction resolution and logical (inline-start/end) helpers',
@@ -102,7 +102,7 @@ const REGISTRY = {
       'directionality/directionality.types.ts',
       'directionality/index.ts',
     ],
-    docs: 'https://quartz-headless.pages.dev/docs/core/directionality',
+    docs: 'https://quartz-headless.andersseen.dev/docs/core/directionality',
   },
   overlay: {
     description: 'Portal-based positioning system for dropdowns, menus, and popovers',
@@ -117,7 +117,7 @@ const REGISTRY = {
       'overlay/index.ts',
     ],
     deps: ['dismiss', 'directionality'],
-    docs: 'https://quartz-headless.pages.dev/docs/core/overlay',
+    docs: 'https://quartz-headless.andersseen.dev/docs/core/overlay',
   },
   splitter: {
     description: 'Resizable panel system with keyboard navigation and touch support',
@@ -131,7 +131,7 @@ const REGISTRY = {
       'splitter/index.ts',
     ],
     deps: ['directionality'],
-    docs: 'https://quartz-headless.pages.dev/docs/core/splitter',
+    docs: 'https://quartz-headless.andersseen.dev/docs/core/splitter',
   },
   // Volt's name for the same behavior: `quartz add resizable` copies the Core Splitter.
   resizable: {
@@ -148,7 +148,7 @@ const REGISTRY = {
       'drag-drop/drag-drop.types.ts',
       'drag-drop/index.ts',
     ],
-    docs: 'https://quartz-headless.pages.dev/docs/core/drag-drop',
+    docs: 'https://quartz-headless.andersseen.dev/docs/core/drag-drop',
   },
   'virtual-scroll': {
     description: 'Windowed rendering for long lists',
@@ -158,7 +158,7 @@ const REGISTRY = {
       'virtual-scroll/virtual-scroll.types.ts',
       'virtual-scroll/index.ts',
     ],
-    docs: 'https://quartz-headless.pages.dev/docs/core/virtual-scroll',
+    docs: 'https://quartz-headless.andersseen.dev/docs/core/virtual-scroll',
   },
   viewport: {
     description: 'Reactive breakpoint service with viewport match directive',
@@ -169,7 +169,7 @@ const REGISTRY = {
       'viewport/viewport.types.ts',
       'viewport/index.ts',
     ],
-    docs: 'https://quartz-headless.pages.dev/docs/core/viewport',
+    docs: 'https://quartz-headless.andersseen.dev/docs/core/viewport',
   },
   dialog: {
     description: 'Service-driven dialog and drawer with portal rendering',
@@ -182,7 +182,7 @@ const REGISTRY = {
       'dialog/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/dialog',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/dialog',
   },
   drawer: {
     description: 'Side-anchored modal (left/right/top/bottom, RTL-aware) with exit presence',
@@ -191,7 +191,7 @@ const REGISTRY = {
     // Builds on DialogService: the CLI copies the `dialog` folder alongside it.
     deps: ['dialog'],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/drawer',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/drawer',
   },
   toast: {
     description: 'Lightweight toast notification system',
@@ -204,7 +204,7 @@ const REGISTRY = {
       'toast/toast.types.ts',
       'toast/index.ts',
     ],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/toast',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/toast',
   },
   tooltip: {
     description: 'Accessible tooltip with configurable placement',
@@ -216,7 +216,7 @@ const REGISTRY = {
       'tooltip/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/tooltip',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/tooltip',
   },
   tree: {
     description: 'Collapsible tree with keyboard navigation and selection',
@@ -230,7 +230,7 @@ const REGISTRY = {
       'tree/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/tree',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/tree',
   },
   listbox: {
     description: 'Accessible single and multi-select listbox with keyboard navigation',
@@ -244,14 +244,14 @@ const REGISTRY = {
       'listbox/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/listbox',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/listbox',
   },
   interaction: {
     description: 'Internal overlay interaction scheduler shared by menu and popover',
     layer: 'primitives',
     internal: true,
     files: ['interaction/interaction-scheduler.ts'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/popover',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/popover',
   },
   menu: {
     description: 'Dropdown menu with keyboard navigation, submenus, checkbox and radio items',
@@ -271,7 +271,7 @@ const REGISTRY = {
     ],
     deps: ['interaction'],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/menu',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/menu',
   },
   popover: {
     description: 'Non-modal interactive floating surface built on Overlay',
@@ -284,7 +284,7 @@ const REGISTRY = {
     ],
     deps: ['interaction'],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/popover',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/popover',
   },
   combobox: {
     description: 'Editable suggestions combobox with active-descendant navigation',
@@ -304,7 +304,7 @@ const REGISTRY = {
       'combobox/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/combobox',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/combobox',
   },
   select: {
     description: 'Button-triggered single select with listbox popup and keyboard navigation',
@@ -320,7 +320,7 @@ const REGISTRY = {
       'select/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/select',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/select',
   },
   tabs: {
     description: 'Accessible tablist, tabs, and tab panels with roving focus',
@@ -334,7 +334,7 @@ const REGISTRY = {
       'tabs/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/tabs',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/tabs',
   },
   accordion: {
     description: 'Single or multiple disclosure sections with accessible triggers and panels',
@@ -349,7 +349,7 @@ const REGISTRY = {
       'accordion/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/accordion',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/accordion',
   },
   toolbar: {
     description: 'Accessible toolbar with roving focus, RTL and disabled item handling',
@@ -361,7 +361,7 @@ const REGISTRY = {
       'toolbar/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/toolbar',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/toolbar',
   },
   'navigation-menu': {
     description: 'Accessible site navigation with hover and keyboard flyouts',
@@ -374,7 +374,7 @@ const REGISTRY = {
       'navigation-menu/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/navigation-menu',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/navigation-menu',
   },
   pagination: {
     description: 'Bounded pagination navigation with current page and focus recovery',
@@ -385,7 +385,7 @@ const REGISTRY = {
       'pagination/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/pagination',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/pagination',
   },
   sidebar: {
     description: 'Application navigation sidebar with push/overlay, collapse and responsive state',
@@ -399,7 +399,7 @@ const REGISTRY = {
       'sidebar/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/sidebar',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/sidebar',
   },
   navbar: {
     description: 'Headless navbar with sticky, scroll state, reveal state and mobile menu behavior',
@@ -412,7 +412,7 @@ const REGISTRY = {
       'navbar/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/navbar',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/navbar',
   },
   stepper: {
     description:
@@ -430,19 +430,19 @@ const REGISTRY = {
       'stepper/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/stepper',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/stepper',
   },
   switch: {
     description: 'Button-based ARIA switch with controlled checked state',
     layer: 'primitives',
     files: ['switch/switch.directive.ts', 'switch/index.ts'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/switch',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/switch',
   },
   checkbox: {
     description: 'Button-based ARIA checkbox with checked, unchecked and indeterminate state',
     layer: 'primitives',
     files: ['checkbox/checkbox.directive.ts', 'checkbox/index.ts'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/checkbox',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/checkbox',
   },
   'radio-group': {
     description: 'Standalone radio group with roving focus and RTL-aware keyboard navigation',
@@ -454,13 +454,13 @@ const REGISTRY = {
       'radio-group/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/radio-group',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/radio-group',
   },
   toggle: {
     description: 'Button-based ARIA toggle with controlled pressed state',
     layer: 'primitives',
     files: ['toggle/toggle.directive.ts', 'toggle/index.ts'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/toggle',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/toggle',
   },
   'toggle-group': {
     description: 'Single or multiple toggle button group with roving focus',
@@ -472,7 +472,7 @@ const REGISTRY = {
       'toggle-group/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/toggle-group',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/toggle-group',
   },
   slider: {
     description: 'Single-thumb ARIA slider with keyboard, pointer and RTL support',
@@ -488,7 +488,7 @@ const REGISTRY = {
       'slider/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/slider',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/slider',
   },
   'range-slider': {
     description: 'Two-thumb ARIA range slider (low/high) with minimum distance and RTL support',
@@ -505,7 +505,7 @@ const REGISTRY = {
     // `slider` folder alongside it (cross-import scan in cli/commands/add.js).
     deps: ['slider'],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/range-slider',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/range-slider',
   },
   'date-picker': {
     description: 'Inline accessible calendar for selecting one local civil date',
@@ -520,7 +520,7 @@ const REGISTRY = {
       'date-picker/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/date-picker',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/date-picker',
   },
   'date-range-picker': {
     description: 'Inline accessible calendar for selecting a date range',
@@ -535,7 +535,7 @@ const REGISTRY = {
       'date-picker/index.ts',
     ],
     peerDeps: ['@quartz-headless/core'],
-    docs: 'https://quartz-headless.pages.dev/docs/primitives/date-range-picker',
+    docs: 'https://quartz-headless.andersseen.dev/docs/primitives/date-range-picker',
   },
 };
 

@@ -1,16 +1,16 @@
 ---
 title: 'Recipe: application shell'
-description: A responsive shell with Navbar, NavigationMenu and an account Popover, compiled and driven at desktop and mobile widths against the 0.16.0 packages and the 0.17.0 release.
+description: A responsive shell with Navbar, NavigationMenu and an account Popover, compiled and driven at desktop and mobile widths against the installed packages.
 group: Guides
 order: 14
 ---
 
 A top bar that shows a NavigationMenu with a **Products** flyout and an **Account** popover on wide screens, and the same destinations in the Navbar's disclosure menu on narrow screens. Which layout is visible is decided by **your** CSS; Quartz reports the breakpoint in `data-qz-responsive` and owns the open state, dismissal and focus return.
 
-The installed-package check compiles this file (strict AOT, SSR) in a fresh application and drives it at a 1280 px and a 390 px viewport in Chromium, Firefox and WebKit, against both the `0.16.0` packages and the `0.17.0` release.
+The installed-package check compiles this file (strict AOT, SSR) in a fresh application and drives it at a 1280 px and a 390 px viewport in Chromium, Firefox and WebKit against the installed packages.
 
 ```bash
-npm install @quartz-headless/core@0.17.0 @quartz-headless/primitives@0.17.0
+npm install @quartz-headless/core@0.20.0 @quartz-headless/primitives@0.20.0
 ```
 
 ::source{file="examples/recipes/app-shell/app-shell.ts" title="app-shell.ts"}
@@ -22,7 +22,7 @@ npm install @quartz-headless/core@0.17.0 @quartz-headless/primitives@0.17.0
 - No console errors and no hydration warnings at either width.
 
 > [!NOTE]
-> In `0.16.0`, the Navbar menu button carries `aria-haspopup="menu"`, so screen readers announce a menu that is not one. The `0.17.0` release exposes a disclosure (`aria-expanded` and `aria-controls` only). The browser check asserts each version's attribute. See [Navbar](/docs/primitives/navbar#contract).
+> The Navbar menu button is a disclosure: it has `aria-expanded` and `aria-controls`, and no `aria-haspopup`. The browser check asserts it. See [Navbar](/docs/primitives/navbar#contract).
 
 ## Adapting it
 
