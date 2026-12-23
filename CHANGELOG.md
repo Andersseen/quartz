@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Published types keep `null` (breaking for types only)
+### Published types keep `null` (breaking for types only, planned for 0.21.0)
 
 - The published `.d.ts` files dropped `| null` and `| undefined` from 119 public members, because the library builds ran without `strict`. They now match the source, for example `DatePickerDirective.date` is `ModelSignal<Date | null>` instead of `ModelSignal<Date>`. Runtime behaviour is unchanged.
 - `SelectDirective` and `ComboboxDirective`: `activeOption` and `activeId` are declared with the `null` they already returned.

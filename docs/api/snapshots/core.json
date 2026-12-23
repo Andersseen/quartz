@@ -53,8 +53,8 @@
     "CollectionStore": {
       "kind": "class",
       "members": {
-        "activeId": "readonly _angular_core.Signal<string>",
-        "activeItem": "readonly _angular_core.Signal<T>",
+        "activeId": "readonly _angular_core.Signal<null | string>",
+        "activeItem": "readonly _angular_core.Signal<T | null>",
         "activeTabIndex": "(id: string) => -1 | 0",
         "configure": "(config: Partial<CollectionConfig>) => void",
         "destroy": "() => void",
@@ -160,11 +160,11 @@
       "kind": "class",
       "members": {
         "dragData": "readonly _angular_core.Signal<unknown>",
-        "dragType": "readonly _angular_core.Signal<string>",
+        "dragType": "readonly _angular_core.Signal<null | string>",
         "endDrag": "(_dropped: boolean) => void",
         "getDragData": "<T>() => T | null",
         "isDragging": "readonly _angular_core.Signal<boolean>",
-        "sourceElement": "readonly _angular_core.Signal<HTMLElement>",
+        "sourceElement": "readonly _angular_core.Signal<HTMLElement | null>",
         "startDrag": "(data: unknown, sourceElement: HTMLElement, dragType?: string) => void"
       }
     },
@@ -195,7 +195,7 @@
         "qzDraggable": "readonly _angular_core.InputSignal<DragDropConfig | string>",
         "qzDraggableData": "readonly _angular_core.InputSignal<unknown>",
         "qzDraggableDisabled": "readonly _angular_core.InputSignalWithTransform<boolean, unknown>",
-        "qzDraggableHandle": "readonly _angular_core.InputSignal<string>",
+        "qzDraggableHandle": "readonly _angular_core.InputSignal<null | string>",
         "qzDraggableType": "readonly _angular_core.InputSignal<string>",
         "qzDragStart": "readonly _angular_core.OutputEmitterRef<QzDragInfo>"
       }
@@ -241,7 +241,7 @@
         "onDragLeave": "(_event: DragEvent) => void",
         "onDragOver": "(event: DragEvent) => void",
         "onDrop": "(event: unknown) => void",
-        "orientation": "readonly _angular_core.InputSignal<\"horizontal\" | \"vertical\">",
+        "orientation": "readonly _angular_core.InputSignal<\"horizontal\" | \"vertical\" | undefined>",
         "qzDragEnter": "readonly _angular_core.OutputEmitterRef<QzDragOverInfo>",
         "qzDragLeave": "readonly _angular_core.OutputEmitterRef<void>",
         "qzDragOver": "readonly _angular_core.OutputEmitterRef<QzDragOverInfo>",
@@ -504,7 +504,7 @@
         "open": "() => void",
         "opened": "readonly _angular_core.OutputEmitterRef<void>",
         "overlayOptions": "readonly _angular_core.InputSignal<OverlayOptions>",
-        "overlayTemplate": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<unknown>>",
+        "overlayTemplate": "readonly _angular_core.InputSignal<_angular_core.TemplateRef<unknown> | null>",
         "placement": "readonly _angular_core.InputSignal<OverlayPlacement>",
         "toggle": "() => void",
         "updatePosition": "() => void"
@@ -670,9 +670,9 @@
         "outputs": {}
       },
       "members": {
-        "heightStyle": "_angular_core.Signal<string>",
+        "heightStyle": "_angular_core.Signal<null | string>",
         "isPrimary": "_angular_core.InputSignalWithTransform<boolean, boolean | string>",
-        "widthStyle": "_angular_core.Signal<string>"
+        "widthStyle": "_angular_core.Signal<null | string>"
       }
     },
     "SplitterService": {
@@ -680,7 +680,7 @@
       "members": {
         "calculatePositionFromEvent": "(clientX: number, clientY: number) => number",
         "calculatePositionFromTouch": "(touch: Touch) => number",
-        "containerRect": "readonly _angular_core.Signal<DOMRect>",
+        "containerRect": "readonly _angular_core.Signal<DOMRect | null>",
         "direction": "readonly _angular_core.Signal<Direction>",
         "disabled": "readonly _angular_core.Signal<boolean>",
         "isDragging": "readonly _angular_core.Signal<boolean>",
@@ -750,8 +750,8 @@
         "matches": "readonly _angular_core.Signal<boolean>",
         "matchesMax": "readonly _angular_core.Signal<boolean>",
         "matchesMin": "readonly _angular_core.Signal<boolean>",
-        "maxWidth": "readonly _angular_core.InputSignal<number>",
-        "minWidth": "readonly _angular_core.InputSignal<number>",
+        "maxWidth": "readonly _angular_core.InputSignal<null | number>",
+        "minWidth": "readonly _angular_core.InputSignal<null | number>",
         "width": "readonly _angular_core.Signal<number>"
       }
     },
@@ -830,7 +830,7 @@
       "kind": "class",
       "members": {
         "activate": "(key: string, reveal?: boolean) => void",
-        "active": "readonly _angular_core.Signal<M>",
+        "active": "readonly _angular_core.Signal<M | null>",
         "clear": "() => void",
         "destroy": "() => void",
         "keydown": "(event: KeyboardEvent) => void",
