@@ -16,7 +16,7 @@ availability: published
 ## Overview
 
 - **Kind:** Directive
-- **Source:** [packages/primitives/src/date-picker/calendar-part.directive.ts:118](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/date-picker/calendar-part.directive.ts#L118)
+- **Source:** [packages/primitives/src/date-picker/calendar-part.directive.ts:140](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/date-picker/calendar-part.directive.ts#L140)
 
 ## Selector
 

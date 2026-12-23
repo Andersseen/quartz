@@ -19,7 +19,7 @@ Roving-focus native date button with APG keyboard behavior and date semantics.
 
 - **Kind:** Directive
 - **Export as:** `qzCalendarDateButton`
-- **Source:** [packages/primitives/src/date-picker/calendar-part.directive.ts:75](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/date-picker/calendar-part.directive.ts#L75)
+- **Source:** [packages/primitives/src/date-picker/calendar-part.directive.ts:77](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/date-picker/calendar-part.directive.ts#L77)
 
 ## Selector
 

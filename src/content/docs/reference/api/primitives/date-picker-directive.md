@@ -19,7 +19,7 @@ Inline single-date calendar behavior. Programmatic model writes never emit `date
 
 - **Kind:** Directive
 - **Export as:** `qzDatePicker`
-- **Source:** [packages/primitives/src/date-picker/date-picker.directive.ts:38](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/date-picker/date-picker.directive.ts#L38)
+- **Source:** [packages/primitives/src/date-picker/date-picker.directive.ts:37](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/date-picker/date-picker.directive.ts#L37)
 
 ## Selector
 
@@ -85,12 +85,12 @@ moveFocus(value: Date): void
 ### onDateButtonKeydown
 
 ```ts
-onDateButtonKeydown(date: Date, event: KeyboardEvent): void
+onDateButtonKeydown(from: Date, event: KeyboardEvent): void
 ```
 
 | Parameter | Type | Optional | Description |
 | --- | --- | --- | --- |
-| `date` | `Date` |  |  |
+| `from` | `Date` |  |  |
 | `event` | `KeyboardEvent` |  |  |
 
 ### chooseDate

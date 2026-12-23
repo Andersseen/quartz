@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Calendar focus fixed after 0.20.0
+
+- DatePicker and DateRangePicker: Page Up, Page Down and arrows that cross into another month keep the focus on the day instead of losing it to the page. The focus moves after the new month renders, and only if it was still in the grid. Keys pressed before that render are applied in order.
+- Pressing a day of another month with a mouse selects it. The month changed on press, which removed the button before the release and could lose the click; now it changes on click, and the day keeps the focus.
+
 ### 0.20.0 (engineering milestone 0.40)
 
 Published 2026-12-22 with both manual accessibility gates waived by the maintainer ([record](docs/releases/0.20.0-acceptance.md)). Baseline: published 0.19.0. API guard: 0 BREAKING, 24 ADDITIVE against the real 0.19.0 packages. Handoff for Volt UI: [docs/integrations/volt-ui-0.40-handoff.md](docs/integrations/volt-ui-0.40-handoff.md). Record: [docs/releases/0.40-acceptance.md](docs/releases/0.40-acceptance.md).

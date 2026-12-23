@@ -15,7 +15,6 @@ import {
   addMonths,
   compareDays,
   createMonthGrid,
-  dateDomKey,
   formatMonth,
   makeDate,
   normalizeDate,
@@ -138,10 +137,13 @@ export class DateRangePickerDirective extends CalendarContext {
     if (
       date.getMonth() !== this.month().getMonth() ||
       date.getFullYear() !== this.month().getFullYear()
-    )
+    ) {
       this.displayedMonth.set(startOfMonth(date));
+      this.followFocus(date);
+    }
   }
-  override onDateButtonKeydown(date: Date, event: KeyboardEvent): void {
+  override onDateButtonKeydown(from: Date, event: KeyboardEvent): void {
+    const date = this.keyboardOrigin(from);
     const rtl =
       this.dir() === 'rtl' ||
       (!this.dir() &&
@@ -184,11 +186,10 @@ export class DateRangePickerDirective extends CalendarContext {
     }
     event.preventDefault();
     if (next) {
-      this.moveFocus(next);
-      (event.currentTarget as HTMLElement)
-        .closest('[qzcalendargrid]')
-        ?.querySelector<HTMLElement>(`[data-qz-date="${dateDomKey(next)}"]`)
-        ?.focus();
+      const month = this.month().getTime();
+      this.moveFocus(next); // Disabled days are focusable, but never selectable.
+      // Another month is not rendered yet: moveFocus() follows it after the render.
+      if (this.month().getTime() === month) this.focusDay(next);
     }
   }
   override chooseDate(value: Date): void {
