@@ -23,8 +23,8 @@ availability: published
 | Name | Type | Description |
 | --- | --- | --- |
 | `readonly items` | `Signal<MenuCollectionEntry[]>` |  |
-| `readonly activeId` | `Signal<string>` |  |
-| `readonly activeItem` | `Signal<MenuCollectionEntry>` |  |
+| `readonly activeId` | `Signal<string \| null>` |  |
+| `readonly activeItem` | `Signal<MenuCollectionEntry \| null>` |  |
 | `readonly openSubmenuId` | `Signal<string \| null>` |  |
 | `readonly isRoot` | `boolean` |  |
 | `readonly root` | [`MenuService`](/docs/reference/api/primitives/menu-service) |  |

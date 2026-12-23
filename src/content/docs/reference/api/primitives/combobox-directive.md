@@ -87,8 +87,8 @@ Two-way bindings: each model is an input and emits the matching change output.
 | Name | Type | Description |
 | --- | --- | --- |
 | `readonly virtualItems` | `Signal<VirtualSelectionOption<T>[]>` |  |
-| `readonly activeOption` | `Signal<ComboboxOptionDirective<T> & CollectionItem>` |  |
-| `readonly activeId` | `Signal<string>` |  |
+| `readonly activeOption` | `Signal<(ComboboxOptionDirective<T> & CollectionItem) \| null>` | `null` while no option is active, and while a virtual option is still being mounted. |
+| `readonly activeId` | `Signal<string \| null>` |  |
 | `readonly isDisabled` | `Signal<boolean>` | Effective disabled state: the `disabled` input OR a disabled Angular Forms control. |
 | `readonly selectedValues` | `Signal<readonly T[]>` |  |
 | `readonly isOpen` | `Signal<boolean>` |  |

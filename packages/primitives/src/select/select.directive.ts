@@ -161,17 +161,16 @@ export class SelectDirective<T> implements OnDestroy {
     this.logical.activate(key);
   }
 
-  // Keep the published signal declaration. At runtime an inactive or pending option is null.
-  readonly activeOption: Signal<SelectOptionDirective<T> & CollectionItem> = computed(() =>
-    this.virtualSelection()
-      ? this.isOpen()
-        ? this.logical.active()
-        : null
-      : this.collection.activeItem(),
-  ) as Signal<SelectOptionDirective<T> & CollectionItem>;
-  readonly activeId: Signal<string> = computed(
-    () => this.activeOption()?.id ?? null,
-  ) as Signal<string>;
+  /** `null` while no option is active, and while a virtual option is still being mounted. */
+  readonly activeOption: Signal<(SelectOptionDirective<T> & CollectionItem) | null> = computed(
+    () =>
+      this.virtualSelection()
+        ? this.isOpen()
+          ? this.logical.active()
+          : null
+        : this.collection.activeItem(),
+  );
+  readonly activeId: Signal<string | null> = computed(() => this.activeOption()?.id ?? null);
   readonly isOpen = this.openState.asReadonly();
   readonly panelId = computed(() => (this.isOpen() ? this.generatedPanelId : null));
   /** Currently selected values as an array in both modes (derived from `value` / `values`). */

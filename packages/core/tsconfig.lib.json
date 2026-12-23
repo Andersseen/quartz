@@ -3,9 +3,12 @@
   "compilerOptions": {
     "outDir": "../../out-tsc/core-lib",
     "declaration": true,
-    "declarationMap": true,
+    "declarationMap": false,
     "inlineSources": true,
     "types": []
+  },
+  "angularCompilerOptions": {
+    "compilationMode": "partial"
   },
   "include": ["src/**/*.ts"],
   "exclude": ["**/*.spec.ts", "**/*.test.ts", "vitest.config.ts", "vite.config.ts"]

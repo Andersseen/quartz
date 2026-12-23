@@ -55,8 +55,8 @@ Two-way bindings: each model is an input and emits the matching change output.
 | Name | Type | Description |
 | --- | --- | --- |
 | `readonly isDisabled` | `Signal<boolean>` | Effective disabled state: the `disabled` input OR a disabled Angular Forms control. |
-| `readonly activeId` | `Signal<string>` |  |
-| `readonly activeItem` | `Signal<ToggleItemDirective<T> & CollectionItem>` |  |
+| `readonly activeId` | `Signal<string \| null>` |  |
+| `readonly activeItem` | `Signal<(ToggleItemDirective<T> & CollectionItem) \| null>` |  |
 
 ## Public methods
 

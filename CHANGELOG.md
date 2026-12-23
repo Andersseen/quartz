@@ -17,6 +17,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dialog, Drawer and every overlay (`qzOverlayTrigger`, Popover, Menu, Select, Combobox, Tooltip): template root content that changes while open now stays inside the panel. Only elements were moved, so the anchors of a root `@if`, `@for` or `@switch` stayed at the origin and the next branch rendered outside. Loose text and SVG at the root move too, in template order.
 - Overlay: root elements that appear after opening receive pointer events, are measured and tracked, and inherit the id of the surface they replace so `aria-controls` keeps resolving. `mounted$` emits when the first surface appears, also when that happens after opening.
 
+### Published types keep `null` (breaking for types only, planned for 0.21.0)
+
+- The published `.d.ts` files dropped `| null` and `| undefined` from 119 public members, because the library builds ran without `strict`. They now match the source, for example `DatePickerDirective.date` is `ModelSignal<Date | null>` instead of `ModelSignal<Date>`. Runtime behaviour is unchanged.
+- `SelectDirective` and `ComboboxDirective`: `activeOption` and `activeId` are declared with the `null` they already returned.
+- `verify:build` fails when a `null` or `undefined` of the source is missing from the published types, and when a bundle is not partially compiled.
+
+Migration, only for projects with `strictNullChecks`:
+
+- Writing is easier: `signal<Date | null>(null)`, `[min]="null"` or `[value]="null"` in Progress compile without casts. Remove any `$any(...)` or `as` added for this.
+- Reading can report new errors where a value was already `null` at runtime. Use `select.activeOption()?.id`, or check the value first.
+- Handlers of `valueChange`, `valueChangeCommitted` and `selected` receive `T | null`: widen a parameter typed as `string` to `string | null`. Two-way bindings such as `[(value)]` to a signal without `null` still compile, but the directive can write `null` to them.
+
 ### 0.20.0 (engineering milestone 0.40)
 
 Published 2026-12-22 with both manual accessibility gates waived by the maintainer ([record](docs/releases/0.20.0-acceptance.md)). Baseline: published 0.19.0. API guard: 0 BREAKING, 24 ADDITIVE against the real 0.19.0 packages. Handoff for Volt UI: [docs/integrations/volt-ui-0.40-handoff.md](docs/integrations/volt-ui-0.40-handoff.md). Record: [docs/releases/0.40-acceptance.md](docs/releases/0.40-acceptance.md).

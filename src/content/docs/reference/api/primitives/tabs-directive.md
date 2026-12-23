@@ -47,8 +47,8 @@ Two-way bindings: each model is an input and emits the matching change output.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `readonly activeId` | `Signal<string>` |  |
-| `readonly activeTab` | `Signal<TabDirective<T> & CollectionItem>` |  |
+| `readonly activeId` | `Signal<string \| null>` |  |
+| `readonly activeTab` | `Signal<(TabDirective<T> & CollectionItem) \| null>` |  |
 
 ## Public methods
 

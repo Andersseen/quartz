@@ -15,7 +15,8 @@
         "build": {
           "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
-            "project": "packages/core/ng-package.json"
+            "project": "packages/core/ng-package.json",
+            "tsConfig": "packages/core/tsconfig.lib.json"
           }
         },
         "lint": {
@@ -35,7 +36,8 @@
         "build": {
           "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
-            "project": "packages/primitives/ng-package.json"
+            "project": "packages/primitives/ng-package.json",
+            "tsConfig": "packages/primitives/tsconfig.lib.json"
           }
         },
         "lint": {
