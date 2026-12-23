@@ -56,6 +56,38 @@ test.describe('overlays (hydrated)', () => {
     await expect(page.getByTestId('open-dialog')).toBeFocused();
   });
 
+  test('a wizard whose steps are a root @if keeps every step inside the dialog', async ({
+    page,
+  }) => {
+    const health = await boot(page, '/overlays');
+    await activate(page, 'open-wizard');
+    const dialog = page.getByRole('dialog', { name: 'Create account' });
+    await dialog.getByRole('button', { name: 'Next step' }).click();
+    // A real click: the step must be painted above the backdrop and hit-testable.
+    await expect(dialog.getByTestId('wizard-step-two')).toBeVisible();
+    await dialog.getByRole('button', { name: 'Create' }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByTestId('wizard-result')).toHaveText('created');
+    await expect(page.getByTestId('wizard-step-two')).toHaveCount(0);
+    await expectHealthy(page, health);
+  });
+
+  test('a popover whose root branch changes stays anchored and interactive', async ({ page }) => {
+    const health = await boot(page, '/overlays');
+    await activate(page, 'steps-trigger');
+    await page.getByRole('button', { name: 'Show details' }).click();
+    const details = page.locator('[data-qz-overlay-container]').getByTestId('steps-details');
+    await expect(details).toBeVisible();
+    const trigger = page.getByTestId('steps-trigger');
+    await expect(trigger).toHaveAttribute('aria-controls', (await details.getAttribute('id'))!);
+    const [panel, anchor] = [await details.boundingBox(), await trigger.boundingBox()];
+    expect(Math.abs(panel!.y - (anchor!.y + anchor!.height))).toBeLessThan(20);
+    await details.getByRole('button', { name: 'Hide details' }).click();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-qz-popover]')).toHaveCount(0);
+    await expectHealthy(page, health);
+  });
+
   test('drawer opens, is a named dialog, closes with Escape and restores focus', async ({
     page,
   }) => {

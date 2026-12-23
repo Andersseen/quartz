@@ -17,7 +17,7 @@ availability: published
 
 - **Kind:** Service
 - **Provided in:** `root`
-- **Source:** [packages/primitives/src/dialog/dialog.service.ts:47](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/dialog/dialog.service.ts#L47)
+- **Source:** [packages/primitives/src/dialog/dialog.service.ts:54](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/dialog/dialog.service.ts#L54)
 
 ## Public methods
 
