@@ -18,7 +18,7 @@ availability: published
 Month heading text that announces navigation without introducing a second live region.
 
 - **Kind:** Directive
-- **Source:** [packages/primitives/src/date-picker/calendar-part.directive.ts:104](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/date-picker/calendar-part.directive.ts#L104)
+- **Source:** [packages/primitives/src/date-picker/calendar-part.directive.ts:126](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/date-picker/calendar-part.directive.ts#L126)
 
 ## Selector
 

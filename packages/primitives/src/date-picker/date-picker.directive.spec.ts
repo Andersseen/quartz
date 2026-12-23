@@ -179,4 +179,58 @@ describe('DatePicker', () => {
       'Monday, February 12, 2024',
     );
   });
+
+  describe.each([0, 1])('focus across months in picker %i', (index) => {
+    const grid = () => screen.getAllByRole('grid')[index];
+    const day = (date: string) => grid().querySelector<HTMLElement>(`[data-qz-date="${date}"]`);
+    const press = (key: string) => fireEvent.keyDown(document.activeElement!, { key });
+
+    it('follows the day when a key press replaces the rendered month', async () => {
+      const { fixture } = await render(CalendarHost);
+      day('2024-02-15')!.focus();
+      for (const [key, date] of [
+        ['PageDown', '2024-03-15'],
+        ['ArrowRight', '2024-03-16'],
+        ['PageUp', '2024-02-16'],
+      ]) {
+        press(key);
+        await fixture.whenStable();
+        expect(document.activeElement, key).toBe(day(date));
+      }
+    });
+
+    it('applies key presses that arrive before the render', async () => {
+      const { fixture } = await render(CalendarHost);
+      day('2024-02-15')!.focus();
+      press('PageDown');
+      press('ArrowRight');
+      await fixture.whenStable();
+      expect(document.activeElement).toBe(day('2024-03-16'));
+    });
+
+    it('does not take the focus back once the user has left the grid', async () => {
+      const { fixture } = await render(CalendarHost);
+      day('2024-02-15')!.focus();
+      press('PageDown');
+      const next = screen.getByRole('button', { name: 'Next' });
+      next.focus();
+      await fixture.whenStable();
+      expect(grid()).toHaveAttribute('aria-label', 'March 2024');
+      expect(document.activeElement).toBe(next);
+    });
+
+    it('waits for the click before replacing the month of a pressed outside day', async () => {
+      const { fixture } = await render(CalendarHost);
+      const outside = day('2024-03-01')!;
+      fireEvent.pointerDown(outside);
+      outside.focus();
+      await fixture.whenStable();
+      expect(outside.isConnected).toBe(true);
+      fireEvent.click(outside);
+      await fixture.whenStable();
+      expect(grid()).toHaveAttribute('aria-label', 'March 2024');
+      expect(day('2024-03-01')).toHaveAttribute('aria-pressed', 'true');
+      expect(document.activeElement).toBe(day('2024-03-01'));
+    });
+  });
 });

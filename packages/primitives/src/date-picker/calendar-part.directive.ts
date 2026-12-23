@@ -1,4 +1,4 @@
-import { computed, Directive, inject, input } from '@angular/core';
+import { computed, Directive, ElementRef, inject, input } from '@angular/core';
 import { dateDomKey, withLocale } from './date-operations';
 import { CALENDAR_CONTEXT } from './calendar-context';
 import type { CalendarDay } from './date-picker.types';
@@ -66,14 +66,18 @@ export class CalendarCellDirective {
     '[attr.data-qz-in-range]': 'day().inRange ? "" : null',
     '[attr.data-qz-range-preview]': 'day().preview ? "" : null',
     '[attr.data-qz-date]': 'dateKey(day().date)',
-    '(focus)': 'calendar.moveFocus(day().date)',
+    '(focus)': 'onFocus()',
+    '(pointerdown)': 'pressed = true',
+    '(blur)': 'pressed = false',
     '(keydown)': 'calendar.onDateButtonKeydown(day().date, $event)',
-    '(click)': 'calendar.chooseDate(day().date)',
+    '(click)': 'onClick()',
     '(pointerenter)': 'calendar.setPreview(day().date)',
   },
 })
 export class CalendarDateButtonDirective {
   protected readonly calendar = inject(CALENDAR_CONTEXT);
+  readonly #element = inject<ElementRef<HTMLButtonElement>>(ElementRef).nativeElement;
+  protected pressed = false;
   readonly day = input.required<CalendarDay>({ alias: 'qzCalendarDateButton' });
   readonly locale = input('en');
   /** Override the default full-date name when the application has additional date context. */
@@ -83,6 +87,24 @@ export class CalendarDateButtonDirective {
       this.dateLabel()?.(this.day().date, this.locale()) ??
       withLocale(this.locale(), this.day().date),
   );
+
+  protected onFocus(): void {
+    // The browser focuses the button on press. Showing its month now would replace the button
+    // before the release, and the click would be lost.
+    if (this.pressed && !this.day().inCurrentMonth) return;
+    this.calendar.moveFocus(this.day().date);
+  }
+
+  protected onClick(): void {
+    const { date, inCurrentMonth } = this.day();
+    // Safari does not focus a clicked button. The day needs the focus for it to follow the month.
+    if (!inCurrentMonth) this.#element.focus({ preventScroll: true });
+    this.pressed = false;
+    this.calendar.chooseDate(date);
+    // A disabled day is not chosen, but it is still shown and reachable.
+    if (!inCurrentMonth) this.calendar.moveFocus(date);
+  }
+
   sameDate(a: Date, b: Date): boolean {
     return (
       a.getFullYear() === b.getFullYear() &&
