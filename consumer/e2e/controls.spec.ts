@@ -18,6 +18,18 @@ test.describe('controls (hydrated)', () => {
     await expectHealthy(page, health);
   });
 
+  test('empty values: null date, null min, null progress and no active option', async ({
+    page,
+  }) => {
+    const health = await boot(page, '/controls');
+    await expect(page.getByTestId('empty-date')).toHaveText('none');
+    await expect(page.getByTestId('empty-option')).toHaveText('none');
+    const progress = page.getByTestId('empty-progress');
+    await expect(progress).toHaveRole('progressbar');
+    await expect(progress).not.toHaveAttribute('aria-valuenow');
+    await expectHealthy(page, health);
+  });
+
   test('range slider: two named thumbs honour minDistance', async ({ page }) => {
     await boot(page, '/controls');
     const low = page.getByRole('slider', { name: 'Minimum price' });
