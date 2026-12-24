@@ -11,7 +11,7 @@ A top bar that shows a NavigationMenu with a **Products** flyout and an **Accoun
 The installed-package check compiles this file (strict AOT, SSR) in a fresh application and drives it at a 1280 px and a 390 px viewport in Chromium, Firefox and WebKit against the installed packages.
 
 ```bash
-npm install @quartz-headless/core@0.20.0 @quartz-headless/primitives@0.20.0
+npm install @quartz-headless/core@0.21.0 @quartz-headless/primitives@0.21.0
 ```
 
 :::code app-shell.ts

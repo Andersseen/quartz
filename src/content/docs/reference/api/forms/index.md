@@ -11,7 +11,7 @@ availability: reference
 ---
 
 > [!NOTE]
-> Generated from `main`, the unreleased **0.21.0 candidate**. npm installs `@quartz-headless/primitives/forms@0.20.0`. Every symbol listed here also exists in `0.20.0`. Behaviour differences: [Versions and availability](/docs/reference/versions).
+> Generated from `main`; every symbol listed here is in the published `@quartz-headless/primitives/forms@0.21.0`.
 
 15 public symbols generated from the TypeScript declarations of the library.
 

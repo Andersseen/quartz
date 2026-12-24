@@ -7,7 +7,9 @@ order: 952
 
 0.21.0 has **no new API and no runtime break**. It fixes the published types, overlays and calendars. Upgrade Core and Primitives together.
 
-> **Unreleased: 0.21.0 development only.** This version is not on npm yet.
+```bash
+npm install @quartz-headless/core@0.21.0 @quartz-headless/primitives@0.21.0
+```
 
 ## Types that keep null
 
