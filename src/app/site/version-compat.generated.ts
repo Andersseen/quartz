@@ -37,50 +37,18 @@ export interface VersionCompat {
 }
 
 export const VERSION_COMPAT: VersionCompat = {
-  "published": "0.20.0",
-  "publishedTag": "v0.20.0",
-  "publishedAngular": "Angular 21.2 and 22 (declared peers; the 0.20.0 tarballs were verified against 21.2.0, 21.2.25 and 22.2.4 by the guarded release)",
-  "candidate": "0.21.0",
-  "candidateStatus": "unpublished",
-  "candidateAngular": "Angular 21.2 and 22 (declared peers)",
+  "published": "0.21.0",
+  "publishedTag": "v0.21.0",
+  "publishedAngular": "Angular 21.2 and 22 (declared peers; the 0.21.0 tarballs were verified against 21.2.0, 21.2.25 and 22.2.4 by the guarded release)",
+  "candidate": null,
+  "candidateStatus": null,
+  "candidateAngular": null,
   "labels": {
-    "candidateOnly": "Unreleased: 0.21.0 development only.",
-    "behaviourDiffers": "Differs in the published 0.20.0."
+    "candidateOnly": "Unreleased: development only.",
+    "behaviourDiffers": "Differs in the published 0.21.0."
   },
   "candidateOnly": [],
   "removed": [],
-  "behaviourChanges": [
-    {
-      "id": "overlay-root-content",
-      "area": "Root content of a panel that changes while open",
-      "published": "A root `@if`, `@for` or `@switch` that rendered after opening put its content outside the panel; root text and SVG were never moved in.",
-      "candidate": "Everything the template renders at its root, now or later, stays inside the panel."
-    },
-    {
-      "id": "calendar-month-focus",
-      "area": "Calendar keys and clicks that change the month",
-      "published": "Page Up, Page Down and arrows into another month could lose the focus to the page, and pressing a day of another month could lose the click.",
-      "candidate": "The focus stays on the day after the month renders, and the click selects the day."
-    }
-  ],
-  "pages": {
-    "core/overlay": {
-      "candidateOnly": [],
-      "behaviour": [
-        "overlay-root-content"
-      ]
-    },
-    "primitives/date-picker": {
-      "candidateOnly": [],
-      "behaviour": [
-        "calendar-month-focus"
-      ]
-    },
-    "primitives/dialog": {
-      "candidateOnly": [],
-      "behaviour": [
-        "overlay-root-content"
-      ]
-    }
-  }
+  "behaviourChanges": [],
+  "pages": {}
 };

@@ -5,8 +5,6 @@ group: Primitives
 order: 122
 ---
 
-> **Differs in the published 0.20.0.** Keys that move to another month can lose the focus there, and clicking a day of another month can lose the click. Both are fixed in the 0.21.0 candidate.
-
 ## At a glance
 
 - **Behavior** — a controlled date model and a reusable six week calendar grid; the consumer owns the input, popup and visual styling.

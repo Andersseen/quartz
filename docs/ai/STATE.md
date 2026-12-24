@@ -1,5 +1,9 @@
 # STATE — Current Project Status
 
+## 0.21.0 published (2026-12-24)
+
+npm `latest` is 0.21.0 (Core and Primitives), from `bbdcbac`. Both manual gates were waived, not executed ([record](../releases/0.21.0-acceptance.md)). Owed: screen-reader and Autofill review, and a longer registry confirmation window in `scripts/release/publish.mjs`.
+
 ## 0.20.0 published (2026-12-22)
 
 npm `latest` is 0.20.0 (Core and Primitives), tag `v0.20.0` at `e1c372e`. Owed: screen-reader and Autofill review (rows 3 and 5 first), and a longer registry confirmation window in `scripts/release/publish.mjs`.

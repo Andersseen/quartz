@@ -5,10 +5,10 @@ group: Getting started
 order: 2
 ---
 
-Quartz gives you behaviour, ARIA and keyboard handling; you provide every pixel. This example builds a Select with plain CSS hooks. It works with the published `0.20.0` packages:
+Quartz gives you behaviour, ARIA and keyboard handling; you provide every pixel. This example builds a Select with plain CSS hooks. It works with the published `0.21.0` packages:
 
 ```bash
-npm install @quartz-headless/core@0.20.0 @quartz-headless/primitives@0.20.0
+npm install @quartz-headless/core@0.21.0 @quartz-headless/primitives@0.21.0
 ```
 
 ::source{file="examples/quick-start/country-select.ts" title="country-select.ts"}

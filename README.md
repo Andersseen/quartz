@@ -10,7 +10,7 @@
 [![primitives npm version](https://img.shields.io/npm/v/@quartz-headless/primitives?style=flat-square&color=7c3aed&label=primitives)](https://www.npmjs.com/package/@quartz-headless/primitives)
 [![CI/CD](https://img.shields.io/github/actions/workflow/status/Andersseen/quartz/deploy.yml?branch=main&style=flat-square&color=7c3aed&label=ci%2Fcd)](https://github.com/Andersseen/quartz/actions/workflows/deploy.yml)
 [![core size](https://img.shields.io/bundlephobia/minzip/@quartz-headless/core?style=flat-square&color=7c3aed&label=core%20min%2Bgzip)](https://bundlephobia.com/package/@quartz-headless/core)
-[![Angular](https://img.shields.io/badge/npm%200.20.0-Angular%2021.2%20and%2022-dd0031?style=flat-square)](https://angular.dev)
+[![Angular](https://img.shields.io/badge/npm%200.21.0-Angular%2021.2%20and%2022-dd0031?style=flat-square)](https://angular.dev)
 [![license](https://img.shields.io/github/license/Andersseen/quartz?style=flat-square&color=7c3aed)](LICENSE)
 
 **[🌐 Live docs & demos](https://quartz-headless.andersseen.dev)** · [📦 Core](https://www.npmjs.com/package/@quartz-headless/core) · [📦 Primitives](https://www.npmjs.com/package/@quartz-headless/primitives) · [🐛 Report a bug](https://github.com/Andersseen/quartz/issues)
@@ -58,9 +58,9 @@ export class Demo {}
 
 ```bash
 # Latest published: tested on Angular 21.2 and 22.
-npm install @quartz-headless/core@0.20.0 @quartz-headless/primitives@0.20.0
+npm install @quartz-headless/core@0.21.0 @quartz-headless/primitives@0.21.0
 # or just the core package if you're building your own patterns on top of it:
-npm install @quartz-headless/core@0.20.0
+npm install @quartz-headless/core@0.21.0
 ```
 
 ```ts
@@ -198,11 +198,11 @@ See the [tooltip docs](https://quartz-headless.andersseen.dev/docs/primitives/to
 
 | Published | Angular peers          | Verified Angular versions |
 | --------- | ---------------------- | ------------------------- |
-| `0.20.0`  | `^21.2.0 \|\| ^22.0.0` | 21.2.0, 21.2.25, 22.2.4   |
+| `0.21.0`  | `^21.2.0 \|\| ^22.0.0` | 21.2.0, 21.2.25, 22.2.4   |
 
 `rxjs` is `^7.8.0`; Node is whatever your Angular version requires ([table](https://angular.dev/reference/versions)). Evidence and limits for each column: [docs/compatibility.md](docs/compatibility.md).
 
-**Project status.** npm serves `0.20.0` (published through the guarded release workflow; the manual accessibility gates were waived by the maintainer, see its [acceptance record](docs/releases/0.20.0-acceptance.md)). Screen-reader review of this version is still owed. The next candidate is `0.21.0`, not published; see its [acceptance record](docs/releases/0.21.0-acceptance.md).
+**Project status.** npm serves `0.21.0` (published through the guarded release workflow; the manual accessibility gates were waived by the maintainer, see its [acceptance record](docs/releases/0.21.0-acceptance.md)). Screen-reader review of this version is still owed.
 
 The official website (landing page, searchable [component catalogue](https://quartz-headless.andersseen.dev/components) and documentation) is a separate engineering track from the npm releases; see [docs/roadmap/0.20-website-experience.md](docs/roadmap/0.20-website-experience.md).
 

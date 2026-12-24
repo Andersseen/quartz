@@ -55,13 +55,13 @@ describe('version-compat: the repository', () => {
 
   it('generates the version part of the installation page', () => {
     expect(readFileSync(join(ROOT, INSTALL_PARTIAL), 'utf8')).toBe(renderInstallPartial(record));
-    expect(renderInstallPartial(record)).toContain('core@0.20.0');
+    expect(renderInstallPartial(record)).toContain('core@0.21.0');
   });
 
   it('keeps the published declarations available', () => {
-    expect(record.published).toBe('0.20.0');
-    // 0.21.0 only changes types and behaviour: it adds no declaration.
-    expect(record.candidate).toBe('0.21.0');
+    expect(record.published).toBe('0.21.0');
+    // Nothing is unreleased right after a publication.
+    expect(record.candidate).toBeNull();
     expect(record.candidateOnly).toEqual([]);
     expect(record.removed).toEqual([]);
   });
@@ -151,10 +151,10 @@ describe('version-compat: content guards fail closed', () => {
     edit(
       root,
       'src/content/docs/primitives/checkbox.md',
-      (t) => `${t}\n\`\`\`bash\nnpm install @quartz-headless/primitives@0.21.0\n\`\`\`\n`,
+      (t) => `${t}\n\`\`\`bash\nnpm install @quartz-headless/primitives@0.22.0\n\`\`\`\n`,
     );
     expect(checkContent(root, record).join('\n')).toMatch(
-      /primitives\/checkbox\.md: install command names unpublished 0\.21\.0/,
+      /primitives\/checkbox\.md: install command names unpublished 0\.22\.0/,
     );
   });
 
@@ -166,10 +166,10 @@ describe('version-compat: content guards fail closed', () => {
     edit(root, page, (t) =>
       t
         .replace(
-          /^\| `0\.20\.0` \| Published.*$/m,
+          /^\| `0\.21\.0` \| Published.*$/m,
           '| `0.17.0` | Published | x |\n| `0.18.0` | Candidate | x |',
         )
-        .replace(/core@0\.20\.0$/m, 'core@0.17.0'),
+        .replace(/core@0\.21\.0$/m, 'core@0.17.0'),
     );
     expect(checkInstallPage(root, record)).toHaveLength(1);
     // As right after a publication, when no page may mention a candidate.
@@ -184,11 +184,11 @@ describe('version-compat: content guards fail closed', () => {
     expect(claims('Npm serves `0.17.0`, verified on Angular 21.')).toHaveLength(1);
     expect(claims('absent from npm latest (0.16.0).')).toHaveLength(1);
     expect(claims('For npm `0.17.0`, copy from the tag.')).toHaveLength(1);
-    expect(claims('works with the published `0.20.0` packages')).toEqual([]);
+    expect(claims('works with the published `0.21.0` packages')).toEqual([]);
     expect(claims('> In `0.16.0`, Arrow also moves the separator.')).toEqual([]);
-    const next = { ...record, candidate: '0.21.0' };
-    expect(claims('the 0.21.0 candidate', next)).toEqual([]);
-    expect(claims('npm install @quartz-headless/core@0.21.0', next)).toEqual([]);
+    const next = { ...record, candidate: '0.22.0' };
+    expect(claims('the 0.22.0 candidate', next)).toEqual([]);
+    expect(claims('npm install @quartz-headless/core@0.22.0', next)).toEqual([]);
   });
 
   it('rejects deep imports but allows the Forms entry point', () => {
@@ -211,7 +211,7 @@ describe('version-compat: content guards fail closed', () => {
       t.replace(/LATEST_NPM_VERSION = '[^']+'/, "LATEST_NPM_VERSION = '0.18.0'"),
     );
     expect(checkContent(root, record)).toContain(
-      'site-config LATEST_NPM_VERSION is 0.18.0, version-context says 0.20.0',
+      'site-config LATEST_NPM_VERSION is 0.18.0, version-context says 0.21.0',
     );
   });
 
