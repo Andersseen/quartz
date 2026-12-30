@@ -87,7 +87,7 @@ describe('CLI Core compatibility — quartz add', () => {
     const r = quartz(app, 'add', 'navigation-menu', 'dialog', '-o', 'src/ui');
     expect(r.status).toBe(0);
     expect(r.stdout).toContain(`installed ${CANDIDATE}: matches ^${CANDIDATE}`);
-    expect(listed(path.join(app, 'src/ui'))).toEqual(['dialog', 'navigation-menu']);
+    expect(listed(path.join(app, 'src/ui'))).toEqual(['dialog', 'interaction', 'navigation-menu']);
   });
 
   it('Core missing: copies, and never recommends installing an unpublished version', () => {

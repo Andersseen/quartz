@@ -6,13 +6,18 @@ import {
   computed,
   TemplateRef,
   effect,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
   inject,
   untracked,
   Signal,
 } from '@angular/core';
 import { TreeNode, TreeConfig, TreeNodeLoadState, TreeLoadChildrenFn } from './tree.types';
-import { TreeService } from './tree.service';
+import { TreeService, type FlatTreeNode } from './tree.service';
 import { TreeNodeComponent } from './tree-node.component';
+import { watchFocusLoss } from '../interaction/focus-loss';
+import { nearestVisibleNode } from './tree-focus';
 
 export interface TreeNodeContext {
   $implicit: TreeNode;
@@ -95,7 +100,11 @@ export class TreeComponent {
 
   readonly treeService = inject(TreeService);
 
+  private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef);
+
   constructor() {
+    this.#keepFocusInTree();
+
     // Kept separate from the init effect on purpose: a consumer passing an inline arrow
     // (`[loadChildren]="(n) => ..."`) changes the function identity on every change
     // detection, and that must not reset expansion/selection/loaded children.
@@ -114,6 +123,34 @@ export class TreeComponent {
         // re-initialize (and wipe expansion/loaded children) on every expand.
         untracked(() => this.treeService.init(n, c));
       }
+    });
+  }
+
+  /** Removing or hiding the focused node moves focus to its nearest neighbour. */
+  #keepFocusInTree(): void {
+    let previous: readonly FlatTreeNode[] = [];
+    let current: readonly FlatTreeNode[] = [];
+    let focusedId: string | null = null;
+    effect(() => {
+      previous = current;
+      current = this.treeService.visibleNodes();
+    });
+    effect(() => {
+      // `init()` clears the active node; the last one is what the removed element stood for.
+      focusedId = this.treeService.activeId() ?? focusedId;
+    });
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const stop = watchFocusLoss(this.hostElement.nativeElement, {
+        layer: false,
+        recover: () => {
+          const id = nearestVisibleNode(previous, current, focusedId);
+          if (id === null) return false;
+          this.treeService.setActive(id);
+          return true;
+        },
+      });
+      destroyRef.onDestroy(stop);
     });
   }
 }

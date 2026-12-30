@@ -69,7 +69,7 @@ describe('CLI smoke — quartz add', () => {
     const outDir = runAdd(tmpDir, ['dialog']);
     const copied = readFiles(outDir);
 
-    expect(Object.keys(copied)).toEqual(['dialog']);
+    expect(Object.keys(copied).sort()).toEqual(['dialog', 'interaction']);
     expect(copied.dialog).toContain('dialog.service.ts');
     expect(copied.dialog).toContain('dialog.types.ts');
     expect(copied.dialog).toContain('dialog-ref.ts');
@@ -144,7 +144,8 @@ describe('CLI smoke — quartz add', () => {
     const outDir = runAdd(tmpDir, ['dialog']);
     const service = fs.readFileSync(path.join(outDir, 'dialog', 'dialog.service.ts'), 'utf8');
     expect(service).toContain("from '@quartz-headless/core'");
-    expect(service).not.toMatch(/from ['"]\.\.\//);
+    // `interaction` is an internal Primitives folder that travels with it; Core never does.
+    expect(service).not.toMatch(/from ['"]\.\.\/(?!interaction\/)/);
   });
 
   it('should preserve the original index.ts re-exports', () => {
@@ -221,7 +222,7 @@ describe('CLI smoke — quartz add', () => {
     const outDir = runAdd(tmpDir, ['drawer']);
     const copied = readFiles(outDir);
 
-    expect(Object.keys(copied).sort()).toEqual(['dialog', 'drawer']);
+    expect(Object.keys(copied).sort()).toEqual(['dialog', 'drawer', 'interaction']);
     expect(copied.drawer).toContain('drawer.service.ts');
     expect(copied.drawer).toContain('drawer.types.ts');
     expect(copied.dialog).toContain('dialog.service.ts');

@@ -35,6 +35,7 @@ export default defineConfig(() => ({
           '/e2e-forms',
           '/e2e-floating',
           '/e2e-layers',
+          '/e2e-focus-loss',
           '/e2e-selection',
           '/e2e-range',
           '/e2e-calendar',
