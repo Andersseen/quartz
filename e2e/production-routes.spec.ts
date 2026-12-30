@@ -30,7 +30,7 @@ test('client-side navigation activates lazily loaded route components', async ({
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
-  await page.getByRole('link', { name: 'Browse the catalogue' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'Components', exact: true }).click();
   await expect(page).toHaveURL(/\/components$/);
   await expect(page.locator('h1').first()).toBeVisible();
   expect(errors).toEqual([]);

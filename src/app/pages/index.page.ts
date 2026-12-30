@@ -6,11 +6,7 @@ import { HomeHeroComponent } from './home/components/hero/hero.component';
 import { HomePlaygroundComponent } from './home/components/playground/playground.component';
 import { HomePrimitiveWallComponent } from './home/components/primitive-wall/primitive-wall.component';
 import { HomeComposeComponent } from './home/components/compose/compose.component';
-import { HomePackagesComponent } from './home/components/packages/packages.component';
-import { HomeUseCasesComponent } from './home/components/use-cases/use-cases.component';
-import { HomeDxComponent } from './home/components/dx/dx.component';
-import { HomeInstallComponent } from './home/components/install/install.component';
-import { HomeCtaComponent } from './home/components/cta/cta.component';
+import { HomeComparisonComponent } from './home/components/comparison/comparison.component';
 import { HomeFooterComponent } from './home/components/footer/footer.component';
 
 @Component({
@@ -21,12 +17,8 @@ import { HomeFooterComponent } from './home/components/footer/footer.component';
     HomeHeroComponent,
     HomePlaygroundComponent,
     HomeComposeComponent,
-    HomePackagesComponent,
+    HomeComparisonComponent,
     HomePrimitiveWallComponent,
-    HomeUseCasesComponent,
-    HomeDxComponent,
-    HomeInstallComponent,
-    HomeCtaComponent,
     HomeFooterComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,12 +37,8 @@ import { HomeFooterComponent } from './home/components/footer/footer.component';
         <app-home-hero />
         <app-home-playground />
         <app-home-compose />
-        <app-home-packages />
+        <app-home-comparison />
         <app-home-primitive-wall />
-        <app-home-use-cases />
-        <app-home-dx />
-        <app-home-install />
-        <app-home-cta />
       </main>
 
       <app-home-footer />

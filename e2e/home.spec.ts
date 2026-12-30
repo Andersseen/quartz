@@ -42,15 +42,24 @@ test.describe('Home page content', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
       'Behaviour for the interfaces you own.',
     );
-    await expect(page.getByRole('link', { name: /Start building/ })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Browse the catalogue' })).toBeVisible();
+    const main = page.getByRole('main');
+    await expect(main.getByRole('link', { name: 'Quick start' })).toHaveAttribute(
+      'href',
+      '/docs/getting-started/quick-start',
+    );
+    await expect(main.getByRole('link', { name: 'Components', exact: true })).toHaveAttribute(
+      'href',
+      '/components',
+    );
   });
 
   test('states the published npm version with the support that version has', async ({ page }) => {
     const body = page.locator('body');
     await expect(body).toContainText(/npm 0\.21\.0\s*·\s*tested on Angular 21\.2 and 22/);
     await expect(body).not.toContainText('does not install on Angular 22');
-    await expect(body).toContainText('npm install @quartz-headless/core@0.21.0');
+    await expect(body).toContainText(
+      'npm install @quartz-headless/core @quartz-headless/primitives',
+    );
     for (const unpublished of ['0.18.0', '0.20.0', '0.22.0']) {
       await expect(body).not.toContainText(unpublished);
     }
@@ -86,7 +95,7 @@ test.describe('Home page content', () => {
     );
   });
 
-  test('use-case and DX links all resolve to documentation pages', async ({ page, request }) => {
+  test('links all resolve to documentation pages', async ({ page, request }) => {
     const hrefs = await page
       .locator('main a[href^="/docs"], main a[href^="/components"]')
       .evaluateAll((links) => [...new Set(links.map((a) => a.getAttribute('href') as string))]);
@@ -289,21 +298,37 @@ test.describe('Composition demo (Dialog + Select)', () => {
   });
 });
 
-test.describe('Install section', () => {
-  test('offers distinct Core-only and Core + Primitives commands for npm and pnpm', async ({
+test.describe('Install command', () => {
+  for (const viewport of [
+    { width: 1280, height: 720 },
+    { width: 375, height: 667 },
+  ]) {
+    test(`is on the first screen at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await go(page, '/');
+      const command = page.getByLabel('Install command', { exact: true });
+      await expect(command).toHaveText(
+        '$ npm install @quartz-headless/core @quartz-headless/primitives',
+      );
+      await expect(command).toBeInViewport({ ratio: 1 });
+      await expect(page.getByRole('button', { name: 'Copy install command' })).toBeInViewport({
+        ratio: 1,
+      });
+    });
+  }
+
+  test('the page has five sections', async ({ page }) => {
+    await go(page, '/');
+    await expect(page.locator('main section')).toHaveCount(5);
+  });
+
+  test('the comparison links to the full guide, which says when not to choose Quartz', async ({
     page,
   }) => {
     await go(page, '/');
-    const install = page.locator('#install');
-    await expect(install).toContainText('npm install @quartz-headless/core@0.21.0');
-    await expect(install).toContainText(
-      'npm install @quartz-headless/core@0.21.0 @quartz-headless/primitives@0.21.0',
-    );
-    await install.getByRole('tab', { name: 'pnpm' }).click();
-    await expect(install).toContainText(
-      'pnpm add @quartz-headless/core@0.21.0 @quartz-headless/primitives@0.21.0',
-    );
-    await expect(install).not.toContainText('bun ');
+    await page.getByRole('link', { name: /Full comparison/ }).click();
+    await expect(page).toHaveURL(/\/docs\/guides\/comparison\/?$/);
+    await expect(page.getByRole('heading', { name: 'When not to choose Quartz' })).toBeVisible();
   });
 
   test('a successful copy is reported only after the clipboard resolves', async ({
@@ -322,9 +347,7 @@ test.describe('Install section', () => {
       const probe = window as unknown as Probe;
       probe.__copied = [];
       probe.__states = [];
-      const button = document.querySelector(
-        'button[aria-label="Copy Core + Primitives npm command"]',
-      );
+      const button = document.querySelector('button[aria-label="Copy install command"]');
       const status = document.querySelector('[data-testid="copy-status"]');
       const record = () =>
         probe.__states.push({
@@ -353,7 +376,7 @@ test.describe('Install section', () => {
     void browserName;
     const states = () => page.evaluate(() => (window as unknown as Probe).__states);
     const button = page.getByRole('button', {
-      name: 'Copy Core + Primitives npm command',
+      name: 'Copy install command',
     });
     await button.scrollIntoViewIfNeeded();
     await button.click();
@@ -371,7 +394,7 @@ test.describe('Install section', () => {
       )
       .toBe(true);
     expect(await page.evaluate(() => (window as unknown as Probe).__copied)).toEqual([
-      'npm install @quartz-headless/core@0.21.0 @quartz-headless/primitives@0.21.0',
+      'npm install @quartz-headless/core @quartz-headless/primitives',
     ]);
   });
 
@@ -383,7 +406,7 @@ test.describe('Install section', () => {
         value: { writeText: () => Promise.reject(new DOMException('denied', 'NotAllowedError')) },
       }),
     );
-    const button = page.getByRole('button', { name: 'Copy Core only npm command' });
+    const button = page.getByRole('button', { name: 'Copy install command' });
     await button.scrollIntoViewIfNeeded();
     await button.click();
     await expect(button).toHaveText('Copy failed');
@@ -396,7 +419,7 @@ test.describe('Install section', () => {
     await page.evaluate(() =>
       Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined }),
     );
-    const button = page.getByRole('button', { name: 'Copy Core only npm command' });
+    const button = page.getByRole('button', { name: 'Copy install command' });
     await button.scrollIntoViewIfNeeded();
     await button.click();
     await expect(page.getByTestId('copy-status')).toContainText('not available');
@@ -511,8 +534,9 @@ test.describe('Responsive layout', () => {
     await go(page, '/');
     for (const locator of [
       page.getByRole('button', { name: 'Toggle navigation menu' }),
-      page.getByRole('link', { name: /Start building/ }),
-      page.getByRole('link', { name: 'Browse the catalogue' }),
+      page.getByRole('main').getByRole('link', { name: 'Quick start' }),
+      page.getByRole('main').getByRole('link', { name: 'Components', exact: true }),
+      page.getByRole('button', { name: 'Copy install command' }),
     ]) {
       const box = (await locator.boundingBox())!;
       expect(box.height).toBeGreaterThanOrEqual(40);

@@ -20,8 +20,7 @@ import { SectionHeadingComponent } from '../section-heading/section-heading.comp
             <ng-container heading
               >{{ total }} building blocks. None of them has a look.</ng-container
             >
-            Every documented Core API and primitive, grouped by what it is for. Each one is a page
-            with a playground and live examples, one click from its documentation.
+            Each one has its own page, with live examples.
           </app-section-heading>
           <a routerLink="/components" class="site-focus link-arrow">Search the catalogue</a>
         </div>
@@ -39,7 +38,6 @@ import { SectionHeadingComponent } from '../section-heading/section-heading.comp
                     group.entries.length
                   }}</span>
                 </h3>
-                <p class="mt-1 text-xs leading-5 text-fg-subtle">{{ group.summary }}</p>
               </div>
               <ul class="flex flex-wrap content-start gap-2" [attr.aria-label]="group.label">
                 @for (entry of group.entries; track entry.path) {
