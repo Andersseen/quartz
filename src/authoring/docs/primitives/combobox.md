@@ -43,7 +43,7 @@ The text in the input (`inputValue`) is a **query**; the selection (`value` / `v
 
 - Typing changes the query, filters the options (unless `[filter]="null"`) and emits `queryChanged` — it does not change the selection.
 - Choosing an option commits it: single mode sets `value` and writes its label into the input; multiple mode toggles it in `values`, clears the query and keeps the popup open.
-- Editing the text of a selected value clears the selection (reported once through `valueChangeCommitted(null)`). The text and caret you typed are kept: the selection is dropped, the input is never rewritten. With `allowFreeform` (single), the typed text is committed on blur or Tab.
+- Editing the text of a selected value clears the selection (reported once through `valueChangeCommitted(null)`). Escape brings back the selection, its text and its value. The text and caret you typed are kept: the selection is dropped, the input is never rewritten. With `allowFreeform` (single), the typed text is committed on blur or Tab.
 - `allowDeselect` (single): choosing the selected option again clears it.
 - `closeOnSelect` defaults to `true` for single and `false` for multiple.
 

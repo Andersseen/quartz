@@ -89,6 +89,8 @@ export class ComboboxDirective<T> implements OnDestroy {
    * already be cleared; the value is compared instead and each internal write is consumed once.
    */
   #internalValueWrite: { value: T | null } | null = null;
+  /** Selection dropped by editing its text while the popup is open: what Escape gives back. */
+  #editedValue: { value: T } | null = null;
   private readonly composing = signal(false);
   private readonly openState = signal(false);
   private readonly projectedContent = contentChild(ComboboxContentDirective);
@@ -297,6 +299,8 @@ export class ComboboxDirective<T> implements OnDestroy {
         this.#internalValueWrite = null;
         if (Object.is(internal.value, value)) return;
       }
+      // The application chose the value: there is no edit left to undo.
+      this.#editedValue = null;
       if (this.multiple() || untracked(this.composing)) return;
       untracked(() => {
         this.syncInputValue(value === null ? '' : this.displayOption(value as T));
@@ -456,7 +460,12 @@ export class ComboboxDirective<T> implements OnDestroy {
     if (event.key === 'Escape' && this.isOpen() && this.resolvedCloseOnEscape()) {
       event.preventDefault();
       event.stopPropagation();
+      const edited = this.#editedValue;
       this.closePopup('escape');
+      if (edited && !this.allowFreeform() && this.value() === null) {
+        this.commitValue(edited.value);
+        this.valueChangeCommitted.emit(edited.value);
+      }
       this.restoreStrictInput();
       return;
     }
@@ -611,6 +620,7 @@ export class ComboboxDirective<T> implements OnDestroy {
   }
 
   private finishClose(reason: ComboboxCloseReason): void {
+    this.#editedValue = null;
     this.#activationEpoch++;
     this.clearDismissTimer();
     this.dismissController?.destroy();
@@ -702,6 +712,7 @@ export class ComboboxDirective<T> implements OnDestroy {
     const value = this.value();
     if (value === null) return;
     if (this.displayOption(value as T) === inputValue) return;
+    this.#editedValue = { value: value as T };
     this.commitValue(null);
     this.valueChangeCommitted.emit(null);
   }
