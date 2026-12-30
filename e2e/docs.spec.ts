@@ -43,18 +43,54 @@ test.describe('navigation', () => {
     ).toBeVisible();
   });
 
-  test('the index lists documents from every group', async ({ page }) => {
+  test('the index is a short selection that leads to the catalogue and the API index', async ({
+    page,
+  }) => {
     await go(page, '/docs');
+    const links = page.locator('[role="main"] a[href]');
+    await expect(links.first()).toBeVisible();
+    expect(await links.count()).toBeLessThanOrEqual(15);
     for (const href of [
+      '/components',
       '/docs/getting-started/installation',
       '/docs/guides/angular-forms',
-      '/docs/core/overlay',
-      '/docs/primitives/combobox',
-      '/docs/reference/packages-and-versions',
-      '/docs/migration/upgrading-to-0-10',
+      '/docs/reference/api',
     ]) {
       await expect(page.locator(`[role="main"] a[href="${href}"]`)).toBeVisible();
     }
+    await page.locator('[role="main"] a[href="/docs/reference/api"]').click();
+    await expect(page.getByRole('heading', { name: 'API reference', level: 1 })).toBeVisible();
+    for (const entry of ['core', 'primitives', 'forms']) {
+      await expect(
+        page.locator(`.doq-markdown a[href="/docs/reference/api/${entry}"]`).first(),
+      ).toBeVisible();
+    }
+  });
+
+  test('the side menu lists Core and Primitives alphabetically', async ({ page }) => {
+    await go(page, '/docs/primitives/select');
+    for (const group of ['core', 'primitives']) {
+      const names = await docsNav(page)
+        // Search composition lives under /docs/primitives but belongs to the Guides group.
+        .locator(`a[href^="/docs/${group}/"]:not([href$="/search-composition"])`)
+        .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
+      expect(names.length).toBeGreaterThan(5);
+      expect(names).toEqual([...names].sort());
+    }
+  });
+
+  test('"On this page" is visible from 1280 px and code blocks are coloured', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await go(page, '/docs/primitives/select');
+    await expect(page.locator('.doq-toc')).toBeInViewport();
+    const color = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((element) => getComputedStyle(element).color);
+    expect(await color('.doq-markdown pre .token.keyword')).not.toBe(
+      await color('.doq-markdown pre code'),
+    );
   });
 
   test('sidebar navigation reaches nested routes and marks the active page', async ({ page }) => {
@@ -175,6 +211,16 @@ test.describe('search', () => {
     await expect(page.getByRole('dialog')).toBeVisible();
   });
 
+  test('"install" finds the Installation page first', async ({ page }) => {
+    await go(page, '/docs/primitives/select');
+    await page.keyboard.press('Control+K');
+    await page.getByRole('searchbox').fill('install');
+    await expect(page.locator('.doq-search-result').first()).toHaveAttribute(
+      'href',
+      /^\/docs\/getting-started\/installation/,
+    );
+  });
+
   test('API symbol pages are not in the search index', async ({ page }) => {
     await go(page, '/docs/guides/accessibility');
     await page.getByRole('button', { name: 'Search' }).click();
@@ -199,9 +245,10 @@ test.describe('mobile', () => {
     await expect(menu).toBeVisible();
     await menu.click();
     await expect(menu).toHaveAttribute('aria-expanded', 'true');
-    await docsNav(page).getByRole('link', { name: 'Tooltip' }).click();
-    await expect(page).toHaveURL('/docs/primitives/tooltip');
-    await expect(page.getByRole('heading', { name: 'Tooltip', level: 1 })).toBeVisible();
+    // An entry of the first screen: the drawer of Doqs 0.17.0 does not scroll (reported there).
+    await docsNav(page).getByRole('link', { name: 'Checkbox' }).click();
+    await expect(page).toHaveURL('/docs/primitives/checkbox');
+    await expect(page.getByRole('heading', { name: 'Checkbox', level: 1 })).toBeVisible();
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
       .toBe(true);
@@ -435,7 +482,7 @@ test.describe('0.11 range and toggle playgrounds', () => {
 
 test.describe('generated API reference', () => {
   test('is linked from the reference index and documents the 0.10 additions', async ({ page }) => {
-    await go(page, '/docs/reference/packages-and-versions');
+    await go(page, '/docs/reference/api');
     await page
       .getByRole('link', { name: '@quartz-headless/primitives', exact: true })
       .first()
@@ -607,9 +654,9 @@ test.describe('discovery journey', () => {
   }) => {
     await go(page, '/');
     await page.getByRole('banner').getByRole('link', { name: 'Docs' }).click();
-    await page.locator('[role="main"] a[href="/docs/primitives/select"]').click();
-    await expect(page).toHaveTitle('Select · Quartz Headless');
-    const url = 'https://quartz-headless.andersseen.dev/docs/primitives/select/';
+    await page.locator('[role="main"] a[href="/docs/getting-started/quick-start"]').click();
+    await expect(page).toHaveTitle('Quick start · Quartz Headless');
+    const url = 'https://quartz-headless.andersseen.dev/docs/getting-started/quick-start/';
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', url);
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url);
   });

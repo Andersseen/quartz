@@ -21,7 +21,7 @@ const TEMPLATE_TOKENS = new RegExp(
 
 const span = (kind: string, text: string) => `<span class="token ${kind}">${text}</span>`;
 
-function highlightTemplate(inner: string): string {
+export function highlightTemplate(inner: string): string {
   let out = '';
   let last = 0;
   for (const match of inner.matchAll(TEMPLATE_TOKENS)) {

@@ -2,7 +2,7 @@
 title: Overlay
 description: 'Portal-based positioning system with smart auto-flip, click-outside handling, and scroll management. Build dropdowns, popovers, and menus with full control.'
 group: Core
-order: 31
+order: 30
 ---
 
 ## At a glance

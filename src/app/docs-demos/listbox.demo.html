@@ -13,13 +13,13 @@
           aria-labelledby="listbox-single-title"
           [value]="selectedPlan()"
           (valueChange)="setSelectedPlan($event)"
-          class="rounded-lg border border-white/10 overflow-hidden outline-none focus:ring-2 focus:ring-violet-500"
+          class="rounded-lg border border-white/10 overflow-hidden outline-none focus:ring-2 focus:ring-emerald-500"
         >
           @for (plan of ['starter', 'pro', 'enterprise']; track plan) {
             <button
               qzListboxOption
               [qzListboxOption]="plan"
-              class="w-full text-left px-4 py-3 border-b border-white/10 last:border-0 text-gray-300 hover:bg-white/5 data-[qz-selected]:bg-violet-500/20 data-[qz-selected]:text-violet-200 data-[qz-active]:ring-1 data-[qz-active]:ring-inset data-[qz-active]:ring-violet-400"
+              class="w-full text-left px-4 py-3 border-b border-white/10 last:border-0 text-gray-300 hover:bg-white/5 data-[qz-selected]:bg-emerald-500/20 data-[qz-selected]:text-emerald-200 data-[qz-active]:ring-1 data-[qz-active]:ring-inset data-[qz-active]:ring-emerald-400"
             >
               {{ plan }}
             </button>
@@ -45,17 +45,17 @@
           [multiple]="true"
           [value]="selectedTags()"
           (valueChange)="setSelectedTags($event)"
-          class="rounded-lg border border-white/10 overflow-hidden outline-none focus:ring-2 focus:ring-violet-500"
+          class="rounded-lg border border-white/10 overflow-hidden outline-none focus:ring-2 focus:ring-emerald-500"
         >
           <button
             qzListboxOption="angular"
-            class="w-full text-left px-4 py-3 border-b border-white/10 text-gray-300 data-[qz-selected]:bg-violet-500/20"
+            class="w-full text-left px-4 py-3 border-b border-white/10 text-gray-300 data-[qz-selected]:bg-emerald-500/20"
           >
             Angular
           </button>
           <button
             qzListboxOption="signals"
-            class="w-full text-left px-4 py-3 border-b border-white/10 text-gray-300 data-[qz-selected]:bg-violet-500/20"
+            class="w-full text-left px-4 py-3 border-b border-white/10 text-gray-300 data-[qz-selected]:bg-emerald-500/20"
           >
             Signals
           </button>

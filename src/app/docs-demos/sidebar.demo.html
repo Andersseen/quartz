@@ -103,11 +103,13 @@
       >
         <aside
           qzSidebarPanel
-          class="border-l border-cyan-300/20 bg-[#0d1117] p-4 text-sm text-gray-300"
+          class="border-l border-emerald-300/20 bg-[#0d1117] p-4 text-sm text-gray-300"
         >
           <div class="mb-4 flex items-center justify-between gap-3">
             <span class="font-semibold text-white">Inspector</span>
-            <button qzSidebarTrigger class="bg-cyan-400 px-3 py-2 text-black">Close overlay</button>
+            <button qzSidebarTrigger class="bg-emerald-400 px-3 py-2 text-black">
+              Close overlay
+            </button>
           </div>
           <div class="space-y-3">
             @for (item of ['Direction', 'Mode', 'Focus']; track item) {
@@ -122,7 +124,9 @@
         <div qzSidebarContent class="p-5 text-gray-300">
           <div class="flex items-center justify-between border-b border-white/10 pb-4">
             <span class="font-semibold text-white">RTL workspace</span>
-            <button qzSidebarTrigger class="bg-cyan-400 px-3 py-2 text-black">Open overlay</button>
+            <button qzSidebarTrigger class="bg-emerald-400 px-3 py-2 text-black">
+              Open overlay
+            </button>
           </div>
           <div class="mt-5 grid gap-3 sm:grid-cols-2">
             <div class="min-h-36 border border-white/10 bg-white/[0.03] p-4">Canvas</div>

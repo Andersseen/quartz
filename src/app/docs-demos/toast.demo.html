@@ -7,18 +7,18 @@
       </p>
 
       <div class="flex items-center gap-4 flex-wrap justify-center">
-        <volt-button (click)="showSuccess()" variant="outline"
-          ><span slot="leading">✓</span> Success</volt-button
-        >
-        <volt-button (click)="showError()" variant="destructive"
-          ><span slot="leading">✕</span> Error</volt-button
-        >
-        <volt-button (click)="showWarning()" variant="outline"
-          ><span slot="leading">⚠</span> Warning</volt-button
-        >
-        <volt-button (click)="showInfo()" variant="outline"
-          ><span slot="leading">ℹ</span> Info</volt-button
-        >
+        <button type="button" class="btn btn--secondary" (click)="showSuccess()">
+          <span aria-hidden="true">✓</span> Success
+        </button>
+        <button type="button" class="btn btn--secondary" (click)="showError()">
+          <span aria-hidden="true">✕</span> Error
+        </button>
+        <button type="button" class="btn btn--secondary" (click)="showWarning()">
+          <span aria-hidden="true">⚠</span> Warning
+        </button>
+        <button type="button" class="btn btn--secondary" (click)="showInfo()">
+          <span aria-hidden="true">ℹ</span> Info
+        </button>
       </div>
     </section>
 
@@ -30,9 +30,9 @@
 
       <div class="grid grid-cols-3 gap-3 max-w-[400px] mx-auto">
         @for (pos of positions; track pos) {
-          <volt-button (click)="showAtPosition(pos)" variant="ghost">
+          <button type="button" class="btn btn--ghost" (click)="showAtPosition(pos)">
             {{ formatPosition(pos) }}
-          </volt-button>
+          </button>
         }
       </div>
     </section>
@@ -44,10 +44,14 @@
       </p>
 
       <div class="flex items-center gap-4 flex-wrap justify-center">
-        <volt-button (click)="showWithDuration(2000)" variant="ghost">2 Seconds</volt-button>
-        <volt-button (click)="showWithDuration(5000)" variant="ghost">5 Seconds</volt-button>
-        <volt-button (click)="showPersistent()" variant="ghost">Persistent</volt-button>
-        <volt-button (click)="dismissAll()" variant="outline">Dismiss All</volt-button>
+        <button type="button" class="btn btn--ghost" (click)="showWithDuration(2000)">
+          2 Seconds
+        </button>
+        <button type="button" class="btn btn--ghost" (click)="showWithDuration(5000)">
+          5 Seconds
+        </button>
+        <button type="button" class="btn btn--ghost" (click)="showPersistent()">Persistent</button>
+        <button type="button" class="btn btn--secondary" (click)="dismissAll()">Dismiss All</button>
       </div>
     </section>
 
@@ -58,7 +62,9 @@
       </p>
 
       <div class="flex items-center gap-4 flex-wrap justify-center">
-        <volt-button (click)="showWithTitle()" variant="solid">Show Toast with Title</volt-button>
+        <button type="button" class="btn btn--primary" (click)="showWithTitle()">
+          Show Toast with Title
+        </button>
       </div>
     </section>
   </div>

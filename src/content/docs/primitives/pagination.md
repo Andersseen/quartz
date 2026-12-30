@@ -2,7 +2,7 @@
 title: Pagination
 description: 'Bounded page navigation with current-page semantics and boundary focus recovery.'
 group: Primitives
-order: 119
+order: 100
 ---
 
 ## At a glance

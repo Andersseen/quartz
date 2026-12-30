@@ -164,7 +164,7 @@ For a multiple Select/Combobox, an emptied selection is `[]`; `reset()` writes `
 
 ## Sliders, Toggle and ToggleGroup
 
-Slider and RangeSlider commit **continuously**: `onChange` fires for every key step and every new value reached while dragging, never for a repeat of the same value. Toggle and ToggleGroup commit once per activation. Touched fires on blur (Toggle) or when focus leaves the control (Slider, RangeSlider, ToggleGroup — moving between a range slider's two thumbs does not touch it). Moving focus inside a ToggleGroup never commits. RangeSlider's value is `{ low, high }`; Volt's `[low, high]` tuple needs a one-line mapping (see [RangeSlider](/docs/primitives/range-slider)).
+Slider and RangeSlider commit **continuously**: `onChange` fires for every key step and every new value reached while dragging, never for a repeat of the same value. Toggle and ToggleGroup commit once per activation. Touched fires on blur (Toggle) or when focus leaves the control (Slider, RangeSlider, ToggleGroup — moving between a range slider's two thumbs does not touch it). Moving focus inside a ToggleGroup never commits. RangeSlider's value is `{ low, high }`; a `[low, high]` tuple needs a one-line mapping (see [RangeSlider](/docs/primitives/range-slider)).
 
 ## Combobox: text versus value
 

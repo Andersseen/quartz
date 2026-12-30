@@ -1,10 +1,9 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TooltipDirective, type TooltipPlacement } from '@quartz-headless/primitives';
-import { VoltButton } from '@voltui/components';
 
 @Component({
   selector: 'app-tooltip-demo',
-  imports: [TooltipDirective, VoltButton],
+  imports: [TooltipDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './tooltip.demo.html',
 })

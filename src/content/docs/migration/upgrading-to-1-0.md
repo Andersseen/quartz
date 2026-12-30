@@ -1,13 +1,13 @@
 ---
 title: Migrating from 0.5 to the 1.0 line
-description: Every verified packaging, behavior and peer-range change between the 0.5 baseline and the current 0.x line that leads to 1.0, with before/after examples.
+description: Every verified packaging, behavior and peer-range change between 0.5 and the current 0.x line, with before/after examples.
 group: Migration
 order: 950
 ---
 
-Quartz has not released 1.0. This page covers the **development path from the 0.5 baseline to the current 0.x line** and lists only changes that are
-recorded in `CHANGELOG.md`, the per-release acceptance records under `docs/releases/` and the code. Releases not listed here changed nothing you
-need to act on. Public signatures are guarded by `docs/api/snapshots/`; the current list of exports is in `docs/api/API_INVENTORY.md`.
+Quartz has not released 1.0. This page lists the changes from 0.5 to the current
+0.x line that you may need to act on, all of them recorded in the [changelog](https://github.com/Andersseen/quartz/blob/main/CHANGELOG.md).
+Releases not listed here need nothing from you.
 
 ## Do these first
 

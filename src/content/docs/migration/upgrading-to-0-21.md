@@ -2,7 +2,7 @@
 title: Upgrading to 0.21
 description: What changes in 0.21 - published types that keep null, overlay content that stays inside its panel and calendars that keep the focus.
 group: Migration
-order: 952
+order: 954
 ---
 
 0.21.0 has **no new API and no runtime break**. It fixes the published types, overlays and calendars. Upgrade Core and Primitives together.

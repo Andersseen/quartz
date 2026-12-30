@@ -2,7 +2,7 @@
 title: FormField
 description: 'Compose native and Quartz controls with stable labels, descriptions, errors and optional Angular Forms state.'
 group: Primitives
-order: 180
+order: 100
 ---
 
 ## At a glance
@@ -121,7 +121,7 @@ Automated tests check the attributes and DOM transitions above; what a screen re
 
 Each field root `id` must be unique in the rendered application and stable between server and client. Hint and error IDs are explicit so conditional content cannot leave generated or cross-request references. Dynamic projected parts update the description list.
 
-## API reference and Volt differences
+## API reference
 
 - [`FormFieldDirective`](/docs/reference/api/primitives/form-field-directive)
 - [`FormFieldControlDirective`](/docs/reference/api/primitives/form-field-control-directive)
@@ -130,4 +130,4 @@ Each field root `id` must be unique in the rendered application and stable betwe
 - [`FormFieldErrorDirective`](/docs/reference/api/primitives/form-field-error-directive)
 - [`FormFieldStateDirective`](/docs/reference/api/forms/form-field-state-directive)
 
-Quartz uses attribute directives on consumer-owned markup, explicit stable IDs, and a separate optional Forms observer. It does not reproduce Volt's visual component API.
+Quartz uses attribute directives on consumer-owned markup, explicit stable IDs, and a separate optional Forms observer.

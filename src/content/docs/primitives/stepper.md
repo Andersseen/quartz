@@ -2,7 +2,7 @@
 title: Stepper
 description: 'Sequential flow primitive with controlled value, linear navigation, completed/disabled state, orientation and RTL-aware keyboard focus.'
 group: Primitives
-order: 120
+order: 100
 ---
 
 ## At a glance

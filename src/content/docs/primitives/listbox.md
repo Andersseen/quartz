@@ -2,7 +2,7 @@
 title: Listbox
 description: 'A headless WAI-ARIA listbox for single and multiple selection. Quartz owns keyboard behaviour; your design system owns every visual detail.'
 group: Primitives
-order: 107
+order: 100
 ---
 
 ## At a glance

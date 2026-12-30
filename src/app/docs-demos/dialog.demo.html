@@ -8,9 +8,9 @@
         key.
       </p>
       <div class="flex items-center gap-4 flex-wrap justify-center">
-        <volt-button variant="solid" (click)="openModal()"
-          ><span slot="leading">◻</span> Open Modal</volt-button
-        >
+        <button type="button" class="btn btn--primary" (click)="openModal()">
+          <span aria-hidden="true">◻</span> Open Modal
+        </button>
       </div>
     </section>
 
@@ -24,9 +24,9 @@
       </p>
       <div class="flex items-center gap-4 flex-wrap justify-center">
         @for (item of drawerPositions; track item.pos) {
-          <volt-button variant="outline" (click)="openDrawer(item.pos)">
+          <button type="button" class="btn btn--secondary" (click)="openDrawer(item.pos)">
             {{ item.icon }} {{ item.label }}
-          </volt-button>
+          </button>
         }
       </div>
     </section>
@@ -38,8 +38,8 @@
         Control backdrop visibility, click-outside close, and Escape key handling independently.
       </p>
       <div class="flex items-center gap-4 flex-wrap justify-center">
-        <volt-button variant="ghost" (click)="openModal()">With Backdrop</volt-button>
-        <volt-button variant="ghost" (click)="openNoBackdrop()">No Backdrop</volt-button>
+        <button type="button" class="btn btn--ghost" (click)="openModal()">With Backdrop</button>
+        <button type="button" class="btn btn--ghost" (click)="openNoBackdrop()">No Backdrop</button>
       </div>
     </section>
 
@@ -51,9 +51,9 @@
         and close event handling.
       </p>
       <div class="flex items-center gap-4 flex-wrap justify-center">
-        <volt-button variant="solid" (click)="openModal()">
+        <button type="button" class="btn btn--primary" (click)="openModal()">
           Open &amp; observe lifecycle
-        </volt-button>
+        </button>
       </div>
     </section>
   </div>
@@ -83,8 +83,8 @@
       <p>Press <kbd>Escape</kbd> or click the backdrop to close.</p>
     </div>
     <div class="qz-dialog__footer">
-      <volt-button variant="ghost" size="sm" (click)="ref.close()">Cancel</volt-button>
-      <volt-button variant="solid" size="sm" (click)="ref.close()">Confirm</volt-button>
+      <button type="button" class="btn btn--ghost" (click)="ref.close()">Cancel</button>
+      <button type="button" class="btn btn--primary" (click)="ref.close()">Confirm</button>
     </div>
   </div>
 </ng-template>

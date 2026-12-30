@@ -2,7 +2,7 @@
 title: Focus
 description: Focusable queries, a focus trap and a safe focus restorer.
 group: Core
-order: 21
+order: 30
 ---
 
 Helpers used by Dialog, Popover, Menu and Select to place, contain and restore focus.

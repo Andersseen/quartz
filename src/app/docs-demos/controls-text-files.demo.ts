@@ -40,7 +40,7 @@ import { QUARTZ_FORMS } from '@quartz-headless/primitives/forms';
     ...QUARTZ_FORMS,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './controls-014.demo.html',
+  templateUrl: './controls-text-files.demo.html',
 })
 export class Controls014DemoComponent {
   readonly #injector = inject(Injector);

@@ -59,14 +59,17 @@ describe('DocsVersionBarComponent', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('names the published version on every page', () => {
+  it('renders nothing while the documentation matches npm', () => {
     Object.assign(VERSION_COMPAT, { candidate: null, candidateStatus: null, pages: {} });
-    const bar = render('/docs/primitives/checkbox').querySelector(
-      '[data-testid="docs-version-bar"]',
-    )!;
+    expect(render('/docs/primitives/checkbox').querySelector('section')).toBeNull();
+  });
+
+  it('names both versions on every page while main is ahead of npm', () => {
+    Object.assign(VERSION_COMPAT, WITH_CANDIDATE);
+    const bar = render('/docs/primitives/checkbox').querySelector('section')!;
     expect(bar.getAttribute('aria-label')).toBe('Documentation version');
     expect(bar.getAttribute('data-page-availability')).toBe('unchanged');
-    expect(bar.textContent).toContain(`Describes the published ${VERSION_COMPAT.published}`);
+    expect(bar.textContent).toContain('9.9.0 candidate');
     expect(bar.querySelector('a')?.getAttribute('href')).toBe('/docs/reference/versions');
   });
 

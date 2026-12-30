@@ -2,7 +2,7 @@
 title: Menu
 description: 'Accessible dropdown menus with roving tabindex, type-ahead, nested submenus, checkable items, radio groups, RTL-aware submenu keys and outside dismissal.'
 group: Primitives
-order: 105
+order: 100
 ---
 
 ## At a glance

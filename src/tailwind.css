@@ -65,26 +65,26 @@
 }
 
 /* Prism token colours for the website's own code blocks. */
-.code-tokens .token.comment {
+:is(.code-tokens, .doq-markdown pre) .token.comment {
   color: #8b97ab;
 }
-.code-tokens .token.keyword,
-.code-tokens .token.operator {
+:is(.code-tokens, .doq-markdown pre) .token.keyword,
+:is(.code-tokens, .doq-markdown pre) .token.operator {
   color: #c4b5fd;
 }
-.code-tokens .token.string,
-.code-tokens .token.template-string {
+:is(.code-tokens, .doq-markdown pre) .token.string,
+:is(.code-tokens, .doq-markdown pre) .token.template-string {
   color: #86efac;
 }
-.code-tokens .token.function,
-.code-tokens .token.class-name {
+:is(.code-tokens, .doq-markdown pre) .token.function,
+:is(.code-tokens, .doq-markdown pre) .token.class-name {
   color: #67e8f9;
 }
-.code-tokens .token.number,
-.code-tokens .token.boolean {
+:is(.code-tokens, .doq-markdown pre) .token.number,
+:is(.code-tokens, .doq-markdown pre) .token.boolean {
   color: #fcd34d;
 }
-.code-tokens .token.punctuation {
+:is(.code-tokens, .doq-markdown pre) .token.punctuation {
   color: #94a0b3;
 }
 
@@ -778,7 +778,12 @@
   background: var(--color-surface-1);
 }
 .component-example-caption {
-  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 0.75rem 0.5rem 1.25rem;
   border-bottom: 1px solid var(--color-line);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -791,6 +796,45 @@
   background-color: var(--color-surface-0);
   background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
   background-size: 16px 16px;
+}
+
+.component-example [hidden] {
+  display: none;
+}
+.example-file + .example-file {
+  border-top: 1px solid var(--color-line-strong);
+}
+.example-file-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.example-copy {
+  min-height: 2.25rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-fg);
+}
+.example-copy:hover,
+.example-copy[data-copy-state='copied'] {
+  border-color: var(--color-brand);
+}
+.example-source {
+  max-height: 32rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  overflow: auto;
+  background: var(--color-surface-0);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+  color: var(--color-fg);
 }
 
 /* Doqs playground outside the docs: keep its theme variables, drop the docs grid layout. */

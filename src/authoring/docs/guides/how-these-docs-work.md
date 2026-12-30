@@ -23,4 +23,4 @@ The Combobox guide shows [[api:createLatestRequest]]. This is the implementation
 
 ## API reference
 
-Per-symbol reference pages are generated with `doq-api` from the three public entry points (`pnpm docs:api`, verified in CI with `pnpm docs:api:check`): [Core](/docs/reference/api/core), [Primitives](/docs/reference/api/primitives), [Forms](/docs/reference/api/forms).
+The [API reference](/docs/reference/api) is generated from the TypeScript declarations of the three public entry points, so it always matches the code.

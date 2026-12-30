@@ -7,7 +7,7 @@ order: 18
 
 The most reliable way to know Quartz works in _your_ app is the same check the project runs on itself: install the packed tarballs into a project outside the workspace and build it for production.
 
-## External installation
+## Test from outside the workspace
 
 ```bash
 npm install @quartz-headless/core @quartz-headless/primitives
@@ -49,14 +49,14 @@ Use the Angular application builder with `strictTemplates: true` and turn extend
 
 ## Accessibility testing
 
-Run axe on _states_ (dialog open, menu expanded, validation errors, disabled controls), then test keyboard behaviour separately: accessible names, focus order, focus restoration after Escape, disabled semantics and error announcements. Neither replaces a screen-reader pass; the project's manual matrix is `docs/releases/0.17-manual-a11y.md`.
+Run axe on _states_ (dialog open, menu expanded, validation errors, disabled controls), then test keyboard behaviour separately: accessible names, focus order, focus restoration after Escape, disabled semantics and error announcements. Neither replaces a screen-reader pass.
 
 ## Bundle-size guidance
 
-Measured with identical production settings against an empty zoneless app (see `docs/releases/0.17-bundle-size.md`):
+Measured with identical production settings against an empty zoneless app:
 
 - Importing one small Core utility adds well under 1 kB gzip.
-- A single primitive costs mostly Angular's own directive runtime (signal inputs, host bindings); the report separates that baseline from Quartz's share.
+- A single primitive costs mostly Angular's own directive runtime (signal inputs, host bindings).
 - Unrelated primitives do not appear in a bundle (no Dialog code in a Progress-only app), and Core is never included twice.
 
 Import from the package root; the bundler removes what you do not use.

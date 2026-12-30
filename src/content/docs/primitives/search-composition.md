@@ -2,7 +2,7 @@
 title: Search Composition
 description: 'Compose search from native input, Angular Forms and button behavior.'
 group: Guides
-order: 190
+order: 100
 ---
 
 ## Live demo

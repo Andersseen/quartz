@@ -2,7 +2,7 @@
 title: Slider
 description: 'A single-thumb headless slider: deterministic decimal stepping, WAI-ARIA keyboard, Pointer Events with capture, RTL and vertical geometry, a user-only committed output and an Angular Forms adapter.'
 group: Primitives
-order: 116
+order: 100
 ---
 
 ## At a glance

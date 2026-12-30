@@ -5,7 +5,7 @@
     "version": "0.21.0",
     "tag": "v0.21.0",
     "commit": "bbdcbac6d51b88f64b3ce55c432468486de205dd",
-    "angular": "Angular 21.2 and 22 (declared peers; the 0.21.0 tarballs were verified against 21.2.0, 21.2.25 and 22.2.4 by the guarded release)"
+    "angular": "Angular 21.2 and 22"
   },
   "candidate": null,
   "labels": {

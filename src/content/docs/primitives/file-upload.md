@@ -2,7 +2,7 @@
 title: File Upload
 description: 'Native file-picker and file-drop filtering behavior without a hosted upload service.'
 group: Primitives
-order: 183
+order: 100
 ---
 
 ## At a glance
@@ -47,7 +47,7 @@ The native input retains picker keyboard access and browser submission semantics
 
 The file directive reads native `accept` and `multiple` attributes and accepts the `directory` input. Add an accessible label and visible drop instructions yourself; keep the real file input available for keyboard and screen-reader users. Style `[data-drag-active]` and rejection/selection feedback in consumer CSS. No additional ARIA role is applied to the dropzone.
 
-## API reference and Volt differences
+## API reference
 
 - [`FileUploadDirective`](/docs/reference/api/primitives/file-upload-directive)
 - [`FileDropzoneDirective`](/docs/reference/api/primitives/file-dropzone-directive)

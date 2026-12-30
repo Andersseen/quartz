@@ -2,7 +2,7 @@
 title: Tabs
 description: 'A WAI-ARIA tabs primitive with roving focus, automatic or manual activation, orientation support and RTL-aware horizontal navigation.'
 group: Primitives
-order: 109
+order: 100
 ---
 
 ## At a glance

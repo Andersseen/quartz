@@ -2,7 +2,7 @@
 title: Collection
 description: A registration store with DOM-order items, an active item, roving or active-descendant focus and typeahead — the engine under Select, Listbox, Combobox, Menu, Tabs and Tree.
 group: Core
-order: 20
+order: 30
 ---
 
 `CollectionStore<T extends CollectionItem>` keeps a signal of registered items sorted in **DOM order**, tracks one active item, and implements next/previous/first/last/typeahead on top of it. Primitives register their options with it; headers, group labels and separators are never registered, so they are skipped by navigation automatically.

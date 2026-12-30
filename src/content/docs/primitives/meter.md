@@ -2,7 +2,7 @@
 title: Meter
 description: Accessible scalar measurement within a meaningful range.
 group: Primitives
-order: 106
+order: 100
 ---
 
 Meter describes a current measurement in a known range; it does not measure progress toward completion. Use native `<meter>` when its built-in semantics and visual presentation work for your application.

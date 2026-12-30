@@ -2,7 +2,7 @@
 title: Drag & Drop
 description: 'Sortable lists, between-container transfers and drop zones built on the native HTML5 drag-and-drop API. Pointer infrastructure: accessible keyboard and touch alternatives are composed by the consumer.'
 group: Core
-order: 35
+order: 30
 ---
 
 ## At a glance

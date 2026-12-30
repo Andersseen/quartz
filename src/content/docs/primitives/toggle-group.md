@@ -2,7 +2,7 @@
 title: ToggleGroup
 description: 'A group of toggle buttons with single or multiple selection, explicit allowDeselection, Collection-powered roving focus, RTL-aware keys, a user-only committed output and an Angular Forms adapter.'
 group: Primitives
-order: 115
+order: 101
 ---
 
 ## At a glance

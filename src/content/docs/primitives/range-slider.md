@@ -2,7 +2,7 @@
 title: RangeSlider
 description: 'A two-thumb headless range slider with coordinated low/high state, non-crossing thumbs, minimum distance, nearest-thumb track press, RTL and vertical geometry, and an Angular Forms adapter with a { low, high } value.'
 group: Primitives
-order: 121
+order: 100
 ---
 
 ## At a glance
@@ -103,7 +103,7 @@ Two `role="slider"` thumbs with distinct names, `aria-valuenow`, `aria-valuemin`
 
 `RangeSliderControlDirective` (`[qzRangeSlider]` + `formControl` / `formControlName` / `ngModel`). Value `{ low: number; high: number }`. `writeValue` is silent; `null` / `undefined` (e.g. `reset()`) show the full `min..max` range; other shapes are ignored. `onChange` fires once per `valueChangeCommitted`; touched fires when focus leaves the control (moving between the two thumbs does not touch it).
 
-**Volt UI mapping.** Volt's `volt-range-slider` has `low` / `high` inputs and a CVA value of `[low, high]`. Map with `value => ({ low: value[0], high: value[1] })` and back; Volt ignores a `null` write, Quartz resets to the full range.
+**Mapping a tuple.** A control that stores `[low, high]` maps with `value => ({ low: value[0], high: value[1] })` and back. A `null` write resets to the full range.
 
 ## Styling hooks
 

@@ -2,7 +2,7 @@
 title: Viewport
 description: 'Reactive viewport dimensions and breakpoint matching powered by Angular signals. No RxJS, no subscriptions — just signals that update automatically.'
 group: Core
-order: 37
+order: 30
 ---
 
 ## At a glance

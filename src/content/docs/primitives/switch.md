@@ -2,7 +2,7 @@
 title: Switch
 description: 'A compact button-based ARIA switch for boolean state. Use it where the change takes effect immediately.'
 group: Primitives
-order: 111
+order: 100
 ---
 
 ## At a glance

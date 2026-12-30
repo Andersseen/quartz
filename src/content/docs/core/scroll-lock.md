@@ -2,7 +2,7 @@
 title: Scroll Lock
 description: 'A small Document-scoped foundation for locking body scroll across nested dialogs, drawers and floating workflows.'
 group: Core
-order: 33
+order: 30
 ---
 
 ## At a glance

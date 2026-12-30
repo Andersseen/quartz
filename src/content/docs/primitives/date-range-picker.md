@@ -2,7 +2,7 @@
 title: DateRangePicker
 description: 'A headless inline calendar for local civil date ranges, including partial selection, preview, RTL keyboard behavior and Angular Forms.'
 group: Primitives
-order: 123
+order: 100
 ---
 
 ## At a glance

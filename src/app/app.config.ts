@@ -7,9 +7,10 @@ import { provideContent, withMarkdownRenderer } from '@analogjs/content';
 import { provideFileRouter, requestContextInterceptor, withExtraRoutes } from '@analogjs/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
-import { defineDoqConfig, doqRoutes, provideDoq } from '@doqs/analog';
+import { DoqIndexComponent, defineDoqConfig, doqRoutes, provideDoq } from '@doqs/analog';
 import { provideVoltTheme } from '@voltui/components';
 import { provideMovement } from 'angular-movement';
+import { DocsIndexIntroComponent } from './components/docs-index/docs-index-intro.component';
 import { doqPaths } from '../doq.paths';
 import { DOC_DEMOS } from './docs-demos/registry';
 import { DOC_PLAYGROUNDS } from './docs-playgrounds/registry';
@@ -36,6 +37,19 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideFileRouter(
       withExtraRoutes([
+        // The documentation index lists a short selection; Doqs would list all 420 documents.
+        {
+          path: 'docs',
+          pathMatch: 'full',
+          component: DoqIndexComponent,
+          providers: [
+            provideDoq({
+              ...doqConfig,
+              contentDirectory: 'docs-index',
+              slots: { indexAfterIntro: DocsIndexIntroComponent },
+            }),
+          ],
+        },
         ...doqRoutes(doqConfig),
         // One page per component (playground, examples, install). Registered explicitly, like the
         // fixtures below, so the production static router never reaches the JIT fallback.
