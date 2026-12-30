@@ -5,8 +5,8 @@
   --bg-primary: #0a0a0c;
   --bg-secondary: #0f0f13;
   --bg-tertiary: #161620;
-  --primary: #8b5cf6;
-  --primary-hover: #7c3aed;
+  --primary: #34d399;
+  --primary-hover: #34d399;
   --text-primary: #ffffff;
   --text-secondary: #9ca3af;
   --text-muted: #6b7280;
@@ -71,10 +71,10 @@ body {
 @keyframes pulse-glow {
   0%,
   100% {
-    box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+    box-shadow: 0 0 20px rgba(52, 211, 153, 0.4);
   }
   50% {
-    box-shadow: 0 0 40px rgba(139, 92, 246, 0.4);
+    box-shadow: 0 0 40px rgba(52, 211, 153, 0.4);
   }
 }
 
@@ -177,9 +177,9 @@ qz-toast {
 
 /* ─── Headless Demo System ─────────────────────────────────────────────────── */
 :root {
-  --hd-border: 1px dashed rgba(139, 92, 246, 0.5);
-  --hd-label-bg: rgba(139, 92, 246, 0.12);
-  --hd-label-color: #a78bfa;
+  --hd-border: 1px dashed rgba(52, 211, 153, 0.5);
+  --hd-label-bg: rgba(52, 211, 153, 0.12);
+  --hd-label-color: #34d399;
   --hd-label-font: 0.65rem;
   --hd-secondary-border: 1px dashed rgba(99, 102, 241, 0.4);
   --hd-secondary-label-bg: rgba(99, 102, 241, 0.1);
@@ -188,7 +188,7 @@ qz-toast {
   --hd-handle-label-bg: rgba(217, 70, 239, 0.1);
   --hd-handle-label-color: #e879f9;
   --hd-surface: rgba(255, 255, 255, 0.025);
-  --hd-surface-hover: rgba(139, 92, 246, 0.04);
+  --hd-surface-hover: rgba(52, 211, 153, 0.04);
 }
 
 .hd {
@@ -288,9 +288,9 @@ qz-toast {
   align-items: center;
   gap: 0.35rem;
   padding: 0.2rem 0.55rem;
-  background: rgba(139, 92, 246, 0.1);
-  color: #a78bfa;
-  border: 1px solid rgba(139, 92, 246, 0.2);
+  background: rgba(52, 211, 153, 0.1);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.2);
   border-radius: 4px;
   font-size: 0.7rem;
   font-family: 'JetBrains Mono', 'Fira Code', monospace;

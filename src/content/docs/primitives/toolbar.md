@@ -2,7 +2,7 @@
 title: Toolbar
 description: 'A headless action toolbar with roving focus, orientation and direction aware keyboard navigation.'
 group: Primitives
-order: 116
+order: 101
 ---
 
 ## At a glance

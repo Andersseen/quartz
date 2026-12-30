@@ -2,7 +2,7 @@
 title: Checkbox
 description: 'A headless ARIA checkbox for button-based boolean or mixed state. It owns semantics and state hooks, never checkmarks or visuals.'
 group: Primitives
-order: 112
+order: 100
 ---
 
 ## At a glance

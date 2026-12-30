@@ -2,7 +2,7 @@
 title: Dismiss
 description: One layered controller for Escape, outside pointer, focus-outside and scroll dismissal.
 group: Core
-order: 22
+order: 30
 ---
 
 `createDismissController` implements the dismissal rules shared by every floating surface. Controllers on one `Document` form a stack: only the top layer reacts, and a single physical event dismisses a single layer.

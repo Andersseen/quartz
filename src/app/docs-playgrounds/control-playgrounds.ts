@@ -162,7 +162,7 @@ export class TabsPlaygroundComponent {
       [(pressed)]="current"
       [disabled]="disabled()"
       (pressedChangeCommitted)="committed.emit(String($event))"
-      class="${BTN} data-[qz-state=on]:bg-fuchsia-500/20"
+      class="${BTN} data-[qz-state=on]:bg-emerald-500/20"
     >
       Bold: {{ current() ? 'on' : 'off' }}
     </button>
@@ -252,7 +252,7 @@ export class ToggleGroupPlaygroundComponent {
           >
             <div
               qzSliderRange
-              class="h-full bg-cyan-400"
+              class="h-full bg-emerald-400"
               [style.width]="'var(--qz-slider-percent)'"
             ></div>
             <button
@@ -269,7 +269,7 @@ export class ToggleGroupPlaygroundComponent {
           >
             <div
               qzSliderRange
-              class="absolute bottom-0 w-full bg-cyan-400"
+              class="absolute bottom-0 w-full bg-emerald-400"
               [style.height]="'var(--qz-slider-percent)'"
             ></div>
             <button
@@ -334,7 +334,7 @@ export class SliderPlaygroundComponent {
           >
             <div
               qzRangeSliderRange
-              class="absolute h-full bg-cyan-400"
+              class="absolute h-full bg-emerald-400"
               [style.left]="'var(--qz-range-low-percent)'"
               [style.width]="'var(--qz-range-size-percent)'"
             ></div>
@@ -358,7 +358,7 @@ export class SliderPlaygroundComponent {
           >
             <div
               qzRangeSliderRange
-              class="absolute w-full bg-cyan-400"
+              class="absolute w-full bg-emerald-400"
               [style.bottom]="'var(--qz-range-low-percent)'"
               [style.height]="'var(--qz-range-size-percent)'"
             ></div>

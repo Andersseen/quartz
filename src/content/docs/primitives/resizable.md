@@ -2,7 +2,7 @@
 title: Resizable
 description: 'Resizable panels on the Core Splitter: a keyboard- and pointer-operable separator with ARIA values, clamping, RTL mirroring and observable resizing state.'
 group: Primitives
-order: 103
+order: 100
 ---
 
 Quartz does not ship a second resizing engine. **Resizable** is the Core [Splitter](/docs/core/splitter): `qzSplitterContainer`, `qzSplitterPanel` and `qzSplitterHandle`. The Splitter is the behavior (position, constraints, input, ARIA); any visual resizable layout is yours.
@@ -103,7 +103,7 @@ Quartz applies only structural styles (flex layout, panel sizes, `touch-action: 
 
 ## Splitter vs a visual resizable layout
 
-The Splitter provides state and semantics; Volt's `resizable` also renders panels with a visual grip. Reproduce that styling in your CSS. There is no panel collapse, persistence or arbitrary N-panel group in this milestone.
+The Splitter provides state and semantics; draw the panels and the grip in your CSS. There is no persistence and no group of more than two panels.
 
 ## SSR
 

@@ -1,11 +1,11 @@
 ---
 title: Upgrading to 0.20
-description: What changes in the 0.20 development line (engineering milestone 0.40) - additive Popover and Menu delays and Menu activation modes, plus three small Menu behaviour fixes to check.
+description: What changes in 0.20 - additive Popover and Menu delays and Menu activation modes, plus three small Menu behaviour fixes to check.
 group: Migration
 order: 953
 ---
 
-0.20.0 has **no breaking API change**: the API guard reports 0 BREAKING changes against the real published 0.19.0 packages (baseline `docs/api/baselines/0.19.0`). Core and Primitives still move together. The application built for 0.19.0 compiles and passes its suite unchanged on the 0.20 tarballs (`pnpm verify:consumer:upgrade`), so this release has no migration steps.
+0.20.0 has **no breaking API change** from 0.19.0. Core and Primitives still move together. The application built for 0.19.0 compiles and passes its suite unchanged on 0.20, so this release has no migration steps.
 
 ## Added
 

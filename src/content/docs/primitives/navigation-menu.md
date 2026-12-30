@@ -2,7 +2,7 @@
 title: NavigationMenu
 description: 'Site navigation links with one responsive, keyboard accessible flyout panel.'
 group: Primitives
-order: 117
+order: 100
 ---
 
 ## At a glance
@@ -54,4 +54,4 @@ Quartz uses Core Overlay for positioning and a single dismissal owner for the ac
 
 Use [Navbar](/docs/primitives/navbar) for a site header shell, [Menu](/docs/primitives/menu) for popup commands, [Toolbar](/docs/primitives/toolbar) for grouped actions, and [Pagination](/docs/primitives/pagination) for page controls. NavigationMenu represents site destinations; it is not a command menu or an action toolbar.
 
-Quartz provides `data-qz-navigation-menu`, item and open-state hooks; consumer CSS owns all visuals. Compared with Volt, Quartz keeps its own input aliases and relies on consumer-owned markup and styles.
+Quartz provides `data-qz-navigation-menu`, item and open-state hooks; consumer CSS owns all visuals.

@@ -2,7 +2,7 @@
 title: Drawer
 description: 'A modal panel anchored to a viewport edge, built on Dialog: physical and writing-direction-aware sides, focus management, inert background, scroll lock and an exit-presence lifecycle for CSS transitions.'
 group: Primitives
-order: 101
+order: 100
 ---
 
 A Drawer is a [Dialog](/docs/primitives/dialog) anchored to an edge. It uses the same focus trap, focus restoration, background inertness, scroll lock and Escape/backdrop dismissal; it adds a side model, exit presence and lifecycle state hooks. Quartz ships no styling: you own width, height, background and motion.
@@ -102,6 +102,6 @@ Use `DialogService` for a centered modal; use `DrawerService` when the surface i
 
 `open()` returns an already-closed `DialogRef` on the server and renders nothing. Open drawers from user interaction in the browser.
 
-## Differences from Volt and limitations
+## Limitations
 
-Quartz does not implement swipe or gesture-to-dismiss, nor Volt's visual styles. The side is not reactive after open. Width and height are consumer concerns; the panel only applies `max-width`/`max-height: 100%` and `overflow: auto`.
+Quartz does not implement swipe or gesture-to-dismiss. The side is not reactive after open. Width and height are consumer concerns; the panel only applies `max-width`/`max-height: 100%` and `overflow: auto`.

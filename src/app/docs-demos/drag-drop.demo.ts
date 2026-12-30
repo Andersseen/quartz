@@ -205,7 +205,7 @@ export class DragDropDemoComponent {
   readonly freeCanvas = viewChild<ElementRef<HTMLElement>>('freeCanvas');
 
   readonly freeNodes = signal([
-    { id: 'n1', label: 'A', color: '#7c3aed', x: 32, y: 32 },
+    { id: 'n1', label: 'A', color: '#34d399', x: 32, y: 32 },
     { id: 'n2', label: 'B', color: '#2563eb', x: 140, y: 60 },
     { id: 'n3', label: 'C', color: '#059669', x: 68, y: 130 },
     { id: 'n4', label: 'D', color: '#d97706', x: 220, y: 100 },

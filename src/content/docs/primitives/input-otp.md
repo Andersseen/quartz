@@ -2,7 +2,7 @@
 title: InputOTP
 description: 'A headless one-time-code input with one focusable text field and presentational slots.'
 group: Primitives
-order: 181
+order: 100
 ---
 
 ## At a glance
@@ -51,9 +51,9 @@ The input uses `autocomplete="one-time-code"`. Slot spans expose `data-index`, `
 
 There is no built-in visual styling. The real input stays keyboard-operable and accessible; slots are presentational and hidden from assistive technology.
 
-## API reference and Volt differences
+## API reference
 
 - [`InputOtpComponent`](/docs/reference/api/primitives/input-otp-component)
 - [`InputOtpControlDirective`](/docs/reference/api/forms/input-otp-control-directive)
 
-Quartz exposes one Angular component with a string model and presentational slot spans; it does not mirror Volt's slot component API. The UI does not verify codes or provide an authentication backend. Behavior uses the browser's native text input and clipboard events.
+Quartz exposes one Angular component with a string model and presentational slot spans. The UI does not verify codes or provide an authentication backend. Behavior uses the browser's native text input and clipboard events.

@@ -2,7 +2,7 @@
 title: Virtual Scroll
 description: 'Efficiently render massive lists by only mounting DOM nodes that are visible in the viewport. Fully headless — you control the markup and styling.'
 group: Core
-order: 36
+order: 30
 ---
 
 ## At a glance

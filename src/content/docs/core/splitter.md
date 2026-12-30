@@ -2,7 +2,7 @@
 title: Splitter
 description: 'Resizable panel system with keyboard navigation, touch support, and flexible constraints. Perfect for IDE-style layouts and dashboards.'
 group: Core
-order: 34
+order: 30
 ---
 
 ## At a glance

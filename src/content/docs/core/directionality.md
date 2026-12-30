@@ -2,7 +2,7 @@
 title: Directionality
 description: "Resolves LTR/RTL once, then exposes it as a signal plus small, widget-agnostic helpers — logical inline-start/end and the arrow key each one maps to — so Core foundations (and anything built on them) don't each bake in their own left/right assumption."
 group: Core
-order: 32
+order: 30
 ---
 
 ## At a glance

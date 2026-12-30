@@ -2,7 +2,7 @@
 title: Tree
 description: 'Headless tree component with expandable nodes, selection support, and full template customization. Perfect for file explorers, navigation menus, and nested lists.'
 group: Primitives
-order: 117
+order: 101
 ---
 
 ## At a glance
@@ -160,4 +160,4 @@ kept only for ids that still exist (one id when single-select). Changing `loadCh
 replaced or the tree was destroyed is discarded.
 
 **ARIA.** `role="tree"` (+ `aria-multiselectable` when `multiSelect`), `treeitem` with `aria-level`, `aria-setsize`, `aria-posinset`, `aria-expanded` (only for nodes with children), `aria-selected`, `aria-disabled`, `aria-busy`
-while loading, `role="group"` for children. Name the tree with `aria-label`/`aria-labelledby`. DOM and axe assertions do **not** prove screen-reader speech; manual rows remain pending.
+while loading, `role="group"` for children. Name the tree with `aria-label`/`aria-labelledby`. It has not been tested by hand with a screen reader.

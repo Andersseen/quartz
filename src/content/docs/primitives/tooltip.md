@@ -2,7 +2,7 @@
 title: Tooltip
 description: 'Accessible, hover/focus tooltip with configurable placement, delays, and rich templates. Built on the same overlay engine as dialogs and menus.'
 group: Primitives
-order: 102
+order: 101
 ---
 
 > String tooltips use the same portal wrapper as template tooltips. Use the tooltip role or class to target the element.
@@ -196,6 +196,6 @@ The directive listens to `focusin`/`focusout`, so it also works on a wrapper aro
 
 A tooltip is a non-interactive description (`role="tooltip"`, `aria-describedby`, hover/focus, Escape) and must not contain focusable content. Use [Popover](/docs/primitives/popover) for interactive surfaces.
 
-## Differences from Volt and limitations
+## Limitations
 
 No visual arrow markup or colors are provided, and no Floating UI dependency is used. Template tooltips are positioned by Overlay; text tooltips use the same positioning function and are re-measured on resize.

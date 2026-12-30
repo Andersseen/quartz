@@ -2,7 +2,7 @@
 title: Progress
 description: Accessible progressbar semantics for work moving toward completion.
 group: Primitives
-order: 105
+order: 100
 ---
 
 Progress measures movement toward completion. Use native `<progress>` when its built-in semantics and rendering fit your use case; Quartz is useful when you need a composed, fully consumer-styled indicator.

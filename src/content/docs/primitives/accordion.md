@@ -2,7 +2,7 @@
 title: Accordion
 description: 'Disclosure sections with single, collapsible or multiple open state, accessible trigger/panel relationships and optional header arrow navigation.'
 group: Primitives
-order: 110
+order: 100
 ---
 
 ## At a glance
@@ -60,4 +60,4 @@ Accordion supports `vertical` (default) and `horizontal` header navigation. Arro
 
 The value remains consumer-owned through `[(value)]`; multiple mode uses an array. Items can be added or removed dynamically, and keyboard focus follows current DOM order. Trigger/panel IDs and relationships are managed by the directives. Provide labels in the trigger text and keep the panel content in consumer markup. Styling remains consumer-owned; `data-qz-state` and disabled hooks are available. The directives are safe for prerendering and do not create browser resources during server rendering.
 
-Use [Toolbar](/docs/primitives/toolbar) for action groups and [NavigationMenu](/docs/primitives/navigation-menu) for site links with flyouts. Accordion is a disclosure pattern and is not interchangeable with Menu or Navbar. Its public API is Quartz's own, rather than Volt's internal symbols.
+Use [Toolbar](/docs/primitives/toolbar) for action groups and [NavigationMenu](/docs/primitives/navigation-menu) for site links with flyouts. Accordion is a disclosure pattern and is not interchangeable with Menu or Navbar.

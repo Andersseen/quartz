@@ -16,11 +16,10 @@ import {
   type OverlayPlacement,
 } from '@quartz-headless/core';
 import { TooltipDirective } from '@quartz-headless/primitives';
-import { VoltButton } from '@voltui/components';
 
 @Component({
   selector: 'app-overlay-demo',
-  imports: [OverlayTriggerDirective, TooltipDirective, VoltButton],
+  imports: [OverlayTriggerDirective, TooltipDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './overlay.demo.html',
 })

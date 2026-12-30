@@ -1,14 +1,11 @@
 ---
 title: Upgrading to 0.19
-description: What changes in the 0.19 development line (engineering milestone 0.39) - additive API and the observable behaviour changes to check in Combobox, Select, Menu and Overlay.
+description: What changes in 0.19 - additive API and the observable behaviour changes to check in Combobox, Select, Menu and Overlay.
 group: Migration
 order: 952
 ---
 
-The 0.19 candidate has **no breaking API change**: the API guard reports 0 BREAKING and 7 ADDITIVE changes against the published 0.17.0 baseline. Core and Primitives still move together.
-
-> [!IMPORTANT]
-> **Unreleased: 0.19.0 development only.** Nothing here is on npm. The latest published version is `0.17.0`; the never-published `0.18.0` candidate is superseded. Evaluate with the verified candidate tarballs described on [Versions and availability](/docs/reference/versions).
+0.19.0 has **no breaking API change** from 0.17.0, and seven additions. There is no 0.18.0 on npm. Core and Primitives still move together.
 
 ## Accessibility changes since 0.17
 

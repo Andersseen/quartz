@@ -2,7 +2,7 @@
 title: Toggle
 description: 'A button-based pressed/unpressed toggle with aria-pressed, a user-only committed output and an Angular Forms adapter.'
 group: Primitives
-order: 114
+order: 100
 ---
 
 ## At a glance

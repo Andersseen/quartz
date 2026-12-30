@@ -65,26 +65,26 @@
 }
 
 /* Prism token colours for the website's own code blocks. */
-.code-tokens .token.comment {
+:is(.code-tokens, .doq-markdown pre) .token.comment {
   color: #8b97ab;
 }
-.code-tokens .token.keyword,
-.code-tokens .token.operator {
+:is(.code-tokens, .doq-markdown pre) .token.keyword,
+:is(.code-tokens, .doq-markdown pre) .token.operator {
   color: #c4b5fd;
 }
-.code-tokens .token.string,
-.code-tokens .token.template-string {
+:is(.code-tokens, .doq-markdown pre) .token.string,
+:is(.code-tokens, .doq-markdown pre) .token.template-string {
   color: #86efac;
 }
-.code-tokens .token.function,
-.code-tokens .token.class-name {
+:is(.code-tokens, .doq-markdown pre) .token.function,
+:is(.code-tokens, .doq-markdown pre) .token.class-name {
   color: #67e8f9;
 }
-.code-tokens .token.number,
-.code-tokens .token.boolean {
+:is(.code-tokens, .doq-markdown pre) .token.number,
+:is(.code-tokens, .doq-markdown pre) .token.boolean {
   color: #fcd34d;
 }
-.code-tokens .token.punctuation {
+:is(.code-tokens, .doq-markdown pre) .token.punctuation {
   color: #94a0b3;
 }
 

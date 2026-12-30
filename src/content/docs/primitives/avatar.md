@@ -2,7 +2,7 @@
 title: Avatar
 description: Image loading and consumer supplied fallback behavior.
 group: Primitives
-order: 107
+order: 100
 ---
 
 Avatar manages whether a profile image has loaded and when to show a supplied fallback. Use native `<img>` when you do not need managed load and error state.

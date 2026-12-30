@@ -36,4 +36,4 @@ Automated: axe-core scans of representative open/active states in Chromium, Fire
 
 ## Automated and manual verification
 
-The consumer suite runs axe-core on meaningful states (modal open, nested popup, menu expanded, validation errors, disabled controls, drawer/sidebar, OTP, dropzone, toast, separator) and asserts names, ARIA relationships, focus order, focus restoration and keyboard dismissal independently of axe. A manual screen-reader matrix (`docs/releases/0.17-manual-a11y.md`) is **pending**: automated checks do not replace it.
+The consumer suite runs axe-core on meaningful states (modal open, nested popup, menu expanded, validation errors, disabled controls, drawer/sidebar, OTP, dropzone, toast, separator) and asserts names, ARIA relationships, focus order, focus restoration and keyboard dismissal independently of axe. It has not been tested by hand with screen readers yet, and automated checks do not replace that: test your own screens with the ones your users have.

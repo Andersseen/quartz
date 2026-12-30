@@ -2,7 +2,7 @@
 title: Sidebar
 description: 'Application navigation sidebar behaviour for push and overlay layouts, collapsed state, responsive mode switching and logical inline sides.'
 group: Primitives
-order: 118
+order: 100
 ---
 
 ## At a glance

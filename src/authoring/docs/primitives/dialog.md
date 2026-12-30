@@ -2,7 +2,7 @@
 title: Dialog & Drawer
 description: 'Portal-based dialog system with backdrop, scroll lock, keyboard handling, and 5 positioning modes. Build modal dialogs and side drawers with complete layout control.'
 group: Primitives
-order: 101
+order: 100
 ---
 
 ## At a glance

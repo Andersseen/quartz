@@ -8,11 +8,10 @@ import {
   type CollectionItem,
   type Direction,
 } from '@quartz-headless/core';
-import { VoltButton } from '@voltui/components';
 
 @Component({
   selector: 'app-directionality-demo',
-  imports: [VoltButton, OverlayTriggerDirective],
+  imports: [OverlayTriggerDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './directionality.demo.html',
 })

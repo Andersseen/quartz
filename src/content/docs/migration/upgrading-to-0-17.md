@@ -5,11 +5,8 @@ group: Migration
 order: 951
 ---
 
-`0.17.0` is the first npm release after `0.16.0`. It has **no breaking API change**: the API guard run against the published `0.16.0` tarballs reports 0 BREAKING and 7 ADDITIVE changes.
+`0.17.0` is the first npm release after `0.16.0`. It has **no breaking API change**, and seven additions.
 Both packages move in lockstep, and `@quartz-headless/primitives` peers on `@quartz-headless/core@^0.17.0`.
-
-> [!IMPORTANT]
-> **Unreleased: 0.17.0 candidate only.** `0.17.0` is a prepared candidate; the latest published version is still `0.16.0`. The install command below works only once `0.17.0` is on npm; until then, evaluate the candidate tarballs as described on [Versions and availability](/docs/reference/versions). The API is a freeze candidate, not frozen.
 
 ## Peer dependencies
 
@@ -98,4 +95,4 @@ visibility limits are listed in [`accidental-public-api.md`](https://github.com/
 ## Verified
 
 The repository's upgrade scenario installs the real `0.16.0` packages, builds and exercises one application (overlays, Forms, Select, Combobox, FormField, Toast, Accordion, Tree, Navbar, Stepper, Overlay trigger, VirtualScroll, SSR and hydration), swaps in
-the `0.17.0` candidate tarballs, and then applies only the two edits above. It does not patch installed Quartz files.
+the `0.17.0` packages, and then applies only the two edits above. It does not patch installed Quartz files.

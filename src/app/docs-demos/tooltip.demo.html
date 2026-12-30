@@ -31,13 +31,14 @@
 
       <div class="flex items-center gap-4 flex-wrap justify-center">
         @for (p of placements; track p.value) {
-          <volt-button
-            variant="outline"
+          <button
+            type="button"
+            class="btn btn--secondary"
             [qzTooltip]="p.label + ' tooltip'"
             [tooltipPlacement]="p.value"
           >
             {{ p.label }}
-          </volt-button>
+          </button>
         }
       </div>
     </section>
@@ -50,9 +51,14 @@
       </p>
 
       <div class="flex items-center gap-4 flex-wrap justify-center">
-        <volt-button variant="outline" [qzTooltip]="statsTpl" tooltipPlacement="bottom">
+        <button
+          type="button"
+          class="btn btn--secondary"
+          [qzTooltip]="statsTpl"
+          tooltipPlacement="bottom"
+        >
           View Stats
-        </volt-button>
+        </button>
 
         <ng-template #statsTpl>
           <div
@@ -87,24 +93,26 @@
       </p>
 
       <div class="flex items-center gap-4 flex-wrap justify-center">
-        <volt-button
-          variant="ghost"
+        <button
+          type="button"
+          class="btn btn--ghost"
           qzTooltip="Fast feedback"
           tooltipPlacement="top"
           [tooltipDelay]="0"
           [tooltipHideDelay]="0"
         >
           Instant
-        </volt-button>
-        <volt-button
-          variant="ghost"
+        </button>
+        <button
+          type="button"
+          class="btn btn--ghost"
           qzTooltip="Slow and steady"
           tooltipPlacement="top"
           [tooltipDelay]="800"
           [tooltipHideDelay]="400"
         >
           Delayed
-        </volt-button>
+        </button>
       </div>
     </section>
   </div>

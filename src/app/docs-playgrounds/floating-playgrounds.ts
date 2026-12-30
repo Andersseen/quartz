@@ -104,7 +104,7 @@ export class DrawerPlaygroundComponent {
     }
     .pg-handle:focus-visible,
     .pg-split[data-qz-resizing] .pg-handle {
-      background: #6d6df0;
+      background: #34d399;
       outline: none;
     }
   `,

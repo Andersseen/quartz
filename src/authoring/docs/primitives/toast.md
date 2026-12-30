@@ -2,7 +2,7 @@
 title: Toast
 description: Transient application feedback that does not interrupt the page.
 group: Primitives
-order: 103
+order: 100
 ---
 
 Toast communicates transient application feedback without taking over the page. Use an inline status message for persistent or field-specific information; use native browser notifications only when the application needs OS-level notification behavior.

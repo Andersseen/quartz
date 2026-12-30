@@ -3,7 +3,7 @@
 title: Combobox
 description: 'An editable WAI-ARIA combobox with input-owned focus, active-descendant suggestions, filtering and Overlay positioning.'
 group: Primitives
-order: 108
+order: 100
 ---
 
 ## At a glance

@@ -39,7 +39,7 @@ export interface VersionCompat {
 export const VERSION_COMPAT: VersionCompat = {
   "published": "0.21.0",
   "publishedTag": "v0.21.0",
-  "publishedAngular": "Angular 21.2 and 22 (declared peers; the 0.21.0 tarballs were verified against 21.2.0, 21.2.25 and 22.2.4 by the guarded release)",
+  "publishedAngular": "Angular 21.2 and 22",
   "candidate": null,
   "candidateStatus": null,
   "candidateAngular": null,

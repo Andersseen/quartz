@@ -2,7 +2,7 @@
 title: Autofill
 description: 'Best-effort browser autofill transition detection for native text inputs.'
 group: Primitives
-order: 182
+order: 100
 ---
 
 ## At a glance
@@ -60,7 +60,7 @@ The directive has no initialization-time DOM work, so SSR is a no-op. Browser an
 
 Inputs are `startAnimationName` and `cancelAnimationName`; the `autofilledChange` output emits only detected state changes. The directive adds `data-autofilled` while active. It has no separate disabled state: native `disabled` and `readonly` continue to control input interaction. Keyboard behavior and focus remain native. This directive does not alter labels, descriptions or ARIA; name the native field as usual.
 
-## API reference and Volt differences
+## API reference
 
 - [`AutofillDirective`](/docs/reference/api/primitives/autofill-directive)
 

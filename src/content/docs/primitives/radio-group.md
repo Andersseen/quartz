@@ -2,7 +2,7 @@
 title: RadioGroup
 description: 'A standalone radio group with Collection-powered registration, roving focus, disabled skipping, orientation and RTL.'
 group: Primitives
-order: 113
+order: 100
 ---
 
 ## At a glance

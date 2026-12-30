@@ -2,7 +2,7 @@
 title: Select
 description: 'A button-triggered select (single or multiple, with groups) that renders a WAI-ARIA listbox popup with Quartz-owned keyboard, dismissal and positioning.'
 group: Primitives
-order: 106
+order: 100
 ---
 
 ## At a glance

@@ -2,7 +2,7 @@
 title: DatePicker
 description: 'A headless inline calendar for a single local civil date, with keyboard navigation, locale-aware names and Angular Forms support.'
 group: Primitives
-order: 122
+order: 100
 ---
 
 ## At a glance

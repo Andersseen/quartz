@@ -9,13 +9,14 @@
       </p>
 
       <div class="flex flex-col items-center gap-6">
-        <volt-button
-          variant="outline"
+        <button
+          type="button"
+          class="btn btn--secondary"
           data-testid="directionality-toggle"
           (click)="toggleDirection()"
         >
           Toggle direction — currently {{ direction() === 'ltr' ? 'LTR' : 'RTL' }}
-        </volt-button>
+        </button>
 
         <div class="flex gap-8 text-center">
           <div class="flex flex-col items-center gap-1">
@@ -87,10 +88,10 @@
 
       <div class="flex items-center justify-center" [attr.dir]="direction()">
         <!-- A native button carries the trigger so aria-expanded/aria-controls sit on the
-             element that takes focus (a volt-button wrapper would hold them on a non-focusable host). -->
+             element that takes focus (a component wrapper would hold them on a non-focusable host). -->
         <button
           type="button"
-          class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer select-none h-10 rounded-md px-4 text-sm bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 active:scale-[0.98]"
+          class="btn btn--primary"
           qzOverlayTrigger
           #dirMenu="qzOverlay"
           [overlayTemplate]="menuTpl"

@@ -9,11 +9,9 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DialogService, DialogRef, type DialogPosition } from '@quartz-headless/primitives';
-import { VoltButton } from '@voltui/components';
 
 @Component({
   selector: 'app-dialog-demo',
-  imports: [VoltButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './dialog.demo.html',
 })

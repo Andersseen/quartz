@@ -2,7 +2,7 @@
 title: Navbar
 description: 'Headless navbar behaviour for sticky state, scrolled/stuck hooks, scroll direction, reveal state and responsive mobile menu control.'
 group: Primitives
-order: 119
+order: 100
 ---
 
 ## At a glance

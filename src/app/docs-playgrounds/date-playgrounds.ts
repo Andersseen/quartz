@@ -70,11 +70,11 @@ const CALENDAR_IMPORTS = [
         @for (week of calendar.weeks(); track $index) {
           <div qzCalendarRow class="grid grid-cols-7 gap-1">
             @for (day of week; track day.date.getTime()) {
-              <div [qzCalendarCell]="day" class="p-1 data-[qz-in-range]:bg-cyan-500/20">
+              <div [qzCalendarCell]="day" class="p-1 data-[qz-in-range]:bg-emerald-500/20">
                 <button
                   [qzCalendarDateButton]="day"
                   [locale]="locale()"
-                  class="size-9 rounded data-[qz-selected]:bg-cyan-500 data-[qz-selected]:text-[#0f1115] data-[qz-disabled]:opacity-35"
+                  class="size-9 rounded data-[qz-selected]:bg-emerald-500 data-[qz-selected]:text-[#0f1115] data-[qz-disabled]:opacity-35"
                 >
                   {{ day.day }}
                 </button>
@@ -153,12 +153,12 @@ export class DatePickerPlaygroundComponent {
             @for (day of week; track day.date.getTime()) {
               <div
                 [qzCalendarCell]="day"
-                class="p-1 data-[qz-in-range]:bg-cyan-500/20 data-[qz-range-preview]:bg-cyan-500/10"
+                class="p-1 data-[qz-in-range]:bg-emerald-500/20 data-[qz-range-preview]:bg-emerald-500/10"
               >
                 <button
                   [qzCalendarDateButton]="day"
                   [locale]="locale()"
-                  class="size-9 rounded data-[qz-range-start]:bg-cyan-500 data-[qz-range-end]:bg-cyan-500 data-[qz-range-start]:text-[#0f1115] data-[qz-range-end]:text-[#0f1115] data-[qz-disabled]:opacity-35"
+                  class="size-9 rounded data-[qz-range-start]:bg-emerald-500 data-[qz-range-end]:bg-emerald-500 data-[qz-range-start]:text-[#0f1115] data-[qz-range-end]:text-[#0f1115] data-[qz-disabled]:opacity-35"
                 >
                   {{ day.day }}
                 </button>
