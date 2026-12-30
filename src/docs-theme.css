@@ -41,20 +41,32 @@
 }
 
 /*
- * Mobile reflow: long inline code (file paths, `Directive.member` names) and the index cards did
- * not wrap, so the page scrolled sideways at 360 px.
+ * Mobile reflow: long inline code, source links (`packages/…/file.ts:13`), API names in headings and
+ * the index cards did not wrap, so the page scrolled sideways at 360 px. Tables are the exception:
+ * Doqs gives them their own scroll, and wrapping there would squeeze columns to one letter.
  */
+.doq-root :is(h1, h2, h3, h4, p, li, dt, dd),
 .doq-markdown :not(pre) > code {
   overflow-wrap: anywhere;
+}
+.doq-markdown table :is(td, th, code) {
+  overflow-wrap: normal;
 }
 .doq-index-card {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
+/* A phone or tablet has no Ctrl key to press (Doqs shows the shortcut on every device). */
+@media (hover: none) and (pointer: coarse) {
+  .doq-search-trigger kbd {
+    display: none;
+  }
+}
+
 /*
- * Documentation version bar (0.33): which version these pages describe and, per page, what is not in
- * the published release. Uses the Doqs host tokens; chips carry text, never color alone.
+ * Documentation version bar (0.33): shown only while these pages describe something that npm does
+ * not have yet. Uses the Doqs host tokens; chips carry text, never color alone.
  */
 .qz-version-bar {
   max-width: 80rem;

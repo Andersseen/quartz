@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Every page declares its canonical address, documentation included, and the sitemap lists the final URLs with their trailing slash instead of 468 redirects.
 - Files under `/assets` are cached for a year; HTML is still revalidated on every visit.
 - Shared links show an image, and the `/e2e-*` test pages are marked `noindex`.
+- No page scrolls sideways on a 360 px phone: 194 pages did, because of the source links of the API reference. Wide tables scroll on their own.
+- The search shortcut is hidden on touch screens, and the version notice appears only while the documentation is ahead of npm.
 
 ### 0.21.0
 
