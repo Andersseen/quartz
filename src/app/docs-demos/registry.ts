@@ -38,19 +38,15 @@ import { StepperDemoComponent } from './stepper.demo';
 import { ToolbarDemoComponent } from './toolbar.demo';
 import { NavigationMenuDemoComponent } from './navigation-menu.demo';
 import { PaginationDemoComponent } from './pagination.demo';
-import { Controls014DemoComponent } from './controls-014.demo';
-import {
-  DrawerDemoComponent,
-  ResizableDemoComponent,
-  TooltipArrowDemoComponent,
-  PopoverArrowDemoComponent,
-  MenuGroupsDemoComponent,
-} from './floating-016.demo';
-import {
-  ProgressDemoComponent,
-  MeterDemoComponent,
-  AvatarDemoComponent,
-} from './feedback-indicators.demo';
+import { Controls014DemoComponent } from './controls-text-files.demo';
+import { DrawerDemoComponent } from './drawer.demo';
+import { ResizableDemoComponent } from './resizable.demo';
+import { TooltipArrowDemoComponent } from './tooltip-arrow.demo';
+import { PopoverArrowDemoComponent } from './popover-arrow.demo';
+import { MenuGroupsDemoComponent } from './menu-groups.demo';
+import { ProgressDemoComponent } from './progress.demo';
+import { MeterDemoComponent } from './meter.demo';
+import { AvatarDemoComponent } from './avatar.demo';
 
 @Component({
   selector: 'app-overlay-demo-loader',

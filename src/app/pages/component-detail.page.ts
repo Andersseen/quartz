@@ -1,4 +1,3 @@
-import { NgComponentOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,6 +12,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { DoqI18n, DoqPlaygroundComponent } from '@doqs/analog';
 import { map } from 'rxjs';
+import { ComponentExampleComponent } from '../components/component-example/component-example.component';
+import { ExampleCodeComponent } from '../components/component-example/example-code.component';
 import { HeaderComponent } from '../components/header/header.component';
 import { SkipLinkComponent } from '../components/skip-link/skip-link.component';
 import { DOC_DEMOS } from '../docs-demos/registry';
@@ -51,7 +52,8 @@ const ORDERED = GROUPS.flatMap((group) => group.entries);
     HomeFooterComponent,
     RouterLink,
     RouterLinkActive,
-    NgComponentOutlet,
+    ComponentExampleComponent,
+    ExampleCodeComponent,
     DoqPlaygroundComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -148,7 +150,11 @@ const ORDERED = GROUPS.flatMap((group) => group.entries);
                 <section class="mt-14" aria-labelledby="playground-title">
                   <h2 id="playground-title" class="component-section-title">Playground</h2>
                   <p class="mt-2 text-sm text-fg-muted">
-                    Change the inputs, watch the outputs and copy the usage code.
+                    {{
+                      playgroundDefinition(id).code?.length
+                        ? 'Change the inputs, watch the outputs and copy the usage code.'
+                        : 'Change the inputs and watch the outputs.'
+                    }}
                   </p>
                   <div class="doq-root qz-doq-embed mt-5">
                     <doq-playground
@@ -166,14 +172,11 @@ const ORDERED = GROUPS.flatMap((group) => group.entries);
                 </h2>
                 <div class="mt-5 grid gap-6">
                   @for (demo of content.demos; track demo) {
-                    <figure class="component-example">
-                      <figcaption class="component-example-caption">
-                        {{ demoTitle(demo, shown.name) }}
-                      </figcaption>
-                      <div class="component-example-stage">
-                        <ng-container [ngComponentOutlet]="demoComponent(demo)" />
-                      </div>
-                    </figure>
+                    <app-component-example
+                      [title]="demoTitle(demo, shown.name)"
+                      [source]="demo"
+                      [component]="demoComponent(demo)"
+                    />
                   }
                 </div>
               </section>
@@ -184,12 +187,17 @@ const ORDERED = GROUPS.flatMap((group) => group.entries);
                 </h2>
                 <p class="mt-2 max-w-2xl text-sm leading-6 text-fg-muted">
                   {{ current.name }} has no visual output of its own: it is the behaviour other
-                  primitives are built on. The documentation shows how to use it in a widget of your
-                  own.
+                  primitives are built on. This is how to use it in a widget of your own.
                 </p>
                 <a [routerLink]="current.path" class="site-focus link-arrow mt-2"
                   >Read the {{ current.name }} documentation</a
                 >
+              </section>
+              <section class="mt-14" aria-labelledby="usage-title">
+                <h2 id="usage-title" class="component-section-title">Usage</h2>
+                <div class="component-example mt-5">
+                  <app-example-code [source]="slug()" />
+                </div>
               </section>
             }
           }

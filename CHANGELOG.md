@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Shared links show an image, and the `/e2e-*` test pages are marked `noindex`.
 - No page scrolls sideways on a 360 px phone: 194 pages did, because of the source links of the API reference. Wide tables scroll on their own.
 - The search shortcut is hidden on touch screens, and the version notice appears only while the documentation is ahead of npm.
+- Every component page shows the code of its examples: the files that run, highlighted and with a copy button. 37 of 46 pages had none.
 
 ### 0.21.0
 
