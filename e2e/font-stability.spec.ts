@@ -1,4 +1,4 @@
-import { expect, test } from './support/test';
+import { expect, test, type Request } from './support/test';
 import { waitForHydration } from './support/readiness';
 
 test('a late Inter response does not move the catalogue link or swallow a click', async ({
@@ -8,12 +8,24 @@ test('a late Inter response does not move the catalogue link or swallow a click'
   // production stylesheet and font, not a mock @font-face that could hide a regression.
   let release!: () => void;
   const held = new Promise<void>((resolve) => (release = resolve));
+  let markRequested!: (request: Request) => void;
+  const requested = new Promise<Request>((resolve) => (markRequested = resolve));
+  let markAttempted!: () => void;
+  const attempted = new Promise<void>((resolve) => (markAttempted = resolve));
   await page.route('**/fonts/InterVariable.woff2', async (route) => {
+    markRequested(route.request());
     await held;
     // Simulate a genuinely late font, past the optional display block period. This is a network
     // condition under test, not a sleep used to wait for the UI to become ready.
     await new Promise((resolve) => setTimeout(resolve, 250));
-    await route.continue();
+    try {
+      await route.continue();
+    } catch (error) {
+      // An optional font may already have been abandoned by the browser.
+      if (!route.request().failure()) throw error;
+    } finally {
+      markAttempted();
+    }
   });
 
   try {
@@ -22,7 +34,9 @@ test('a late Inter response does not move the catalogue link or swallow a click'
     const card = page.locator('[data-entry="/docs/core/focus"]');
     const link = card.locator('h3 a');
     await link.click({ trial: true });
-    expect(await page.evaluate(() => document.fonts.status)).toBe('loading');
+    // The intercepted request, not FontFaceSet.status, proves the network is deliberately held.
+    // WebKit can already mark the optional font as settled before hydration finishes.
+    const fontRequest = await requested;
     const before = (await card.boundingBox())!;
     const linkBefore = (await link.boundingBox())!;
     await page.mouse.move(
@@ -32,9 +46,15 @@ test('a late Inter response does not move the catalogue link or swallow a click'
     await page.mouse.down();
 
     // Deliver the real font during the click, then let its layout effects reach the screen.
-    const response = page.waitForResponse('**/fonts/InterVariable.woff2');
+    const response = fontRequest.response();
     release();
-    expect((await response).ok()).toBe(true);
+    await attempted;
+    const received = await response;
+    if (received) {
+      expect(received.ok()).toBe(true);
+    } else {
+      expect(fontRequest.failure()).not.toBeNull();
+    }
     await page.evaluate(async () => {
       await document.fonts.ready;
       await new Promise<void>((resolve) =>
@@ -44,9 +64,12 @@ test('a late Inter response does not move the catalogue link or swallow a click'
     const inter = await page.evaluate(() =>
       [...document.fonts]
         .filter((font) => font.family.replace(/['"]/g, '') === 'Inter')
-        .map((font) => ({ status: font.status, display: font.display })),
+        .map((font) => font.display),
     );
-    expect.soft(inter).toContainEqual({ status: 'loaded', display: 'optional' });
+    // CSS Fonts 4 permits browsers to discard an optional font that misses the initial
+    // rendering window. Firefox reports this as "error" even when the preload gets HTTP 200.
+    // https://www.w3.org/TR/css-fonts-4/#font-display-desc
+    expect.soft(inter).toContain('optional');
     const after = (await card.boundingBox())!;
     const linkAfter = (await link.boundingBox())!;
     // The link's stretched pseudo-element covers the card. Assert that clickable region, not
@@ -61,6 +84,17 @@ test('a late Inter response does not move the catalogue link or swallow a click'
     }
     await page.mouse.up();
     await expect(page).toHaveURL(/\/components\/focus\/?$/);
+
+    // Separately prove the served font is valid in this engine. An unattached FontFace built
+    // from the actual response bytes can be decoded without introducing another layout swap.
+    await page.unroute('**/fonts/InterVariable.woff2');
+    const decoded = await page.evaluate(async () => {
+      const response = await fetch('/fonts/InterVariable.woff2');
+      if (!response.ok) throw new Error(`Inter returned HTTP ${response.status}`);
+      const face = await new FontFace('InterValidation', await response.arrayBuffer()).load();
+      return face.status;
+    });
+    expect(decoded).toBe('loaded');
   } finally {
     release();
   }

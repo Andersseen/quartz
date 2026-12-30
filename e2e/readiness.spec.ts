@@ -100,6 +100,17 @@ test.describe('readiness waits for the final layout (0.26)', () => {
   test('a page is not ready while a web font is loading, and a catalogue click after readiness lands', async ({
     page,
   }) => {
+    // This is a test of readiness, not the site's font-display policy. Force a swappable font
+    // so all engines really have a pending face; optional fonts are allowed to settle early.
+    await page.route('**/assets/*.css', async (route) => {
+      const response = await route.fetch();
+      const css = await response.text();
+      await route.fulfill({
+        status: response.status(),
+        contentType: 'text/css',
+        body: css.replace(/font-display:\s*optional/g, 'font-display:swap'),
+      });
+    });
     // Hold the real, self-hosted Inter request until the test releases it.
     // Before 0.26, gotoReady returned here while the font was still loading; when the real font
     // arrived later its swap moved the card under the pointer and the click was lost.
