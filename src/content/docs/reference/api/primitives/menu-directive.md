@@ -17,7 +17,7 @@ availability: published
 
 - **Kind:** Directive
 - **Export as:** `qzMenu`
-- **Source:** [packages/primitives/src/menu/menu.directive.ts:18](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/menu/menu.directive.ts#L18)
+- **Source:** [packages/primitives/src/menu/menu.directive.ts:28](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/menu/menu.directive.ts#L28)
 
 ## Selector
 

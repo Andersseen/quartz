@@ -16,7 +16,7 @@ availability: published
 ## Overview
 
 - **Kind:** Component
-- **Source:** [packages/primitives/src/tree/tree.component.ts:76](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tree/tree.component.ts#L76)
+- **Source:** [packages/primitives/src/tree/tree.component.ts:81](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tree/tree.component.ts#L81)
 
 ## Selector
 

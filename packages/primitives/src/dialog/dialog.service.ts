@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { DialogConfig, DEFAULT_DIALOG_CONFIG, DialogPosition } from './dialog.types';
 import { DialogRef, type DialogState } from './dialog-ref';
+import { returnFocusToLayerBelow, watchFocusLoss } from '../interaction/focus-loss';
 import { isolateBackground, type ModalIsolation } from './modal-isolation';
 import {
   createDismissController,
@@ -136,6 +137,7 @@ export class DialogService {
     let focusTrap: FocusTrap | null = null;
     let dismissController: DismissController | null = null;
     let isolation: ModalIsolation | null = null;
+    let stopWatchingFocus: (() => void) | null = null;
     let viewDestroying = false;
     const focusRestorer = createFocusRestorer(this.document);
     let viewRef!: EmbeddedViewRef<unknown>;
@@ -163,6 +165,7 @@ export class DialogService {
       // No further dismissal gestures once closing began (no double close, no re-entry).
       dismissController?.destroy();
       dismissController = null;
+      stopWatchingFocus?.();
       setState('closing');
       if (resolvedConfig.presence && !viewDestroying) {
         exit = this.#waitForExit(stateEls, () => {
@@ -233,6 +236,12 @@ export class DialogService {
     // -- Focus management -------------------------------------------------------
     focusInitialElement(panelEl);
     focusTrap = createFocusTrap(panelEl, this.document);
+    // Content that changes under the user (a wizard step, a deleted row) must not leave focus on
+    // <body>, behind the modal.
+    stopWatchingFocus = watchFocusLoss(panelEl, {
+      layer: true,
+      recover: () => focusInitialElement(panelEl) !== null,
+    });
 
     // -- Scroll lock -------------------------------------------------------------
     this.#scrollLock.lock();
@@ -393,7 +402,10 @@ export class DialogService {
     this.#scrollLock.unlock();
     // The background must be live again before focus returns to an opener that lives in it.
     isolation?.release();
-    if (ownsFocus) focusRestorer.restore();
+    if (ownsFocus) {
+      focusRestorer.restore();
+      returnFocusToLayerBelow(this.document);
+    }
   }
 
   /** Returns whether the reference was written. */

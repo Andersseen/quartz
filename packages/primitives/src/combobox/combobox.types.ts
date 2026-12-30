@@ -37,10 +37,19 @@ export interface ComboboxConfig<T> {
 export const defaultComboboxDisplayWith = <T>(value: T): string =>
   value == null ? '' : String(value);
 
+/** Lower case without accents, so "mala" finds "Málaga" and "MÁLAGA" finds "Malaga". */
+const searchable = (text: string): string =>
+  text
+    .toLocaleLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .normalize('NFC');
+
+/** Keeps the options whose label contains the query, ignoring case and accents. */
 export const defaultComboboxFilter = <T>(_option: T, query: string, label: string): boolean => {
-  const normalized = query.trim().toLocaleLowerCase();
+  const normalized = searchable(query.trim());
   if (!normalized) return true;
-  return label.toLocaleLowerCase().includes(normalized);
+  return searchable(label).includes(normalized);
 };
 
 export const DEFAULT_COMBOBOX_CONFIG: ComboboxConfig<unknown> = {

@@ -17,7 +17,7 @@ availability: published
 
 - **Kind:** Directive
 - **Export as:** `qzPopoverTrigger`
-- **Source:** [packages/primitives/src/popover/popover-trigger.directive.ts:56](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/popover/popover-trigger.directive.ts#L56)
+- **Source:** [packages/primitives/src/popover/popover-trigger.directive.ts:57](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/popover/popover-trigger.directive.ts#L57)
 
 ## Selector
 

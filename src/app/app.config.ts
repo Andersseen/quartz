@@ -74,6 +74,11 @@ export const appConfig: ApplicationConfig = {
           loadComponent: () => import('./pages/e2e-layers.page').then((module) => module.default),
         },
         {
+          path: 'e2e-focus-loss',
+          loadComponent: () =>
+            import('./pages/e2e-focus-loss.page').then((module) => module.default),
+        },
+        {
           path: 'e2e-range',
           loadComponent: () => import('./pages/e2e-range.page').then((module) => module.default),
         },

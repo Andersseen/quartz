@@ -19,6 +19,7 @@ const FIXTURES = [
   '/e2e-selection',
   '/e2e-range',
   '/e2e-layers',
+  '/e2e-focus-loss',
   '/e2e-feedback',
 ];
 

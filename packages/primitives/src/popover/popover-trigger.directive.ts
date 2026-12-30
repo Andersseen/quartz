@@ -39,6 +39,7 @@ import {
   normalizeDelay,
   type InteractionTransition,
 } from '../interaction/interaction-scheduler';
+import { returnFocusToLayerBelow, watchFocusLoss } from '../interaction/focus-loss';
 import { DEFAULT_POPOVER_CONFIG, type PopoverContext } from './popover.types';
 
 @Directive({
@@ -65,6 +66,8 @@ export class PopoverTriggerDirective implements OnDestroy {
   private focusRestorer: FocusRestorer | null = null;
   private readonly internalSync = signal(false);
   private cancelAutoFocus: (() => void) | null = null;
+  private stopWatchingFocus: (() => boolean) | null = null;
+  private destroying = false;
   private pendingDismiss: DismissController | null = null;
   private readonly scheduler = new InteractionScheduler({
     window: () => this.document.defaultView,
@@ -200,6 +203,22 @@ export class PopoverTriggerDirective implements OnDestroy {
       const id = panel.id || this.ids.next('qz-popover');
       panel.id = id;
       this.#panelId.set(id);
+      // The wrapper, not the panel: a template whose root is an `@if` replaces its panel.
+      // Text content has no panel of its own and is announced through the wrapper itself.
+      const parent = panel.parentElement;
+      const isWrapper =
+        !parent ||
+        parent === this.overlayOptions().portalContainer ||
+        parent.hasAttribute('data-qz-overlay-container');
+      const root = isWrapper ? panel : parent;
+      this.stopWatchingFocus?.();
+      this.stopWatchingFocus = watchFocusLoss(root, {
+        layer: true,
+        recover: () => {
+          const surface = root.firstElementChild as HTMLElement | null;
+          return !!surface && focusInitialElement(surface) !== null;
+        },
+      });
       // Content that arrives after opening must not pull focus from where the user went since.
       if (this.autoFocus() && (!this.isOpen() || this.focusStillOutside())) {
         // The frame is cancelled on close, so a popover that closed (or was destroyed) before
@@ -261,6 +280,7 @@ export class PopoverTriggerDirective implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.destroying = true;
     this.scheduler.destroy();
     this.pendingDismiss?.destroy();
     this.pendingDismiss = null;
@@ -294,6 +314,8 @@ export class PopoverTriggerDirective implements OnDestroy {
     const overlay = this.overlayRef;
     this.cancelAutoFocus?.();
     this.cancelAutoFocus = null;
+    const heldFocus = this.stopWatchingFocus?.() ?? false;
+    this.stopWatchingFocus = null;
     this.mountedSubscription?.unsubscribe();
     this.closedSubscription?.unsubscribe();
     this.positionSubscription?.unsubscribe();
@@ -309,6 +331,8 @@ export class PopoverTriggerDirective implements OnDestroy {
     this.syncOpenState(false);
     if (restoreFocus) this.focusRestorer?.restore();
     this.focusRestorer = null;
+    // The trigger may be gone (its row was deleted from this popover, for example).
+    if (heldFocus && (restoreFocus || this.destroying)) returnFocusToLayerBelow(this.document);
     this.closed.emit();
   }
 

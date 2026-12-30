@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Removing the focused element no longer sends focus to `body`. Dialog, Drawer and Popover move it to the first element of the panel, or to the panel. Menu moves it to the nearest item, and Tree to the nearest node, so the arrow keys keep working. Focus that the application moves itself is respected.
+- Closing a Dialog, Popover or Menu whose opener was removed returns focus to the layer below, when there is one.
+- The default Combobox filter ignores accents: "mala" finds "Málaga".
+- `quartz add dialog` and `quartz add tree` also copy the internal `interaction` folder.
+
 ### Website (no package change)
 
 - Documentation pages no longer go blank and rebuild while they load (`@doqs/analog` 0.17.0).
