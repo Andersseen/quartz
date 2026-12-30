@@ -16,7 +16,7 @@ availability: published
 ## Overview
 
 - **Kind:** Interface
-- **Source:** [packages/primitives/src/tree/tree.component.ts:17](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tree/tree.component.ts#L17)
+- **Source:** [packages/primitives/src/tree/tree.component.ts:22](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/tree/tree.component.ts#L22)
 
 ## Declaration
 

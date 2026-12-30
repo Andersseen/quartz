@@ -16,7 +16,7 @@ availability: published
 ## Overview
 
 - **Kind:** Constant
-- **Source:** [packages/primitives/src/combobox/combobox.types.ts:46](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/combobox/combobox.types.ts#L46)
+- **Source:** [packages/primitives/src/combobox/combobox.types.ts:55](https://github.com/Andersseen/quartz/blob/main/packages/primitives/src/combobox/combobox.types.ts#L55)
 
 ## Type
 
