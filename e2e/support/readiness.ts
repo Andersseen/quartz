@@ -13,11 +13,12 @@ import { expect, type Page } from '@playwright/test';
  *     `ngh` attribute when the client takes the host over, so none must be left (the raw
  *     prerendered HTML always carries them, which `readiness.spec.ts` proves);
  *  3. the layout is final: every web font the page requested has settled (loaded or failed).
- *     The site loads Inter with `font-display: swap`, and the swap reflows the page (the catalogue
- *     cards move by ~60 px) at a moment chosen by the font server, usually after hydration. A click
+ *     The site previously loaded Inter with `font-display: swap`, which reflowed the page
+ *     (catalogue cards moved by ~60 px), usually after hydration. A click
  *     whose pointer-down and pointer-up straddle that reflow is delivered to a common ancestor and
  *     does nothing — the 0.25 Firefox "catalogue card click left the URL unchanged" failure
- *     (diagnosis: docs/roadmap/0.26-rc-stability-evidence.md);
+ *     (diagnosis: docs/roadmap/0.26-rc-stability-evidence.md). The site now uses self-hosted Inter
+ *     with `font-display: optional`; keep waiting for fonts as a general E2E readiness condition;
  *  4. the route rendered its expected content (heading), and for routes with lazy demos each
  *     `@defer` slot shows either the demo or its explicit error fallback.
  *
