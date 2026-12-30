@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
-import { DoqPlaygroundComponent } from '@doqs/analog';
+import { DoqI18n, DoqPlaygroundComponent } from '@doqs/analog';
 import { map } from 'rxjs';
 import { HeaderComponent } from '../components/header/header.component';
 import { SkipLinkComponent } from '../components/skip-link/skip-link.component';
@@ -55,6 +55,8 @@ const ORDERED = GROUPS.flatMap((group) => group.entries);
     DoqPlaygroundComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Doqs provides its texts in its own documentation views only; this page embeds a playground.
+  providers: [DoqI18n],
   template: `
     <app-skip-link />
     <app-header />

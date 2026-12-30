@@ -7,7 +7,7 @@ test.describe('Navigation and layout primitives', () => {
 
     const push = page.locator('[data-qz-sidebar]').first();
     await expect(push).toHaveAttribute('data-qz-state', 'expanded');
-    await page.getByRole('button', { name: 'Collapse' }).click();
+    await page.getByRole('button', { name: 'Collapse', exact: true }).click();
     await expect(push).toHaveAttribute('data-qz-state', 'collapsed');
     await page.getByRole('button', { name: 'Toggle' }).first().click();
     await expect(push).toHaveAttribute('data-qz-state', 'closed');

@@ -6,8 +6,13 @@ import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_ORIGIN } from './site-config';
 export interface PageSeo {
   title: string;
   description: string;
-  /** In-app path, for example `/components`. */
+  /** In-app path, for example `/components`; published with its trailing slash. */
   path: string;
+}
+
+/** The address Cloudflare Pages answers with 200: it redirects `/x` to the directory `/x/`. */
+export function publicUrl(path: string): string {
+  return `${SITE_ORIGIN}${path.split(/[?#]/)[0].replace(/\/*$/, '/')}`;
 }
 
 /**
@@ -33,8 +38,23 @@ export class PageSeoService {
    * instance while its content changes (one component page to the next): revert, then apply again.
    */
   apply(seo: PageSeo): () => void {
-    const url = `${SITE_ORIGIN}${seo.path}`;
     this.write(seo.title, seo.description);
+    const releaseUrl = this.applyUrl(seo.path);
+
+    return () => {
+      releaseUrl();
+      if (this.titleService.getTitle() === seo.title) {
+        this.write(SITE_NAME, DEFAULT_DESCRIPTION);
+      }
+    };
+  }
+
+  /**
+   * Declares the address only: canonical link and `og:url`. Documentation pages use this alone,
+   * because Doqs writes their title and description. Returns the function that reverts it.
+   */
+  applyUrl(path: string): () => void {
+    const url = publicUrl(path);
     this.meta.updateTag({ property: 'og:url', content: url });
     const link = this.claimCanonical(url);
 
@@ -43,9 +63,6 @@ export class PageSeoService {
       if (link?.getAttribute('href') === url) link.remove();
       if (this.meta.getTag('property="og:url"')?.content === url) {
         this.meta.removeTag('property="og:url"');
-      }
-      if (this.titleService.getTitle() === seo.title) {
-        this.write(SITE_NAME, DEFAULT_DESCRIPTION);
       }
     };
   }

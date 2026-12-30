@@ -2,7 +2,8 @@
 /**
  * Writes `robots.txt` and `sitemap.xml` into the prerendered site (run after `vite build`).
  * The sitemap lists every prerendered public page, derived from the HTML files actually emitted;
- * Playwright fixtures (`/e2e-*`) are excluded and disallowed in robots.txt.
+ * URLs end with a slash: Cloudflare Pages redirects `/x` to `/x/`. Playwright fixtures (`/e2e-*`) are
+ * excluded; robots.txt must let crawlers fetch them, or they would never see their `noindex`.
  *
  * Usage: node scripts/generate-sitemap.mjs [siteDir]
  */
@@ -24,7 +25,7 @@ function pages(dir) {
 
 const paths = pages(root)
   .map((file) => `/${relative(root, join(file, '..'))}`.replace(/\/\.$/, '/').replace(/^\/$/, '/'))
-  .map((path) => (path === '' ? '/' : path))
+  .map((path) => (path.endsWith('/') ? path : `${path}/`))
   .filter((path) => !path.startsWith('/e2e-') && !path.startsWith('/assets'))
   .sort();
 
@@ -35,6 +36,6 @@ writeFileSync(
 );
 writeFileSync(
   join(root, 'robots.txt'),
-  `User-agent: *\nAllow: /\nDisallow: /e2e-\n\nSitemap: ${ORIGIN}/sitemap.xml\n`,
+  `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`,
 );
 console.log(`sitemap: ${paths.length} URLs, robots.txt written to ${root}`);

@@ -2,7 +2,9 @@ import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, afterNextRender, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { Meta } from '@angular/platform-browser';
 import { filter, map, startWith } from 'rxjs';
+import { PageSeoService } from './site/page-seo';
 import { HeaderComponent } from './components/header/header.component';
 import { DocsVersionBarComponent } from './components/docs-version/docs-version-bar.component';
 import { ToastContainerComponent } from '@quartz-headless/primitives';
@@ -20,7 +22,7 @@ import { ToastContainerComponent } from '@quartz-headless/primitives';
     @if (isDocs()) {
       <app-header />
     }
-    <div [class.qz-docs-host]="isDocs()" [attr.role]="documentRole() ? 'main' : null">
+    <div [class.qz-docs-host]="isDocs()" [attr.role]="isDocs() ? 'main' : null">
       @if (isDocs()) {
         <app-docs-version-bar [url]="url()" />
       }
@@ -43,6 +45,7 @@ export class App {
 
   constructor() {
     const document = inject(DOCUMENT);
+    this.describeAddresses();
     afterNextRender(() => {
       const view = document.defaultView;
       if (!view?.requestAnimationFrame) return; // prerender: no animation frames, nothing to restore
@@ -76,7 +79,23 @@ export class App {
     });
   }
 
+  /** Canonical address of documentation pages, and `noindex` on the Playwright fixtures. */
+  private describeAddresses(): void {
+    const seo = inject(PageSeoService);
+    const meta = inject(Meta);
+    let release: (() => void) | undefined;
+    this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe(({ urlAfterRedirects: url }) => {
+        release?.();
+        release = undefined;
+        if (/^\/docs(?:[/?#]|$)/.test(url)) release = seo.applyUrl(url);
+        else if (url.startsWith('/e2e-')) {
+          meta.updateTag({ name: 'robots', content: 'noindex' });
+          release = () => meta.removeTag('name="robots"');
+        }
+      });
+  }
+
   protected readonly isDocs = () => /^\/docs(?:[/?#]|$)/.test(this.url());
-  /** Doqs document pages have no `<main>`; its index page renders its own, so only wrap the former. */
-  protected readonly documentRole = () => this.isDocs() && !/^\/docs\/?(?:[?#]|$)/.test(this.url());
 }

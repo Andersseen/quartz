@@ -36,7 +36,7 @@ async function serve(files) {
   return `http://127.0.0.1:${port}`;
 }
 
-describe('preview-static: unknown paths behave like Cloudflare Pages', () => {
+describe('preview-static: behaves like Cloudflare Pages', () => {
   it('serves 404.html with status 404', async () => {
     const base = await serve({ 'index.html': 'home', '404.html': 'not found page' });
     for (const path of ['/nope', '/docs/nope/', '/missing.js']) {
@@ -51,5 +51,23 @@ describe('preview-static: unknown paths behave like Cloudflare Pages', () => {
     const response = await fetch(`${base}/nope`);
     expect([response.status, await response.text()]).toEqual([200, 'home']);
     expect(await (await fetch(`${base}/docs`)).text()).toBe('docs');
+  });
+
+  it('redirects a directory without its trailing slash with status 308', async () => {
+    const base = await serve({ 'index.html': 'home', 'docs/index.html': 'docs' });
+    const response = await fetch(`${base}/docs?a=1`, { redirect: 'manual' });
+    expect([response.status, response.headers.get('location')]).toEqual([308, '/docs/?a=1']);
+    expect((await fetch(`${base}/docs/`, { redirect: 'manual' })).status).toBe(200);
+  });
+
+  it('applies the _headers file to matching paths only', async () => {
+    const base = await serve({
+      'index.html': 'home',
+      'assets/a.js': 'a',
+      _headers: '# comment\n/assets/*\n  Cache-Control: max-age=9, immutable\n',
+    });
+    const cache = async (path) => (await fetch(base + path)).headers.get('cache-control');
+    expect(await cache('/assets/a.js')).toBe('max-age=9, immutable');
+    expect(await cache('/')).toBe('no-cache');
   });
 });

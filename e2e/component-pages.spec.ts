@@ -69,7 +69,7 @@ test.describe('Component pages (/components/:slug)', () => {
     await expect(page).toHaveTitle('Tabs · Components · Quartz Headless');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://quartz-headless.andersseen.dev/components/tabs',
+      'https://quartz-headless.andersseen.dev/components/tabs/',
     );
     await expect(page.locator('[data-doq-playground="quartz-tabs"]')).toBeVisible();
   });
@@ -77,7 +77,7 @@ test.describe('Component pages (/components/:slug)', () => {
   test('prerendered HTML carries the component metadata', async ({ request }) => {
     const html = await (await request.get('/components/dialog')).text();
     expect(html).toContain('<title>Dialog · Components · Quartz Headless</title>');
-    expect(html).toContain('href="https://quartz-headless.andersseen.dev/components/dialog"');
+    expect(html).toContain('href="https://quartz-headless.andersseen.dev/components/dialog/"');
   });
 
   test('passes axe and has no horizontal overflow on mobile', async ({ page }) => {
