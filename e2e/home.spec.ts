@@ -534,7 +534,7 @@ test.describe('Metadata and quality', () => {
 
     const catalogue = await (await request.get('/components')).text();
     expect(catalogue).toContain('<title>Component catalogue · Quartz Headless</title>');
-    expect(catalogue).toContain('href="https://quartz-headless.andersseen.dev/components"');
+    expect(catalogue).toContain('href="https://quartz-headless.andersseen.dev/components/"');
     expect(catalogue.match(/rel="canonical"/g)).toHaveLength(1);
   });
 
@@ -543,12 +543,11 @@ test.describe('Metadata and quality', () => {
   }) => {
     const robots = await (await request.get('/robots.txt')).text();
     expect(robots).toContain('Sitemap: https://quartz-headless.andersseen.dev/sitemap.xml');
-    expect(robots).toContain('Disallow: /e2e-');
     const sitemap = await (await request.get('/sitemap.xml')).text();
     expect(sitemap).toContain('<loc>https://quartz-headless.andersseen.dev/</loc>');
-    expect(sitemap).toContain('<loc>https://quartz-headless.andersseen.dev/components</loc>');
+    expect(sitemap).toContain('<loc>https://quartz-headless.andersseen.dev/components/</loc>');
     expect(sitemap).toContain(
-      '<loc>https://quartz-headless.andersseen.dev/docs/primitives/select</loc>',
+      '<loc>https://quartz-headless.andersseen.dev/docs/primitives/select/</loc>',
     );
     expect(sitemap).not.toContain('e2e-');
   });
@@ -559,7 +558,10 @@ test.describe('Metadata and quality', () => {
     await go(page, '/');
     await page.getByRole('banner').getByRole('link', { name: 'Docs' }).click();
     await expect(page).toHaveURL(/\/docs\/?$/);
-    await expect(page.locator('link[rel="canonical"][data-site-canonical]')).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://quartz-headless.andersseen.dev/docs/',
+    );
     await expect(page).not.toHaveTitle(/unstyled, accessible Angular primitives$/);
   });
 

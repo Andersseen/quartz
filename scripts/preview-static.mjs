@@ -3,7 +3,8 @@
  * Production-style static server for the prerendered documentation site.
  *
  * Mimics the Cloudflare Pages behaviours the site relies on: `<dir>/index.html` for directory
- * URLs, the `_redirects` file (301/302 rules and `:splat`), and `404.html` with status 404 for
+ * URLs (`/dir` redirects to `/dir/` with 308), the `_redirects` file (301/302 rules and `:splat`),
+ * the `_headers` file (exact paths and a final `*`), and `404.html` with status 404 for
  * unknown paths. Like Pages, a site WITHOUT a top-level `404.html` is treated as a single-page
  * application: unknown paths get the home page with status 200, so a missing 404 page fails the
  * tests here instead of only showing in production. Usage: node scripts/preview-static.mjs <dir> [port]
@@ -73,6 +74,27 @@ if (existsSync(redirectsFile)) {
   }
 }
 
+const headerRules = [];
+const headersFile = join(root, '_headers');
+if (existsSync(headersFile)) {
+  for (const line of readFileSync(headersFile, 'utf8').split('\n')) {
+    const text = line.trim();
+    if (!text || text.startsWith('#')) continue;
+    if (/^\s/.test(line)) {
+      const colon = text.indexOf(':');
+      const name = text.slice(0, colon).trim().toLowerCase();
+      headerRules.at(-1).headers[name] = text.slice(colon + 1).trim();
+    } else headerRules.push({ path: text, headers: {} });
+  }
+}
+
+function customHeaders(pathname) {
+  const matching = headerRules.filter(({ path }) =>
+    path.endsWith('*') ? pathname.startsWith(path.slice(0, -1)) : pathname === path,
+  );
+  return Object.assign({}, ...matching.map((rule) => rule.headers));
+}
+
 function matchRedirect(pathname) {
   for (const rule of redirects) {
     if (rule.from.endsWith('*')) {
@@ -133,10 +155,14 @@ function handle(request, response) {
       method === 'HEAD' ? undefined : body,
     );
   }
+  if (file.endsWith(`${sep}index.html`) && !/\/(?:index\.html)?$/.test(url.pathname)) {
+    return send(response, 308, { location: `${url.pathname}/${url.search}` });
+  }
   const headers = {
     'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
     'content-length': statSync(file).size,
     'cache-control': 'no-cache',
+    ...customHeaders(url.pathname),
   };
   response.writeHead(200, headers);
   if (method === 'HEAD') return response.end();

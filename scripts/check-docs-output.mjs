@@ -101,7 +101,9 @@ for (const page of pages) {
     (m) => m[1],
   );
   if (canon.length > 1) fail(`${rel}: ${canon.length} canonical links`);
+  if (isDoc && canon.length === 0) fail(`${rel}: missing canonical`);
   for (const url of canon) {
+    if (!url.endsWith('/')) fail(`${rel}: canonical ${url} redirects (missing trailing slash)`);
     if (canonicals.has(url)) fail(`${rel}: canonical ${url} also used by ${canonicals.get(url)}`);
     canonicals.set(url, rel);
   }
@@ -141,7 +143,7 @@ for (const [from, to] of redirects) {
 const ORIGIN = 'https://quartz-headless.andersseen.dev';
 for (const [path, file] of [
   ['/', 'index.html'],
-  ['/components', 'components/index.html'],
+  ['/components/', 'components/index.html'],
 ]) {
   const html = existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf8') : '';
   const expectedUrl = `${ORIGIN}${path}`;
@@ -149,7 +151,12 @@ for (const [path, file] of [
     fail(`${path}: missing canonical ${expectedUrl}`);
   if (!html.includes(`property="og:url" content="${expectedUrl}"`))
     fail(`${path}: missing og:url ${expectedUrl}`);
-  for (const needle of ['property="og:title"', 'property="og:description"', 'name="twitter:card"'])
+  for (const needle of [
+    'property="og:title"',
+    'property="og:image"',
+    'property="og:description"',
+    'name="twitter:card"',
+  ])
     if (!html.includes(needle)) fail(`${path}: missing ${needle}`);
   if (!/<h1[\s>]/.test(html)) fail(`${path}: missing <h1>`);
   if (!html.includes('<main')) fail(`${path}: missing <main> landmark`);
@@ -179,9 +186,10 @@ else {
   for (const loc of locs) {
     if (!loc.startsWith(ORIGIN)) fail(`sitemap.xml: ${loc} is not on ${ORIGIN}`);
     else if (!fileFor(loc.slice(ORIGIN.length) || '/')) fail(`sitemap.xml: ${loc} does not exist`);
+    if (!loc.endsWith('/')) fail(`sitemap.xml: ${loc} redirects (missing trailing slash)`);
     if (loc.includes('/e2e-')) fail(`sitemap.xml: fixture page listed: ${loc}`);
   }
-  for (const required of ['/', '/components', '/docs', '/docs/primitives/select'])
+  for (const required of ['/', '/components/', '/docs/', '/docs/primitives/select/'])
     if (!locs.includes(`${ORIGIN}${required}`)) fail(`sitemap.xml: missing ${required}`);
 }
 

@@ -53,7 +53,7 @@ test.describe('navigation', () => {
       '/docs/reference/packages-and-versions',
       '/docs/migration/upgrading-to-0-10',
     ]) {
-      await expect(page.locator(`main a[href="${href}"]`)).toBeVisible();
+      await expect(page.locator(`[role="main"] a[href="${href}"]`)).toBeVisible();
     }
   });
 
@@ -227,7 +227,7 @@ test.describe('prerendered output', () => {
       expect(html, path).toMatch(/<h1[^>]*>[^<]+/);
       expect(html.match(/<title>/g)?.length, path).toBe(1);
       expect(html.match(/<meta name="description"/g)?.length, path).toBe(1);
-      expect(html.match(/rel="canonical"/g)?.length ?? 0, path).toBeLessThanOrEqual(1);
+      expect(html.match(/rel="canonical"/g)?.length, path).toBe(1);
     }
     const select = await (await request.get('/docs/primitives/select')).text();
     expect(select).toContain('<title>Select · Quartz Headless</title>');
@@ -607,9 +607,10 @@ test.describe('discovery journey', () => {
   }) => {
     await go(page, '/');
     await page.getByRole('banner').getByRole('link', { name: 'Docs' }).click();
-    await page.locator('main a[href="/docs/primitives/select"]').click();
+    await page.locator('[role="main"] a[href="/docs/primitives/select"]').click();
     await expect(page).toHaveTitle('Select · Quartz Headless');
-    await expect(page.locator('link[rel="canonical"][data-site-canonical]')).toHaveCount(0);
-    await expect(page.locator('meta[property="og:url"]')).toHaveCount(0);
+    const url = 'https://quartz-headless.andersseen.dev/docs/primitives/select/';
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', url);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url);
   });
 });

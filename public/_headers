@@ -1,0 +1,4 @@
+# Vite puts a content hash in every file name below /assets, so a changed file is a new URL.
+# HTML keeps the Cloudflare Pages default (revalidate on every visit).
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

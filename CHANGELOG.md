@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Website (no package change)
+
+- Documentation pages no longer go blank and rebuild while they load (`@doqs/analog` 0.17.0).
+- Every page declares its canonical address, documentation included, and the sitemap lists the final URLs with their trailing slash instead of 468 redirects.
+- Files under `/assets` are cached for a year; HTML is still revalidated on every visit.
+- Shared links show an image, and the `/e2e-*` test pages are marked `noindex`.
+
 ### 0.21.0
 
 Published 2026-12-24 with both manual accessibility gates waived by the maintainer. Baseline: published 0.20.0. The four sections below are its contents. Migration: [upgrading to 0.21](src/content/docs/migration/upgrading-to-0-21.md). Record: [docs/releases/0.21.0-acceptance.md](docs/releases/0.21.0-acceptance.md).

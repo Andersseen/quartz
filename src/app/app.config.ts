@@ -19,6 +19,8 @@ const doqConfig = defineDoqConfig({
   demos: DOC_DEMOS,
   playgrounds: DOC_PLAYGROUNDS,
   search: { enabled: true },
+  // The root shell renders the page's `main` around the version bar and the document.
+  landmark: 'host',
   presentation: {
     documentationLabel: 'Quartz Headless docs',
     indexTitle: 'Quartz Headless documentation',
