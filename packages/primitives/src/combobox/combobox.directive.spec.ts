@@ -275,6 +275,51 @@ describe('Combobox', () => {
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
   });
 
+  describe('Escape after editing the text of a selected option', () => {
+    async function editSelected() {
+      const { fixture } = await render(StringHost);
+      const host = fixture.componentInstance;
+      host.selected.set('Apple');
+      fixture.detectChanges();
+      const input = screen.getByRole('combobox', { name: 'Fruit' }) as HTMLInputElement;
+      expect(input.value).toBe('Apple');
+      fireEvent.input(input, { target: { value: 'Ap' } });
+      await screen.findAllByRole('option');
+      expect(host.selected()).toBeNull();
+      return { fixture, host, input };
+    }
+
+    it('restores the previous text and value', async () => {
+      const { fixture, host, input } = await editSelected();
+      fireEvent.keyDown(input, { key: 'Escape' });
+      fixture.detectChanges();
+      expect(host.selected()).toBe('Apple');
+      expect(input.value).toBe('Apple');
+    });
+
+    it('does not bring back a value the application replaced meanwhile', async () => {
+      const { fixture, host, input } = await editSelected();
+      host.selected.set('Banana');
+      fixture.detectChanges();
+      host.selected.set(null);
+      fixture.detectChanges();
+      fireEvent.keyDown(input, { key: 'Escape' });
+      fixture.detectChanges();
+      expect(host.selected()).toBeNull();
+      expect(input.value).toBe('');
+    });
+
+    it('keeps the edited text with allowFreeform', async () => {
+      const { fixture, host, input } = await editSelected();
+      host.allowFreeform.set(true);
+      fixture.detectChanges();
+      fireEvent.keyDown(input, { key: 'Escape' });
+      fixture.detectChanges();
+      expect(host.selected()).toBeNull();
+      expect(input.value).toBe('Ap');
+    });
+  });
+
   it('lets Tab move natively while closing the popup', async () => {
     await render(StringHost);
     const input = screen.getByRole('combobox', { name: 'Fruit' });
