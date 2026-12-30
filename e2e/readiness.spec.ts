@@ -100,18 +100,12 @@ test.describe('readiness waits for the final layout (0.26)', () => {
   test('a page is not ready while a web font is loading, and a catalogue click after readiness lands', async ({
     page,
   }) => {
-    // Hermetic stand-in for Google Fonts: one Inter face whose file the test releases on demand.
+    // Hold the real, self-hosted Inter request until the test releases it.
     // Before 0.26, gotoReady returned here while the font was still loading; when the real font
     // arrived later its swap moved the card under the pointer and the click was lost.
     let release!: () => void;
     const held = new Promise<void>((resolve) => (release = resolve));
-    await page.route('https://fonts.googleapis.com/**', (route) =>
-      route.fulfill({
-        contentType: 'text/css',
-        body: "@font-face{font-family:'Inter';font-weight:100 900;src:url(https://fonts.gstatic.com/e2e/inter.woff2) format('woff2');}",
-      }),
-    );
-    await page.route('https://fonts.gstatic.com/**', async (route) => {
+    await page.route('**/fonts/InterVariable.woff2', async (route) => {
       await held;
       await route.fulfill({ status: 404, body: '' });
     });
