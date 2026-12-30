@@ -3,6 +3,7 @@
 | Version | npm | Angular |
 | --- | --- | --- |
 | `0.21.0` | Published | Angular 21.2 and 22 |
+| `0.22.0` | Not published yet | Angular 21.2 and 22 (declared peers) |
 
 See [Versions and availability](/docs/reference/versions) for the differences between these docs and
 the release on npm.

@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 0.22.0 candidate
+
+Not published. Baseline: published 0.21.0. No symbol is added or removed. Record: [docs/releases/0.22.0-acceptance.md](docs/releases/0.22.0-acceptance.md).
+
 ### Fixed
 
 - Removing the focused element no longer sends focus to `body`. Dialog, Drawer and Popover move it to the first element of the panel, or to the panel. Menu moves it to the nearest item, and Tree to the nearest node, so the arrow keys keep working. Focus that the application moves itself is respected.

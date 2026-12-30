@@ -382,7 +382,7 @@ bootstrapApplication(App, appConfig)
   ok('installed files changed', `the upgrade replaced the ${migration.from} files`);
 
   // ── 4. Before migration: only the migration-sensitive tests may fail ─────
-  // 0.21.0 needs no migration (steps: []): the application built for the published release is
+  // 0.22.0 needs no migration (steps: []): the application built for the published release is
   // upgraded as it is and must pass the whole suite, so there is nothing to prove necessary.
   if (migration.steps.length > 0) {
     build('upgraded, NOT migrated');

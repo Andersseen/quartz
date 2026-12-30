@@ -6,6 +6,8 @@ group: Primitives
 order: 100
 ---
 
+> **Differs in the published 0.21.0.** There, removing the focused element sends the focus to the page. In the 0.22.0 candidate it moves to the first element of the panel, or to the panel.
+
 ## At a glance
 
 - **5 Positions** — Center, left, right, top, bottom

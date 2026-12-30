@@ -2,9 +2,9 @@ import { expect, test, type Page, type TestInfo } from '@playwright/test';
 
 /**
  * Behaviour of ONE application before and after upgrading `@quartz-headless/*` from the published
- * 0.20.0 to the 0.21.0 candidate (scripts/consumer/upgrade.mjs).
+ * 0.21.0 to the 0.22.0 candidate (scripts/consumer/upgrade.mjs).
  *
- *  - UPGRADE_PHASE=baseline: the application as written against 0.20.0, on the published packages.
+ *  - UPGRADE_PHASE=baseline: the application as written against 0.21.0, on the published packages.
  *  - UPGRADE_PHASE=upgraded: the same application on the candidate (and, in the final run, after only the
  *    documented migration steps).
  *
@@ -12,7 +12,7 @@ import { expect, test, type Page, type TestInfo } from '@playwright/test';
  * steps are required by running them BEFORE the migration and expecting exactly them to fail.
  * Tests named "documented change" assert the intended, documented difference between the two phases.
  */
-// This application does not depend on anything 0.21.0 changes, so both phases assert the same
+// This application does not depend on anything 0.22.0 changes, so both phases assert the same
 // behaviour. The `baseline` branches below record the historical 0.16.0 differences and
 // become live again only if a future release documents a behaviour change (set from UPGRADE_PHASE).
 const baseline = false;
