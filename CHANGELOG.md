@@ -32,6 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The documentation index is a short selection instead of 420 cards, and the API reference has its own index at `/docs/reference/api`.
 - The documentation menu lists components alphabetically, code blocks are coloured, and example buttons use the colours of the site.
 - Documentation no longer mentions internal release steps or how Quartz differs from Volt UI.
+- The home page has five sections instead of nine, with the install command on the first screen.
+- New guide comparing Quartz with Angular Aria, Angular CDK and ng-primitives, including when not to choose Quartz.
 - Searching "install" finds the Installation page first.
 
 ### 0.21.0
