@@ -1,0 +1,43 @@
+{
+  "version": "0.22.0",
+  "packages": {
+    "core": {
+      "name": "@quartz-headless/core",
+      "version": "0.22.0",
+      "integrity": "sha512-rtIJZlZhi49Pb4JvtUZMgXeYOQRFhzS701nzweNlBvWvqLEud1dAaa/I1Rdn8d8XuDmBf3iOcGmRC2JZmk3RnQ==",
+      "shasum": "2d9089a03b23b2640a373710e91e22591dd77e1e",
+      "peerDependencies": {
+        "@angular/core": "^21.2.0 || ^22.0.0",
+        "@angular/common": "^21.2.0 || ^22.0.0",
+        "rxjs": "^7.8.0"
+      },
+      "peerDependenciesMeta": {},
+      "exports": ["./package.json", "."],
+      "distTags": {
+        "latest": "0.22.0"
+      }
+    },
+    "primitives": {
+      "name": "@quartz-headless/primitives",
+      "version": "0.22.0",
+      "integrity": "sha512-b4tAVD34veXEBwbyH0LkQAukGQGrSnVXR3pLEQzZscPW3Ump7PSHZTQLphXgRcfTW7TYC+2SbEzXt/TMUikJKQ==",
+      "shasum": "1781dd062ef18c9b0fd723c609cbc35b5ed46ce9",
+      "peerDependencies": {
+        "@angular/core": "^21.2.0 || ^22.0.0",
+        "@angular/common": "^21.2.0 || ^22.0.0",
+        "rxjs": "^7.8.0",
+        "@quartz-headless/core": "^0.22.0",
+        "@angular/forms": "^21.2.0 || ^22.0.0"
+      },
+      "peerDependenciesMeta": {
+        "@angular/forms": {
+          "optional": true
+        }
+      },
+      "exports": ["./package.json", ".", "./forms"],
+      "distTags": {
+        "latest": "0.22.0"
+      }
+    }
+  }
+}

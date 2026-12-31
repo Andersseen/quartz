@@ -1,8 +1,8 @@
 # Roadmap hacia Quartz Headless 1.0
 
-## Estado actual (2026-12-24)
+## Estado actual (2026-12-31)
 
-- **Publicado en npm:** `0.21.0` (Core y Primitives), con las puertas manuales de accesibilidad exceptuadas por el maintainer ([registro](docs/releases/0.21.0-acceptance.md)).
+- **Publicado en npm:** `0.22.0` (Core y Primitives), con las puertas manuales de accesibilidad exceptuadas por el maintainer ([registro](docs/releases/0.22.0-acceptance.md)).
 - **API:** candidata a congelación, **no congelada**.
 - **Pendiente antes de la beta:** revisión manual con lector de pantalla y Autofill, decisión de congelar la API y dos integraciones externas (ver §4, de beta a 1.0).
 

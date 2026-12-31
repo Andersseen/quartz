@@ -55,12 +55,12 @@ test.describe('Home page content', () => {
 
   test('states the published npm version with the support that version has', async ({ page }) => {
     const body = page.locator('body');
-    await expect(body).toContainText(/npm 0\.21\.0\s*·\s*tested on Angular 21\.2 and 22/);
+    await expect(body).toContainText(/npm 0\.22\.0\s*·\s*tested on Angular 21\.2 and 22/);
     await expect(body).not.toContainText('does not install on Angular 22');
     await expect(body).toContainText(
       'npm install @quartz-headless/core @quartz-headless/primitives',
     );
-    for (const unpublished of ['0.18.0', '0.20.0', '0.22.0']) {
+    for (const unpublished of ['0.18.0', '0.20.0', '0.21.0']) {
       await expect(body).not.toContainText(unpublished);
     }
     // The previous copy claimed plain "Angular 21".

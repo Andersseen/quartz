@@ -5,8 +5,6 @@ group: Primitives
 order: 100
 ---
 
-> **Differs in the published 0.21.0.** There, Escape does not restore an option after its text is edited, and the default filter requires accents to match. Both change in the 0.22.0 candidate.
-
 ## At a glance
 
 - **Editable** — Input text stays separate from committed value

@@ -5,8 +5,6 @@ group: Primitives
 order: 100
 ---
 
-> **Differs in the published 0.21.0.** There, removing the focused item sends the focus to the page. In the 0.22.0 candidate it moves to the nearest item.
-
 ## At a glance
 
 - **Keyboard Complete** — Arrows, Home, End, type-ahead, Escape and Tab

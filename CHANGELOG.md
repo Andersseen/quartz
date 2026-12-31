@@ -12,9 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### 0.22.0 candidate
+### 0.22.0
 
-Not published. Baseline: published 0.21.0. No symbol is added or removed. Record: [docs/releases/0.22.0-acceptance.md](docs/releases/0.22.0-acceptance.md).
+Published 2026-12-31 with both manual accessibility gates waived by the maintainer (not executed). Baseline: published 0.21.0. No symbol is added or removed. Record: [docs/releases/0.22.0-acceptance.md](docs/releases/0.22.0-acceptance.md).
 
 ### Fixed
 
