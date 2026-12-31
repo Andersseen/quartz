@@ -27,6 +27,7 @@ Not published. Baseline: published 0.21.0. No symbol is added or removed. Record
 ### Website (no package change)
 
 - Documentation pages no longer go blank and rebuild while they load (`@doqs/analog` 0.17.0).
+- The documentation menu scrolls on phones, so its last entries can be reached (`@doqs/analog` 0.18.0).
 - Every page declares its canonical address, documentation included, and the sitemap lists the final URLs with their trailing slash instead of 468 redirects.
 - Files under `/assets` are cached for a year; HTML is still revalidated on every visit.
 - Shared links show an image, and the `/e2e-*` test pages are marked `noindex`.
