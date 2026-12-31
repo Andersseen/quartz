@@ -12,6 +12,10 @@ Angular 21.2.0, 21.2.25 and 22.2.4 against the packed packages with strict AOT, 
 Firefox and WebKit. Consult the [release record](releases/0.21.0-acceptance.md) for the manual decisions (the manual gates were waived by the maintainer, not executed).
 The reproducible fixture configurations are below.
 
+## Candidate `0.22.0`
+
+The candidate declares the same Angular peer ranges. See its [acceptance record](releases/0.22.0-acceptance.md).
+
 ### Supported versions
 
 | Angular | Verified as                               | TypeScript | Node (official table)                 | RxJS                 |

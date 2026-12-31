@@ -40,15 +40,66 @@ export const VERSION_COMPAT: VersionCompat = {
   "published": "0.21.0",
   "publishedTag": "v0.21.0",
   "publishedAngular": "Angular 21.2 and 22",
-  "candidate": null,
-  "candidateStatus": null,
-  "candidateAngular": null,
+  "candidate": "0.22.0",
+  "candidateStatus": "unpublished",
+  "candidateAngular": "Angular 21.2 and 22 (declared peers)",
   "labels": {
-    "candidateOnly": "Unreleased: development only.",
+    "candidateOnly": "Unreleased: 0.22.0 development only.",
     "behaviourDiffers": "Differs in the published 0.21.0."
   },
   "candidateOnly": [],
   "removed": [],
-  "behaviourChanges": [],
-  "pages": {}
+  "behaviourChanges": [
+    {
+      "id": "focus-loss",
+      "area": "Focused element removed inside a panel, menu or tree",
+      "published": "The focus went to the page body, and the arrow keys stopped working.",
+      "candidate": "The focus moves to the panel, the nearest menu item or the nearest tree node. Closing a layer whose opener was removed returns the focus to the layer below."
+    },
+    {
+      "id": "combobox-escape",
+      "area": "Escape after editing a selected Combobox option",
+      "published": "The option stayed cleared.",
+      "candidate": "Escape restores the option, its text and its value (strict mode)."
+    },
+    {
+      "id": "combobox-accents",
+      "area": "Default Combobox filter",
+      "published": "Accents had to match.",
+      "candidate": "Accents are ignored: `mala` finds `Málaga`."
+    }
+  ],
+  "pages": {
+    "primitives/combobox": {
+      "candidateOnly": [],
+      "behaviour": [
+        "combobox-escape",
+        "combobox-accents"
+      ]
+    },
+    "primitives/dialog": {
+      "candidateOnly": [],
+      "behaviour": [
+        "focus-loss"
+      ]
+    },
+    "primitives/menu": {
+      "candidateOnly": [],
+      "behaviour": [
+        "focus-loss"
+      ]
+    },
+    "primitives/popover": {
+      "candidateOnly": [],
+      "behaviour": [
+        "focus-loss"
+      ]
+    },
+    "primitives/tree": {
+      "candidateOnly": [],
+      "behaviour": [
+        "focus-loss"
+      ]
+    }
+  }
 };

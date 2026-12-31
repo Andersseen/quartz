@@ -5,6 +5,8 @@ group: Primitives
 order: 101
 ---
 
+> **Differs in the published 0.21.0.** There, removing the focused node sends the focus to the page. In the 0.22.0 candidate it moves to the nearest node.
+
 ## At a glance
 
 - **Expandable** — Toggle nodes open/closed

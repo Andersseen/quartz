@@ -60,8 +60,8 @@ describe('version-compat: the repository', () => {
 
   it('keeps the published declarations available', () => {
     expect(record.published).toBe('0.21.0');
-    // Nothing is unreleased right after a publication.
-    expect(record.candidate).toBeNull();
+    // 0.22.0 only changes behaviour: it adds no declaration.
+    expect(record.candidate).toBe('0.22.0');
     expect(record.candidateOnly).toEqual([]);
     expect(record.removed).toEqual([]);
   });
@@ -131,10 +131,10 @@ describe('version-compat: content guards fail closed', () => {
   it('rejects a documented behaviour difference without the behaviour label', () => {
     const pages = {
       ...record.pages,
-      'primitives/menu': { candidateOnly: [], behaviour: ['example-change'] },
+      'primitives/checkbox': { candidateOnly: [], behaviour: ['example-change'] },
     };
     expect(checkContent(ROOT, { ...record, pages }).join('\n')).toMatch(
-      /primitives\/menu\.md: behaviour differs \(example-change\)/,
+      /primitives\/checkbox\.md: behaviour differs \(example-change\)/,
     );
   });
 
