@@ -1,6 +1,6 @@
 /// <reference types="vitest" />
 import analog from '@analogjs/platform';
-import { doqPrerenderRoutes } from '@doqs/analog';
+import { doqPrerenderRoutes } from '@doqs/analog/config';
 import { doqContent } from '@doqs/analog/content';
 import { doqDeterministicMarkdown, doqSequentialBuilds } from '@doqs/analog/vite';
 import { doqPaths } from './src/doq.paths';

@@ -245,10 +245,10 @@ test.describe('mobile', () => {
     await expect(menu).toBeVisible();
     await menu.click();
     await expect(menu).toHaveAttribute('aria-expanded', 'true');
-    // An entry of the first screen: the drawer of Doqs 0.17.0 does not scroll (reported there).
-    await docsNav(page).getByRole('link', { name: 'Checkbox' }).click();
-    await expect(page).toHaveURL('/docs/primitives/checkbox');
-    await expect(page.getByRole('heading', { name: 'Checkbox', level: 1 })).toBeVisible();
+    // An entry near the end of the menu: reaching it proves that the drawer scrolls.
+    await docsNav(page).getByRole('link', { name: 'Tooltip' }).click();
+    await expect(page).toHaveURL('/docs/primitives/tooltip');
+    await expect(page.getByRole('heading', { name: 'Tooltip', level: 1 })).toBeVisible();
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
       .toBe(true);
