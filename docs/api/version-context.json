@@ -2,43 +2,16 @@
   "$comment": "The one hand-maintained version record (0.33). `pnpm docs:versions` derives candidate-only API from docs/api/baselines/<published>/ and docs/api/snapshots/, and writes src/app/site/version-compat.generated.ts and src/content/docs/reference/versions.md. After a real publication: set published to the new version (with its baseline), set candidate to null or the next version, and empty behaviourChanges that no longer differ. See docs/roadmap/0.33-developer-experience-adoption-readiness.md.",
   "schema": 1,
   "published": {
-    "version": "0.21.0",
-    "tag": "v0.21.0",
-    "commit": "bbdcbac6d51b88f64b3ce55c432468486de205dd",
+    "version": "0.22.0",
+    "tag": "v0.22.0",
+    "commit": "7eb634643b3a3599426a14d2109212789ca8a78b",
     "angular": "Angular 21.2 and 22"
   },
-  "candidate": {
-    "version": "0.22.0",
-    "status": "unpublished",
-    "angular": "Angular 21.2 and 22 (declared peers)",
-    "evaluation": "/docs/reference/versions#evaluating-the-candidate"
-  },
+  "candidate": null,
   "labels": {
-    "candidateOnly": "Unreleased: 0.22.0 development only.",
-    "behaviourDiffers": "Differs in the published 0.21.0."
+    "candidateOnly": "Unreleased: development only.",
+    "behaviourDiffers": "Differs in the published 0.22.0."
   },
-  "behaviourChanges": [
-    {
-      "id": "focus-loss",
-      "area": "Focused element removed inside a panel, menu or tree",
-      "published": "The focus went to the page body, and the arrow keys stopped working.",
-      "candidate": "The focus moves to the panel, the nearest menu item or the nearest tree node. Closing a layer whose opener was removed returns the focus to the layer below.",
-      "pages": ["primitives/dialog", "primitives/popover", "primitives/menu", "primitives/tree"]
-    },
-    {
-      "id": "combobox-escape",
-      "area": "Escape after editing a selected Combobox option",
-      "published": "The option stayed cleared.",
-      "candidate": "Escape restores the option, its text and its value (strict mode).",
-      "pages": ["primitives/combobox"]
-    },
-    {
-      "id": "combobox-accents",
-      "area": "Default Combobox filter",
-      "published": "Accents had to match.",
-      "candidate": "Accents are ignored: `mala` finds `Málaga`.",
-      "pages": ["primitives/combobox"]
-    }
-  ],
+  "behaviourChanges": [],
   "qualifiedMembers": []
 }
